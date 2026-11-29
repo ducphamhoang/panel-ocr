@@ -1436,3 +1436,22 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 - **Facts established:** the Latin dictionary contains ¿ ¡ á é í ó ú ñ and capitals (the earlier "unconfirmed"); the ONNX input is height **48** (the model card's `config.json` says 32); the model licence is Apache-2.0 per the HF card (weights provenance is a community conversion, unverified); `rec.onnx` 7.9 MB.
 - **Environment changes (container only, not the repo):** `apt-get install tesseract-ocr tesseract-ocr-eng tesseract-ocr-spa` (5.3.4) and `pip --target` of onnxruntime into the scratchpad.
 - **Reading:** for clean digital lettering PP-OCRv5 Latin through ONNX is accurate (ES 0.2 %) and light; for hand-lettered golden-age comics both are weak without a proper line/skew handling, and Tesseract's layout analysis helped. A fair next step if the translation work starts is to give PP the same line boxes (or a text-line detector) and to test on more crops; not started.
+
+## 2026-11-29 — Latin OCR comparison, second round: better line splitting (out-of-tree, scratch `ocrlab/`)
+
+- **Setup:** 54 hand-transcribed crops (my own reading; SFX "Clap", clipped and ambiguous crops excluded): *Pepper&Carrot* ep. 06 EN p4/p5 and ES p4, *Grandes Detectives* ES p4/p9, *Red Sun* EN p4. Same PP-OCRv5 Latin recogniser; four line sources: naive row projection; Tesseract 5's own line boxes (`--psm 6 tsv`, level-4 rows); CRAFT word boxes grouped into lines (EasyOCR `detect`); and Tesseract 5 `--psm 6` text as the reference engine. (A first run of the Tesseract-lines variant scored 100 % because the custom `--tessdata-dir` lacked a `configs/` folder, so `tsv` was read as a file name; fixed by copying `configs/` and rerun.)
+- **CER, letters+digits only (edit distance / reference chars):**
+
+| set | PP naive | **PP + Tesseract lines** | PP + CRAFT lines | Tesseract psm 6 |
+|---|---:|---:|---:|---:|
+| Pepper&Carrot EN p4 | 4.0 | **0.0** | 0.0 | 1.5 |
+| Pepper&Carrot ES p4 | 0.2 | 0.9 | 0.2 | 1.3 |
+| Pepper&Carrot EN p5 | 0.3 | **0.0** | 0.0 | 0.6 |
+| Grandes Detectives p4 | 88.4 | **23.5** | 37.7 | 37.4 |
+| Grandes Detectives p9 | 79.3 | **16.3** | 39.4 | 36.9 |
+| Red Sun p4 | 98.6 | 7.3 | 8.2 | 6.0 |
+| **ALL (54 crops)** | 50.9 | **7.0** | 10.9 | 10.5 |
+
+  With punctuation: ALL 8.1 / 13.3 (CRAFT) / 13.6 (Tesseract) vs 51.9 naive. Time for the 54 crops: PP alone about 2 s; the Tesseract-lines variant 9.8 s (dominated by running Tesseract for layout); Tesseract text alone 7.1 s.
+- **Reading:** the earlier 88 % on hand-lettered pages was the naive splitter, not the model. With proper line boxes PP-OCRv5 Latin is at least as good as Tesseract everywhere measured and clearly better on the tilted hand lettering of *Grandes Detectives* (16–24 % vs 37 %); on the all-caps *Red Sun* page Tesseract is slightly ahead (6.0 vs 7.3, a handful of characters). The remaining errors on tilted lettering are still large in absolute terms.
+- **Caveats:** one reader (me) produced the reference; 54 crops from six pages; line boxes from Tesseract mean the best variant still depends on Tesseract at run time. **Not tested:** PP-OCR's own ONNX text-line detector (the natural Tesseract-free replacement for the line splitter), skew correction, CPU time under the real pipeline, Spanish lettering other than the two sources.
