@@ -1526,3 +1526,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Complexity audit done (log §20)
 
 - Hard classes (K1): textured background, irregular container, adjacent neighbours, and the automatic noisy class (mask fit failed); usable automatic proxies: noise (AUC 0.76 / flag), adjacency (gap AUC 0.94); none for container shape (AUC 0.58–0.60, tagger agreement 69 %). K4 says a class-specific handling study is justified for noisy (and noisy × adjacent). Post-hoc 2×2: noise is the driver (fitted regions 4.5–5.6 % minor-or-major whatever the adjacency; fit-failed 42–46 %, major only when adjacent: 15.4 % vs 0 % on 13 items). K5: flagging noisy regions for review catches 88.9 % of major damage but flags 44.8 % of lines (12.3 % of flagged are major) — not an efficient manual-review policy. Next (needs the maintainer's go): pre-registered study of handling options for fit-failed regions on held-out EN/ES pages.
+
+## 2026-11-30 — Failed-fit handling, stage 1 (screening): criteria frozen (log §21)
+
+- 65 items / 26 pages; variants V0 baseline, V1 Telea, V2 Navier–Stokes, V3 median-colour fill, V4 minimal LaMa; two blind readers; rules L1–L3 + sign test frozen in `docs/experiments/…/e2e/failedfit/failedfit_frozen_v01.json` before any variant is rendered.

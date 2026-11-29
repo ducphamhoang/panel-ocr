@@ -1,0 +1,32 @@
+{
+ "frozen_on": "2026-11-30, before any variant was rendered or graded",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 21",
+ "population": "the 65 EN/ES items (26 pages) whose covering masking region has failed = true, among the 145 cleaned items of section 17; weights from meta_hidden.json; items are the DB line boxes of section 15",
+ "variants": {
+  "V0": "baseline: the pipeline's final output (recommended profile)",
+  "V1": "OpenCV Telea inpainting, radius 3, on the text mask",
+  "V2": "OpenCV Navier-Stokes inpainting, radius 3, on the text mask",
+  "V3": "flat fill of each text-mask component with the per-channel median of a 4 px ring of non-text pixels around it ('paper colour')",
+  "V4": "the pipeline's own LaMa call (panel-ocr inpaint, onnx build of the freeze commit) with a minimal fill: profile radii min 1, max 2, multiplier 0.01, isolation 1, fade 1"
+ },
+ "text_mask": "raw_mask of the page's cache (#raw.json source), restricted to the failed masking region(s), dilated by 1 px",
+ "composition": "Out_k = V0 with the rectangle of each failed region (expanded by 8 px) replaced by variant k computed from the ORIGINAL page (so the baseline LaMa fill in that rectangle is reverted); everything outside those rectangles is V0",
+ "review": {
+  "image": "one PNG per item: original crop, then candidates A-E (V0-V4 in a seeded random order per item, seed 20261206), 12 px margin around the item's line box",
+  "readers": "two independent model readers (Opus, Sonnet), blind to variant names",
+  "per_candidate": {
+   "damage": [
+    "none",
+    "minor",
+    "major"
+   ],
+   "text_remaining": [
+    "yes",
+    "no"
+   ]
+  },
+  "damage_definition": "as section 17 (none / minor / major rubric)"
+ },
+ "scores": "S = mean ordinal damage (none 0, minor 1, major 2) over readers and weighted items; major share = weighted share of (item, reader) grades that are major; text-remaining rate = weighted share of (item, reader) answers that are 'yes'",
+ "gates": "L1-L3 of log section 21"
+}
