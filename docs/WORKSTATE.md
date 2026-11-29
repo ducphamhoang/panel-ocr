@@ -1464,3 +1464,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-29 — Maintainer decision: Latin OCR option A
 
 - **Decision ("A đi"):** target route for the translation step's Latin OCR = PP-OCRv5 Latin recogniser + PP-OCRv3 mobile DB line detector via `ort` (option A in `docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md`). Not started. Before building: held-out re-test (new pages, new reader), provenance check by re-converting the official weights, and a per-model parameter selection for the detector (the v5-server detector was only run at the settings fixed for the v3 one, so its worse score is not a fair verdict on that model). Implementation is Spec-sensitive (plan, test freeze, ratification).
+
+## 2026-11-29 — Acceptance criteria for Latin OCR option A written into the log (§8, PROPOSED)
+
+- Gates G1–G8 (overall CER ≤ 8 %, better than Tesseract alone, clean-digital ≤ 2 %, hand-lettered reported not gating, six-perturbation robustness, empty-output ≤ 2 %, speed ≤ 0.3 s per box, model provenance/licence) plus a held-out procedure (frozen parameters, per-detector selection on dev only, a new set if thresholds change afterwards). The thresholds are proposals for the maintainer to confirm; nothing ratified.

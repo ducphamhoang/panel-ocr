@@ -76,3 +76,34 @@ Sensitivity of E3 (letters + digits, all 54 crops, %; main setting = scale 2, un
 3. Spec work: this is a new OCR stage path (Spec-sensitive tier in CLAUDE.md terms) — a plan, test freeze, and ratification would be needed before implementation.
 EOF
 echo done
+## 8. Acceptance criteria for option A, to be fixed BEFORE the held-out run (PROPOSED 2026-11-29; the numbers are proposals, not ratified — the maintainer confirms or changes them first)
+
+Why: the dev results (§4–§5) are one reader, 54 crops, and a grid read after the fact. A fixed default for end users must be chosen once, and judged on pages that played no part in choosing it.
+
+**8.1 Procedure**
+1. *Dev set* = the 54 crops above. *Held-out set* = new pages never viewed during tuning: at least 3 pages per language (EN, ES), at least 100 crops in total, at least 3 lettering styles (clean digital, printed caption, hand-lettered), and a reference transcription made by someone other than whoever set the parameters (a second reader if possible; otherwise a reader who has not seen any engine output).
+2. Select the default parameters on the dev set only, **separately for each candidate detector** (the grid of §4 for v3 mobile and v5 server; the v5 server run in §4 used the settings fixed for v3, so its result is not a fair verdict on it). Freeze the chosen values in a committed file before any held-out scoring.
+3. Score the held-out set once with the frozen values. If any threshold in 8.2 is changed after seeing held-out results, that held-out set is spent and a new one must be collected.
+
+**8.2 Gates (all measured on the held-out set; CER = edit distance / reference characters, letters + digits, case-insensitive, characters pooled)**
+
+| # | Gate | Proposed threshold | Dev reference |
+|---|---|---|---|
+| G1 | Overall CER of A | ≤ 8 % | 6.6 % |
+| G2 | A vs Tesseract 5 alone (`--psm 6`, same crops) | A better overall by ≥ 2 points, and not worse by > 2 points on any single style | 3.9 points better; better on all 6 sets |
+| G3 | Clean digital lettering (style subset) | ≤ 2 % | ≤ 1.1 % |
+| G4 | Hand-lettered / tilted lettering | **reported, not gating** (known weak point) | 28–29 % |
+| G5 | Robustness: re-score with each of six one-step perturbations (scale ×1 and ×3, unclip 1.0 and 2.0, threshold 0.2 and 0.4) | overall CER ≤ 1.5 × the frozen-setting value in every perturbation, and no single style worse by > 10 points | 3.5–7.1 % vs 6.6 % |
+| G6 | Empty-output rate (crops with reference text where A returns nothing) | ≤ 2 % of crops | 0 of 54 for A (the naive splitter had 5) |
+| G7 | Speed (detector + recogniser, one box, CPU, one thread, inside the real pipeline) | median ≤ 0.3 s per box | about 0.12 s per crop outside the pipeline |
+| G8 | Model provenance: official PaddleOCR v3 mobile det and v5 Latin rec weights converted by us, compared with the community files | same decoded text on ≥ 99 % of held-out lines; licence of each weight file confirmed from the official repository in writing | not done |
+
+**8.3 Conditional additions (adopted only if they pass their own test)**
+- *Scale normalisation by text height* (instead of one fixed scale): adopt only if it cuts the worst-case CER across the six G5 perturbations by ≥ 25 % without raising the frozen-setting CER by more than 0.5 points.
+- *Confidence-based re-run* (lower CTC confidence or an unusual line count triggers a second pass at another scale): adopt only if overall held-out CER improves by ≥ 1 point and G7 still holds.
+- *Two-scale detection merge* and a *careful-check mode* (opt-in, off by default): no gate; reported with their cost.
+
+**8.4 Outcomes**
+- All gates G1–G3, G5–G8 pass: proceed to plan, test freeze and ratification (Spec-sensitive).
+- G1, G2 or G5 fail: do not build; reconsider option C (Tesseract as a fallback) or collect more data.
+- Only G8 fails (provenance or licence): fix the source of the models first; accuracy results stand.
