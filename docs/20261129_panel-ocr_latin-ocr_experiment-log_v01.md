@@ -470,3 +470,23 @@ Versus V0: V1 S better by −0.131 (worse; 95 % interval [−0.354, +0.100]), ma
 | background std ≥ 25 | 47 | 0.90, 34.0 % | 0.57, 16.0 % | 22 / 8 / 17 |
 | background std < 25 | 18 | 0.69, 19.4 % | 0.44, 0.0 % | 7 / 2 / 9 |
 Reading: V4's benefit is concentrated in the failed-and-adjacent and irregular-container items; on the 13 failed-and-isolated items it shows no benefit (text remnants 0 → 15 %). With n = 13 this may be noise, but it is the first hint that the failed-fit class itself may split into sub-classes that want different handling, which is what stage 2 should test with enough items per class.
+
+## 23. Failed-fit handling, stage 2: class-aware confirmation on new pages (criteria frozen BEFORE any stage-2 page is cleaned, scanned or rendered)
+
+**Aim (maintainer's direction: handle by class, not one global profile).** Confirm on new pages what §22 found on 65 items and test the class structure suggested by its post-hoc look: which fill to use for (a) fitted regions, (b) fit-failed and adjacent regions, (c) fit-failed and isolated regions; and whether a single global setting would do (a control that shows whether classification is needed at all).
+
+**Pages.** 45 new pages from sources not used before (`e2e/stage2/stage2_frozen_v01.json`): 34 aged-printed (EN: *Abbott and Costello* #2, *Daredevil Comics* #1, *America's Greatest Comics* #1, *Atomic War!* #3; ES: *Dick Tracy* N°91, *Lorenzo y Pepita* N°249 and N°85) and 11 modern-digital *Pepper&Carrot* pages (control). Licences: only *Pepper&Carrot* is creator-stated (CC BY 4.0); the others are uploader-asserted public-domain marks, probably still in copyright: local testing only, only scores are committed.
+
+**Runs and candidates.** B0 = `clean` with the recommended profile; B1 = the same profile with the minimal fill radii (1/2/0.01/1/1) for everything (a full pipeline run); V4c = B0 with every failed region's rectangle replaced by the V4 rendering (§21); V4a = like V4c but only for failed regions classed adjacent. All with the onnx build of `2d0f5fe`, `--keep-cache`.
+
+**Items and classes.** Items = DB lines readable on the original page (confidence ≥ 0.8, ≥ 3 letters/digits) that overlap a B0 masking region. Class **fit** = region not failed; **fa** = failed and adjacent (the region's text box(es) lie within 40 px of a text box outside the region); **fi** = failed and isolated. Up to 60 items per class (all if fewer; seed 20261207), weights = population / sample. If class *fi* has fewer than 30 items, more pages are added (only pages, before any grading).
+
+**Review.** Two independent blind model readers; each image = original crop + the four candidates in a seeded random order; per item *applicable* (original shows story text) and per candidate damage (none/minor/major, §17 rubric) and *text remaining*. Scores S, major share, text-remaining rate, sign test: as §21.
+
+**Rules (fixed now).** *Beats baseline* (as §21): S lower by ≥ 0.20, major share lower by ≥ 4 points, text-remaining not higher by > 3 points, ≥ 60 % of non-tied items better.
+- **R1 (fit class):** B1 does **not harm** fitted regions if S(B1) − S(B0) ≤ 0.10, major share not higher by > 2 points, text-remaining not higher by > 3 points.
+- **R2 (fa class):** V4 (V4c = V4a here) beats B0.
+- **R3 (fi class):** V4c beats B0 → V4 for all failed regions; if it does not, keep B0 for isolated failed regions (V4a).
+- **R4 (control, modern pages):** none of B1, V4c, V4a is worse than B0 by ΔS > 0.10.
+- **Decision.** (P) If R1 holds and B1 beats B0 on both failed classes → a profile-only change (global minimal radii) suffices; classification is unnecessary. (C) Else if R2 holds → class-specific handling (V4 for failed regions per R3; baseline for fitted regions): an implementation task, Spec-sensitive. (N) Else no change.
+Limits stated in advance: model readers; aged pages are 34 of 45 and cover 7 issues; the V4 renderings come from outside the Rust code; classes are the pipeline's own flags and a 40 px gap, nothing more.

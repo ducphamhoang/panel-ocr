@@ -1,0 +1,81 @@
+{
+ "frozen_on": "2026-11-30, before any stage-2 page was cleaned, scanned or rendered",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 23",
+ "pages": {
+  "en-abbott-costello-n2-1948-p04": "aged",
+  "en-abbott-costello-n2-1948-p06": "aged",
+  "en-abbott-costello-n2-1948-p10": "aged",
+  "en-abbott-costello-n2-1948-p16": "aged",
+  "en-abbott-costello-n2-1948-p22": "aged",
+  "en-abbott-costello-n2-1948-p30": "aged",
+  "en-americas-greatest-comics-01-1941-p08": "aged",
+  "en-americas-greatest-comics-01-1941-p16": "aged",
+  "en-americas-greatest-comics-01-1941-p30": "aged",
+  "en-americas-greatest-comics-01-1941-p48": "aged",
+  "en-americas-greatest-comics-01-1941-p70": "aged",
+  "en-atomic-war-03-1953-p04": "aged",
+  "en-atomic-war-03-1953-p10": "aged",
+  "en-atomic-war-03-1953-p14": "aged",
+  "en-atomic-war-03-1953-p21": "aged",
+  "en-atomic-war-03-1953-p30": "aged",
+  "en-daredevil-comics-01-1941-p05": "aged",
+  "en-daredevil-comics-01-1941-p09": "aged",
+  "en-daredevil-comics-01-1941-p20": "aged",
+  "en-daredevil-comics-01-1941-p30": "aged",
+  "en-daredevil-comics-01-1941-p45": "aged",
+  "en-pepper-carrot-e13-p03": "modern",
+  "en-pepper-carrot-e13-p04": "modern",
+  "en-pepper-carrot-e15-p03": "modern",
+  "en-pepper-carrot-e22-p03": "modern",
+  "en-pepper-carrot-e30-p02": "modern",
+  "en-pepper-carrot-e31-p03": "modern",
+  "es-dick-tracy-n91-1959-p05": "aged",
+  "es-dick-tracy-n91-1959-p09": "aged",
+  "es-dick-tracy-n91-1959-p13": "aged",
+  "es-dick-tracy-n91-1959-p22": "aged",
+  "es-dick-tracy-n91-1959-p28": "aged",
+  "es-lorenzo-y-pepita-n249-1967-p04": "aged",
+  "es-lorenzo-y-pepita-n249-1967-p07": "aged",
+  "es-lorenzo-y-pepita-n249-1967-p12": "aged",
+  "es-lorenzo-y-pepita-n249-1967-p21": "aged",
+  "es-lorenzo-y-pepita-n85-1957-p04": "aged",
+  "es-lorenzo-y-pepita-n85-1957-p10": "aged",
+  "es-lorenzo-y-pepita-n85-1957-p15": "aged",
+  "es-lorenzo-y-pepita-n85-1957-p24": "aged",
+  "es-pepper-carrot-e11-p02": "modern",
+  "es-pepper-carrot-e11-p03": "modern",
+  "es-pepper-carrot-e22-p02": "modern",
+  "es-pepper-carrot-e22-p03": "modern",
+  "es-pepper-carrot-e31-p02": "modern"
+ },
+ "pages_note": "45 pages found by a subagent from sources not used before: 34 aged-printed (EN: Abbott and Costello #2, Daredevil Comics #1, America's Greatest Comics #1, Atomic War! #3; ES: Dick Tracy N91, Lorenzo y Pepita N249 and N85) and 11 modern-digital Pepper&Carrot (control). Licences: only Pepper&Carrot (CC BY 4.0) is creator-stated; the rest are uploader-asserted public-domain marks, probably still in copyright: local testing only, nothing committed except scores. (The subagent's own summary said 32 aged pages; the file count is 34.)",
+ "runs": {
+  "B0": "clean, recommended profile (profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml), --keep-cache",
+  "B1": "clean, the same profile with inpainter radii min_inpainting_radius 1, max_inpainting_radius 2, inpainting_radius_multiplier 0.01, inpainting_isolation_radius 1, inpainting_fade_radius 1 (global minimal fill), --keep-cache",
+  "binary": "onnx build of commit 2d0f5fe (same binary as the end-to-end study)"
+ },
+ "items": {
+  "population": "DB lines (settings of detect_frozen_v01.json) that are readable on the ORIGINAL page (recogniser confidence >= 0.8, >= 3 letters/digits) and overlap a masking region of the B0 cache (i.e. text the pipeline targeted)",
+  "classes": {
+   "fit": "the overlapping region has failed = false",
+   "fa": "failed = true and the region is adjacent",
+   "fi": "failed = true and the region is isolated"
+  },
+  "region_adjacent": "the smallest gap in px between the region's own text box(es) and any text box of the page outside the region is <= 40 px",
+  "sampling": "per class up to 60 items (all if fewer), random.Random(20261207); weights = class population / sample size",
+  "extension_rule": "if class fi has fewer than 30 items after all pages are scanned, more pages are collected (new subagent round, same source rules) and the freeze is amended only by adding pages, before any grading"
+ },
+ "candidates": {
+  "B0": "B0 output",
+  "B1": "B1 output (global minimal fill)",
+  "V4c": "B0 output with the rectangle (+8 px) of EVERY failed region replaced by the V4 rendering (pipeline LaMa call, minimal fill radii 1/2/0.01/1/1, text mask = raw mask in the failed regions + 1 px, computed from the original page)",
+  "V4a": "like V4c but only for failed regions classed adjacent"
+ },
+ "review": {
+  "image": "original crop + the four candidates in a seeded random order (seed 20261208), 12 px margin around the item's line box",
+  "readers": "two independent model readers (Opus, Sonnet), blind to which candidate is which; per item 'applicable' yes/no (yes only if the original shows story text: dialogue/caption), per candidate damage none/minor/major (rubric of section 17) and text_remaining yes/no",
+  "scores": "as section 21: S mean ordinal damage, major share, text-remaining rate, weighted by sampling weights; sign test on per-item mean reader score, ties dropped"
+ },
+ "beats_baseline_rule": "as section 21: S lower by >= 0.20, major share lower by >= 4 points, text-remaining not higher by > 3 points, and >= 60 % of non-tied items better",
+ "gates": "R1-R4 and the decision matrix of log section 23"
+}

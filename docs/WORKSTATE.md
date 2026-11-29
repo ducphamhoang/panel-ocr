@@ -1538,3 +1538,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Post-hoc on stage 1: V4 helps failed+adjacent and irregular-container items, not (on 13 items) failed+isolated
 
 - Failed+adjacent (52 items): S 0.87 → 0.44, major 31.7 → 6.7 %; failed+isolated (13): 0.77 → 0.92; irregular containers (20): 1.12 → 0.50; regular (22): 0.73 → 0.52. Small cells, post-hoc. Maintainer's direction (2026-11-30): handle by class, not one global profile. Stage 2 should therefore be class-aware (classes computable at run time: fitted / failed+adjacent / failed+isolated, plus a global-minimal-radii control arm to show whether classes matter at all) with enough items per class.
+
+## 2026-11-30 — Stage 2 (class-aware confirmation): criteria and pages frozen (log §23)
+
+- 45 new pages (34 aged EN/ES, 11 modern Pepper&Carrot control), candidates B0 / B1 (global minimal fill) / V4c / V4a, classes fit / fa / fi, rules R1–R4 and decision matrix P/C/N frozen in `docs/experiments/…/e2e/stage2/stage2_frozen_v01.json` before cleaning. Licence caveat as before (local testing only).
