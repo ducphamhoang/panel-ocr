@@ -1,0 +1,26 @@
+{
+ "rec (latin PP-OCRv5 mobile)": {
+  "official_file_sha256": "81296a50560c324fc698ec3885551124fbaada5bff2f967b4a0993b01a163c5c",
+  "community_file_sha256": "614ffc2d6d3902d360fad7f1b0dd455ee45e877069d14c4e51a99dc4ef144409",
+  "weight_tensors_official": 126,
+  "weight_tensors_community": 158,
+  "byte_identical_tensors": 2,
+  "tensors_within_1e-6_of_a_counterpart": 4,
+  "of": 126,
+  "worst_min_abs_diff": 3258.6552734375,
+  "nodes_official": 577,
+  "nodes_community": 746
+ },
+ "det (PP-OCRv3 mobile)": {
+  "official_file_sha256": "803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512",
+  "community_file_sha256": "ee40e80071ba3a320d4efda75f3e22047a7d049e9bf7bcaaf9daea23fc21b935",
+  "weight_tensors_official": 293,
+  "weight_tensors_community": 311,
+  "byte_identical_tensors": 273,
+  "tensors_within_1e-6_of_a_counterpart": 276,
+  "of": 293,
+  "worst_min_abs_diff": 0.0,
+  "nodes_official": 316,
+  "nodes_community": 572
+ }
+}

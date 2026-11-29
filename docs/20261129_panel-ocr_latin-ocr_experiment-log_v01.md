@@ -145,3 +145,32 @@ Set: 19 pages from sources not used for the dev crops; 131 crops (≈66 EN, ≈6
 **Caveats:** 99 scored crops from 19 pages; reference by two model readers, one of which read mostly from reduced sheets; 16 genuine-disagreement crops excluded; the v5-server detector was run only at its dev-best setting (it did much worse here, 19.4 %, so dev-best did not transfer); G7 and G8 not properly evaluated; hand-lettered sets differ from the tilted *Grandes Detectives* style of the dev set (that style was not in the held-out set, so G4 says nothing about it).
 
 **Outcome per §8.4:** the accuracy gates (G1–G3, G5, G6) pass on the held-out set. Per the rule "all of G1–G3 and G5–G8 pass → proceed", the decision is **conditional**: G7 must be measured inside the real pipeline and G8 (re-converted official weights, licence in writing) must be done before planning and ratification. G1, G2 and G5 do not fail, so no fallback to option C or more data collection is indicated by this run.
+
+## 10. G8 — provenance and licence (run 2026-11-29)
+
+Method: downloaded the **official** PaddlePaddle model repos on Hugging Face (`PaddlePaddle/latin_PP-OCRv5_mobile_rec`, `PaddlePaddle/PP-OCRv3_mobile_det`, both `license: apache-2.0` in the model card front matter; PaddleOCR repository `LICENSE` is Apache-2.0), converted them ourselves (Python 3.12 venv; paddlepaddle 3.3.1, paddle2onnx 2.1.0, opset 11), and compared with the community files used so far. Scripts and numbers: `docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/g8/`.
+
+File hashes (sha256): official rec `inference.json` / `inference.pdiparams` / our converted ONNX: 820b2ee8e5072de5156c3d55124c2b03c82ef278d59f453f857c0789bacb4da1 / 53cdc8b481a7394bb108f96d0fb3432b0a8f392e22c7d18f06dbb2d42b8b25f9 / 81296a50560c324fc698ec3885551124fbaada5bff2f967b4a0993b01a163c5c. Official det `inference.json` / `inference.pdiparams` / converted ONNX: 26c59bd5c5bea8b63efecb9115c35b7eea300081bd8703dc464da4aa19825b98 / 7e9518c6ab706fe87842a8de1c098f990e67f9212b67c9ef8bc4bca6dc17b91a / 803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512.
+
+**Findings**
+1. **The community line detector is the official PP-OCRv3 mobile detector.** Probability-map max abs difference 8.3e-5 on 195 real crops, **identical line boxes on 195 of 195 crops**, 273 of 293 weight tensors byte-identical (the rest differ through the converter's constant folding). Scoring community-rec + official-det gave exactly the same held-out result as community-rec + community-det (4.88 %).
+2. **The community "latin" recogniser is NOT the official `latin_PP-OCRv5_mobile_rec`.** Output classes 504 (dictionary 502 lines) vs 838 (official dictionary 836 lines, identical in size to PaddleOCR's current `ppocrv5_latin_dict.txt`); only **58.5 % of 674 lines** decode to the same text. Its real identity is unknown. Every dev-set and held-out result in §4–§9 that used `monkt/paddleocr-onnx` `languages/latin/rec.onnx` therefore describes that unidentified model, not the official one.
+3. **Gate G8 (≥ 99 % same decoded text) fails for the community recogniser; the fix is to use our own conversion of the official weights.** The official pair was run once through the frozen held-out protocol (same 99 crops, same frozen detector parameters, nothing re-tuned):
+
+| Run (held-out, CER letters+digits %) | ALL | digital | printed | handlettered | EN | ES | empty |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Official rec (838 classes) + official det, frozen** | **4.56** | 1.39 | 5.05 | 5.16 | 2.05 | 8.77 | 0 % |
+| scale ×1 | 6.62 | 1.67 | 11.82 | 5.96 | 2.97 | 12.73 | 0 % |
+| scale ×3 | 4.35 | 1.53 | 3.62 | 5.30 | 1.98 | 8.31 | 0 % |
+| unclip 1.0 | 3.83 | 1.53 | 3.24 | 4.61 | 1.91 | 7.05 | 0 % |
+| unclip 2.0 | 6.34 | 1.26 | 10.30 | 6.16 | 1.95 | 13.70 | 0 % |
+| threshold 0.2 | 4.56 | 1.26 | 4.77 | 5.30 | 2.02 | 8.83 | 0 % |
+| threshold 0.4 | 4.65 | 1.39 | 5.05 | 5.30 | 2.08 | 8.94 | 0 % |
+| PP rec + DB v5 server (dev-best setting) | 23.68 | 0.84 | 40.80 | 23.13 | 19.03 | 31.48 | 1.0 % |
+| PP rec + Tesseract lines | 5.95 | 2.37 | 10.87 | 5.06 | 4.07 | 9.12 | 1.0 % |
+| Tesseract 5 alone | 10.98 | 3.07 | 11.25 | 12.84 | 10.93 | 11.07 | 1.0 % |
+
+Gates for the official pair: G1 pass (4.56 %); G2 pass (better than Tesseract by 6.4 points; better on every style); G3 pass (1.39 %); G5 pass (worst perturbation 6.62 % ≤ 1.5 × 4.56 = 6.84 %; largest single-style change +6.8 points, printed at scale ×1, below the 10-point limit); G6 pass (0 %); G7 still only indicative (about 0.1 s per crop in the harness); **G8 pass for the official files** (licence Apache-2.0 per the official model cards, files converted by us from the official release).
+Observation, not a change: the official recogniser is **more sensitive** to scale and unclip on printed captions than the community one (printed 3.2–11.8 % across the grid vs 4.1–5.6 %); unclip 1.0 and scale ×3 were better on this set, but that is post-hoc on the spent held-out set and must not be adopted as the default without a new held-out set (§11).
+
+**Decision consequence:** the shipped artifact must be our conversion of the official weights (recorded hashes above); `monkt/paddleocr-onnx` `languages/latin/rec.onnx` must not be used. Do not quote the dev-set percentages of §4 as results of the official model.

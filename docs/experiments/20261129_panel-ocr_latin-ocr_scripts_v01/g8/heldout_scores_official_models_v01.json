@@ -1,0 +1,311 @@
+{
+ "n_reference_crops": 99,
+ "excluded": {
+  "status_disagree_or_not_text": 28,
+  "readers_disagree": 4
+ },
+ "runs": {
+  "A: PP rec + DB v3 mobile (frozen)": {
+   "score": {
+    "ALL": {
+     "cer_pct": 4.56,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.39,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 5.16,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 5.05,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 2.05,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 8.77,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.118
+  },
+  "A perturbed: scale x1": {
+   "score": {
+    "ALL": {
+     "cer_pct": 6.62,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.67,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 5.96,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 11.82,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 2.97,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 12.73,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.089
+  },
+  "A perturbed: scale x3": {
+   "score": {
+    "ALL": {
+     "cer_pct": 4.35,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.53,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 5.3,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 3.62,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 1.98,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 8.31,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.116
+  },
+  "A perturbed: unclip 1.0": {
+   "score": {
+    "ALL": {
+     "cer_pct": 3.83,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.53,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 4.61,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 3.24,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 1.91,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 7.05,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.114
+  },
+  "A perturbed: unclip 2.0": {
+   "score": {
+    "ALL": {
+     "cer_pct": 6.34,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.26,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 6.16,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 10.3,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 1.95,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 13.7,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.091
+  },
+  "A perturbed: threshold 0.2": {
+   "score": {
+    "ALL": {
+     "cer_pct": 4.56,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.26,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 5.3,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 4.77,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 2.02,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 8.83,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.093
+  },
+  "A perturbed: threshold 0.4": {
+   "score": {
+    "ALL": {
+     "cer_pct": 4.65,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.39,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 5.3,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 5.05,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 2.08,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 8.94,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.093
+  },
+  "PP rec + DB v5 server (dev-best setting)": {
+   "score": {
+    "ALL": {
+     "cer_pct": 23.68,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 0.84,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 23.13,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 40.8,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 19.03,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 31.48,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 1.01
+   },
+   "median_s_per_crop": 0.18
+  },
+  "PP rec + Tesseract lines": {
+   "score": {
+    "ALL": {
+     "cer_pct": 5.95,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 2.37,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 5.06,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 10.87,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 4.07,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 9.12,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 1.01
+   },
+   "median_s_per_crop": 0.179
+  },
+  "Tesseract 5 alone (psm 6)": {
+   "score": {
+    "ALL": {
+     "cer_pct": 10.98,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 3.07,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 12.84,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 11.25,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 10.93,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 11.07,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 1.01
+   },
+   "median_s_per_crop": 0.125
+  }
+ },
+ "models": "official PaddlePaddle HF repos converted by us (paddle2onnx 2.1.0, paddlepaddle 3.3.1, opset 11): latin_PP-OCRv5_mobile_rec (838 classes, 836-char dictionary) + PP-OCRv3_mobile_det",
+ "note": "scores only; frozen protocol of heldout_frozen_v01.json"
+}

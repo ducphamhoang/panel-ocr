@@ -1,0 +1,3 @@
+G8 (provenance) scripts. Needs a Python 3.12 venv with paddlepaddle 3.3.1, paddle2onnx 2.1.0, onnx, onnxruntime, opencv-python-headless, pillow (paddle2onnx 2.x has no wheel for Python 3.13). Conversion command, per model:
+`paddle2onnx --model_dir <dir with inference.json + inference.pdiparams> --model_filename inference.json --params_filename inference.pdiparams --save_file official_converted.onnx --opset_version 11`
+`g8_compare.py` (weight tensors), `g8_functional.py` (probability maps, line boxes, decoded text on real crops), `ocr_heldout_g8.py` (the frozen held-out scoring with env overrides REC_PATH, DICT_PATH, DET3_PATH, ONLYA). Results: `g8_weights.json`, `g8_functional.json`, `heldout_scores_official_models_v01.json`.

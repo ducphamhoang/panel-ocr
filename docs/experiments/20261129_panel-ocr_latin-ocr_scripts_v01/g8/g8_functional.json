@@ -1,0 +1,13 @@
+{
+ "crops": 195,
+ "det_prob_map_max_abs_diff": {
+  "max": 8.323788642883301e-05,
+  "median": 1.3828277587890625e-05
+ },
+ "det_same_line_boxes_crops": 195,
+ "rec_lines": 674,
+ "rec_same_decoded_text_lines": 394,
+ "rec_same_text_pct": 58.457,
+ "e2e_same_text_crops": 52,
+ "e2e_same_text_pct": 26.67
+}
