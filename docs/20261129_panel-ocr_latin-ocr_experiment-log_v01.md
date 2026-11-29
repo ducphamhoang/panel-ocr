@@ -254,3 +254,23 @@ Set: 32 pages, 182 crops cut (cap 6 per page, seed 20261201); two independent re
 1. Keep O1 (current behaviour) in the implementation plan, record O5 as a possible later addition. Costs nothing extra.
 2. Adopt O5 anyway, explicitly overruling the failed gate (a recorded maintainer decision, not a pass): its effect is small but not negative on any style, and it fixes the severe cases.
 3. Collect more slanted-lettering pages for a third held-out set to decide with a tighter interval (the interval's lower end is −0.05, so roughly double the slanted crops would be needed to resolve a 0.4–0.9 point effect).
+
+## 13. Detector recall study (criteria frozen BEFORE any candidate box is generated or reviewed)
+
+**Question.** How much text does the current detector miss on Latin-script comics, and can PP-OCR's DB line detector run on the whole page, plus a recogniser-confidence filter, recover it without too many false positives? Until now the evidence is by eye on a handful of pages (28 % of Vietnamese dialogue missed on 5 pages; boxless captions and tiny text missed on a few EN/ES pages); there is no measured miss rate.
+
+**Method (pooled estimate, no full-page labelling).** (1) Run the PP-OCRv3 mobile DB detector (official conversion) on 51 EN/ES pages (the held-out 1 and 2 pages), plus 4 *Little Nemo* pages (tiny-text stratum) and 5 Vietnamese manga pages (separate stratum), scale min(2.0, 1920/longer side), settings as frozen. (2) A DB line is *covered* when ≥ 50 % of its area lies inside the current detector's boxes; otherwise it is a *new candidate*. (3) For every new candidate, the official recogniser gives a text and a confidence (mean over non-blank CTC steps of the max softmax); the filter passes confidence ≥ 0.8 with ≥ 3 letters/digits. (4) All new candidates (if > 300, a seeded sample of 150 filter-pass + 150 filter-fail, seed 20261202, weighted back) are labelled by two independent model readers as *text*, *sfx_or_title*, *not_text* or *unclear*; disagreements are *disputed* and reported as a range. Everything is frozen in `docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/detect/detect_frozen_v01.json`; strata labels are those of §§9–12 (digital / printed / handlettered) plus *tiny* and *vietnamese*, reported separately and not gating.
+
+**Quantities.** Missed-text lines = new candidates labelled *text*. Covered lines are taken as text (they overlap a detector box; that assumption is a limit of this study).
+- **M1 miss rate of the current detector** = missed-text lines / (covered lines + missed-text lines), EN/ES strata pooled and per stratum.
+- **M2 precision of the filter** = (filter-pass candidates labelled *text*) / (filter-pass candidates), disputed excluded; range with disputed counted as not-text / text.
+- **M3 recall of the filter** = (filter-pass candidates labelled *text*) / (all candidates labelled *text*).
+- **M4 false-positive burden** = filter-pass candidates labelled *not_text* per page (weighted).
+
+**Decision rules (fixed now).**
+| # | Rule | Reading |
+|---|---|---|
+| D1 | M1 (EN/ES pooled, pessimistic end of the range) ≥ 5 % | detection is a real problem: continue to D2. M1 (optimistic end) < 2 %: not worth pursuing, stop. In between: the maintainer decides |
+| D2 | If D1 says continue: M2 ≥ 85 % (pessimistic end), M3 ≥ 60 %, M4 ≤ 0.5 per page | adding "DB lines passing the recogniser filter" is a viable detection supplement: proceed to plan it. Otherwise it is not viable as specified; consider other candidates (a different detector, fine-tuning) before building anything |
+| D3 | *tiny* and *vietnamese* strata | reported only; they inform scope (e.g. whether tiny text needs a different approach) but do not decide D1/D2 |
+Limit stated in advance: a miss that the DB detector also misses is invisible to this study; M1 is therefore a lower bound on the true miss rate.

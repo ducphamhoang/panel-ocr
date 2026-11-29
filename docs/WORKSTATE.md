@@ -1494,3 +1494,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-29 — Held-out 2 for line ordering O5 (run once): H2 and H4 fail narrowly, rest pass
 
 - 157 scored crops (182 cut, 2 independent readers). O1 current 2.36 % vs O5 1.94 % overall: improvement 0.42 (< 0.5 needed, H2 fail by 0.08); slanted pages 2.60 → 1.71 = 0.89 (< 1.0 needed, H4 fail by 0.11). H1, H3, H5, H6, H7, H8 pass. Paired bootstrap: O1 − O5 = +0.39 points, 95 % interval [−0.05, +1.07]; 16 crops better, 12 worse, 129 equal. Per the pre-registered rule: keep O1 for now; options (keep O1 / adopt O5 by explicit maintainer decision / collect a third set) in log §12. Scores: `docs/experiments/…/order/heldout2_scores_v01.json` (no texts).
+
+## 2026-11-29 — Detector recall study: criteria frozen (log §13)
+
+- Pooled study: full-page PP-OCRv3 mobile DB lines vs the current detector's boxes, recogniser-confidence filter (≥ 0.8, ≥ 3 alnum), two independent readers label the uncovered candidates; metrics M1–M4 and decision rules D1–D3 and all parameters frozen in `docs/experiments/…/detect/detect_frozen_v01.json` before any candidate exists. 60 pages (51 EN/ES, 4 Nemo, 5 Vietnamese).
