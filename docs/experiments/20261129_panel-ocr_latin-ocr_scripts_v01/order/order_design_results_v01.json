@@ -1,0 +1,82 @@
+{
+ "dev (54 crops, design set)": {
+  "O1": {
+   "ALL": 6.2,
+   "by_source": {
+    "dev": 6.2
+   }
+  },
+  "O2": {
+   "ALL": 5.35,
+   "by_source": {
+    "dev": 5.3
+   }
+  },
+  "O3": {
+   "ALL": 5.15,
+   "by_source": {
+    "dev": 5.2
+   }
+  },
+  "O5": {
+   "ALL": 5.15,
+   "by_source": {
+    "dev": 5.2
+   }
+  }
+ },
+ "held-out v1 (spent: diagnostic only)": {
+  "O1": {
+   "ALL": 4.6,
+   "by_source": {
+    "annie": 0.5,
+    "comicel": 37.6,
+    "cowboy": 5.7,
+    "monje": 5.1,
+    "quirq": 0.0,
+    "smt": 2.5,
+    "taberna": 8.5,
+    "zorro": 2.1
+   }
+  },
+  "O2": {
+   "ALL": 3.66,
+   "by_source": {
+    "annie": 0.5,
+    "comicel": 17.6,
+    "cowboy": 5.7,
+    "monje": 5.1,
+    "quirq": 0.0,
+    "smt": 2.5,
+    "taberna": 8.5,
+    "zorro": 2.1
+   }
+  },
+  "O3": {
+   "ALL": 2.63,
+   "by_source": {
+    "annie": 0.5,
+    "comicel": 10.0,
+    "cowboy": 4.3,
+    "monje": 3.2,
+    "quirq": 0.0,
+    "smt": 2.5,
+    "taberna": 6.8,
+    "zorro": 1.7
+   }
+  },
+  "O5": {
+   "ALL": 2.33,
+   "by_source": {
+    "annie": 0.5,
+    "comicel": 3.6,
+    "cowboy": 4.3,
+    "monje": 3.2,
+    "quirq": 0.0,
+    "smt": 2.5,
+    "taberna": 6.8,
+    "zorro": 1.7
+   }
+  }
+ }
+}

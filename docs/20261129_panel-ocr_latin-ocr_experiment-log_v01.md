@@ -174,3 +174,41 @@ Gates for the official pair: G1 pass (4.56 %); G2 pass (better than Tesseract by
 Observation, not a change: the official recogniser is **more sensitive** to scale and unclip on printed captions than the community one (printed 3.2–11.8 % across the grid vs 4.1–5.6 %); unclip 1.0 and scale ×3 were better on this set, but that is post-hoc on the spent held-out set and must not be adopted as the default without a new held-out set (§11).
 
 **Decision consequence:** the shipped artifact must be our conversion of the official weights (recorded hashes above); `monkt/paddleocr-onnx` `languages/latin/rec.onnx` must not be used. Do not quote the dev-set percentages of §4 as results of the official model.
+
+## 11. Line ordering and rectification (design set results and a pre-registered held-out-2 test)
+
+**Problem (from §9):** the pipeline's reading-order step (axis-aligned line boxes sorted by (y centre, x)) scrambles slanted hand lettering; reading order dominated the remaining errors.
+
+**Candidates (implemented in `docs/experiments/…/order/ocr_order.py`; all use the official recogniser and the official v3 detector with the frozen settings):**
+- O1 = current: axis-aligned boxes, sort by (y centre, x).
+- O2 = axis-aligned boxes, grouped into lines by vertical overlap, then sorted.
+- O3 = PaddleOCR-style: rotated minAreaRect crops (perspective-rectified), sort by (y, x) with a 10 px same-row swap.
+- O5 = rotated crops, ordered by clustering on coordinates rotated by the median box angle.
+
+**Design-set results (CER letters+digits %; dev = the 54 dev crops; the held-out-1 column is the SPENT set and is diagnostic only, not evidence):**
+
+| Variant | dev (54 crops) | held-out 1 (99 crops, diagnostic) | of which ComicCel (slanted) |
+|---|---:|---:|---:|
+| O1 current | 6.20 | 4.60 | 37.6 |
+| O2 line clustering | 5.35 | 3.66 | 17.6 |
+| O3 rotated + (y, x) | 5.15 | 2.63 | 10.0 |
+| **O5 rotated + tilt-aware order** | **5.15** | **2.33** | **3.6** |
+
+O3 and O5 tie on the design set; O5 was chosen as the candidate to test because it is the only one that handles tilt in the ordering step itself (decision made on the design set and on principle, before held-out 2 existed in transcribed form).
+
+**Held-out 2 (pre-registered; frozen in `order/heldout2_frozen_v01.json` and committed before any crop is transcribed):** 32 new pages from sources not used so far (15 EN: *Hungry Heart*, *Blazing Comics 3*, *Captain Aero*; 17 ES: *Gatinguis*, *Mampato*, *Lorenzo y Pepita*, *Titanes Planetarios*, *Luis Ciclón*), cap 6 crops per page, seed 20261201, two independent model readers as in §9. **Licence caveat:** only *Hungry Heart* (CC BY 4.0) and *Gatinguis* (CC BY 3.0) have a creator-stated CC licence; *Captain Aero* and *Blazing Comics* rest on an uploader's CC BY 3.0 / public-domain mark on 1940s US comics; four Spanish sources (*Mampato*, *Lorenzo y Pepita*, *Titanes*, *Luis Ciclón*) rest on an uploader's public-domain mark and are probably still in copyright. They are used for local testing only; no images or reference texts are committed.
+
+Gates for O5 (proposed now, before scoring; thresholds not to be changed after the held-out-2 results are seen):
+
+| # | Gate | Threshold |
+|---|---|---|
+| H1 | Overall CER of O5 | ≤ 8 % |
+| H2 | O5 vs the current O1 | O5 overall CER ≤ O1 − 0.5 points |
+| H3 | No style (digital / printed / handlettered) worse with O5 than with O1 | by more than 1.0 point |
+| H4 | Slanted pages (labelled in the frozen file) | O5 better than O1 by ≥ 1.0 point |
+| H5 | O5 under the six perturbations (scale ×1/×3, unclip 1.0/2.0, threshold 0.2/0.4) | each ≤ 1.5 × the frozen-setting value; no style > 10 points worse |
+| H6 | Empty outputs | ≤ 2 % of crops |
+| H7 | O5 vs Tesseract alone | better by ≥ 2 points overall |
+| H8 | Speed (harness, indicative) | median ≤ 0.3 s per crop |
+
+Outcomes: H1–H7 pass → adopt O5 as the ordering/rectification design for the implementation plan. H2 or H3 fails → keep O1 for now and re-think (O2/O3 are the fall-backs; they would need their own held-out test). H1 or H5 fails → the ordering step is not the bottleneck and the whole design needs review.

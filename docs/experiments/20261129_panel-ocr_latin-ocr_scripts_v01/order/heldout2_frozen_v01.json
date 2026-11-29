@@ -1,0 +1,31 @@
+{
+  "frozen_on": "2026-11-29, before any held-out-2 crop was transcribed or scored",
+  "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 11",
+  "models": "official PaddlePaddle weights converted by us (g8/README.md): latin_PP-OCRv5_mobile_rec (838 classes) + PP-OCRv3_mobile_det; hashes in the log section 10",
+  "detector": {"scale": 2.0, "unclip": 1.5, "db_thresh": 0.3, "box_thresh": 0.6},
+  "variants": ["O1", "O5"],
+  "variant_definitions": "see order/ocr_order.py (run_variant): O1 = axis-aligned boxes sorted by (y centre, x) [the current behaviour]; O5 = rotated minAreaRect crops (perspective-rectified) ordered by clustering on coordinates rotated by the median box angle. O2 and O3 were also tried on the design set; not part of this run.",
+  "variant_for_g5": "O5",
+  "g5_perturbations": {
+    "scale x1":     {"scale": 1.0},
+    "scale x3":     {"scale": 3.0},
+    "unclip 1.0":   {"unclip": 1.0},
+    "unclip 2.0":   {"unclip": 2.0},
+    "threshold 0.2":{"db_thresh": 0.2},
+    "threshold 0.4":{"db_thresh": 0.4}
+  },
+  "crop_sampling": {"boxes": "detector blocks of the recommended profile (temporary PC_DUMP_DIR build), sorted by (y1, x1), 3 px padding", "cap_per_page": 6, "seed": 20261201,
+    "method": "random.Random(seed).sample(range(n_boxes), min(n_boxes, 6)), then sorted"},
+  "style_labels": {
+    "en-hungryheart-p01": "digital", "en-hungryheart-p03": "digital", "en-hungryheart-p04": "digital", "en-hungryheart-p06": "digital", "en-hungryheart-p08": "digital",
+    "es-gatinguis-p05": "digital", "es-gatinguis-p06": "digital", "es-gatinguis-p08": "digital", "es-gatinguis-p09": "digital", "es-gatinguis-p10": "digital",
+    "en-blazing3-p19": "printed", "en-blazing3-p37": "printed", "en-blazing3-p38": "printed", "en-blazing3-p46": "printed", "en-blazing3-p48": "printed", "en-captainaero-p47": "printed",
+    "es-titanes-p16": "printed", "es-titanes-p29": "printed", "es-luisciclon-p03": "printed", "es-luisciclon-p13": "printed", "es-luisciclon-p26": "printed",
+    "en-blazing3-p30": "handlettered", "en-blazing3-p31": "handlettered", "en-captainaero-p33": "handlettered", "en-captainaero-p34": "handlettered",
+    "es-mampato-p01": "handlettered", "es-mampato-p02": "handlettered", "es-mampato-p03": "handlettered", "es-mampato-p04": "handlettered",
+    "es-lorenzopepita-p03": "handlettered", "es-lorenzopepita-p08": "handlettered", "es-lorenzopepita-p14": "handlettered"
+  },
+  "slanted_pages": ["en-blazing3-p30", "en-blazing3-p31", "en-captainaero-p33", "en-captainaero-p34", "es-mampato-p01", "es-mampato-p02", "es-mampato-p03", "es-mampato-p04", "es-lorenzopepita-p03", "es-lorenzopepita-p08", "es-lorenzopepita-p14", "es-gatinguis-p05", "es-gatinguis-p06", "es-gatinguis-p08", "es-gatinguis-p09", "es-gatinguis-p10"],
+  "labels_rule": "style and slanted labels come from the page-finding subagent's table written before any crop of these pages was cut or read; the Gatinguis strips are digital italic lettering and are labelled slanted for that reason",
+  "reference_rule": "two independent readers (different models), neither shown any engine output; scored only if both mark 'text' and normalised letters+digits differ by <= 2 % of the longer text; reader A is the reference; excluded crops are counted"
+}
