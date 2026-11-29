@@ -1,0 +1,310 @@
+{
+ "n_reference_crops": 99,
+ "excluded": {
+  "status_disagree_or_not_text": 28,
+  "readers_disagree": 4
+ },
+ "runs": {
+  "A: PP rec + DB v3 mobile (frozen)": {
+   "score": {
+    "ALL": {
+     "cer_pct": 4.88,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.26,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 5.89,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 4.58,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 2.87,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 8.26,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.094
+  },
+  "A perturbed: scale x1": {
+   "score": {
+    "ALL": {
+     "cer_pct": 5.61,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 2.23,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 6.82,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 4.58,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 4.48,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 7.51,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.066
+  },
+  "A perturbed: scale x3": {
+   "score": {
+    "ALL": {
+     "cer_pct": 5.16,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.53,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 6.44,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 4.1,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 3.28,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 8.31,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.113
+  },
+  "A perturbed: unclip 1.0": {
+   "score": {
+    "ALL": {
+     "cer_pct": 4.92,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.39,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 6.02,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 4.29,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 3.31,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 7.63,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.091
+  },
+  "A perturbed: unclip 2.0": {
+   "score": {
+    "ALL": {
+     "cer_pct": 5.57,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.53,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 6.54,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 5.62,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 3.21,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 9.52,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.086
+  },
+  "A perturbed: threshold 0.2": {
+   "score": {
+    "ALL": {
+     "cer_pct": 4.9,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.26,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 5.92,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 4.58,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 2.87,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 8.31,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.081
+  },
+  "A perturbed: threshold 0.4": {
+   "score": {
+    "ALL": {
+     "cer_pct": 4.84,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 1.26,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 5.85,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 4.48,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 2.84,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 8.2,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.084
+  },
+  "PP rec + DB v5 server (dev-best setting)": {
+   "score": {
+    "ALL": {
+     "cer_pct": 19.37,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 2.65,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 22.2,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 22.97,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 19.54,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 19.09,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 0.0
+   },
+   "median_s_per_crop": 0.168
+  },
+  "PP rec + Tesseract lines": {
+   "score": {
+    "ALL": {
+     "cer_pct": 7.56,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 2.37,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 6.54,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 13.92,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 5.91,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 10.32,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 1.01
+   },
+   "median_s_per_crop": 0.166
+  },
+  "Tesseract 5 alone (psm 6)": {
+   "score": {
+    "ALL": {
+     "cer_pct": 10.98,
+     "ref_chars": 4671
+    },
+    "digital": {
+     "cer_pct": 3.07,
+     "ref_chars": 717
+    },
+    "handlettered": {
+     "cer_pct": 12.84,
+     "ref_chars": 2905
+    },
+    "printed": {
+     "cer_pct": 11.25,
+     "ref_chars": 1049
+    },
+    "eng": {
+     "cer_pct": 10.93,
+     "ref_chars": 2927
+    },
+    "spa": {
+     "cer_pct": 11.07,
+     "ref_chars": 1744
+    },
+    "empty_output_pct": 1.01
+   },
+   "median_s_per_crop": 0.129
+  }
+ },
+ "note": "scores only; the per-crop reference transcriptions and engine outputs are not stored in the repo (the source pages' licences are uploader-asserted except Pepper&Carrot); they stay in the ephemeral scratchpad"
+}

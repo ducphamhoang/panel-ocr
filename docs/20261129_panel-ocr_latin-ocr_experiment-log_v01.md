@@ -107,3 +107,41 @@ Why: the dev results (§4–§5) are one reader, 54 crops, and a grid read after
 - All gates G1–G3, G5–G8 pass: proceed to plan, test freeze and ratification (Spec-sensitive).
 - G1, G2 or G5 fail: do not build; reconsider option C (Tesseract as a fallback) or collect more data.
 - Only G8 fails (provenance or licence): fix the source of the models first; accuracy results stand.
+
+## 9. Held-out results (run once, 2026-11-29, with the parameters frozen in `heldout_frozen_v01.json`, committed before any reference existed: commit `9ca8ce2`)
+
+Set: 19 pages from sources not used for the dev crops; 131 crops (≈66 EN, ≈65 ES; seeded cap of 10 per page). Two independent readers (Opus and Sonnet), neither shown any engine output; reader B read mostly from reduced contact sheets and said so. A crop is scored only if both mark it "text" and agree within 2 %: **99 of 131 scored**. The 32 excluded: 16 where both readers agree the crop is not scoreable (11 both "unreadable", 5 both "sfx"), 12 where the readers disagree on the status, 4 where both read text but the transcriptions differ by more than 2 %. Median crop height kept 62 px vs excluded 57 px, so the filter does not simply drop the small crops. Kept/total by style: handlettered 58/73, printed 30/42, digital 11/16. Scores only are stored in `heldout_scores_v01.json`.
+
+| Run | ALL | digital | printed | handlettered | EN | ES | empty | median s/crop |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **A: PP-OCRv5 Latin + DB v3 mobile (frozen)** | **4.88** | 1.26 | 4.58 | 5.89 | 2.87 | 8.26 | 0 % | 0.094 |
+| A, scale ×1 | 5.61 | 2.23 | 4.58 | 6.82 | 4.48 | 7.51 | 0 % | 0.066 |
+| A, scale ×3 | 5.16 | 1.53 | 4.10 | 6.44 | 3.28 | 8.31 | 0 % | 0.113 |
+| A, unclip 1.0 | 4.92 | 1.39 | 4.29 | 6.02 | 3.31 | 7.63 | 0 % | 0.091 |
+| A, unclip 2.0 | 5.57 | 1.53 | 5.62 | 6.54 | 3.21 | 9.52 | 0 % | 0.086 |
+| A, threshold 0.2 | 4.90 | 1.26 | 4.58 | 5.92 | 2.87 | 8.31 | 0 % | 0.081 |
+| A, threshold 0.4 | 4.84 | 1.26 | 4.48 | 5.85 | 2.84 | 8.20 | 0 % | 0.084 |
+| PP rec + DB v5 server (dev-best setting) | 19.37 | 2.65 | 22.97 | 22.20 | 19.54 | 19.09 | 0 % | 0.168 |
+| PP rec + Tesseract lines | 7.56 | 2.37 | 13.92 | 6.54 | 5.91 | 10.32 | 1.0 % | 0.166 |
+| Tesseract 5 alone (psm 6) | 10.98 | 3.07 | 11.25 | 12.84 | 10.93 | 11.07 | 1.0 % | 0.129 |
+
+(CER = edit distance / reference characters, letters + digits, characters pooled; lower is better.)
+
+**Gate verdicts (thresholds as written in §8.2, unchanged):**
+
+| Gate | Result | Verdict |
+|---|---|---|
+| G1 overall ≤ 8 % | 4.88 % | pass |
+| G2 better than Tesseract alone by ≥ 2 points overall, not worse by > 2 on any style | better by 6.1 points; better on digital (1.26 vs 3.07), printed (4.58 vs 11.25), handlettered (5.89 vs 12.84) | pass |
+| G3 clean digital ≤ 2 % | 1.26 % (Quirquincho 0.0 %, Supermegatopia 2.3 %; only 11 crops) | pass |
+| G4 hand-lettered (reported only) | 5.89 % (Zorro, Annie Oakley, Taberna, ComicCel) | reported |
+| G5 each perturbation ≤ 1.5 × 4.88 = 7.32 %, no style worse by > 10 points | worst perturbation 5.61 %; largest style change +1.0 point | pass |
+| G6 empty outputs ≤ 2 % | 0 % | pass |
+| G7 ≤ 0.3 s per box, CPU, one thread, inside the real pipeline | 0.094 s median in the harness (ONNX Runtime default threads, outside the pipeline) | indicative only, not measured as specified |
+| G8 provenance and licence | not part of this run | not done |
+
+**What the errors are (looked at the worst crops; this is analysis, not a change to the frozen run):** the biggest errors of A are mostly **reading order and line splitting, not wrong characters.** Spanish is worse than English (8.26 vs 2.87 %) because of two *ComicCel* pages with slanted hand lettering (19 % and 44 % on those pages): the detected line boxes are sorted by (y, x) and slanted or fragmented lines come out in the wrong order ("COSAS HACER TO DAS LAS PUEDO CELULARES Los QUE HACEN" for "PUEDO HACER TODAS LAS COSAS QUE HACEN LOS CELULARES"; Tesseract's whole-box read got a similar line right). Other pages score 0–6.6 % (Zorro 1.6–5.0, Monje 2.9–6.0, Taberna 10–11, Quirquincho 0.0). A better line-grouping and ordering step is therefore the first thing to design; because that would be tuned on this set, it needs a new held-out set before its effect can be claimed.
+
+**Caveats:** 99 scored crops from 19 pages; reference by two model readers, one of which read mostly from reduced sheets; 16 genuine-disagreement crops excluded; the v5-server detector was run only at its dev-best setting (it did much worse here, 19.4 %, so dev-best did not transfer); G7 and G8 not properly evaluated; hand-lettered sets differ from the tilted *Grandes Detectives* style of the dev set (that style was not in the held-out set, so G4 says nothing about it).
+
+**Outcome per §8.4:** the accuracy gates (G1–G3, G5, G6) pass on the held-out set. Per the rule "all of G1–G3 and G5–G8 pass → proceed", the decision is **conditional**: G7 must be measured inside the real pipeline and G8 (re-converted official weights, licence in writing) must be done before planning and ratification. G1, G2 and G5 do not fail, so no fallback to option C or more data collection is indicated by this run.
