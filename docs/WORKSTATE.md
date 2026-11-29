@@ -1566,3 +1566,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-12-01 — Adaptive fill size, step A result (log §28): gate G-A fails; try-and-check idea frozen
 
 - 137 items / 10 sources. No background statistic (ink fraction, edge density, tonal range, periodicity, region std) separates aged-paper from manga failed regions well enough (best F1: aged 0.707 within 0.05 of always-B1, manga 0.786 vs always-B0 0.548; even in-sample none passes both). Manga data are thin (21 items, 2 sources). Second idea frozen before computing: try the small fill, check text survival (F6/F7), fall back to the larger fill (G-B).
+
+## 2026-12-01 — Adaptive fill size: G-B also fails; study closed (log §29)
+
+- Try-and-check (text survival F6/F7): cross-validated S aged 0.733 / manga 0.810 vs always-B1 0.664 / always-B0 0.548 → gate fails; survival is the same where B1 is better (0.000) and worse (0.001): manga damage is not dark text remaining. Neither background statistics (§28) nor survival (§29) lets one profile choose the fill size. Implementation experiment not started. Kept: two profiles + README guide. Open, not started: page-level choice (colour vs grayscale, script), learned classifier on more manga, seam-continuity signal.

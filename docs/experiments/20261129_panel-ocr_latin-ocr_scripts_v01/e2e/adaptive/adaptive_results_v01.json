@@ -1,0 +1,169 @@
+{
+ "G_A_background_statistics": {
+  "sources": [
+   "en-abbott-costello-n2-1948",
+   "en-americas-greatest-comics-01-1941",
+   "en-atomic-war-03-1953",
+   "en-daredevil-comics-01-1941",
+   "es-dick-tracy-n91-1959",
+   "es-lorenzo-y-pepita-n249-1967",
+   "es-lorenzo-y-pepita-n85-1957",
+   "es-pepper-carrot-e11",
+   "jp",
+   "vi"
+  ],
+  "n_items": 137,
+  "reference": {
+   "aged": {
+    "items": 116,
+    "always_B0": 1.112,
+    "always_B1": 0.664,
+    "oracle": 0.539
+   },
+   "manga": {
+    "items": 21,
+    "always_B0": 0.548,
+    "always_B1": 1.381,
+    "oracle": 0.429
+   }
+  },
+  "features": {
+   "F1_ink_fraction": {
+    "cv_S_by_content": {
+     "aged": 0.707,
+     "manga": 0.786
+    },
+    "cv_S_source_balanced": 0.717,
+    "AUC_B1_better_vs_worse": 0.736,
+    "n_better": 71,
+    "n_worse": 33,
+    "threshold_all_data": 0.1001,
+    "direction_all_data(+1: B1 if >=thr)": 1
+   },
+   "F2_edge_density": {
+    "cv_S_by_content": {
+     "aged": 0.789,
+     "manga": 0.976
+    },
+    "cv_S_source_balanced": 0.811,
+    "AUC_B1_better_vs_worse": 0.727,
+    "n_better": 71,
+    "n_worse": 33,
+    "threshold_all_data": 106.3706,
+    "direction_all_data(+1: B1 if >=thr)": 1
+   },
+   "F3_tonal_range": {
+    "cv_S_by_content": {
+     "aged": 0.845,
+     "manga": 1.381
+    },
+    "cv_S_source_balanced": 0.926,
+    "AUC_B1_better_vs_worse": 0.56,
+    "n_better": 71,
+    "n_worse": 33,
+    "threshold_all_data": 251.5,
+    "direction_all_data(+1: B1 if >=thr)": -1
+   },
+   "F4_periodicity": {
+    "cv_S_by_content": {
+     "aged": 0.733,
+     "manga": 1.381
+    },
+    "cv_S_source_balanced": 0.832,
+    "AUC_B1_better_vs_worse": 0.501,
+    "n_better": 71,
+    "n_worse": 33,
+    "threshold_all_data": 0.8587,
+    "direction_all_data(+1: B1 if >=thr)": -1
+   },
+   "F5_region_std": {
+    "cv_S_by_content": {
+     "aged": 0.737,
+     "manga": 1.333
+    },
+    "cv_S_source_balanced": 0.812,
+    "AUC_B1_better_vs_worse": 0.655,
+    "n_better": 71,
+    "n_worse": 33,
+    "threshold_all_data": 53.3815,
+    "direction_all_data(+1: B1 if >=thr)": -1
+   }
+  },
+  "best_feature": "F1_ink_fraction",
+  "gate_G_A": {
+   "aged_within_0.05_of_always_B1": true,
+   "manga_within_0.05_of_always_B0": false,
+   "feasible": false
+  }
+ },
+ "G_B_try_and_check": {
+  "sources": [
+   "en-abbott-costello-n2-1948",
+   "en-americas-greatest-comics-01-1941",
+   "en-atomic-war-03-1953",
+   "en-daredevil-comics-01-1941",
+   "es-dick-tracy-n91-1959",
+   "es-lorenzo-y-pepita-n249-1967",
+   "es-lorenzo-y-pepita-n85-1957",
+   "es-pepper-carrot-e11",
+   "jp",
+   "vi"
+  ],
+  "n_items": 137,
+  "reference": {
+   "aged": {
+    "items": 116,
+    "always_B0": 1.112,
+    "always_B1": 0.664,
+    "oracle": 0.539
+   },
+   "manga": {
+    "items": 21,
+    "always_B0": 0.548,
+    "always_B1": 1.381,
+    "oracle": 0.429
+   }
+  },
+  "features": {
+   "F6_survival": {
+    "cv_S_by_content": {
+     "aged": 0.733,
+     "manga": 0.81
+    },
+    "cv_S_source_balanced": 0.687,
+    "AUC_B1_better_vs_worse": 0.643,
+    "n_better": 71,
+    "n_worse": 33,
+    "threshold_all_data": 0.0017,
+    "direction_all_data(+1: B1 if >=thr)": -1
+   },
+   "F7_untouched": {
+    "cv_S_by_content": {
+     "aged": 0.763,
+     "manga": 1.214
+    },
+    "cv_S_source_balanced": 0.834,
+    "AUC_B1_better_vs_worse": 0.563,
+    "n_better": 71,
+    "n_worse": 33,
+    "threshold_all_data": 0.0393,
+    "direction_all_data(+1: B1 if >=thr)": -1
+   }
+  },
+  "best_feature": "F6_survival",
+  "gate_G_A": {
+   "aged_within_0.05_of_always_B1": false,
+   "manga_within_0.05_of_always_B0": false,
+   "feasible": false
+  }
+ },
+ "descriptive": {
+  "F6_median_aged": 0.0,
+  "F6_median_manga": 0.006,
+  "F6_median_where_B1_worse": 0.001,
+  "F6_median_where_B1_better": 0.0,
+  "n_B1_worse": 33,
+  "n_B1_better": 71
+ },
+ "deviation_note": "2 of the aged items come from a Pepper&Carrot page (modern) that the stage-2 classes had included; two manga items were not judged applicable"
+}
