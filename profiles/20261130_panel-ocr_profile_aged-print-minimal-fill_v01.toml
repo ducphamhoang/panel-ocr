@@ -1,0 +1,101 @@
+# Aged-print profile (v01, 2026-11-30): the recommended profile with an even smaller LaMa fill.
+#
+#   same as profiles/20261127_..._recommended-tight-fill-and-small-text_v01.toml (box_min_size 100, empty OCR blacklist,
+#   ocr_enabled false) except the five fill radii, which are reduced again:
+#   [inpainter]     min_inpainting_radius        3 -> 1   )
+#   [inpainter]     max_inpainting_radius        6 -> 2   )  a hole hardly larger than the letter strokes,
+#   [inpainter]     inpainting_radius_multiplier 0.05 -> 0.01 )  so LaMa has little room to invent structure
+#   [inpainter]     inpainting_isolation_radius  3 -> 1   )  on noisy backgrounds
+#   [inpainter]     inpainting_fade_radius       2 -> 1   )
+#
+# Why: on 45 English/Spanish pages (34 aged printed comics on yellowed paper or halftone, 11 modern digital pages),
+# the same pipeline with these radii gave far less damage to the art around removed text in regions where the mask
+# fit fails (the typical case on aged paper): items graded "major damage" fell from 50.9% to 13.8% (failed fit with
+# a neighbouring balloon) and from 23.3% to 7.8% (failed fit, isolated); regions where the fit succeeds and the
+# modern pages were unchanged; no more text was left behind (two blind model graders, 173 items; experiment log
+# section 24 of docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md). Absolute rates come from side-by-side
+# grading of crops, not from whole pages at reading size.
+#
+# NOT measured: Japanese or Vietnamese manga (the recommended profile's radii 3/6 were chosen on those; use the
+# recommended profile there until a check is recorded), scripts other than Latin, the CUDA path. NOT the built-in
+# default (the shipped values are upstream's and pinned by the spec). Use with:
+#   panel-ocr clean --profile-path <this file> <paths>
+
+[general]
+preferred_file_type          = ""        # empty = keep original suffix
+preferred_mask_file_type     = ".png"
+input_height_lower_target    = 1000
+input_height_upper_target    = 4000
+split_long_strips            = true
+preferred_split_height       = 2000
+split_tolerance_margin       = 500
+long_strip_aspect_ratio      = 0.33
+merge_after_split            = true
+max_threads                  = 0         # 0 = all cores
+always_cache_masks           = false
+device                       = "cpu"     # cpu | cuda (needs a build with the `cuda` feature: §16.22, §16.36)
+
+[text_detector]
+model_path                   = ""        # empty = use managed cache
+concurrent_models            = 1
+intra_threads                = 0         # 0 = let ONNX Runtime choose
+inter_threads                = 0         # 0 = let ONNX Runtime choose
+mask_refine_mode             = "annotation"  # simple | annotation (Annotation is the shipped default; `simple` is the opt-out)
+
+[preprocessor]
+box_min_size                 = 100       # 20*20
+suspicious_box_min_size      = 40000     # 200*200
+box_overlap_threshold        = 20.0
+ocr_enabled                  = false     # needs to be true again if you set ocr_blacklist_pattern (the blacklist matches OCR text)
+ocr_language                 = "detect_box"   # detect_box | detect_page | jpn | eng
+reading_order                = "auto"         # auto | manga | comic
+ocr_max_size                 = 3000      # 30*100
+ocr_blacklist_pattern        = ""
+ocr_strict_language          = false
+box_padding_initial          = 2
+box_right_padding_initial    = 3
+box_padding_extended         = 5
+box_right_padding_extended   = 5
+box_reference_padding        = 20
+
+[masker]
+mask_growth_step_pixels      = 2
+mask_growth_steps            = 11
+min_mask_thickness           = 4
+allow_colored_masks          = true
+off_white_max_threshold      = 240
+mask_max_standard_deviation  = 15.0
+mask_improvement_threshold   = 0.1
+mask_selection_fast          = false
+mask_fallback_to_lowest_deviation = true  # §10.3 step 10 / §16.35; DEVIATION(21)
+debug_mask_color             = [108, 30, 240, 127]
+
+[denoiser]
+denoising_enabled            = true
+noise_min_standard_deviation = 0.25
+noise_outline_size           = 5
+noise_fade_radius            = 1
+colored_images                = false
+filter_strength               = 10
+color_filter_strength         = 10
+template_window_size          = 7
+search_window_size            = 21
+
+[inpainter]                               # v1.5, ratified by §16.38 item 13. Values are
+                                          # `config.py:817-824`'s dataclass defaults, which
+                                          # §16.38 item 7(b) established are upstream's runtime
+                                          # authority -- NOT `media/default.conf`'s, which
+                                          # disagrees on two keys and is read by no upstream code.
+inpainting_enabled            = true
+inpainting_min_std_dev        = 15.0
+inpainting_max_mask_radius    = 6         # INERT, in this port and upstream: the gate its own
+                                          # comment describes is `inpainting.py:89`'s
+                                          # `thickness <= min_inpainting_radius`. Parsed and
+                                          # validated, never read by the eligibility filter;
+                                          # setting it away from this default emits a one-time
+                                          # WARN, which is DEVIATION(26). §16.38 item 7.
+min_inpainting_radius         = 1
+max_inpainting_radius         = 2
+inpainting_radius_multiplier  = 0.01
+inpainting_isolation_radius   = 1
+inpainting_fade_radius        = 1

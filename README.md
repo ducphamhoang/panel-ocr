@@ -451,3 +451,20 @@ effects, text lying on screentone, other scripts, the CUDA path, any ground trut
 **Why it is not the built-in default.** The shipped values are upstream PanelCleaner's and the spec pins them, as do
 frozen tests, so changing the defaults is a ratified deviation that has not been made. The recommendation above rests
 on 15 pages of two series; treat it as a strong default for your own use, and tell us if it harms your material.
+
+## Profile for printed and aged English/Spanish comics
+
+[`profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml`](profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml)
+is the recommended profile with the five LaMa fill radii reduced further (`min_inpainting_radius` 3 → 1,
+`max_inpainting_radius` 6 → 2, `inpainting_radius_multiplier` 0.05 → 0.01, `inpainting_isolation_radius` 3 → 1,
+`inpainting_fade_radius` 2 → 1). Use it for comics printed on yellowed paper, with halftone or textured backgrounds,
+where the mask fit often fails and a larger fill area lets LaMa invent structure around the text.
+
+On 45 English and Spanish pages (34 aged printed, 11 modern digital) it left regions where the mask fit succeeds
+and the modern pages unchanged, and cut the share of text lines whose surroundings were graded "major damage" from
+50.9% to 13.8% (failed fit, next to another balloon) and from 23.3% to 7.8% (failed fit, isolated), without leaving
+more text behind. The grades come from two blind model graders on crops; see the experiment log, section 24
+(`docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md`).
+
+**Not measured:** Japanese and Vietnamese manga. The recommended profile's radii (3/6) were chosen on manga; keep
+using the recommended profile there until a check of the smaller radii on manga is recorded.
