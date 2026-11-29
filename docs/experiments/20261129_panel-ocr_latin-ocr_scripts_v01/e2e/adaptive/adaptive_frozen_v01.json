@@ -1,0 +1,21 @@
+{
+ "frozen_on": "2026-11-30/12-01, before the 7 extra manga items were graded and before any feature was computed",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 27",
+ "question": "can a rule on the background statistics of a fit-failed region choose between fill setting B0 (radii 3/6/0.05/3/2, recommended) and B1 (1/2/0.01/1/1, aged-print) per region, so that one profile matches the better setting on both content types?",
+ "data": {
+  "aged": "stage 2 (section 24): the fa and fi items judged applicable by both graders (about 116), sources = the 7 issues (abbott-costello, daredevil, americas-greatest, atomic-war, dick-tracy, lorenzo-y-pepita-n249, lorenzo-y-pepita-n85)",
+  "manga": "section 26: all 22 text boxes of the manga population that lie in fit-failed regions: the 15 already sampled and graded plus the 7 not sampled, which are rendered and graded now (two blind graders, same protocol as section 26); sources = jp (Japanese series), vi (Vietnamese pages)",
+  "outcome": "per item d = S(B1) - S(B0), S = mean over the two graders of the ordinal damage (none 0, minor 1, major 2); 'B1 better' d < 0, 'B1 worse' d > 0"
+ },
+ "features": {
+  "F1_ink_fraction": "share of pixels of the region's background patch with grey < 100",
+  "F2_edge_density": "mean Sobel gradient magnitude (grey 0-255) over the patch",
+  "F3_tonal_range": "p95 - p5 of grey over the patch",
+  "F4_periodicity": "maximum normalised autocorrelation of the mean-removed grey patch at lags 3-12 px (x and y); screentone/hatching regularity",
+  "F5_region_std": "the pipeline's own std_deviation of the region"
+ },
+ "patch": "the failed region's rectangle (#mask_data.json) minus the raw text mask dilated by 3 px, computed on the ORIGINAL page; a region shared by several items gives the same feature to each",
+ "rule": "for each feature a single threshold and a direction (pick B1 on one side, B0 on the other); the threshold maximises, on the training sources, the mean over sources of (mean item S of the chosen setting) lowered, i.e. it minimises the source-averaged S of the choice; evaluation by leave-one-source-out cross-validation over the 9 sources; reference points: always-B0, always-B1, per-item oracle",
+ "gate": "G-A: for the best feature (lowest pooled cross-validated S), the cross-validated mean S on EACH content type is within 0.05 of the better fixed setting for that type (aged: <= S(always-B1) + 0.05; manga: <= S(always-B0) + 0.05). Passing both -> feasible, go to the implementation experiment; otherwise not feasible, keep the two profiles",
+ "auc": "reported for each feature: AUC for 'B1 better' vs 'B1 worse' (ties dropped), direction-free"
+}

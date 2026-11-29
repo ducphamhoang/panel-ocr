@@ -1558,3 +1558,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Profile housekeeping (maintainer request: fewer profiles/rules to think about)
 
 - `profiles/20261126_…small-text-and-punct-bubbles_v01.toml` marked DEPRECATED (a subset of the recommended profile; kept so existing references keep working); the README heading of its section says "(deprecated)" (same line count, so the line-pinned claims are unaffected) and a new final README section "Which profile should I use?" gives a three-row choice table (manga/general → recommended; aged-print EN/ES → aged-print profile, not for manga; modern digital → either). Experiment rules (K/L/R/M…) are research protocol, not product behaviour.
+
+## 2026-12-01 — Adaptive fill size: feasibility criteria frozen (log §27); profile housekeeping done
+
+- Housekeeping committed (`3c2bd1e`): small-text profile deprecated, README "Which profile should I use?". Maintainer asked (mid-turn): research #3 (one profile choosing the fill size by background type) and find a way to implement it. Step A (feasibility, simulated choice from existing B0/B1 grades, features F1–F5, LOSO, gate G-A) frozen in `docs/experiments/…/e2e/adaptive/adaptive_frozen_v01.json`; if G-A passes, step B = an out-of-tree env-gated Rust patch run end to end.
