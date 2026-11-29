@@ -1,0 +1,81 @@
+{
+ "population": 128,
+ "sampled": 80,
+ "graded_applicable": 75,
+ "overall": {
+  "items": 75,
+  "S_B0": 0.113,
+  "S_B1": 0.247,
+  "S_B1_minus_B0": 0.133,
+  "major_B0": 2.7,
+  "major_B1": 8.7,
+  "text_B0": 2.7,
+  "text_B1": 8.0,
+  "B1_better": 4,
+  "B1_worse": 9,
+  "tied": 62,
+  "M1_no_harm": false
+ },
+ "failed_regions": {
+  "items": 14,
+  "S_B0": 0.571,
+  "S_B1": 1.321,
+  "S_B1_minus_B0": 0.75,
+  "major_B0": 14.3,
+  "major_B1": 46.4,
+  "text_B0": 0.0,
+  "text_B1": 28.6,
+  "B1_better": 3,
+  "B1_worse": 9,
+  "tied": 2,
+  "M1_no_harm": false
+ },
+ "fitted_regions": {
+  "items": 61,
+  "S_B0": 0.008,
+  "S_B1": 0.0,
+  "S_B1_minus_B0": -0.008,
+  "major_B0": 0.0,
+  "major_B1": 0.0,
+  "text_B0": 3.3,
+  "text_B1": 3.3,
+  "B1_better": 1,
+  "B1_worse": 0,
+  "tied": 60,
+  "M1_no_harm": true
+ },
+ "japanese": {
+  "items": 53,
+  "S_B0": 0.104,
+  "S_B1": 0.226,
+  "S_B1_minus_B0": 0.123,
+  "major_B0": 1.9,
+  "major_B1": 6.6,
+  "text_B0": 0.0,
+  "text_B1": 4.7,
+  "B1_better": 3,
+  "B1_worse": 7,
+  "tied": 43,
+  "M1_no_harm": false
+ },
+ "vietnamese": {
+  "items": 22,
+  "S_B0": 0.136,
+  "S_B1": 0.295,
+  "S_B1_minus_B0": 0.159,
+  "major_B0": 4.5,
+  "major_B1": 13.6,
+  "text_B0": 9.1,
+  "text_B1": 15.9,
+  "B1_better": 1,
+  "B1_worse": 2,
+  "tied": 19,
+  "M1_no_harm": false
+ },
+ "decision": "M3: keep the recommended profile; the aged-print profile stays a separate opt-in",
+ "agreement_pct": 93.3,
+ "notes": {
+  "grader_A_file": "grader A wrote its file to the scratchpad root instead of the manga directory; verified to parse, 80 entries, ids matching, mtime during its run; copied",
+  "grader_B": "4 items marked not applicable but graded; both graders partly used judgement for ellipsis/interjection-only boxes"
+ }
+}

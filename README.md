@@ -466,5 +466,7 @@ and the modern pages unchanged, and cut the share of text lines whose surroundin
 more text behind. The grades come from two blind model graders on crops; see the experiment log, section 24
 (`docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md`).
 
-**Not measured:** Japanese and Vietnamese manga. The recommended profile's radii (3/6) were chosen on manga; keep
-using the recommended profile there until a check of the smaller radii on manga is recorded.
+**Do not use it for manga.** On 15 Japanese and Vietnamese manga pages the same radii were worse than the
+recommended profile where the mask fit fails (graded major damage 14% → 46%, readable text left 0% → 29%; experiment
+log, section 26): the fill becomes too small to cover the text and its screentone surroundings. Use the recommended
+profile for manga.

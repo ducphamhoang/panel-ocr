@@ -522,3 +522,19 @@ Limits stated in advance: model readers; aged pages are 34 of 45 and cover 7 iss
 
 **Rules (fixed now).** **M1 (no harm)**, overall and in the failed-region subgroup (if it has ≥ 10 items): S(B1) − S(B0) ≤ 0.10, major share not higher by more than 2 points, text-remaining rate not higher by more than 3 points. **M2:** if M1 holds, the recommended profile's five radii are changed to 1/2/0.01/1/1 (one profile; the aged-print profile becomes redundant). **M3:** if M1 fails, the recommended profile stays and the aged-print profile remains a separate opt-in for printed/aged EN/ES comics.
 Limits stated in advance: model graders; crops, not whole pages; the Japanese pages are the ones the current radii were tuned on, so a no-harm result there is a conservative test for B0 and a fair one for B1; the Vietnamese pages are 5 only.
+
+## 26. Manga check of the minimal fill radii: results (run once, rules of §25; `e2e/manga/manga_results_v01.json`)
+
+15 manga pages (10 Japanese, 5 Vietnamese), B0 = recommended profile (radii 3/6/0.05/3/2), B1 = aged-print profile (1/2/0.01/1/1); the pipeline's own text boxes: population 128, 80 sampled (15 in failed-fit regions), 75 judged applicable by both blind model graders (damage agreement 93.3 %). Grader A wrote its output file to the scratchpad root instead of the requested path (verified: valid, 80 entries, ids match, written during its run; copied).
+
+| Subgroup | items | S B0 → B1 | major % B0 → B1 | text remaining % B0 → B1 | B1 better / worse / tied | M1 no harm |
+|---|---:|---|---|---|---|---|
+| **overall** | 75 | 0.113 → 0.247 (+0.133) | 2.7 → 8.7 | 2.7 → 8.0 | 4 / 9 / 62 | **no** |
+| **failed-fit regions** | 14 | 0.571 → 1.321 (+0.750) | 14.3 → 46.4 | 0.0 → 28.6 | 3 / 9 / 2 | **no** |
+| fitted regions | 61 | 0.008 → 0.000 | 0.0 → 0.0 | 3.3 → 3.3 | 1 / 0 / 60 | yes |
+| Japanese | 53 | 0.104 → 0.226 (+0.123) | 1.9 → 6.6 | 0.0 → 4.7 | 3 / 7 / 43 | no |
+| Vietnamese | 22 | 0.136 → 0.295 (+0.159) | 4.5 → 13.6 | 9.1 → 15.9 | 1 / 2 / 19 | no |
+
+**Rule M1 fails** (overall S +0.133 > 0.10, major +6.0 points > 2, text remaining +5.3 > 3; in the failed-fit subgroup much worse). **Decision (M3): the recommended profile stays unchanged; the aged-print profile remains a separate opt-in for printed/aged English and Spanish comics.** On manga the minimal fill is as good as the larger one where the fit succeeds (fitted regions unchanged) but **worse where the fit fails** (14 items: major 14.3 → 46.4 %, text left 0 → 28.6 %): on manga the same lever that helps aged paper makes the fill too small to cover the text and its screentone surroundings.
+
+**Reading.** The best fill size for fit-failed regions depends on the content: small on aged printed paper (§24), larger on manga (§§ earlier: the 3/6 radii were chosen on these pages). So the maintainer's class idea returns, but one level up: not "adjacent vs isolated" but *which kind of noisy background* the failed-fit region sits on. A future study could try to tell the two apart automatically (for example by the statistics of the surrounding noise: low-contrast paper grain versus high-contrast screentone), or simply let the user choose the profile per book, which is what the two profiles do today. **Limits:** 14 failed-fit items on manga (small); model graders; the Japanese pages are the ones the recommended radii were tuned on (a conservative test for B1 only in the sense that B0 is at its best there).

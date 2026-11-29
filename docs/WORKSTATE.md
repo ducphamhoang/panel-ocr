@@ -1550,3 +1550,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Aged-print profile added; manga check frozen (log §25)
 
 - `profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml` (recommended profile with radii 1/2/0.01/1/1) and a README section committed (`d975c5b`); verified byte-identical to the study's B1 output on one page. The recommended profile is unchanged. Manga check (15 pages, recommended vs aged-print profile, rules M1–M3) frozen in `docs/experiments/…/e2e/manga/manga_frozen_v01.json` before running.
+
+## 2026-11-30 — Manga check (log §26): the minimal fill harms manga; two profiles stay
+
+- 15 manga pages, recommended (3/6) vs aged-print (1/2) radii: M1 fails (overall S +0.133, major 2.7 → 8.7 %, text left 2.7 → 8.0 %; fit-failed items: major 14.3 → 46.4 %, text left 0 → 28.6 %; fitted regions unchanged). Decision M3: recommended profile unchanged; the aged-print profile stays a separate opt-in for printed/aged EN/ES comics; its header and the README now say "do not use for manga". The best fill size for fit-failed regions depends on the background type (aged paper vs screentone) — a possible next study: tell the two apart automatically, or keep the choice per book (the profiles).

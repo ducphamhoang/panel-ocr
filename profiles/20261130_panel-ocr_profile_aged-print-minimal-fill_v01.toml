@@ -16,8 +16,9 @@
 # section 24 of docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md). Absolute rates come from side-by-side
 # grading of crops, not from whole pages at reading size.
 #
-# NOT measured: Japanese or Vietnamese manga (the recommended profile's radii 3/6 were chosen on those; use the
-# recommended profile there until a check is recorded), scripts other than Latin, the CUDA path. NOT the built-in
+# Do NOT use it for manga: on 15 Japanese/Vietnamese manga pages the same radii gave worse results than the recommended
+# profile where the mask fit fails (major damage 14% -> 46%, readable text left 0% -> 29%; log section 26), so use the
+# recommended profile for manga. NOT measured: scripts other than Latin, the CUDA path. NOT the built-in
 # default (the shipped values are upstream's and pinned by the spec). Use with:
 #   panel-ocr clean --profile-path <this file> <paths>
 
