@@ -1546,3 +1546,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Stage 2 result (log §24): decision (P), a profile-only change suffices
 
 - Global minimal fill radii (1/2/0.01/1/1, run B1) beat the baseline on both fit-failed classes (fa: S 1.371 → 0.741, major 50.9 → 13.8 %; fi: S 0.853 → 0.586, major 23.3 → 7.8 %), left fitted regions unchanged (57/57 tied) and caused no harm on the modern control; class-specific V4 was not better. So classification is not needed for this lever; the lever is the profile radii. **Not yet checked: the same radii on the Japanese/Vietnamese manga pages the current recommended profile (3/6) was tuned on.** Open decision for the maintainer: (a) check on manga, then change the recommended profile; (b) ship the minimal radii as a separate opt-in profile for printed/aged EN/ES comics now; (c) both. Profile-only changes are Direct tier (no code).
+
+## 2026-11-30 — Aged-print profile added; manga check frozen (log §25)
+
+- `profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml` (recommended profile with radii 1/2/0.01/1/1) and a README section committed (`d975c5b`); verified byte-identical to the study's B1 output on one page. The recommended profile is unchanged. Manga check (15 pages, recommended vs aged-print profile, rules M1–M3) frozen in `docs/experiments/…/e2e/manga/manga_frozen_v01.json` before running.

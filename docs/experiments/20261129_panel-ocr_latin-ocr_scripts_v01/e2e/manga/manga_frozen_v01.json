@@ -1,0 +1,35 @@
+{
+ "frozen_on": "2026-11-30, before any manga page of this check was cleaned with the aged-print profile or graded",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 25",
+ "question": "does the minimal fill (radii 1/2/0.01/1/1 = the aged-print profile) harm Japanese or Vietnamese manga pages relative to the recommended profile (radii 3/6/0.05/3/2)?",
+ "pages": [
+  "jp-page17",
+  "jp-page18",
+  "jp-page19",
+  "jp-page20",
+  "jp-page21",
+  "jp-page37",
+  "jp-page38",
+  "jp-page39",
+  "jp-page40",
+  "jp-page41",
+  "vi-page101",
+  "vi-page102",
+  "vi-page103",
+  "vi-page104",
+  "vi-page105"
+ ],
+ "pages_note": "10 pages of one Japanese manga series (jp-page17..41; the 10 pages on which the recommended profile was tuned) and 5 pages with Vietnamese text (vi-page101..105)",
+ "runs": {
+  "B0": "clean, recommended profile (profiles/20261127_..._recommended-...), --keep-cache",
+  "B1": "clean, profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml",
+  "binary": "onnx build of commit 2d0f5fe"
+ },
+ "items": "the pipeline's own text boxes (#clean.json text_boxes of the B0 run); a seeded random sample of up to 80 (random.Random(20261209)), weights = population / sample; the covering masking region's failed flag is recorded for a subgroup analysis",
+ "review": "one PNG per item: original crop and the two candidates (B0, B1) in a seeded random order (seed 20261210), 12 px margin around the text box; two independent blind model graders (Opus, Sonnet); per item 'applicable' (story text yes/no), per candidate damage none/minor/major (section 17 rubric) and text_remaining yes/no",
+ "rule": {
+  "M1_no_harm": "overall AND in the failed-region subgroup (if it has >= 10 items): S(B1) - S(B0) <= 0.10, major share not higher by more than 2 points, text-remaining rate not higher by more than 3 points",
+  "M2": "if M1 holds -> the recommended profile's five radii are changed to 1/2/0.01/1/1 (one profile) and the aged-print profile becomes redundant",
+  "M3": "if M1 fails -> the recommended profile stays; the aged-print profile remains a separate opt-in for printed/aged EN/ES comics"
+ }
+}
