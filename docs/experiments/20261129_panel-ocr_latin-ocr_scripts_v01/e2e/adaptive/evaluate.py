@@ -1,7 +1,7 @@
 # Adaptive fill study, step 3: thresholds, leave-one-source-out cross-validation, gate G-A. Frozen: adaptive_frozen_v01.json
-# usage: evaluate.py <table.json> <out.json>   table: [{"id","source","content":"aged"|"manga","S_B0","S_B1", features...}]
+# usage: evaluate.py <table.json> <out.json> [comma-separated feature names]   table: [{"id","source","content":"aged"|"manga","S_B0","S_B1", features...}]
 import sys, json, itertools, collections
-T = json.load(open(sys.argv[1])); FE = ["F1_ink_fraction", "F2_edge_density", "F3_tonal_range", "F4_periodicity", "F5_region_std"]
+T = json.load(open(sys.argv[1])); FE = sys.argv[3].split(",") if len(sys.argv) > 3 else ["F1_ink_fraction", "F2_edge_density", "F3_tonal_range", "F4_periodicity", "F5_region_std"]
 T = [t for t in T if all(t.get(f) is not None for f in FE) or True]
 srcs = sorted(set(t["source"] for t in T))
 def choice_S(items, f, thr, direction):          # direction +1: pick B1 when feature >= thr ; -1: pick B1 when feature < thr

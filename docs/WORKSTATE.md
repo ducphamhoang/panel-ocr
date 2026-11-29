@@ -1562,3 +1562,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-12-01 — Adaptive fill size: feasibility criteria frozen (log §27); profile housekeeping done
 
 - Housekeeping committed (`3c2bd1e`): small-text profile deprecated, README "Which profile should I use?". Maintainer asked (mid-turn): research #3 (one profile choosing the fill size by background type) and find a way to implement it. Step A (feasibility, simulated choice from existing B0/B1 grades, features F1–F5, LOSO, gate G-A) frozen in `docs/experiments/…/e2e/adaptive/adaptive_frozen_v01.json`; if G-A passes, step B = an out-of-tree env-gated Rust patch run end to end.
+
+## 2026-12-01 — Adaptive fill size, step A result (log §28): gate G-A fails; try-and-check idea frozen
+
+- 137 items / 10 sources. No background statistic (ink fraction, edge density, tonal range, periodicity, region std) separates aged-paper from manga failed regions well enough (best F1: aged 0.707 within 0.05 of always-B1, manga 0.786 vs always-B0 0.548; even in-sample none passes both). Manga data are thin (21 items, 2 sources). Second idea frozen before computing: try the small fill, check text survival (F6/F7), fall back to the larger fill (G-B).

@@ -1,0 +1,11 @@
+{
+ "frozen_on": "2026-12-01, after G-A failed and before any F6/F7 value was computed",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 28",
+ "idea": "try-and-check: render the minimal fill (B1) first; if the text survives in the result (the fill was too small), use the larger fill (B0); otherwise keep B1",
+ "features": {
+  "F6_survival": "among the pixels of the item's region that belong to the raw text mask and were dark in the original (grey < 110), the share still dark (grey < 110) in the B1 output; computed on the full-pipeline outputs of the B1 run",
+  "F7_untouched": "among the pixels of the region that belong to the raw text mask, the share whose grey value changed by less than 30 between the original and the B1 output"
+ },
+ "rule": "as section 27: one threshold and direction per feature chosen on training sources, leave-one-source-out, gate G-A applied unchanged (aged within 0.05 of always-B1, manga within 0.05 of always-B0); the same table of 137 items",
+ "gate": "G-B = G-A applied to F6 and F7 (the best of the two by cross-validated source-balanced S is the one tested)"
+}
