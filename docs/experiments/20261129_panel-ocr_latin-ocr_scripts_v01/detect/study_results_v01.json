@@ -1,0 +1,244 @@
+{
+ "ENES": {
+  "pages": 51,
+  "covered_lines": 1567,
+  "new_candidates": 152,
+  "text_consensus": 22,
+  "text_disputed": 3,
+  "M1_miss_rate_pct": [
+   1.38,
+   1.57
+  ],
+  "filter_pass": 37,
+  "pass_text": 19,
+  "pass_disputed_text": 1,
+  "M2_precision_pct": {
+   "point_disputed_excluded": 52.8,
+   "range": [
+    51.4,
+    54.1
+   ]
+  },
+  "M3_recall_pct": {
+   "range": [
+    76.0,
+    87.0
+   ]
+  },
+  "M4_pass_not_text_per_page": 0.0,
+  "M4_pass_not_text_or_disputed_per_page": 0.02
+ },
+ "tiny": {
+  "pages": 4,
+  "covered_lines": 1086,
+  "new_candidates": 34,
+  "text_consensus": 4,
+  "text_disputed": 3,
+  "M1_miss_rate_pct": [
+   0.37,
+   0.64
+  ],
+  "filter_pass": 2,
+  "pass_text": 0,
+  "pass_disputed_text": 0,
+  "M2_precision_pct": {
+   "point_disputed_excluded": 0.0,
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  "M3_recall_pct": {
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  "M4_pass_not_text_per_page": 0.0,
+  "M4_pass_not_text_or_disputed_per_page": 0.0
+ },
+ "vietnamese": {
+  "pages": 5,
+  "covered_lines": 358,
+  "new_candidates": 62,
+  "text_consensus": 50,
+  "text_disputed": 1,
+  "M1_miss_rate_pct": [
+   12.25,
+   12.47
+  ],
+  "filter_pass": 25,
+  "pass_text": 24,
+  "pass_disputed_text": 1,
+  "M2_precision_pct": {
+   "point_disputed_excluded": 100.0,
+   "range": [
+    96.0,
+    100.0
+   ]
+  },
+  "M3_recall_pct": {
+   "range": [
+    47.1,
+    49.0
+   ]
+  },
+  "M4_pass_not_text_per_page": 0.0,
+  "M4_pass_not_text_or_disputed_per_page": 0.2
+ },
+ "ENES/digital": {
+  "pages": 13,
+  "covered_lines": 170,
+  "new_candidates": 31,
+  "text_consensus": 4,
+  "text_disputed": 0,
+  "M1_miss_rate_pct": [
+   2.3,
+   2.3
+  ],
+  "filter_pass": 9,
+  "pass_text": 4,
+  "pass_disputed_text": 0,
+  "M2_precision_pct": {
+   "point_disputed_excluded": 44.4,
+   "range": [
+    44.4,
+    44.4
+   ]
+  },
+  "M3_recall_pct": {
+   "range": [
+    100.0,
+    100.0
+   ]
+  },
+  "M4_pass_not_text_per_page": 0.0,
+  "M4_pass_not_text_or_disputed_per_page": 0.0
+ },
+ "ENES/printed": {
+  "pages": 17,
+  "covered_lines": 688,
+  "new_candidates": 39,
+  "text_consensus": 9,
+  "text_disputed": 0,
+  "M1_miss_rate_pct": [
+   1.29,
+   1.29
+  ],
+  "filter_pass": 10,
+  "pass_text": 9,
+  "pass_disputed_text": 0,
+  "M2_precision_pct": {
+   "point_disputed_excluded": 90.0,
+   "range": [
+    90.0,
+    90.0
+   ]
+  },
+  "M3_recall_pct": {
+   "range": [
+    100.0,
+    100.0
+   ]
+  },
+  "M4_pass_not_text_per_page": 0.0,
+  "M4_pass_not_text_or_disputed_per_page": 0.0
+ },
+ "ENES/handlettered": {
+  "pages": 21,
+  "covered_lines": 709,
+  "new_candidates": 82,
+  "text_consensus": 9,
+  "text_disputed": 3,
+  "M1_miss_rate_pct": [
+   1.25,
+   1.66
+  ],
+  "filter_pass": 18,
+  "pass_text": 6,
+  "pass_disputed_text": 1,
+  "M2_precision_pct": {
+   "point_disputed_excluded": 35.3,
+   "range": [
+    33.3,
+    38.9
+   ]
+  },
+  "M3_recall_pct": {
+   "range": [
+    50.0,
+    70.0
+   ]
+  },
+  "M4_pass_not_text_per_page": 0.0,
+  "M4_pass_not_text_or_disputed_per_page": 0.05
+ },
+ "ENES_cutoffs": {
+  "0.6": {
+   "filter_pass": 39,
+   "pass_text": 20,
+   "M2_precision_pct": {
+    "point_disputed_excluded": 52.6,
+    "range": [
+     51.3,
+     53.8
+    ]
+   },
+   "M3_recall_pct": {
+    "range": [
+     80.0,
+     91.3
+    ]
+   },
+   "M4_pass_not_text_per_page": 0.02
+  },
+  "0.8": {
+   "filter_pass": 37,
+   "pass_text": 19,
+   "M2_precision_pct": {
+    "point_disputed_excluded": 52.8,
+    "range": [
+     51.4,
+     54.1
+    ]
+   },
+   "M3_recall_pct": {
+    "range": [
+     76.0,
+     87.0
+    ]
+   },
+   "M4_pass_not_text_per_page": 0.0
+  },
+  "0.9": {
+   "filter_pass": 31,
+   "pass_text": 17,
+   "M2_precision_pct": {
+    "point_disputed_excluded": 54.8,
+    "range": [
+     54.8,
+     54.8
+    ]
+   },
+   "M3_recall_pct": {
+    "range": [
+     68.0,
+     77.3
+    ]
+   },
+   "M4_pass_not_text_per_page": 0.0
+  }
+ },
+ "labels": {
+  "all_new_candidates": 248,
+  "consensus_counts": {
+   "sfx_or_title": 41,
+   "disputed": 27,
+   "not_text": 88,
+   "text": 76,
+   "unclear": 16
+  },
+  "labeller_agreement_pct": 89.1
+ },
+ "text_candidates_partially_inside_detector_box_pct": 2.6
+}

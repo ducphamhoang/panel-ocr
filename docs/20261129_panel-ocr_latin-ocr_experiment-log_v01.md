@@ -274,3 +274,29 @@ Set: 32 pages, 182 crops cut (cap 6 per page, seed 20261201); two independent re
 | D2 | If D1 says continue: M2 ≥ 85 % (pessimistic end), M3 ≥ 60 %, M4 ≤ 0.5 per page | adding "DB lines passing the recogniser filter" is a viable detection supplement: proceed to plan it. Otherwise it is not viable as specified; consider other candidates (a different detector, fine-tuning) before building anything |
 | D3 | *tiny* and *vietnamese* strata | reported only; they inform scope (e.g. whether tiny text needs a different approach) but do not decide D1/D2 |
 Limit stated in advance: a miss that the DB detector also misses is invisible to this study; M1 is therefore a lower bound on the true miss rate.
+
+## 14. Detector recall study: results (run once, protocol of §13; `detect/study_results_v01.json`)
+
+Data: 60 pages; PP-OCRv3 mobile DB found 2,296 lines in the EN/ES + tiny + Vietnamese strata combined, of which 248 were *new* (< 50 % inside a detector box) and all 248 were labelled by two independent model readers (labeller agreement 89.1 %: consensus text 76, sfx/title 41, not-text 88, unclear 16, disputed 27). Both labellers viewed the crops on enlarged contact sheets of 12 (a deviation from the brief, which asked for one image per crop). No sampling was needed (248 ≤ 300). Ranges are "disputed counted as not-text … counted as text".
+
+| Group | pages | covered DB lines | new | consensus text (+ disputed text) | **M1 miss rate of the current detector** | filter pass | pass labelled text | M2 precision | M3 recall | M4 pass-not-text per page |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **EN/ES pooled (gating)** | 51 | 1567 | 152 | 22 (+3) | **1.38 – 1.57 %** | 37 | 19 (+1) | **51.4 – 54.1 %** | 76 – 87 % | 0.00 |
+| EN/ES digital | 13 | 170 | 31 | 4 (+0) | 2.3 % | 9 | 4 | 44.4 % | 100 % | 0.00 |
+| EN/ES printed | 17 | 688 | 39 | 9 (+0) | 1.3 % | 10 | 9 | 90.0 % | 100 % | – |
+| EN/ES handlettered | 21 | 709 | 82 | 9 (+3) | 1.25 – 1.66 % | 18 | 6 | 33.3 – 38.9 % | 50 – 70 % | – |
+| tiny (Little Nemo, not gating) | 4 | 1086 | 34 | 4 (+3) | 0.4 – 0.6 % | 2 | 0 | 0 % | 0 % | 0.00 |
+| Vietnamese (not gating) | 5 | 358 | 62 | 50 (+1) | **12.3 – 12.5 %** | 25 | 24 (+1) | **96 – 100 %** | 47 – 49 % | 0.00 – 0.20 |
+
+Other cutoffs (descriptive, EN/ES): confidence ≥ 0.6: 39 pass, precision 51.3 – 53.8 %, recall 80 – 91 %; ≥ 0.9: 31 pass, precision 54.8 %, recall 68 – 77 %.
+
+**Decision rules of §13 applied as written:**
+- **D1:** the EN/ES miss rate is 1.38 – 1.57 %; the optimistic end (1.38 %) is below the 2 % "not worth pursuing" line and even the high end (1.57 %) is far below the 5 % "real problem" line. **Rule outcome: stop; no detector replacement or supplement is justified by this study for EN/ES.** (Note on the frozen wording: "pessimistic end" was ambiguous for D1; both ends of the range are below 2 % so the reading does not matter here.)
+- **D2** is not reached for EN/ES. For information only: the filter's precision on EN/ES is 51 – 54 % (< 85 %), so it would not pass D2 anyway. The low precision is not art false positives (0.00 pass-not-text per page) but confident reads of non-story text (sfx/titles/unclear are labelled "not text" for this purpose).
+- **D3 (reported only):** on the Vietnamese manga pages the same DB + confidence filter is clearly useful (precision 96 – 100 %, ≈ 0.2 false boxes per page at worst, recall 47 – 49 % of the missed lines) while the current detector misses about 12 % of the lines there.
+
+**Where the EN/ES misses are:** 25 consensus + disputed missed lines on 51 pages; 11 of the 22 consensus lines sit on two pages (*Buck Jones* p15: boxless typeset captions, 6; *ComicCel* p12: hand lettering, 5); 5 more on *Blazing Comics* pages. 97.4 % of the missed text lines lie completely outside any detector box (only 2.6 % are partly inside).
+
+**Limits (stated before, repeated):** (a) the denominator counts every DB line that overlaps a detector box as text, so M1 is a **lower bound** (non-text lines inflate the denominator; text that the DB detector also misses is invisible); (b) this measures *detection* only, not whether the pipeline then cleans the text: *Little Nemo* shows 22–36 detector boxes per page yet almost nothing was cleaned, and *Buck Jones* p05's caption was detected but its mask fit failed, so end-to-end residual text is a separate, larger problem not measured here; (c) one pair of model labellers, 27 disputed crops, labels from contact sheets; (d) 51 EN/ES pages from 16 sources, mostly short pages; (e) the Spanish sources include four whose public-domain status is doubtful (local testing only).
+
+**Conclusion for the decision at hand:** the current detector is good enough on EN/ES that more detector research is not justified by this study; the evidence for a real detection gap is on the Vietnamese pages (the same case that started this investigation), where a DB + confidence supplement looks viable (D3, informational). The larger measured weakness for EN/ES is downstream of detection (mask fitting, fill, coverage filter, tiny text), which a separate end-to-end study should quantify.

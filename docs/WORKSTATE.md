@@ -1498,3 +1498,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-29 — Detector recall study: criteria frozen (log §13)
 
 - Pooled study: full-page PP-OCRv3 mobile DB lines vs the current detector's boxes, recogniser-confidence filter (≥ 0.8, ≥ 3 alnum), two independent readers label the uncovered candidates; metrics M1–M4 and decision rules D1–D3 and all parameters frozen in `docs/experiments/…/detect/detect_frozen_v01.json` before any candidate exists. 60 pages (51 EN/ES, 4 Nemo, 5 Vietnamese).
+
+## 2026-11-29 — Detector recall study done (log §14): EN/ES detector is good enough; weakness is downstream
+
+- M1 (EN/ES, 51 pages, 248 new candidates labelled by 2 readers): the current detector misses 1.38–1.57 % of text lines (lower bound) → D1 says stop; filter precision on EN/ES 51–54 % (not reached by D2). Vietnamese pages (not gating): miss rate ≈ 12 %, DB + confidence ≥ 0.8 filter precision 96–100 %, recall 47–49 %. Misses concentrate on boxless captions (*Buck Jones* p15) and one hand-lettered page. Not measured: end-to-end cleaning (*Little Nemo* detected-but-not-cleaned, *Buck Jones* p05 mask-fit failure). Next candidate study (needs the maintainer's go): end-to-end residual text after `clean` on EN/ES, with criteria frozen first.
