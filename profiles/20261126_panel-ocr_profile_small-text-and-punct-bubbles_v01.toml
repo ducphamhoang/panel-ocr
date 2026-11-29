@@ -1,3 +1,8 @@
+# DEPRECATED (2026-11-30): this profile is a subset of the recommended profile
+# (profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml), which contains both of its keys
+# (box_min_size 100 and an empty ocr_blacklist_pattern) plus the smaller LaMa fill. Use the recommended profile instead;
+# this file is kept only so existing commands and notes that refer to it keep working.
+#
 # Optional profile: also clean very small text boxes and bubbles that contain only
 # punctuation ("!", "...", "?"), which the default profile deliberately leaves alone.
 #

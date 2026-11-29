@@ -367,7 +367,7 @@ design decision and deviation from upstream PanelCleaner, with rationale. Read t
 section for the area you're touching before changing behavior — most "obvious" choices
 (rounding rules, rect inclusivity, float precision) were already litigated there.
 
-## Optional profile: also clean tiny text and punctuation-only bubbles
+## Optional profile (deprecated): also clean tiny text and punctuation-only bubbles
 
 By default a text box smaller than 20×20 px (`box_min_size = 400`) and any box whose OCR text
 is only dots, `!`, `?` or digits (`ocr_blacklist_pattern`) are left on the page. Those are the
@@ -470,3 +470,15 @@ more text behind. The grades come from two blind model graders on crops; see the
 recommended profile where the mask fit fails (graded major damage 14% → 46%, readable text left 0% → 29%; experiment
 log, section 26): the fill becomes too small to cover the text and its screentone surroundings. Use the recommended
 profile for manga.
+
+## Which profile should I use?
+
+| Your material | Profile | Why |
+|---|---|---|
+| Manga (Japanese or Vietnamese) and anything not listed below | [`profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml`](profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml) | Measured on manga: much less damage around removed text than the built-in defaults, small text and `!`/`...` bubbles cleaned too |
+| English or Spanish comics printed on aged or yellowed paper, halftone or textured colour | [`profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml`](profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml) | Measured on 45 EN/ES pages: much less damage where the mask fit fails. **Worse on manga: do not use it there** |
+| Modern digital comics (clean lettering, flat colour) | either; the recommended profile is the simpler choice | On the modern test pages the two gave the same result |
+
+The older small-text profile (`profiles/20261126_...small-text-and-punct-bubbles_v01.toml`) is deprecated: the
+recommended profile already contains it. The built-in defaults are unchanged. Detailed evidence for all of this is in
+`docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md` (sections 24 and 26); you do not need it to choose a profile.
