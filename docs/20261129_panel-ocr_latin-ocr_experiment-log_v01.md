@@ -212,3 +212,45 @@ Gates for O5 (proposed now, before scoring; thresholds not to be changed after t
 | H8 | Speed (harness, indicative) | median ≤ 0.3 s per crop |
 
 Outcomes: H1–H7 pass → adopt O5 as the ordering/rectification design for the implementation plan. H2 or H3 fails → keep O1 for now and re-think (O2/O3 are the fall-backs; they would need their own held-out test). H1 or H5 fails → the ordering step is not the bottleneck and the whole design needs review.
+
+## 12. Held-out 2 results for the ordering/rectification candidate O5 (run once, frozen protocol of §11, official models)
+
+Set: 32 pages, 182 crops cut (cap 6 per page, seed 20261201); two independent readers (Opus and Sonnet; both read crops individually, enlarged). **157 scored** (24 excluded because the readers disagree on whether the crop is scoreable text or because it is not text, 1 because both read text that differs by more than 2 %); 5,261 reference characters. Scores only are stored in `order/heldout2_scores_v01.json`.
+
+| Run | ALL | digital | printed | handlettered | slanted pages | upright | EN | ES | empty | median s/crop |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **O1 current (frozen settings)** | 2.36 | 1.44 | 2.36 | 3.02 | 2.60 | 2.14 | 2.03 | 2.62 | 0 % | 0.080 |
+| **O5 rotated + tilt-aware (frozen settings)** | **1.94** | 0.17 | 2.40 | 2.53 | 1.71 | 2.14 | 1.90 | 1.97 | 0.64 % | 0.083 |
+| O5, scale ×1 | 2.28 | 0.68 | 2.36 | 3.33 | 2.20 | 2.36 | 1.68 | 2.75 | 0 % | 0.067 |
+| O5, scale ×3 | 1.82 | 0.25 | 1.99 | 2.71 | 1.83 | 1.82 | 1.29 | 2.24 | 0 % | 0.107 |
+| O5, unclip 1.0 | 2.03 | 0.34 | 2.48 | 2.59 | 1.79 | 2.25 | 2.16 | 1.94 | 0.64 % | 0.090 |
+| O5, unclip 2.0 | 1.98 | 0.25 | 2.44 | 2.53 | 1.71 | 2.21 | 1.90 | 2.04 | 0 % | 0.088 |
+| O5, threshold 0.2 | 1.96 | 0.25 | 2.40 | 2.53 | 1.71 | 2.18 | 1.90 | 2.00 | 0.64 % | 0.087 |
+| O5, threshold 0.4 | 1.98 | 0.17 | 2.52 | 2.47 | 1.67 | 2.25 | 2.07 | 1.90 | 0.64 % | 0.086 |
+| Tesseract 5 alone | 11.25 | 0.85 | 12.76 | 16.52 | 10.90 | 11.56 | 16.26 | 7.31 | 0.64 % | 0.130 |
+
+**Gate verdicts (thresholds exactly as frozen in §11):**
+
+| Gate | Result | Verdict |
+|---|---|---|
+| H1 overall ≤ 8 % | 1.94 % | pass |
+| **H2 O5 ≤ O1 − 0.5 points** | O1 2.36, O5 1.94: improvement **0.42** | **fail (by 0.08)** |
+| H3 no style worse by > 1.0 point | digital −1.27, printed +0.04, handlettered −0.49 | pass |
+| **H4 slanted pages improved by ≥ 1.0 point** | 2.60 → 1.71: improvement **0.89** | **fail (by 0.11)** |
+| H5 six perturbations ≤ 1.5 × 1.94 = 2.91 %, no style > 10 points worse | worst 2.28 % | pass |
+| H6 empty outputs ≤ 2 % | 0.64 % (1 of 157 crops, `en-blazing3-p48_03`) | pass |
+| H7 better than Tesseract alone by ≥ 2 points | by 9.3 points | pass |
+| H8 speed (harness, indicative) ≤ 0.3 s per crop | 0.083 s | pass (indicative) |
+
+**Per §11's outcome rule, H2 fails, so the rule says: keep O1 for now and re-think; O2/O3 would need their own held-out test.**
+
+**What the numbers say beyond the verdict (analysis after the fact, not a change to the gates):**
+- The improvement is small and not distinguishable from zero at 95 %: paired bootstrap over crops (5,000 resamples) of O1 − O5 overall = median +0.39 points, 95 % interval [−0.05, +1.07]; slanted subset (83 crops) median +0.82, interval [−0.05, +2.32]. Per crop: O5 better on 16, worse on 12, equal on 129 (edits 124 → 102 of 5,261 characters).
+- The baseline O1 is already good on this set (2.36 %). The very large ordering errors of held-out 1 (ComicCel, 37.6 → 3.6 %) are not representative: here the biggest single gain is one Gatinguis strip box (14 → 1 edits), and a Lorenzo y Pepita box where two phrases were swapped.
+- Where O5 is worse: small effects (one extra stray character, one empty output); no crop got badly worse.
+- Consequence for the decision: ordering errors matter on severely slanted/curved lettering (seen on held-out 1) but are a minor effect on typical pages. Whether the extra machinery (rotated-box crops, tilt estimation, perspective warps in Rust) is worth it depends on how much slanted lettering the maintainer's material has.
+
+**Options (the maintainer decides; the rule's default is the first):**
+1. Keep O1 (current behaviour) in the implementation plan, record O5 as a possible later addition. Costs nothing extra.
+2. Adopt O5 anyway, explicitly overruling the failed gate (a recorded maintainer decision, not a pass): its effect is small but not negative on any style, and it fixes the severe cases.
+3. Collect more slanted-lettering pages for a third held-out set to decide with a tighter interval (the interval's lower end is −0.05, so roughly double the slanted crops would be needed to resolve a 0.4–0.9 point effect).

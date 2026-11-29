@@ -1490,3 +1490,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-29 — Correction: the onnx tier was red during commit f47dd3c
 
 - The commit message of `f47dd3c` ("line-ordering design results and frozen held-out-2 protocol") said the full bar was verified, but its onnx tier had stopped at 288 tests with 1 failure (`pc-denoise` `n1_nlm::a11_performance_gate_256x256_grayscale_single_threaded`, a wall-clock gate) while an all-cores detector dump ran in the background; my chained command committed anyway. Re-run on an idle machine: that test passes alone (0.48 s) and the whole onnx tier is 1546 passed / 0 failed; `cargo test --workspace` 1499 / 0. The diff of that commit is docs and Python/JSON only, so it could not move the result; the cookbook (§11) now records the lesson.
+
+## 2026-11-29 — Held-out 2 for line ordering O5 (run once): H2 and H4 fail narrowly, rest pass
+
+- 157 scored crops (182 cut, 2 independent readers). O1 current 2.36 % vs O5 1.94 % overall: improvement 0.42 (< 0.5 needed, H2 fail by 0.08); slanted pages 2.60 → 1.71 = 0.89 (< 1.0 needed, H4 fail by 0.11). H1, H3, H5, H6, H7, H8 pass. Paired bootstrap: O1 − O5 = +0.39 points, 95 % interval [−0.05, +1.07]; 16 crops better, 12 worse, 129 equal. Per the pre-registered rule: keep O1 for now; options (keep O1 / adopt O5 by explicit maintainer decision / collect a third set) in log §12. Scores: `docs/experiments/…/order/heldout2_scores_v01.json` (no texts).
