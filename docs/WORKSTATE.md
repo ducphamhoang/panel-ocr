@@ -1534,3 +1534,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Failed-fit handling, stage 1 result (log §22): V4 (minimal LaMa fill) beats the baseline
 
 - Among 65 fit-failed EN/ES items, only V4 (the pipeline's LaMa with fill radii 1/2/0.01/1/1) passed all rules: mean damage 0.538 vs 0.846 (+0.308, 95 % interval [+0.092, +0.515]), major 11.5 % vs 30.0 %, readable-text remnants +2.3 points, 74.4 % of non-tied items better. Telea / Navier–Stokes / median fill fail L1 (all leave faint defects on ~90 % of items; median fill also leaves more text). Stage 2 due: held-out confirmation on new pages with fit-failed regions (own pre-registration), plus a check of the minimal fill on fitted regions. Implementing it means separate fill radii for failed-fit regions (Spec-sensitive). Absolute rates differ from §18 (side-by-side grading); only differences are meaningful.
+
+## 2026-11-30 — Post-hoc on stage 1: V4 helps failed+adjacent and irregular-container items, not (on 13 items) failed+isolated
+
+- Failed+adjacent (52 items): S 0.87 → 0.44, major 31.7 → 6.7 %; failed+isolated (13): 0.77 → 0.92; irregular containers (20): 1.12 → 0.50; regular (22): 0.73 → 0.52. Small cells, post-hoc. Maintainer's direction (2026-11-30): handle by class, not one global profile. Stage 2 should therefore be class-aware (classes computable at run time: fitted / failed+adjacent / failed+isolated, plus a global-minimal-radii control arm to show whether classes matter at all) with enough items per class.

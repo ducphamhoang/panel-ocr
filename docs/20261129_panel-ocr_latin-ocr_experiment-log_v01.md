@@ -459,3 +459,14 @@ Versus V0: V1 S better by −0.131 (worse; 95 % interval [−0.354, +0.100]), ma
 **Reading.** In fit-failed regions the least aggressive LaMa fill (a hole hardly larger than the text strokes) removes most of the *major* defects of the baseline at a small cost in readable remnants (+2.3 points, within the limit), while the classical fills (Telea, Navier–Stokes) avoid major defects too but leave a faint defect on almost every item (88–91 % minor), and flat median fill leaves more text. The result points at fill *size*: the baseline's fill area in these regions reaches into the surroundings and LaMa invents structure there; a minimal fill damages less. Calibration note: the absolute rates here (baseline 30 % major) are not comparable with §18's (12.3 %): the graders compared five candidates side by side, which makes defects more visible; only the differences between variants are meaningful.
 **Limits:** 65 items from 26 pages (printed aged pages dominate: *Blazing Comics* about a third); two model graders who both lost images from context; the screening ran outside the Rust code (a winner needs its implementation: separate fill radii for failed-fit regions, a change to `inpaint_page`/profile semantics, i.e. Spec-sensitive); only failed regions were varied, so nothing is known about applying the minimal fill to fitted regions; before/after crops, not full pages.
 **Outcome per §21:** stage 2 is due for V4: a held-out confirmation on new pages that contain fit-failed regions, with its own pre-registration (new pages; the same variants V0 and V4, plus a check that the minimal fill does not harm fitted regions if it were applied globally).
+
+**Post-hoc subgroup look at stage 1 (not pre-registered; small cells; hypothesis-generating only).** Among the 65 fit-failed items, V0 → V4 (S = mean damage, major %; V4 better/worse/tied items):
+| Subgroup | items | V0 S, major % | V4 S, major % | V4 better/worse/tied |
+|---|---:|---|---|---|
+| failed and adjacent (nearest text box ≤ 40 px) | 52 | 0.87, 31.7 % | 0.44, 6.7 % | 25 / 6 / 21 |
+| failed and isolated (gap > 40 px) | 13 | 0.77, 23.1 % | 0.92, 30.8 % | 4 / 4 / 5 |
+| container regular (both taggers) | 22 | 0.73, 25.0 % | 0.52, 9.1 % | 10 / 5 / 7 |
+| container irregular (both taggers) | 20 | 1.12, 40.0 % | 0.50, 5.0 % | 13 / 1 / 6 |
+| background std ≥ 25 | 47 | 0.90, 34.0 % | 0.57, 16.0 % | 22 / 8 / 17 |
+| background std < 25 | 18 | 0.69, 19.4 % | 0.44, 0.0 % | 7 / 2 / 9 |
+Reading: V4's benefit is concentrated in the failed-and-adjacent and irregular-container items; on the 13 failed-and-isolated items it shows no benefit (text remnants 0 → 15 %). With n = 13 this may be noise, but it is the first hint that the failed-fit class itself may split into sub-classes that want different handling, which is what stage 2 should test with enough items per class.
