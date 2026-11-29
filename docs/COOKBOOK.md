@@ -588,6 +588,14 @@ a claim, not a verification.** Re-run the suite yourself; read the diff.
   transient failing state, reported it as lacking functions it actually contained, and
   declined the task; its refusal was *correct* given what it saw. A failure observed during
   someone else's write is not evidence — check mtime and `git status` before believing a red.
+- **Do not run the verification bar while a heavy job is running in the background.** A wall-clock
+  test (`pc-denoise` `n1_nlm::a11_performance_gate_256x256_grayscale_single_threaded`) failed during
+  the onnx tier while an all-cores `clean` run was going, and the failure aborted the tier at 288 of
+  1546 tests; on an idle machine the same test and the whole tier were green. A chained
+  `cmd1; cmd2; git commit` also committed past the red line, so a commit message claiming the bar
+  was green was wrong for that commit (corrected in `docs/WORKSTATE.md`). Wait for the background
+  job, read the tier's own pass/fail totals, and gate the commit on them (`&&`), not on the order of
+  the commands.
 - **A subagent's transcript output file is NOT a progress signal.** It is not written
   incrementally, so size and mtime stay frozen while the agent works. Judging by it declared a
   live reader dead twice; one of those was producing a 99k-token review that found four

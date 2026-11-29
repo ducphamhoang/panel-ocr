@@ -1486,3 +1486,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-29 — Line ordering: design-set result and held-out-2 protocol frozen
 
 - Design set (dev 54 crops): O1 current 6.20 %, O2 5.35, O3 5.15, O5 (rotated crops + tilt-aware order) 5.15; held-out 1 (spent, diagnostic): 4.60 / 3.66 / 2.63 / 2.33, ComicCel 37.6 → 3.6 with O5. Chosen to test: O5. Held-out 2 (32 new pages, 6 crops per page, two independent readers) protocol and gates H1–H8 frozen in `docs/experiments/…/order/heldout2_frozen_v01.json` + log §11 before any crop is transcribed. Licence caveat: four Spanish sources are uploader-asserted public domain and probably still in copyright; local testing only.
+
+## 2026-11-29 — Correction: the onnx tier was red during commit f47dd3c
+
+- The commit message of `f47dd3c` ("line-ordering design results and frozen held-out-2 protocol") said the full bar was verified, but its onnx tier had stopped at 288 tests with 1 failure (`pc-denoise` `n1_nlm::a11_performance_gate_256x256_grayscale_single_threaded`, a wall-clock gate) while an all-cores detector dump ran in the background; my chained command committed anyway. Re-run on an idle machine: that test passes alone (0.48 s) and the whole onnx tier is 1546 passed / 0 failed; `cargo test --workspace` 1499 / 0. The diff of that commit is docs and Python/JSON only, so it could not move the result; the cookbook (§11) now records the lesson.
