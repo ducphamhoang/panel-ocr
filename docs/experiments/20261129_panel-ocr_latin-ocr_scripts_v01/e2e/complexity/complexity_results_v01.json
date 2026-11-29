@@ -1,0 +1,243 @@
+{
+ "items": 145,
+ "weighted_lines": 1362.0,
+ "overall": {
+  "items": 145,
+  "weighted_lines": 1362.0,
+  "minor_or_major_pct": 22.1,
+  "major_pct": 6.2,
+  "major_weight": 84.5
+ },
+ "tag_agreement_pct": {
+  "background": 85.5,
+  "container": 69.0,
+  "neighbours": 87.6
+ },
+ "classes": {
+  "background=plain": {
+   "items": 27,
+   "weighted_lines": 253.6,
+   "minor_or_major_pct": 18.5,
+   "major_pct": 3.7,
+   "major_weight": 9.4,
+   "rest_minor_or_major_pct": 22.9,
+   "K1_hard": false,
+   "share_of_major_pct": 11.1,
+   "share_of_lines_pct": 18.6
+  },
+  "background=textured": {
+   "items": 97,
+   "weighted_lines": 911.2,
+   "minor_or_major_pct": 26.8,
+   "major_pct": 8.2,
+   "major_weight": 75.1,
+   "rest_minor_or_major_pct": 12.5,
+   "K1_hard": true,
+   "share_of_major_pct": 88.8,
+   "share_of_lines_pct": 66.9
+  },
+  "background=art": {
+   "items": 0,
+   "rest_minor_or_major_pct": 22.1,
+   "K1_hard": false,
+   "share_of_major_pct": 0.0,
+   "share_of_lines_pct": 0.0
+  },
+  "background=disputed": {
+   "items": 21,
+   "weighted_lines": 197.3,
+   "minor_or_major_pct": 4.8,
+   "major_pct": 0.0,
+   "major_weight": 0,
+   "rest_minor_or_major_pct": 25.0,
+   "K1_hard": false,
+   "share_of_major_pct": 0.0,
+   "share_of_lines_pct": 14.5
+  },
+  "container=regular": {
+   "items": 60,
+   "weighted_lines": 563.6,
+   "minor_or_major_pct": 13.3,
+   "major_pct": 6.7,
+   "major_weight": 37.6,
+   "rest_minor_or_major_pct": 28.2,
+   "K1_hard": false,
+   "share_of_major_pct": 44.5,
+   "share_of_lines_pct": 41.4
+  },
+  "container=irregular": {
+   "items": 37,
+   "weighted_lines": 347.6,
+   "minor_or_major_pct": 40.5,
+   "major_pct": 5.4,
+   "major_weight": 18.8,
+   "rest_minor_or_major_pct": 15.7,
+   "K1_hard": true,
+   "share_of_major_pct": 22.2,
+   "share_of_lines_pct": 25.5
+  },
+  "container=boxless": {
+   "items": 3,
+   "weighted_lines": 28.2,
+   "minor_or_major_pct": 0.0,
+   "major_pct": 0.0,
+   "major_weight": 0,
+   "rest_minor_or_major_pct": 22.5,
+   "K1_hard": false,
+   "share_of_major_pct": 0.0,
+   "share_of_lines_pct": 2.1
+  },
+  "container=disputed": {
+   "items": 45,
+   "weighted_lines": 422.7,
+   "minor_or_major_pct": 20.0,
+   "major_pct": 6.7,
+   "major_weight": 28.2,
+   "rest_minor_or_major_pct": 23.0,
+   "K1_hard": false,
+   "share_of_major_pct": 33.4,
+   "share_of_lines_pct": 31.0
+  },
+  "neighbours=single": {
+   "items": 73,
+   "weighted_lines": 685.7,
+   "minor_or_major_pct": 13.7,
+   "major_pct": 2.7,
+   "major_weight": 18.8,
+   "rest_minor_or_major_pct": 30.6,
+   "K1_hard": false,
+   "share_of_major_pct": 22.2,
+   "share_of_lines_pct": 50.3
+  },
+  "neighbours=adjacent": {
+   "items": 54,
+   "weighted_lines": 507.2,
+   "minor_or_major_pct": 33.3,
+   "major_pct": 9.3,
+   "major_weight": 47.0,
+   "rest_minor_or_major_pct": 15.4,
+   "K1_hard": true,
+   "share_of_major_pct": 55.6,
+   "share_of_lines_pct": 37.2
+  },
+  "neighbours=disputed": {
+   "items": 18,
+   "weighted_lines": 169.1,
+   "minor_or_major_pct": 22.2,
+   "major_pct": 11.1,
+   "major_weight": 18.8,
+   "rest_minor_or_major_pct": 22.0,
+   "K1_hard": false,
+   "share_of_major_pct": 22.2,
+   "share_of_lines_pct": 12.4
+  },
+  "auto:noisy (fit failed)": {
+   "items": 65,
+   "weighted_lines": 610.6,
+   "minor_or_major_pct": 43.1,
+   "major_pct": 12.3,
+   "major_weight": 75.1,
+   "rest_minor_or_major_pct": 5.0,
+   "K1_hard": true,
+   "share_of_major_pct": 88.8,
+   "share_of_lines_pct": 44.8
+  },
+  "auto:adjacent (gap<=40px)": {
+   "items": 88,
+   "weighted_lines": 826.6,
+   "minor_or_major_pct": 27.3,
+   "major_pct": 10.2,
+   "major_weight": 84.5,
+   "rest_minor_or_major_pct": 14.0,
+   "K1_hard": false,
+   "share_of_major_pct": 100.0,
+   "share_of_lines_pct": 60.7
+  },
+  "auto:tall (aspect>=2)": {
+   "items": 1,
+   "weighted_lines": 9.4,
+   "minor_or_major_pct": 0.0,
+   "major_pct": 0.0,
+   "major_weight": 0,
+   "rest_minor_or_major_pct": 22.2,
+   "K1_hard": false,
+   "share_of_major_pct": 0.0,
+   "share_of_lines_pct": 0.7
+  }
+ },
+ "K1_hard_classes": [
+  "background=textured",
+  "container=irregular",
+  "neighbours=adjacent",
+  "auto:noisy (fit failed)"
+ ],
+ "K2_union_share_of_major_and_of_lines_pct": [
+  100.0,
+  81.4
+ ],
+ "K3_proxies": {
+  "F1_std vs background(textured|art)": {
+   "AUC": 0.76,
+   "AUC_directionfree": 0.76,
+   "n_pos": 97,
+   "n_neg": 27
+  },
+  "F2_gap(neg) vs neighbours(adjacent)": {
+   "AUC": 0.936,
+   "AUC_directionfree": 0.936,
+   "n_pos": 54,
+   "n_neg": 73
+  },
+  "F3_mask_coverage vs container(irregular|boxless)": {
+   "AUC": 0.405,
+   "AUC_directionfree": 0.595,
+   "n_pos": 40,
+   "n_neg": 60
+  },
+  "F4_aspect vs container(irregular|boxless)": {
+   "AUC": 0.575,
+   "AUC_directionfree": 0.575,
+   "n_pos": 40,
+   "n_neg": 60
+  }
+ },
+ "K5_flag_noisy": {
+  "major_caught_pct": 88.9,
+  "lines_flagged_pct": 44.8
+ },
+ "post_hoc_2x2_noisy_by_adjacent": {
+  "noisy_adjacent": {
+   "items": 52,
+   "lines": 488,
+   "minor_or_major_pct": 42.3,
+   "major_pct": 15.4
+  },
+  "noisy_not_adjacent": {
+   "items": 13,
+   "lines": 122,
+   "minor_or_major_pct": 46.2,
+   "major_pct": 0.0
+  },
+  "fitted_adjacent": {
+   "items": 36,
+   "lines": 338,
+   "minor_or_major_pct": 5.6,
+   "major_pct": 2.8
+  },
+  "fitted_not_adjacent": {
+   "items": 44,
+   "lines": 413,
+   "minor_or_major_pct": 4.5,
+   "major_pct": 0.0
+  },
+  "median_F1_std": {
+   "fit_failed": 27.35,
+   "fitted": 7.93
+  },
+  "textured_tag_vs_fit": {
+   "textured_and_failed": 49,
+   "textured_and_fitted": 48,
+   "plain_and_failed": 6
+  }
+ }
+}

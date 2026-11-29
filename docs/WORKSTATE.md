@@ -1522,3 +1522,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Complexity audit: criteria frozen (log §19)
 
 - Tags (background / container / neighbours) by two model readers on the 145 EN/ES cleaned items; automatic features F1–F4 and classes (noisy / adjacent / tall) fixed; rules K1–K5 frozen in `docs/experiments/…/e2e/complexity/complexity_frozen_v01.json` before any tag exists.
+
+## 2026-11-30 — Complexity audit done (log §20)
+
+- Hard classes (K1): textured background, irregular container, adjacent neighbours, and the automatic noisy class (mask fit failed); usable automatic proxies: noise (AUC 0.76 / flag), adjacency (gap AUC 0.94); none for container shape (AUC 0.58–0.60, tagger agreement 69 %). K4 says a class-specific handling study is justified for noisy (and noisy × adjacent). Post-hoc 2×2: noise is the driver (fitted regions 4.5–5.6 % minor-or-major whatever the adjacency; fit-failed 42–46 %, major only when adjacent: 15.4 % vs 0 % on 13 items). K5: flagging noisy regions for review catches 88.9 % of major damage but flags 44.8 % of lines (12.3 % of flagged are major) — not an efficient manual-review policy. Next (needs the maintainer's go): pre-registered study of handling options for fit-failed regions on held-out EN/ES pages.

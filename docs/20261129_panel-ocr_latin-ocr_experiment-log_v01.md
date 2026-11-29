@@ -400,3 +400,31 @@ All three agree on 109 of 145 items (75 %); pairwise agreement A=B 116, A=C 126,
 | K4 | **Decision.** At least one hard class meets K1 and K2 with a usable automatic proxy (K3) → propose a class-specific handling study for those classes (own pre-registered held-out test). Otherwise: no class-based handling; fall back to the cheap option in K5 | |
 | K5 | **Flag-for-review alternative**, reported regardless: flagging the *noisy* class (fit failed) for manual review catches X % of the weighted major items at a cost of Y % of all removed lines flagged | gives the simplest policy its price |
 Limits stated in advance: tags by two model readers on small crops with context (unusual shapes are subjective); 145 items from 51 EN/ES pages; classes rarer than 15 items cannot qualify as hard; the audit says nothing about *how* to handle a class.
+
+## 20. Text-complexity audit: results (run once, rules of §19; `e2e/complexity/complexity_results_v01.json`)
+
+Population: 145 EN/ES items (1,362 weighted lines; minor-or-major 22.1 %, major 6.2 %). Two taggers (Opus, Sonnet): agreement background 85.5 %, container **69.0 %**, neighbours 87.6 %. Deviations: tagger B looked at images four to a sheet at reduced size; tagger A saw about the first 45 images only at the time of tagging (it noted its tags immediately and re-tagged 5); A used no "art" tag (B: 4).
+
+| Class | items | % of lines | minor-or-major % | (rest) | major % | share of all major | K1 hard? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| background = plain | 27 | 18.6 | 18.5 | 22.9 | 3.7 | 11.1 % | no |
+| background = textured | 97 | 66.9 | 26.8 | 12.5 | 8.2 | 88.8 % | **yes** |
+| container = regular | 60 | 41.4 | 13.3 | 28.2 | 6.7 | 44.5 % | no |
+| container = irregular | 37 | 25.5 | 40.5 | 15.7 | 5.4 | 22.2 % | **yes** |
+| neighbours = single | 73 | 50.3 | 13.7 | 30.6 | 2.7 | 22.2 % | no |
+| neighbours = adjacent | 54 | 37.2 | 33.3 | 15.4 | 9.3 | 55.6 % | **yes** |
+| auto: noisy (fit failed) | 65 | 44.8 | 43.1 | 5.0 | 12.3 | 88.8 % | **yes** |
+| auto: adjacent (gap ≤ 40 px) | 88 | 60.7 | 27.3 | 14.0 | 10.2 | 100 % | no (27.3 < 2 × 14.0) |
+| auto: tall (aspect ≥ 2) | 1 | 0.7 | – | – | – | – | no (n < 15) |
+(background = art 0 consensus items, container = boxless 3, "disputed" rows omitted.)
+
+**Rules of §19 applied as written:**
+- **K1** hard classes: background = textured, container = irregular, neighbours = adjacent, auto noisy (fit failed).
+- **K2** union of the hard classes holds 100 % of the weighted major items, **but it covers 81.4 % of all lines**: the rule as written does not require the hard classes to be selective, so this pass carries little information. Individually: noisy 88.8 % of major in 44.8 % of lines; textured 88.8 % in 66.9 %; adjacent 55.6 % in 37.2 %; irregular 22.2 % in 25.5 %.
+- **K3** proxies: F1 (std) vs background AUC 0.76 (just over the 0.75 bar); F2 (gap) vs neighbours **0.94**; F3 / F4 vs container **0.60 / 0.58 (fail)**. The container shape has no usable automatic proxy, and the two taggers agree on it only 69 % of the time.
+- **K4 decision:** by the rule, class-specific handling is worth a pre-registered study for the classes that meet K1 and K2 with a usable proxy: the **noisy / textured-background** class (the noisy class is already computed by the pipeline: the mask-fit `failed` flag) and the **adjacent** class. The **irregular-container** class cannot be recognised automatically with the features tried, so it is not actionable.
+- **K5 flag-for-review price:** flagging the noisy (fit-failed) regions catches 88.9 % of the weighted major items but flags 44.8 % of all removed lines, and only 12.3 % of the flagged lines are actually graded major (43.1 % minor-or-major): too many to review by hand, too imprecise to be an efficient policy.
+
+**Post-hoc (not pre-registered; descriptive).** Crossing noise with adjacency separates the two effects: fit-failed and adjacent 42.3 % minor-or-major / 15.4 % major (52 items); fit-failed and not adjacent 46.2 % / 0.0 % (13 items); fitted and adjacent 5.6 % / 2.8 % (36 items); fitted and not adjacent 4.5 % / 0.0 % (44 items). **Noise is the driver:** among fitted regions adjacency changes almost nothing (5.6 vs 4.5 %); the extra *major* damage of adjacent items appears only inside noisy regions (15.4 vs 0.0 %, the latter on 13 items). The median background std is 27.4 for fit-failed regions and 7.9 for fitted ones; of the 97 items the taggers called textured, 49 failed the fit and 48 did not, so "textured" by eye is not the same as the pipeline's failure criterion (6 of the 27 "plain" items also failed).
+
+**Reading.** The audit supports the maintainer's idea, but narrows it: one automatically computable class (noisy background, i.e. failed mask fit) explains nearly all the damage, and the "two close balloons" and "unusual shape" classes add little independent evidence (adjacency matters only inside noisy regions; shape has no proxy and poor tag agreement). A first class-specific study should therefore target the noisy class (alone, then noisy × adjacent). **Limits:** two model taggers, container tag agreement 69 %; 145 items from 51 pages; K2 as written is weak; the 2 × 2 table has small cells (13, 36, 44, 52); the audit says nothing about *how* the noisy class should be handled (an earlier experiment found that simply loosening `mask_max_standard_deviation` was worse).
