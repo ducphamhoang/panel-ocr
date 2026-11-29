@@ -380,3 +380,23 @@ All three agree on 109 of 145 items (75 %); pairwise agreement A=B 116, A=C 126,
 
 **Reading.** Art damage on EN/ES is real but concentrated: about 45 % of the removed lines in this sample come from failed-fit regions (65 of 145 items), and those carry nearly all of the damage; where the fit succeeds the damage is rare (major 1.2 %). This ties together three earlier observations: *Buck Jones* p05 (caption detected, fit failed, smear), the "mask fitting failed" warnings seen from the first real runs, and the earlier finding that loosening `mask_max_standard_deviation` made things worse. The largest lever for EN/ES quality is therefore not detection or OCR but what happens to regions on noisy or textured backgrounds (aged paper, halftone) when the flat fill is unavailable.
 **Limits:** three model readers, 75 % unanimous; before/after crops, not full pages at reading size; one run, 51 EN/ES pages; the region join is by overlap with the largest region; the post-hoc table is hypothesis-generating.
+
+## 19. Text-complexity audit (criteria frozen BEFORE any tag is assigned and before any feature is joined with the grades)
+
+**Question (maintainer's idea).** If text can be sorted into complexity classes (plain single text on a plain background, two balloons close together, unusual balloon shapes, …), would class-specific handling be more accurate than one profile for everything? §18 found damage concentrated in regions whose mask fit failed (major 12.3 % vs 1.2 %); this audit asks whether *other* classes also matter and whether the classes can be recognised automatically at run time.
+
+**Population and outcome.** The 145 EN/ES items of §17 (both labellers: story text cleaned); outcome = the median-of-three damage grade (none / minor / major); weights as before.
+
+**Tags (two independent model taggers, shown a context image with a 60 px margin, the line outlined in red; consensus or "disputed").** *Background*: plain / textured / art. *Container*: regular (rectangle, oval) / irregular (burst, cloud, wavy, very elongated) / boxless. *Neighbours*: single / adjacent (another balloon, box or text block within about 15 px). Definitions are in `e2e/complexity/complexity_frozen_v01.json`.
+
+**Automatic features (what a pipeline could compute at run time; fixed now).** F1 region noise (`std_deviation` and the `failed` flag of the overlapping masking region); F2 nearest gap in px to another text box, and the number of other text boxes within 40 px and within 256 px (the tile size); F3 the covering block's `mask_coverage`; F4 aspect (height / width) of the covering text box. Automatic classes: *noisy* = fit failed; *adjacent* = nearest gap ≤ 40 px; *tall* = aspect ≥ 2.0.
+
+**Rules (fixed now).**
+| # | Rule | Reading |
+|---|---|---|
+| K1 | A tag class (or automatic class) is **hard** if its share of items graded minor-or-major is ≥ 20 % **and** at least 2× the share in the rest of the population, with ≥ 15 items | reported per class |
+| K2 | The hard classes together hold ≥ 70 % of the weighted *major* items | otherwise class-specific handling would leave most of the damage untouched |
+| K3 | An automatic proxy is **usable** for a tag if its AUC for that tag is ≥ 0.75 (F1 vs background, F2 vs neighbours, F3 and F4 vs container; direction-free: AUC' = max(AUC, 1 − AUC)), or if the automatic class itself meets K1 | |
+| K4 | **Decision.** At least one hard class meets K1 and K2 with a usable automatic proxy (K3) → propose a class-specific handling study for those classes (own pre-registered held-out test). Otherwise: no class-based handling; fall back to the cheap option in K5 | |
+| K5 | **Flag-for-review alternative**, reported regardless: flagging the *noisy* class (fit failed) for manual review catches X % of the weighted major items at a cost of Y % of all removed lines flagged | gives the simplest policy its price |
+Limits stated in advance: tags by two model readers on small crops with context (unusual shapes are subjective); 145 items from 51 EN/ES pages; classes rarer than 15 items cannot qualify as hard; the audit says nothing about *how* to handle a class.

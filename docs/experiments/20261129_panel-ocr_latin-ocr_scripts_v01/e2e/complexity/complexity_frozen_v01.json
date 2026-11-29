@@ -1,0 +1,34 @@
+{
+ "frozen_on": "2026-11-30, before any tag was assigned and before any complexity feature was computed or joined with the grades",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 19",
+ "population": "the 145 EN/ES review items that both earlier labellers marked story_text_cleaned (same as the damage re-grading, section 17); outcome = the final damage grade (median of three readers) from damage_results_v01.json; weights as in section 16",
+ "tags": {
+  "background": {
+   "plain": "uniform light or flat-colour background around the text (the commonest case)",
+   "textured": "paper grain, halftone dots, gradient or noise, but no drawn detail",
+   "art": "the text lies over or touches line art, hatching or picture detail"
+  },
+  "container": {
+   "regular": "rectangular box or round/oval balloon",
+   "irregular": "burst/jagged, cloud, wavy, very elongated or otherwise unusual balloon or box shape",
+   "boxless": "no container: text directly on the art or paper"
+  },
+  "neighbours": {
+   "single": "no other balloon, box or text block within about 15 px of the text's container",
+   "adjacent": "another balloon, box or text block touches or lies within about 15 px"
+  }
+ },
+ "taggers": "two independent model readers (Opus and Sonnet), shown only a context image (original crop with a 60 px margin and the text line outlined in red); tag = consensus when equal, otherwise 'disputed' (reported, excluded from the class tables)",
+ "automatic_features": {
+  "F1_background_std": "std_deviation of the masking region overlapping the line most (#mask_data.json); also the failed flag",
+  "F2_nearest_gap_px": "smallest gap in px between the line's covering text box and any other text box of the page (#clean.json text_boxes); F2_count_within_40px and F2_count_within_256px: number of other text boxes within those gaps",
+  "F3_mask_coverage": "mask_coverage of the covering #raw.json block",
+  "F4_aspect": "height / width of the covering text box"
+ },
+ "auto_classes": {
+  "noisy": "fit failed (region failed = true)",
+  "adjacent": "F2_nearest_gap_px <= 40",
+  "tall": "F4_aspect >= 2.0"
+ },
+ "gates": "K1-K5 of log section 19"
+}
