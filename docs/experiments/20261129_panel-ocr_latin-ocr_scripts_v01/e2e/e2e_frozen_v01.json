@@ -1,0 +1,102 @@
+{
+ "frozen_on": "2026-11-29/30, before any page of this study was cleaned or scanned",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 15",
+ "question": "how much story text is still readable after `panel-ocr clean` (recommended profile) on Latin-script pages, how much art is damaged where text was removed, and at which pipeline stage do the remaining lines get lost?",
+ "pipeline": {
+  "binary": "onnx build of this repository at the commit of the freeze, copied to a scratch path (CLAUDE.md note)",
+  "command": "clean --profile-path profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml --keep-cache --hide-analytics",
+  "pages": "the 60 pages of detect_frozen_v01.json (same strata)"
+ },
+ "readable_line": {
+  "generator": "full-page PP-OCRv3 mobile DB lines on the ORIGINAL page (settings of detect_frozen_v01.json)",
+  "rule": "official recogniser on the original crop gives confidence >= 0.8 and >= 3 letters/digits"
+ },
+ "residual_flag": {
+  "rule": "official recogniser on the same box (4 px pad) of the CLEANED page gives confidence >= 0.8, >= 3 letters/digits, and normalised letters+digits similarity (1 - edit distance / longer length) >= 0.5 to the original reading",
+  "also_recorded": "ink ratio = dark pixels (grey < 110) in the box after / before cleaning (descriptive)"
+ },
+ "cause_attribution": "per residual-flagged line, from the --keep-cache artefacts of the same run: A = no box of #raw.json covers it (>= 50 % of its area); B = covered by a #raw.json box that is absent from #clean.json text_boxes (dropped in preprocessing); C = covered by a text box whose masking region in #mask_data.json has failed = true; D = covered by a text box whose region did not fail (the mask/fill left the text)",
+ "review": {
+  "items": "all residual-flagged EN/ES lines if <= 250 else a seeded sample of 250 (seed 20261203); plus a seeded sample of 150 unflagged readable EN/ES lines (seed 20261203); tiny and vietnamese strata: all flagged lines up to 60 each, plus 30 unflagged each; weights kept",
+  "image": "one PNG per item: original crop | cleaned crop of the same box with a 12 px context margin, side by side",
+  "labels": {
+   "story": [
+    "story_text_remaining",
+    "story_text_cleaned",
+    "sfx_or_title",
+    "not_text",
+    "unclear"
+   ],
+   "damage_for_story_text_cleaned": [
+    "none",
+    "minor",
+    "major"
+   ]
+  },
+  "readers": "two independent model readers; consensus when equal, otherwise 'disputed' (reported as a range)",
+  "damage_definition": "minor = a visible smudge or thinning of a nearby outline/hatching/tone but the picture still reads normally; major = missing or distorted art that a reader would notice (broken outline, invented shapes, grey blotch)"
+ },
+ "strata": {
+  "en-smt-p01": "digital",
+  "es-quirq-p03": "digital",
+  "es-quirq-p09": "digital",
+  "en-cowboy-p05": "printed",
+  "en-cowboy-p15": "printed",
+  "es-monje-p06": "printed",
+  "es-monje-p07": "printed",
+  "es-monje-p08": "printed",
+  "es-monje-p09": "printed",
+  "en-zorro-p06": "handlettered",
+  "en-zorro-p07": "handlettered",
+  "en-zorro-p08": "handlettered",
+  "en-zorro-p09": "handlettered",
+  "en-annie-p34": "handlettered",
+  "en-annie-p35": "handlettered",
+  "es-taberna-p12": "handlettered",
+  "es-taberna-p20": "handlettered",
+  "es-comicel-p04": "handlettered",
+  "es-comicel-p12": "handlettered",
+  "en-hungryheart-p01": "digital",
+  "en-hungryheart-p03": "digital",
+  "en-hungryheart-p04": "digital",
+  "en-hungryheart-p06": "digital",
+  "en-hungryheart-p08": "digital",
+  "es-gatinguis-p05": "digital",
+  "es-gatinguis-p06": "digital",
+  "es-gatinguis-p08": "digital",
+  "es-gatinguis-p09": "digital",
+  "es-gatinguis-p10": "digital",
+  "en-blazing3-p19": "printed",
+  "en-blazing3-p37": "printed",
+  "en-blazing3-p38": "printed",
+  "en-blazing3-p46": "printed",
+  "en-blazing3-p48": "printed",
+  "en-captainaero-p47": "printed",
+  "es-titanes-p16": "printed",
+  "es-titanes-p29": "printed",
+  "es-luisciclon-p03": "printed",
+  "es-luisciclon-p13": "printed",
+  "es-luisciclon-p26": "printed",
+  "en-blazing3-p30": "handlettered",
+  "en-blazing3-p31": "handlettered",
+  "en-captainaero-p33": "handlettered",
+  "en-captainaero-p34": "handlettered",
+  "es-mampato-p01": "handlettered",
+  "es-mampato-p02": "handlettered",
+  "es-mampato-p03": "handlettered",
+  "es-mampato-p04": "handlettered",
+  "es-lorenzopepita-p03": "handlettered",
+  "es-lorenzopepita-p08": "handlettered",
+  "es-lorenzopepita-p14": "handlettered",
+  "en-nemo-p040": "tiny",
+  "en-nemo-p140": "tiny",
+  "en-nemo-p180": "tiny",
+  "en-nemo-p340": "tiny",
+  "vi-page101": "vietnamese",
+  "vi-page102": "vietnamese",
+  "vi-page103": "vietnamese",
+  "vi-page104": "vietnamese",
+  "vi-page105": "vietnamese"
+ },
+ "gates": "C1-C4 of log section 15"
+}

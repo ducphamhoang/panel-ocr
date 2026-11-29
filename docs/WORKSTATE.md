@@ -1502,3 +1502,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-29 — Detector recall study done (log §14): EN/ES detector is good enough; weakness is downstream
 
 - M1 (EN/ES, 51 pages, 248 new candidates labelled by 2 readers): the current detector misses 1.38–1.57 % of text lines (lower bound) → D1 says stop; filter precision on EN/ES 51–54 % (not reached by D2). Vietnamese pages (not gating): miss rate ≈ 12 %, DB + confidence ≥ 0.8 filter precision 96–100 %, recall 47–49 %. Misses concentrate on boxless captions (*Buck Jones* p15) and one hand-lettered page. Not measured: end-to-end cleaning (*Little Nemo* detected-but-not-cleaned, *Buck Jones* p05 mask-fit failure). Next candidate study (needs the maintainer's go): end-to-end residual text after `clean` on EN/ES, with criteria frozen first.
+
+## 2026-11-30 — End-to-end cleaning study: criteria frozen (log §15)
+
+- Question: story text left after `clean` (recommended profile) on the 60 §13 pages, art damage, and cause (A detection miss, B dropped in preprocess, C mask fit failed, D fill left it). Rules C1–C4 and all parameters frozen in `docs/experiments/…/e2e/e2e_frozen_v01.json` before any page is cleaned or scanned.

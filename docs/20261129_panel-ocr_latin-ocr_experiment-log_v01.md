@@ -300,3 +300,24 @@ Other cutoffs (descriptive, EN/ES): confidence ≥ 0.6: 39 pass, precision 51.3 
 **Limits (stated before, repeated):** (a) the denominator counts every DB line that overlaps a detector box as text, so M1 is a **lower bound** (non-text lines inflate the denominator; text that the DB detector also misses is invisible); (b) this measures *detection* only, not whether the pipeline then cleans the text: *Little Nemo* shows 22–36 detector boxes per page yet almost nothing was cleaned, and *Buck Jones* p05's caption was detected but its mask fit failed, so end-to-end residual text is a separate, larger problem not measured here; (c) one pair of model labellers, 27 disputed crops, labels from contact sheets; (d) 51 EN/ES pages from 16 sources, mostly short pages; (e) the Spanish sources include four whose public-domain status is doubtful (local testing only).
 
 **Conclusion for the decision at hand:** the current detector is good enough on EN/ES that more detector research is not justified by this study; the evidence for a real detection gap is on the Vietnamese pages (the same case that started this investigation), where a DB + confidence supplement looks viable (D3, informational). The larger measured weakness for EN/ES is downstream of detection (mask fitting, fill, coverage filter, tiny text), which a separate end-to-end study should quantify.
+
+## 15. End-to-end cleaning study (criteria frozen BEFORE any page of this study is cleaned or scanned)
+
+**Question.** After `panel-ocr clean` with the recommended profile, how much story text is still readable on Latin-script pages, how much art is damaged where text was removed, and where in the pipeline do the surviving lines get lost? §14 measured detection only; *Little Nemo* (22–36 detector boxes per page, almost nothing cleaned) and *Buck Jones* p05 (caption detected, mask fit failed) show that detection recall is not the whole story.
+
+**Method.** (1) Clean the 60 pages of §13's strata with the onnx build, recommended profile, `--keep-cache`. (2) On each original page take the PP-OCRv3 mobile DB lines (settings as §13); a line is *readable* when the official recogniser reads it with confidence ≥ 0.8 and ≥ 3 letters/digits. (3) A readable line is *residual-flagged* when the same box on the cleaned page still reads with confidence ≥ 0.8, ≥ 3 letters/digits and ≥ 0.5 similarity to the original reading. (4) Review sample (frozen sizes, seed 20261203): all flagged EN/ES lines if ≤ 250 else 250; plus 150 unflagged readable EN/ES lines; tiny and Vietnamese strata reported separately with smaller samples. Each item is one image (original crop | cleaned crop, 12 px margin) labelled by two independent model readers: *story_text_remaining*, *story_text_cleaned*, *sfx_or_title* (kept by design, not a failure), *not_text*, *unclear*; and for *story_text_cleaned* a damage grade *none / minor / major* (minor = visible smudge or thinning but the picture reads normally; major = missing or distorted art a reader would notice). (5) Cause attribution for flagged lines from the run's cache artefacts: **A** no `#raw.json` box covers the line (detection miss); **B** covered by a raw box dropped before masking (preprocess/coverage filter); **C** covered by a text box whose masking region has `failed = true` (mask fit failed); **D** covered by a text box with a non-failed region (mask/fill left the text).
+
+**Quantities and rules (fixed now; weighted back to the population; ranges = disputed counted as remaining / as cleaned).**
+- **E1 residual rate** = story_text_remaining / (story_text_remaining + story_text_cleaned), EN/ES pooled and per stratum.
+- **E2 damage** = share of story_text_cleaned items graded minor, and major.
+- **E3 cause shares** among story_text_remaining items (A/B/C/D), EN/ES pooled.
+- **E4 pages with at least one remaining story line.**
+
+| # | Rule | Reading |
+|---|---|---|
+| C1 | E1 (EN/ES pooled, high end of the range) | ≤ 5 %: cleaning is adequate on EN/ES. 5–15 %: worth improving, work on the largest E3 cause first. > 15 %: serious, needs design work before shipping a translation workflow |
+| C2 | E2 major damage (EN/ES pooled, high end) | ≤ 2 % acceptable; > 2 % is a defect to fix independently of E1 |
+| C3 | E2 minor damage | ≤ 10 % acceptable; above that, report and discuss |
+| C4 | tiny and Vietnamese strata | reported separately, not gating |
+Limits stated in advance: (a) only lines the DB detector sees on the original page are in the population; text it misses is invisible (§14: a lower bound again); (b) *readable* uses the recogniser, so text it cannot read (stylised lettering) is not counted; (c) the flag uses the same recogniser on the cleaned crop: partly removed text that no longer reads is counted as cleaned; (d) two model labellers; (e) cause attribution is mechanical from the cache and is not a diagnosis.
+Frozen in `docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/e2e/e2e_frozen_v01.json`.
