@@ -321,3 +321,23 @@ Other cutoffs (descriptive, EN/ES): confidence ≥ 0.6: 39 pass, precision 51.3 
 | C4 | tiny and Vietnamese strata | reported separately, not gating |
 Limits stated in advance: (a) only lines the DB detector sees on the original page are in the population; text it misses is invisible (§14: a lower bound again); (b) *readable* uses the recogniser, so text it cannot read (stylised lettering) is not counted; (c) the flag uses the same recogniser on the cleaned crop: partly removed text that no longer reads is counted as cleaned; (d) two model labellers; (e) cause attribution is mechanical from the cache and is not a diagnosis.
 Frozen in `docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/e2e/e2e_frozen_v01.json`.
+
+## 16. End-to-end cleaning study: results (run once, protocol of §15; `e2e/e2e_results_v01.json`)
+
+Data: 60 pages cleaned with the onnx build at commit `2d0f5fe` and the recommended profile; 3,6xx readable lines found on the original pages by the full-page DB detector; 286 before/after items reviewed (all 76 flagged lines + 150 + 30 + 30 unflagged samples, weighted back); two independent model labellers, 97.9 % agreement on the story label (but see damage below). The labellers viewed four pairs per sheet (a deviation from the brief). Ranges = disputed counted as cleaned … as remaining.
+
+| Group | pages | weighted story lines | **E1 residual rate** | E3 cause among remaining lines | E4 pages with a remaining story line | **E2 major damage among cleaned lines** | minor or major |
+|---|---:|---:|---:|---|---:|---:|---:|
+| **EN/ES pooled (gating)** | 51 | 1,383 | **1.5 – 2.4 %** | **A (no detector box) 100 %** (21 lines) | 11 of 51 | **1.4 – 9.7 %** | 13.8 – 26.2 % |
+| tiny (Little Nemo, not gating) | 4 | 165 | 1.8 % | A 67 %, C (mask fit failed) 33 % (3 lines) | 2 | **90 – 97 %** | 100 % |
+| Vietnamese (not gating) | 5 | 121 | **20.7 %** | A 100 % (25 lines) | 4 | 0 % | 3 – 7 % |
+
+Labeller disagreement on the damage grade is large (20 % of the EN/ES cleaned lines have different grades), so the damage ranges are wide: EN/ES minor-only 4.8 % (both labellers) – 16.6 % (either labeller); major 1.4 % – 9.7 %; both labellers saw no damage on 73.8 %. Any-vote major damage is concentrated on the printed (aged-paper) pages: printed 15.5 %, digital 5.3 %, handlettered 3.6 %; the pages with most such items are *Blazing Comics* p46 (4), p19 (3), p48 (2).
+
+**Rules of §15 applied as written (EN/ES pooled, high end of the range):**
+- **C1 residual rate: 2.38 % ≤ 5 % → cleaning is adequate on EN/ES as far as this study can see.** Every one of the 21 remaining story lines is a detector miss (cause A): no line was lost in preprocessing (B), by a failed mask fit (C), or left by the fill (D). This matches §14 (detector misses of 1.4 – 1.6 % of lines).
+- **C2 major damage: high end 9.7 % > 2 % → by the rule, a defect to investigate independently of E1; the consensus value (1.4 %) is under the limit.** The two labellers disagree strongly on what counts as "major". The Orchestrator looked at 7 of the high-end items (*Blazing Comics* p19, p46): about 2 looked like real damage (a grey smudge in a caption box, ghost strokes left in a strip), the rest were smoothing of the paper texture or faint lines inside balloons (minor). This is a post-hoc look and does not change the verdict: C2 is **not met at the high end** and needs a better grading before it can be judged.
+- **C3 minor damage ≤ 10 %:** consensus 4.8 % passes; the any-vote value 16.6 % does not (report and discuss).
+- **C4 (not gating):** *Little Nemo* is severely damaged where text was "removed" (90 – 97 % major: balloon outlines vanish, art is distorted, per the labellers); the Vietnamese pages leave 20.7 % of their readable story lines (all detector misses, §14).
+
+**What this says in plain terms:** for EN/ES pages that the detector handles, the pipeline removes nearly all story text (97.6 – 98.5 % of lines) and the residual lines are detector misses, not later-stage failures; the open issues are (1) art damage around removed text on aged, printed pages, which is real in a minority of cases but subjectively graded, (2) the *Little Nemo* case (tiny text on a dense colour page), and (3) detection on Vietnamese-diacritic text. **Limits:** population = lines the DB detector reads on the original (§14 lower bound again); the "remaining" flag needs the recogniser to still read the line, so smeared leftovers that no longer read are counted as cleaned and appear under damage, not under E1; labels by two models with large disagreement on damage; one run, 51 EN/ES pages from 16 sources; four sources of doubtful status (local testing only).

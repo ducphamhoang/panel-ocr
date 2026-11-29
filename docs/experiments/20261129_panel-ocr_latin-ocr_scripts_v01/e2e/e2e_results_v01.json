@@ -1,0 +1,159 @@
+{
+ "ENES": {
+  "items_labelled": 190,
+  "weighted_story_lines": 1383.0,
+  "E1_residual_rate_pct_range": [
+   1.5,
+   2.38
+  ],
+  "weighted_remaining_consensus": 21.0,
+  "weighted_cleaned_consensus": 1362.0,
+  "weighted_disputed_with_remaining_vote": 21.8,
+  "E2_damage_among_cleaned_pct": {
+   "major_range": [
+    1.4,
+    9.7
+   ],
+   "minor_or_major_range": [
+    13.8,
+    26.2
+   ],
+   "damage_disputed_pct": 20.0
+  },
+  "E3_cause_shares_among_remaining_pct": {
+   "A": 100.0
+  },
+  "E3_remaining_items_unweighted": 21,
+  "E4_pages_with_remaining_story_line": 11,
+  "E4_pages": [
+   "en-blazing3-p19",
+   "en-blazing3-p30",
+   "en-blazing3-p48",
+   "en-cowboy-p15",
+   "en-smt-p01",
+   "es-comicel-p04",
+   "es-comicel-p12",
+   "es-gatinguis-p10",
+   "es-luisciclon-p26",
+   "es-quirq-p03",
+   "es-quirq-p09"
+  ],
+  "flag_check": {
+   "flagged_labels": {
+    "sfx_or_title": 15,
+    "story_text_remaining": 21,
+    "disputed": 4
+   },
+   "unflagged_labels": {
+    "story_text_cleaned": 145,
+    "sfx_or_title": 3,
+    "disputed": 2
+   }
+  }
+ },
+ "tiny": {
+  "items_labelled": 41,
+  "weighted_story_lines": 165.0,
+  "E1_residual_rate_pct_range": [
+   1.82,
+   1.82
+  ],
+  "weighted_remaining_consensus": 3.0,
+  "weighted_cleaned_consensus": 162.0,
+  "weighted_disputed_with_remaining_vote": 0,
+  "E2_damage_among_cleaned_pct": {
+   "major_range": [
+    90.0,
+    96.7
+   ],
+   "minor_or_major_range": [
+    100.0,
+    100.0
+   ],
+   "damage_disputed_pct": 6.7
+  },
+  "E3_cause_shares_among_remaining_pct": {
+   "A": 66.7,
+   "C": 33.3
+  },
+  "E3_remaining_items_unweighted": 3,
+  "E4_pages_with_remaining_story_line": 2,
+  "E4_pages": [
+   "en-nemo-p040",
+   "en-nemo-p340"
+  ],
+  "flag_check": {
+   "flagged_labels": {
+    "sfx_or_title": 8,
+    "story_text_remaining": 3
+   },
+   "unflagged_labels": {
+    "story_text_cleaned": 30
+   }
+  }
+ },
+ "vietnamese": {
+  "items_labelled": 55,
+  "weighted_story_lines": 121.0,
+  "E1_residual_rate_pct_range": [
+   20.66,
+   20.66
+  ],
+  "weighted_remaining_consensus": 25.0,
+  "weighted_cleaned_consensus": 96.0,
+  "weighted_disputed_with_remaining_vote": 0,
+  "E2_damage_among_cleaned_pct": {
+   "major_range": [
+    0.0,
+    0.0
+   ],
+   "minor_or_major_range": [
+    3.3,
+    6.7
+   ],
+   "damage_disputed_pct": 3.3
+  },
+  "E3_cause_shares_among_remaining_pct": {
+   "A": 100.0
+  },
+  "E3_remaining_items_unweighted": 25,
+  "E4_pages_with_remaining_story_line": 4,
+  "E4_pages": [
+   "vi-page101",
+   "vi-page102",
+   "vi-page103",
+   "vi-page105"
+  ],
+  "flag_check": {
+   "flagged_labels": {
+    "story_text_remaining": 25
+   },
+   "unflagged_labels": {
+    "story_text_cleaned": 30
+   }
+  }
+ },
+ "labeller_agreement_pct": 97.9,
+ "post_hoc_enes_damage_breakdown": {
+  "minor_only_pct": {
+   "consensus": 4.8,
+   "any_vote": 16.6
+  },
+  "major_pct": {
+   "consensus": 1.4,
+   "any_vote": 9.7
+  },
+  "both_none_pct": 73.8,
+  "any_vote_major_by_stratum_pct": {
+   "printed": 15.5,
+   "digital": 5.3,
+   "handlettered": 3.6
+  },
+  "any_vote_major_pages_top": {
+   "en-blazing3-p46": 4,
+   "en-blazing3-p19": 3,
+   "en-blazing3-p48": 2
+  },
+  "note": "computed after the main analysis; the Orchestrator looked at 7 of the high-end items (Blazing Comics p19/p46): about 2 looked like real major damage (grey smudge, ghost strokes), the rest paper-texture smoothing or faint lines (minor)"
+ }
+}

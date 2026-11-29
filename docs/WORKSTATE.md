@@ -1506,3 +1506,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — End-to-end cleaning study: criteria frozen (log §15)
 
 - Question: story text left after `clean` (recommended profile) on the 60 §13 pages, art damage, and cause (A detection miss, B dropped in preprocess, C mask fit failed, D fill left it). Rules C1–C4 and all parameters frozen in `docs/experiments/…/e2e/e2e_frozen_v01.json` before any page is cleaned or scanned.
+
+## 2026-11-30 — End-to-end cleaning study done (log §16)
+
+- EN/ES (51 pages): story-text residual 1.5–2.4 % (C1 pass), all remaining lines are detector misses (cause A); art damage: major 1.4 % (both labellers) – 9.7 % (either), minor 4.8–16.6 % (C2/C3 not met at the high end; labellers disagree on grading, concentrated on aged printed pages; my spot check of 7 high-end items: ~2 real). Little Nemo: 90–97 % major damage. Vietnamese: 20.7 % residual (detector misses). Next candidate work (needs the maintainer's go): a better damage grading (pixel-based plus a third reader) and a look at the Little Nemo/aged-paper damage; detection on Vietnamese-diacritic text (DB + confidence filter, §14 D3).
