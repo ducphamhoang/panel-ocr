@@ -1530,3 +1530,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Failed-fit handling, stage 1 (screening): criteria frozen (log §21)
 
 - 65 items / 26 pages; variants V0 baseline, V1 Telea, V2 Navier–Stokes, V3 median-colour fill, V4 minimal LaMa; two blind readers; rules L1–L3 + sign test frozen in `docs/experiments/…/e2e/failedfit/failedfit_frozen_v01.json` before any variant is rendered.
+
+## 2026-11-30 — Failed-fit handling, stage 1 result (log §22): V4 (minimal LaMa fill) beats the baseline
+
+- Among 65 fit-failed EN/ES items, only V4 (the pipeline's LaMa with fill radii 1/2/0.01/1/1) passed all rules: mean damage 0.538 vs 0.846 (+0.308, 95 % interval [+0.092, +0.515]), major 11.5 % vs 30.0 %, readable-text remnants +2.3 points, 74.4 % of non-tied items better. Telea / Navier–Stokes / median fill fail L1 (all leave faint defects on ~90 % of items; median fill also leaves more text). Stage 2 due: held-out confirmation on new pages with fit-failed regions (own pre-registration), plus a check of the minimal fill on fitted regions. Implementing it means separate fill radii for failed-fit regions (Spec-sensitive). Absolute rates differ from §18 (side-by-side grading); only differences are meaningful.

@@ -439,3 +439,23 @@ Population: 145 EN/ES items (1,362 weighted lines; minor-or-major 22.1 %, major 
 
 **Rules (fixed now).** A variant **beats the baseline** if all of: (L1) S is lower than V0's by ≥ 0.20; (L2) its major share is lower by ≥ 4 percentage points; (L3) its text-remaining rate is not higher than V0's by more than 3 points; and a paired sign test over items (mean reader score per item, ties dropped) has the variant better in ≥ 60 % of the non-tied items. If at least one variant beats the baseline → stage 2: a held-out confirmation on new pages that contain fit-failed regions (own pre-registration). If none → keep the baseline; simple fill alternatives do not fix the failed-fit class and other directions (e.g. a better fit criterion) are the next question.
 Limits stated in advance: 65 items from 26 pages (printed aged pages dominate: *Blazing Comics* 26 of them); two model readers; the variants are screened outside the Rust code (OpenCV, the pipeline binary for V4), so a winner still needs an implementation and its own tests; before/after crops rather than full pages.
+
+## 22. Handling of fit-failed regions, stage 1: results (run once, rules of §21; `e2e/failedfit/failedfit_results_v01.json`)
+
+65 items / 26 pages / 610.6 weighted lines (printed 44 items, handlettered 19, digital 2); two blind model graders (Opus, Sonnet; damage agreement 89.2 % over 325 candidates each). Both graders reported losing some earlier images from their context and re-viewing or relying on first-view notes for part of the set (grader B: a few items in 44–64 rest on a first view only). V4 was rendered with the pipeline's own LaMa call (onnx build of commit `2d0f5fe`).
+
+| Variant | S (mean damage, 0–2; lower = better) | major % | minor % | text still readable % |
+|---|---:|---:|---:|---:|
+| V0 baseline | 0.846 | 30.0 | 24.6 | 8.5 |
+| V1 Telea (r = 3) | 0.977 | 4.6 | 88.5 | 6.2 |
+| V2 Navier–Stokes (r = 3) | 1.000 | 4.6 | 90.8 | 6.2 |
+| V3 median-colour flat fill | 1.062 | 12.3 | 81.5 | 13.8 |
+| **V4 LaMa, minimal fill (radii 1/2/0.01/1/1)** | **0.538** | **11.5** | 30.8 | 10.8 |
+
+Versus V0: V1 S better by −0.131 (worse; 95 % interval [−0.354, +0.100]), major 25.4 points lower, text-remaining 2.3 lower, better/worse/tied items 24/33/8; V2 −0.154, 25.4 points, −2.3, 23/33/9; V3 −0.216, 17.7 points, +5.3, 21/34/10; **V4 +0.308 (interval [+0.092, +0.515]), major 18.5 points lower, text-remaining +2.3, better/worse/tied 29/10/26 (74.4 % of non-tied items better)**.
+
+**Rules of §21:** V1, V2 and V3 fail L1 (their mean damage is higher than the baseline's because nearly every result is graded *minor*, even though their major share is far lower); V3 also fails L3 (+5.3 points of readable text) and the sign test. **V4 meets L1 (+0.308 ≥ 0.20), L2 (18.5 ≥ 4 points), L3 (+2.3 ≤ 3) and the sign test (74.4 % ≥ 60 %): V4 beats the baseline.** By stratum (mean damage S, V0 → V4): printed 0.830 → 0.455 (44 items), handlettered 0.895 → 0.658 (19), digital 0.75 → 1.25 (2 items, not interpretable).
+
+**Reading.** In fit-failed regions the least aggressive LaMa fill (a hole hardly larger than the text strokes) removes most of the *major* defects of the baseline at a small cost in readable remnants (+2.3 points, within the limit), while the classical fills (Telea, Navier–Stokes) avoid major defects too but leave a faint defect on almost every item (88–91 % minor), and flat median fill leaves more text. The result points at fill *size*: the baseline's fill area in these regions reaches into the surroundings and LaMa invents structure there; a minimal fill damages less. Calibration note: the absolute rates here (baseline 30 % major) are not comparable with §18's (12.3 %): the graders compared five candidates side by side, which makes defects more visible; only the differences between variants are meaningful.
+**Limits:** 65 items from 26 pages (printed aged pages dominate: *Blazing Comics* about a third); two model graders who both lost images from context; the screening ran outside the Rust code (a winner needs its implementation: separate fill radii for failed-fit regions, a change to `inpaint_page`/profile semantics, i.e. Spec-sensitive); only failed regions were varied, so nothing is known about applying the minimal fill to fitted regions; before/after crops, not full pages.
+**Outcome per §21:** stage 2 is due for V4: a held-out confirmation on new pages that contain fit-failed regions, with its own pre-registration (new pages; the same variants V0 and V4, plus a check that the minimal fill does not harm fitted regions if it were applied globally).
