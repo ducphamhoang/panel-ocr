@@ -1,0 +1,31 @@
+{
+  "frozen_on": "2026-11-29, before any held-out crop was transcribed or scored",
+  "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 8",
+  "recogniser": "PP-OCRv5 latin_PP-OCRv5_mobile_rec (monkt/paddleocr-onnx languages/latin/rec.onnx, sha256 614ffc2d6d3902d360fad7f1b0dd455ee45e877069d14c4e51a99dc4ef144409)",
+  "detector_v3_mobile": {"scale": 2.0, "unclip": 1.5, "db_thresh": 0.3, "box_thresh": 0.6,
+    "note": "the pre-registered main setting of the dev run (not the dev-grid optimum); model sha256 ee40e80071ba3a320d4efda75f3e22047a7d049e9bf7bcaaf9daea23fc21b935"},
+  "detector_v5_server": {"scale": 1.0, "unclip": 1.5, "db_thresh": 0.3, "box_thresh": 0.6,
+    "note": "dev-best setting for v5 server (scale 1 gave 9.4 % on dev); model sha256 61824840edf6e74581898930b8091b1b2318f4b2705a2e8a40ad3de7ac480133"},
+  "g5_perturbations": {
+    "scale x1":     {"scale": 1.0, "unclip": 1.5, "db_thresh": 0.3, "box_thresh": 0.6},
+    "scale x3":     {"scale": 3.0, "unclip": 1.5, "db_thresh": 0.3, "box_thresh": 0.6},
+    "unclip 1.0":   {"scale": 2.0, "unclip": 1.0, "db_thresh": 0.3, "box_thresh": 0.6},
+    "unclip 2.0":   {"scale": 2.0, "unclip": 2.0, "db_thresh": 0.3, "box_thresh": 0.6},
+    "threshold 0.2":{"scale": 2.0, "unclip": 1.5, "db_thresh": 0.2, "box_thresh": 0.6},
+    "threshold 0.4":{"scale": 2.0, "unclip": 1.5, "db_thresh": 0.4, "box_thresh": 0.6}
+  },
+  "crop_sampling": {"boxes": "detector blocks of the recommended profile (temporary PC_DUMP_DIR build), sorted by (y1, x1), 3 px padding",
+    "cap_per_page": 10, "seed": 20261129, "method": "random.Random(seed).sample(range(n_boxes), min(n_boxes, 10)), then sorted"},
+  "style_labels": {
+    "en-smt-p01": "digital", "es-quirq-p03": "digital", "es-quirq-p09": "digital",
+    "en-cowboy-p05": "printed", "en-cowboy-p15": "printed",
+    "es-monje-p06": "printed", "es-monje-p07": "printed", "es-monje-p08": "printed", "es-monje-p09": "printed",
+    "en-zorro-p06": "handlettered", "en-zorro-p07": "handlettered", "en-zorro-p08": "handlettered", "en-zorro-p09": "handlettered",
+    "en-annie-p34": "handlettered", "en-annie-p35": "handlettered",
+    "es-taberna-p12": "handlettered", "es-taberna-p20": "handlettered",
+    "es-comicel-p04": "handlettered", "es-comicel-p12": "handlettered"
+  },
+  "style_label_rule": "assigned from the earlier source descriptions before any held-out crop was seen: digital = digital lettering; printed = typeset/printed captions; handlettered = hand-lettered balloons. 2-Bit Comics pages were left out because their style was not known.",
+  "reference_rule": "two independent readers (different models), neither shown any engine output; a crop is scored only if both mark it 'text' and the normalised letters+digits differ by <= 2 % of the longer text; reader A's text is the reference; excluded crops are counted and reported",
+  "gates": "G1-G8 of section 8.2; G4 reported only; G7 measured outside the real pipeline (harness) and G8 (provenance) is not part of this run"
+}

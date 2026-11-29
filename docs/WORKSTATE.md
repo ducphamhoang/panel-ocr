@@ -1468,3 +1468,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-29 — Acceptance criteria for Latin OCR option A written into the log (§8, PROPOSED)
 
 - Gates G1–G8 (overall CER ≤ 8 %, better than Tesseract alone, clean-digital ≤ 2 %, hand-lettered reported not gating, six-perturbation robustness, empty-output ≤ 2 %, speed ≤ 0.3 s per box, model provenance/licence) plus a held-out procedure (frozen parameters, per-detector selection on dev only, a new set if thresholds change afterwards). The thresholds are proposals for the maintainer to confirm; nothing ratified.
+
+## 2026-11-29 — Held-out set for Latin OCR option A: protocol frozen before collection of references
+
+- Committed before any held-out crop was transcribed or scored: `docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/heldout_frozen_v01.json` (parameters for the v3-mobile line detector = the pre-registered main setting, v5-server at its dev-best setting, the six G5 perturbations, crop-sampling rule with seed, page style labels, reference rule) and `ocr_heldout.py` (scoring script). 19 pages from sources not used for the dev crops: *Sword of Zorro* (4), *Annie Oakley* (2), *Buck Jones* (2), *Supermegatopia* (1), *El Monje Loco* (4), *Taberna del Escocés* (2), *Quirquincho* (2), *ComicCel* (2). Detector boxes dumped with the recommended profile (19 completed, 0 failed). *2-Bit Comics* left out (style unknown).
