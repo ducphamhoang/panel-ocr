@@ -490,3 +490,24 @@ Reading: V4's benefit is concentrated in the failed-and-adjacent and irregular-c
 - **R4 (control, modern pages):** none of B1, V4c, V4a is worse than B0 by ΔS > 0.10.
 - **Decision.** (P) If R1 holds and B1 beats B0 on both failed classes → a profile-only change (global minimal radii) suffices; classification is unnecessary. (C) Else if R2 holds → class-specific handling (V4 for failed regions per R3; baseline for fitted regions): an implementation task, Spec-sensitive. (N) Else no change.
 Limits stated in advance: model readers; aged pages are 34 of 45 and cover 7 issues; the V4 renderings come from outside the Rust code; classes are the pipeline's own flags and a 40 px gap, nothing more.
+
+## 24. Failed-fit handling, stage 2: results (run once, rules of §23; `e2e/stage2/stage2_results_v01.json`)
+
+45 new pages (34 aged-printed, 11 modern *Pepper&Carrot* control), B0 and B1 full `clean` runs (onnx build of `2d0f5fe`; the environment restarted twice during the first attempts and the runs were redone in resumable batches, no result affected). Readable text lines overlapping a B0 masking region: **1,511**; by class **fit 450, fa 693, fi 368** (so on these aged pages 70 % of such lines fall in fit-failed regions; the extension rule was not triggered). Sample 60 per class (180 items); 173 items were judged applicable (story text) by both blind model graders; damage agreement 78 % over candidates. Both graders reported that older images were pruned from their context (grader B recorded grades at first view for items 0–131 and 135–136).
+
+| Class | items | B0 → B1 (global minimal) | B0 → V4c | B0 → V4a |
+|---|---:|---|---|---|
+| **fit** (fitted regions) | 57 | S 0.105 → 0.105; major 0.9 → 0.9 %; text 1.8 → 1.8 %; 0 better / 0 worse / 57 tied | S 0.105 → 0.140; major 0.9 → 2.6 % | same as V4c |
+| **fa** (failed, adjacent) | 58 | **S 1.371 → 0.741; major 50.9 → 13.8 %; text 5.2 → 0.9 %; 42 better / 6 worse / 10 tied (87.5 %)** | S → 0.612; major → 6.9 %; text → 2.6 %; 95.2 % better | S → 0.603; major → 5.2 %; 95.2 % better |
+| **fi** (failed, isolated) | 58 | **S 0.853 → 0.586; major 23.3 → 7.8 %; text 2.6 → 2.6 %; 25 / 13 / 20 (65.8 %)** | S → 0.707; major → 12.9 %; 22 / 19 / 17 (53.7 %) | S → 0.828; major → 22.4 %; 6 / 3 / 49 |
+| control (modern, 13 items) | 13 | no change (S 0.04 → 0.04) | S 0.04 → 0.104 | no change |
+
+**Rules of §23:**
+- **R1 (B1 does not harm fitted regions): met.** B1 changed nothing on the 57 fitted items (all tied).
+- **R2 (V4 beats B0 on fa): met** (V4c/V4a: S better by 0.76 / 0.77, major 50.9 → 6.9 / 5.2 %, 95.2 % of non-tied items better).
+- **R3 (V4c beats B0 on fi): not met** (S better by 0.147 < 0.20, 53.7 % < 60 %); V4a leaves isolated regions essentially unchanged.
+- **B1 beats B0 on both failed classes: yes** (fa: S +0.629, major −37.1 points, 87.5 % better; fi: S +0.267, major −15.5 points, 65.8 % better, text-remaining unchanged).
+- **R4 (control, modern pages): met** (no candidate worse than B0 by more than 0.10).
+- **Decision matrix → (P): a profile-only change (global minimal fill radii) suffices; classification is not needed for this setting.** B1, the full-pipeline run with radii 1/2/0.01/1/1 for everything, beat the baseline on both fit-failed classes, left fitted regions untouched, and did at least as well as the class-specific V4 renderings (better than V4c on the isolated class).
+
+**Reading.** On these aged EN/ES pages the baseline is much worse than on the earlier 51-page sample (fit-failed and adjacent items: 50.9 % graded major), and a minimal fill removes most of it. The maintainer's class idea held for the *description* (fit-failed regions are the damaged class; adjacency amplifies it) but not for the *remedy*: the same minimal-fill setting is better or equal in every class, so no class-specific handling is required for this lever. **Limits:** model graders (agreement 78 %, images dropped from context); the new pages are mostly aged US and Latin-American comics; the numbers are about crops of removed lines, not whole pages at reading size; B1 was run only on EN/ES pages: **nothing is known about radii 1/2 on the Japanese/Vietnamese manga pages on which the recommended profile's current radii (3/6) were chosen**; the earlier opt-in profile therefore stays unchanged until that is checked; absolute damage rates depend on side-by-side grading and are not comparable with §16/§18.

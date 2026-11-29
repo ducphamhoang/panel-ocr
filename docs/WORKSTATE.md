@@ -1542,3 +1542,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Stage 2 (class-aware confirmation): criteria and pages frozen (log §23)
 
 - 45 new pages (34 aged EN/ES, 11 modern Pepper&Carrot control), candidates B0 / B1 (global minimal fill) / V4c / V4a, classes fit / fa / fi, rules R1–R4 and decision matrix P/C/N frozen in `docs/experiments/…/e2e/stage2/stage2_frozen_v01.json` before cleaning. Licence caveat as before (local testing only).
+
+## 2026-11-30 — Stage 2 result (log §24): decision (P), a profile-only change suffices
+
+- Global minimal fill radii (1/2/0.01/1/1, run B1) beat the baseline on both fit-failed classes (fa: S 1.371 → 0.741, major 50.9 → 13.8 %; fi: S 0.853 → 0.586, major 23.3 → 7.8 %), left fitted regions unchanged (57/57 tied) and caused no harm on the modern control; class-specific V4 was not better. So classification is not needed for this lever; the lever is the profile radii. **Not yet checked: the same radii on the Japanese/Vietnamese manga pages the current recommended profile (3/6) was tuned on.** Open decision for the maintainer: (a) check on manga, then change the recommended profile; (b) ship the minimal radii as a separate opt-in profile for printed/aged EN/ES comics now; (c) both. Profile-only changes are Direct tier (no code).
