@@ -1514,3 +1514,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Damage re-grading: criteria frozen (log §17)
 
 - Third reader + median of three grades + pixel ring metric on the 145 EN/ES cleaned items; rubric and anchors frozen in `docs/experiments/…/e2e/damage_frozen_v01.json`; rules C2′ (major ≤ 2 % / 2–5 % / > 5 %), C3′ (minor ≤ 10 %), C5 (metric usable if ρ ≥ 0.3).
+
+## 2026-11-30 — Damage re-grading done (log §18): borderline "serious", and the cause is mask-fit failure
+
+- Median of three readers: EN/ES major 6.2 % (CI 2.8–10.3), minor 15.9 % (CI 10.3–22.1) → C2′ "serious" (borderline, P(>5 %) ≈ 0.68), C3′ fails; pixel metric ρ = 0.146 → dropped. Post-hoc: damage concentrates in regions whose mask fit failed (major 12.3 % / minor 30.8 % vs 1.2 % / 3.8 % in fitted regions; 8 of 9 major items), mostly on aged printed pages (*Blazing Comics* p19/p46/p30). Candidate next work (needs the maintainer's go; Spec-sensitive if it changes fitting or fill behaviour): study the failed-fit regions (what threshold/alternative fill avoids damage; earlier threshold loosening made it worse), starting with a measured comparison on these pages.

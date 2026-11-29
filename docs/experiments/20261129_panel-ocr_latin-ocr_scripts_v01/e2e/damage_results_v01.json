@@ -1,0 +1,97 @@
+{
+ "items": 145,
+ "weighted_lines": 1362.0,
+ "final_shares_pct": {
+  "none": 77.9,
+  "minor": 15.9,
+  "major": 6.2
+ },
+ "by_stratum_pct": {
+  "digital": {
+   "none": 89.5,
+   "minor": 5.3,
+   "major": 5.3
+  },
+  "printed": {
+   "none": 71.8,
+   "minor": 18.3,
+   "major": 9.9
+  },
+  "handlettered": {
+   "none": 81.8,
+   "minor": 16.4,
+   "major": 1.8
+  }
+ },
+ "reader_counts": {
+  "A": {
+   "none": 108,
+   "major": 14,
+   "minor": 23
+  },
+  "B": {
+   "none": 124,
+   "major": 2,
+   "minor": 19
+  },
+  "C": {
+   "none": 107,
+   "major": 10,
+   "minor": 28
+  }
+ },
+ "agreement_counts": {
+  "C_equals_A": 126,
+  "C_equals_B": 121,
+  "A_equals_B": 116
+ },
+ "all_three_agree": 109,
+ "pixel_metric": {
+  "spearman_rho_with_final_grade": 0.146,
+  "median_CC_per_final_grade": {
+   "none": 0.0,
+   "minor": 0.0,
+   "major": 0.333
+  },
+  "items_with_ring": 145
+ },
+ "post_hoc": {
+  "bootstrap_95ci_pct": {
+   "major": [
+    2.8,
+    10.3
+   ],
+   "minor": [
+    10.3,
+    22.1
+   ]
+  },
+  "P_major_share_above_5pct": 0.68,
+  "final_major_items_by_page": {
+   "en-blazing3-p19": 3,
+   "en-blazing3-p46": 2,
+   "en-blazing3-p30": 1,
+   "en-hungryheart-p08": 1,
+   "es-monje-p07": 1,
+   "es-titanes-p16": 1
+  },
+  "damage_by_mask_fit_status": {
+   "fit_failed_regions": {
+    "items": 65,
+    "weighted_lines": 611,
+    "major_pct": 12.3,
+    "minor_pct": 30.8,
+    "none_pct": 56.9
+   },
+   "fit_ok_regions": {
+    "items": 80,
+    "weighted_lines": 751,
+    "major_pct": 1.2,
+    "minor_pct": 3.8,
+    "none_pct": 95.0
+   }
+  },
+  "final_major_items_in_failed_regions": "8 of 9",
+  "anchors_used": "8 (3 none, 2 minor, 3 major): only 2 items outside EN/ES were graded minor by both earlier labellers"
+ }
+}

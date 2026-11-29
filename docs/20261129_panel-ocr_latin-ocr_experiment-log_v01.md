@@ -355,3 +355,28 @@ Labeller disagreement on the damage grade is large (20 % of the EN/ES cleaned li
 | C3′ | minor share | ≤ 10 %: acceptable. Above 10 %: report and discuss |
 | C5 | pixel metric | reported; if Spearman ρ < 0.3 with the final grade, the metric is not a usable proxy and is dropped from the discussion |
 Limits stated in advance: three model readers, not human; the grade is of a before/after crop, not of the whole page at reading size; the ring metric cannot see damage inside the removed-text area.
+
+## 18. Damage re-grading: results (run once, protocol and rules of §17; `e2e/damage_results_v01.json`)
+
+Population: the 145 EN/ES items that both earlier labellers marked *story_text_cleaned* (weighted to 1,362 lines). Third reader: a fresh Opus agent with the rubric and **8** anchors (3 none, 2 minor, 3 major; a deviation from the 9 planned: only 2 items outside EN/ES had been graded minor by both earlier labellers). Final grade = median of the three readers' grades.
+
+| Reader | none | minor | major |
+|---|---:|---:|---:|
+| A (earlier) | 108 | 23 | 14 |
+| B (earlier) | 124 | 19 | 2 |
+| C (third) | 107 | 28 | 10 |
+| **Final (median of three)** | 113 | 23 | 9 |
+
+All three agree on 109 of 145 items (75 %); pairwise agreement A=B 116, A=C 126, B=C 121. Reader B is the most lenient (2 major), reader A the strictest (14).
+
+**Weighted EN/ES shares (final grades): none 77.9 %, minor 15.9 %, major 6.2 %** (bootstrap 95 % interval, 5,000 resamples: major 2.8 – 10.3 %, minor 10.3 – 22.1 %; the probability that the major share exceeds 5 % is about 0.68). By stratum: digital major 5.3 % (11 items), printed 9.9 %, handlettered 1.8 %.
+
+**Rules of §17:**
+- **C2′ major share 6.2 % > 5 % → "serious, art damage needs work before shipping"** as the rule reads; the interval straddles the 2–5 % band, so the verdict is borderline, not robust.
+- **C3′ minor share 15.9 % > 10 % → report and discuss** (interval lower end 10.3 %).
+- **C5 pixel metric: Spearman ρ = 0.146 < 0.3 → not a usable proxy; dropped.** Median CC per final grade: none 0.0, minor 0.0, major 0.333 (the ring metric cannot see damage inside the removed-text area).
+
+**Post-hoc analysis (not pre-registered, descriptive): where the damage is.** Joining each item to the run's `#mask_data.json`: **8 of the 9 final-major items sit in regions whose mask fit failed** (`failed = true`: noise std-dev above `mask_max_standard_deviation` 15; such regions skip the flat fill and are left to LaMa alone). By fit status: **failed-fit regions (65 items, 611 lines): major 12.3 %, minor 30.8 %, none 56.9 %; fitted regions (80 items, 751 lines): major 1.2 %, minor 3.8 %, none 95.0 %.** Final-major items by page: *Blazing Comics* p19 (3), p46 (2), p30 (1) (aged, printed paper), *El Monje Loco* p07, *Titanes Planetarios* p16, *Hungry Heart* p08 (the only one in a fitted region).
+
+**Reading.** Art damage on EN/ES is real but concentrated: about 45 % of the removed lines in this sample come from failed-fit regions (65 of 145 items), and those carry nearly all of the damage; where the fit succeeds the damage is rare (major 1.2 %). This ties together three earlier observations: *Buck Jones* p05 (caption detected, fit failed, smear), the "mask fitting failed" warnings seen from the first real runs, and the earlier finding that loosening `mask_max_standard_deviation` made things worse. The largest lever for EN/ES quality is therefore not detection or OCR but what happens to regions on noisy or textured backgrounds (aged paper, halftone) when the flat fill is unavailable.
+**Limits:** three model readers, 75 % unanimous; before/after crops, not full pages at reading size; one run, 51 EN/ES pages; the region join is by overlap with the largest region; the post-hoc table is hypothesis-generating.
