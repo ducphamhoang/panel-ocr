@@ -2,7 +2,9 @@
 
 Why this exists: the port's only OCR is manga-ocr (Japanese). The maintainer will translate English and Spanish comics, so a Latin OCR is needed that reads text from boxes the pipeline already detects. This file is the single place that records what was tried, with numbers, so the choice can be made without re-reading the session. It is evidence, not a spec: nothing here is ratified and no product code changed.
 
-## 1. Decision needed
+## 1. Decision
+
+**Maintainer decision 2026-11-29: option A** (PP-OCRv5 Latin recogniser + PP-OCRv3 mobile line detector through `ort`); not started, see §7. The original question follows.
 
 Pick the Latin OCR route to build (or defer it). Candidates and their measured standing are in §4 and §5; the options are in §6.
 
