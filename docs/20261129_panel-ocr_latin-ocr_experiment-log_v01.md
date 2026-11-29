@@ -341,3 +341,17 @@ Labeller disagreement on the damage grade is large (20 % of the EN/ES cleaned li
 - **C4 (not gating):** *Little Nemo* is severely damaged where text was "removed" (90 – 97 % major: balloon outlines vanish, art is distorted, per the labellers); the Vietnamese pages leave 20.7 % of their readable story lines (all detector misses, §14).
 
 **What this says in plain terms:** for EN/ES pages that the detector handles, the pipeline removes nearly all story text (97.6 – 98.5 % of lines) and the residual lines are detector misses, not later-stage failures; the open issues are (1) art damage around removed text on aged, printed pages, which is real in a minority of cases but subjectively graded, (2) the *Little Nemo* case (tiny text on a dense colour page), and (3) detection on Vietnamese-diacritic text. **Limits:** population = lines the DB detector reads on the original (§14 lower bound again); the "remaining" flag needs the recogniser to still read the line, so smeared leftovers that no longer read are counted as cleaned and appear under damage, not under E1; labels by two models with large disagreement on damage; one run, 51 EN/ES pages from 16 sources; four sources of doubtful status (local testing only).
+
+## 17. Damage re-grading (criteria frozen before the third reader grades anything and before the pixel metric is computed)
+
+**Why.** §16 left art damage between 1.4 % (both labellers say major) and 9.7 % (either says major) because two model labellers disagree on severity. This study replaces opinion by a majority of three and adds an objective pixel measure as corroboration.
+
+**Method.** Population: the 145 EN/ES items that both labellers marked *story_text_cleaned* (weights as in §16). (1) A third independent reader (fresh Opus agent) grades damage none/minor/major on the same before/after images with a written rubric and nine anchor items (3 per grade, chosen from items both earlier labellers graded identically; the third reader never sees earlier grades or the flag). (2) Final grade = median of the three readers' grades (none < minor < major). (3) Pixel metric CC: in the ring 6–18 px outside the line box (minus the page's other readable text boxes dilated by 6 px), the percentage of pixels that were dark and became light (original < 110, cleaned > 160) or were light and became dark (original > 160, cleaned < 110). It is a corroboration only: Spearman correlation with the final grade and the median CC per grade. The rubric is in `e2e/damage_frozen_v01.json`.
+
+**Rules (fixed now), applied to EN/ES pooled, weighted, using the final (median-of-three) grades:**
+| # | Rule | Reading |
+|---|---|---|
+| C2′ | major share | ≤ 2 %: acceptable. 2–5 %: a small defect, list the pages. > 5 %: serious, art damage needs work before shipping |
+| C3′ | minor share | ≤ 10 %: acceptable. Above 10 %: report and discuss |
+| C5 | pixel metric | reported; if Spearman ρ < 0.3 with the final grade, the metric is not a usable proxy and is dropped from the discussion |
+Limits stated in advance: three model readers, not human; the grade is of a before/after crop, not of the whole page at reading size; the ring metric cannot see damage inside the removed-text area.

@@ -1510,3 +1510,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — End-to-end cleaning study done (log §16)
 
 - EN/ES (51 pages): story-text residual 1.5–2.4 % (C1 pass), all remaining lines are detector misses (cause A); art damage: major 1.4 % (both labellers) – 9.7 % (either), minor 4.8–16.6 % (C2/C3 not met at the high end; labellers disagree on grading, concentrated on aged printed pages; my spot check of 7 high-end items: ~2 real). Little Nemo: 90–97 % major damage. Vietnamese: 20.7 % residual (detector misses). Next candidate work (needs the maintainer's go): a better damage grading (pixel-based plus a third reader) and a look at the Little Nemo/aged-paper damage; detection on Vietnamese-diacritic text (DB + confidence filter, §14 D3).
+
+## 2026-11-30 — Damage re-grading: criteria frozen (log §17)
+
+- Third reader + median of three grades + pixel ring metric on the 145 EN/ES cleaned items; rubric and anchors frozen in `docs/experiments/…/e2e/damage_frozen_v01.json`; rules C2′ (major ≤ 2 % / 2–5 % / > 5 %), C3′ (minor ≤ 10 %), C5 (metric usable if ρ ≥ 0.3).

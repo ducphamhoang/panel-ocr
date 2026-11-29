@@ -1,0 +1,27 @@
+{
+ "frozen_on": "2026-11-30, before the third reader graded anything and before the pixel metric was computed",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 17",
+ "population": "the EN/ES review items for which both earlier labellers chose story_text_cleaned (145 items; weights from meta_hidden.json); the tiny and vietnamese items are used only to calibrate the pixel metric",
+ "pixel_metric": {
+  "ring": "pixels between 6 px and 18 px outside the DB line box, minus the union of all readable DB line boxes of the page dilated by 6 px",
+  "destroyed": "original grey < 110 and cleaned grey > 160",
+  "invented": "original grey > 160 and cleaned grey < 110",
+  "CC": "(destroyed + invented pixels) / ring pixels, in percent",
+  "use": "corroboration only: Spearman correlation with the final grade, and its median per grade"
+ },
+ "third_reader": {
+  "model": "a fresh opus agent, shown only the pair images and the rubric with 9 anchor items (3 none, 3 minor, 3 major, taken from items both earlier labellers graded identically), never the earlier grades or the flag",
+  "grades": [
+   "none",
+   "minor",
+   "major"
+  ]
+ },
+ "final_grade": "median of the three readers' grades (ordinal none < minor < major)",
+ "rubric": {
+  "none": "the art around where the text was removed looks like the original art without the text (balloon outline, hatching, tone and paper texture intact)",
+  "minor": "a visible but small defect: a faint smudge, a grey patch, slight thinning or breaking of a thin line, smoothed paper texture that is only noticeable on close inspection, a faint ghost of a letter; the page still reads normally",
+  "major": "a defect a reader of the finished page would notice at normal size: a balloon/box outline missing or broken over a visible stretch, a dark blotch or invented strokes, distorted shapes, or clearly readable letter remnants smeared into the art"
+ },
+ "gates": "C2' and C3' of log section 17"
+}
