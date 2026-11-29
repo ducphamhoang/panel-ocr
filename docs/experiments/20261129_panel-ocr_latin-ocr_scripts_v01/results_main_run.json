@@ -1,0 +1,542 @@
+[
+ {
+  "crop": "en-pepper-ep06-p04_00",
+  "gt": "...not to forget our local girl, Komona's very own witch",
+  "PP naive lines": "...not to forget our local girl, Komona's very own witch",
+  "PP + Tesseract lines": "...not to forget our local girl, Komona's very own witch",
+  "PP + CRAFT lines": ".not to forget our local girl, Komona's very own witch",
+  "PP + DB-v5-server lines": "...not to forget our local girl, Komona's very own witch",
+  "PP + DB-v3-mobile lines": "...not to forget our local girl, Komona's very own witch",
+  "Tesseract5 psm6": "---not to forget our local girl, Komona’s very own witch"
+ },
+ {
+  "crop": "en-pepper-ep06-p04_01",
+  "gt": "...and finally, our last participant, from the forest of Squirrel's End, Pepper!",
+  "PP naive lines": "...and finally, our last participant, from the forest of Squirrel’s End, Pepper!",
+  "PP + Tesseract lines": "...and finally, our last participant, from the forest of Squirrel's End, Pepper!",
+  "PP + CRAFT lines": ".and finally, our last participant, from the forest of Squirrel's End, Pepper!",
+  "PP + DB-v5-server lines": "...and finally, our last participant, from the forest of Squirrel's End, Pepper!",
+  "PP + DB-v3-mobile lines": "...and finally, our last participant, from the forest of Squirrel's End, Pepper!",
+  "Tesseract5 psm6": ".-.and finally, our last participant, from the forest of Squirrel's End, 5 Pepper! —"
+ },
+ {
+  "crop": "en-pepper-ep06-p04_02",
+  "gt": "All the way from the great Technologist's Union, it's an honor to welcome the ravishing and ingenious Coriander!",
+  "PP naive lines": "All the way from the great echnologist's Union it's an honor to welcome the ravishing and ingenious Coriander!",
+  "PP + Tesseract lines": "All the way from the great Technologist's Union, it's an honor to welcome the ravishing and ingenious Coriander!",
+  "PP + CRAFT lines": "All the way from the great Technologist's Union, it's an honor to welcome the ravishing and ingenious Coriander!",
+  "PP + DB-v5-server lines": "All the way from the great Technologist's Union, it's an honor to welcome the ravishing and ingenious Coriander!",
+  "PP + DB-v3-mobile lines": "All the way from the great Technologist's Union, it's an honor to welcome the ravishing and ingenious Coriander!",
+  "Tesseract5 psm6": "All the way from the great Technologist's Union, it’s an honor to welcome the ravishing and ingenious tee Coriander! =e"
+ },
+ {
+  "crop": "en-pepper-ep06-p04_03",
+  "gt": "...Our third participant comes to us from the lands of the setting moons, Shichimi!",
+  "PP naive lines": "….Our third participant comes to us from the lands of the shichmi!s,",
+  "PP + Tesseract lines": "...Our third participant comes to us from the lands of the setting moons, Shichimi!",
+  "PP + CRAFT lines": ".Our third participant comes to us from the lands of the setting moons, Shichimi!",
+  "PP + DB-v5-server lines": "...Our third participant comes to us from the lands of the setting moons, Shichimi!",
+  "PP + DB-v3-mobile lines": "... Our third participant comes to us from the lands of the setting moons, Shichimi!",
+  "Tesseract5 psm6": "++. Our third participant comes to us From the lands of . the setting moons, >» Shichimi! r"
+ },
+ {
+  "crop": "en-pepper-ep06-p04_04",
+  "gt": "Saffron!",
+  "PP naive lines": "Saffron!",
+  "PP + Tesseract lines": "Saffron!",
+  "PP + CRAFT lines": "Saffron!",
+  "PP + DB-v5-server lines": "Saffron!",
+  "PP + DB-v3-mobile lines": "Saffron!",
+  "Tesseract5 psm6": "Saffron!"
+ },
+ {
+  "crop": "en-pepper-ep06-p04_05",
+  "gt": "Let the games begin!",
+  "PP naive lines": "Let the games begin!",
+  "PP + Tesseract lines": "Let the games begin!",
+  "PP + CRAFT lines": "Let the games begin!",
+  "PP + DB-v5-server lines": "Let the games begin!",
+  "PP + DB-v3-mobile lines": "Let the games begin!",
+  "Tesseract5 psm6": "Let the games begin!"
+ },
+ {
+  "crop": "en-pepper-ep06-p04_06",
+  "gt": "The vote will be by applaud-o-meter",
+  "PP naive lines": "The vote will be by applaud-o-meter",
+  "PP + Tesseract lines": "The vote will be by applaud-o-meter",
+  "PP + CRAFT lines": "The vote will be by applaud-o-meter",
+  "PP + DB-v5-server lines": "The vote will be by applaud-o-meter",
+  "PP + DB-v3-mobile lines": "The vote will be by applaud-o-meter",
+  "Tesseract5 psm6": "The vote will be by applaud-o-meter"
+ },
+ {
+  "crop": "en-pepper-ep06-p04_07",
+  "gt": "...fear death no more, thanks to my...",
+  "PP naive lines": "...fear death no more, thanks to my...",
+  "PP + Tesseract lines": "...fear death no more, thanks to my...",
+  "PP + CRAFT lines": ".fear death no more, thanks to my.",
+  "PP + DB-v5-server lines": "..fear death no more, thanks to my...",
+  "PP + DB-v3-mobile lines": "...fear death no more, thanks to my...",
+  "Tesseract5 psm6": "..-fear death no more, thanks to my..."
+ },
+ {
+  "crop": "en-pepper-ep06-p04_08",
+  "gt": "First up, Coriander's demonstration",
+  "PP naive lines": "First  up, Coriander's demonstration",
+  "PP + Tesseract lines": "First up, Coriander's demonstration",
+  "PP + CRAFT lines": "First up, Coriander's demonstration",
+  "PP + DB-v5-server lines": "First up, Coriander's demonstration",
+  "PP + DB-v3-mobile lines": "First up, Coriander's demonstration",
+  "Tesseract5 psm6": "First up, Coriander'’s demonstration"
+ },
+ {
+  "crop": "en-pepper-ep06-p04_09",
+  "gt": "...Potion of ZOMBIFICATION!",
+  "PP naive lines": "…Potion of ZOMBIFICATION!",
+  "PP + Tesseract lines": "...Potion of ZOMBIFICATION!",
+  "PP + CRAFT lines": ".Potion of ZOMBIFICATION!",
+  "PP + DB-v5-server lines": "...Potion of ZOMBIFICATION!",
+  "PP + DB-v3-mobile lines": "...Potion of ZOMBIFICATION!",
+  "Tesseract5 psm6": "+Potion oF ZOMBIFICATION!"
+ },
+ {
+  "crop": "en-pepper-ep06-p04_10",
+  "gt": "Ladies & Gentlemen...",
+  "PP naive lines": "Ladies c& Gentlemen...",
+  "PP + Tesseract lines": "Ladies & Gentlemen...",
+  "PP + CRAFT lines": "Ladies Gentlemen..",
+  "PP + DB-v5-server lines": "Ladies & Gentlemen..",
+  "PP + DB-v3-mobile lines": "Ladies & Gentlemen...",
+  "Tesseract5 psm6": "~ Ladies ~ & Gentlemen..."
+ },
+ {
+  "crop": "es-pepper-ep06-p04_00",
+  "gt": "... sin olvidar a nuestra paisana, la bruja más querida de Komona, ¡Azafrán!",
+  "PP naive lines": "... sin olvidar a nuestra paisana, la bruja más querida de Komona, ¡Azafrán!",
+  "PP + Tesseract lines": "sin olvidar a nuestra paisana, la bruja más querida de Komona, énla Azafrán!",
+  "PP + CRAFT lines": "sin olvidar a nuestra paisana, la bruja más querida de Komona, ¡Azafrán!",
+  "PP + DB-v5-server lines": "... sin olvidar a nuestra paisana, la bruja más querida de Komona, ¡Azafrán!",
+  "PP + DB-v3-mobile lines": "... sin olvidar a nuestra paisana, la bruja más querida de Komona, a ¡Azafrán! d",
+  "Tesseract5 psm6": "... sin olvidar a nuestra paisana, la bruja más querida de Komona, AE ¡Azafrán! «"
+ },
+ {
+  "crop": "es-pepper-ep06-p04_01",
+  "gt": "Desde el gran país de la Unión de Tecnólogos, es un honor acoger a la encantadora e ingeniosa ¡Celandria!",
+  "PP naive lines": "Desde el gran país de la Unión de Tecnólogos, es un honor acoger a la encantadora e ingeniosa ¡Celandria!",
+  "PP + Tesseract lines": "Desde el gran país de la Unión de Tecnólogos, es un honor acoger a la encantadora e ingeniosa ¡Celandria!",
+  "PP + CRAFT lines": "Desde el gran país de la Unión de Tecnólogos, es un honor acoger a la encantadora e ingeniosa ¡Celandria!",
+  "PP + DB-v5-server lines": "Desde el gran país de la Unión de Tecnólogos, es un honor acoger a la encantadora e ingeniosa ¡Celandria!",
+  "PP + DB-v3-mobile lines": "Desde el gran país de la Unión de Tecnólogos, es un honor acoger a la encantadora e ingeniosa ¡Celandria! i",
+  "Tesseract5 psm6": "Desde el gran país de la Unión de Tecnólogos,  es un honor acoger a la encantadora e ingeniosa >  ¡Celandria!"
+ },
+ {
+  "crop": "es-pepper-ep06-p04_02",
+  "gt": "... nuestra tercera participante viene del país de las puestas de luna, ¡Shichimi!",
+  "PP naive lines": "... nuestra tercera participante viene del país de las puestas de luna, ¡Shichimi!",
+  "PP + Tesseract lines": "nuestra tercera participante viene del país de las puestas de luna, ¡Shichimi!",
+  "PP + CRAFT lines": "nuestra tercera participante viene del país de las puestas de luna, ¡Shichimi!",
+  "PP + DB-v5-server lines": "... nuvestra tercera participante viene del país de las puestas de luna, ¡Shichimi!",
+  "PP + DB-v3-mobile lines": "... nuvestra tercera participante viene del país de las puestas de luna,  ¡Shichimi!",
+  "Tesseract5 psm6": "... nuestra tercera participante viene del país de las  . Puestas de luna, > ¡Shichimi!  *"
+ },
+ {
+  "crop": "es-pepper-ep06-p04_03",
+  "gt": "...y para terminar, nuestra última participante, del bosque de Punta de Ardilla, ¡Pimienta!",
+  "PP naive lines": "...y para terminar, nuvestra última participante, del bosque de Punta de Ardilla, Pimienta!",
+  "PP + Tesseract lines": "...y para terminar, nuestra última participante, del bosque de Punta de Ardilla, ¡Pimienta!",
+  "PP + CRAFT lines": ".y para terminar, nuestra última participante, del bosque de Punta de Ardilla, ¡Pimienta!",
+  "PP + DB-v5-server lines": "...y para terminar, nuestra última participante, del bosque de Punta de Ardila, ¡Pimienta!",
+  "PP + DB-v3-mobile lines": "...y para terminar, nuestra última participante, del bosque de Punta de Ardilla, ¡Pimienta!",
+  "Tesseract5 psm6": "..-y para terminar, nuestra última participante, del bosque de Punta de Ardilla, da ¡Pimienta! HL"
+ },
+ {
+  "crop": "es-pepper-ep06-p04_04",
+  "gt": "¡Azafrán!",
+  "PP naive lines": "¡Azafrán!",
+  "PP + Tesseract lines": "¡Azafrán!",
+  "PP + CRAFT lines": "¡Azafrán!",
+  "PP + DB-v5-server lines": "¡Azafrán!",
+  "PP + DB-v3-mobile lines": "¡Azafrán!",
+  "Tesseract5 psm6": "¡Azafrán!"
+ },
+ {
+  "crop": "es-pepper-ep06-p04_05",
+  "gt": "¡Que comience el concurso!",
+  "PP naive lines": "¡Que comience el concurso!",
+  "PP + Tesseract lines": "¡Que comience el concurso!",
+  "PP + CRAFT lines": "¡Que comience el concurso!",
+  "PP + DB-v5-server lines": "¡Que comience el concurso!",
+  "PP + DB-v3-mobile lines": "¡Que comience el concurso!",
+  "Tesseract5 psm6": "¡Que comience el concurso!"
+ },
+ {
+  "crop": "es-pepper-ep06-p04_06",
+  "gt": "¡El voto se medirá por aplausómetro!",
+  "PP naive lines": "¡El voto se medirá por aplausómetro!",
+  "PP + Tesseract lines": "¡El voto se medirá por aplausómetro!",
+  "PP + CRAFT lines": "¡El voto se medirá por aplausómetro!",
+  "PP + DB-v5-server lines": "¡El voto se medirá por aplausómetro!",
+  "PP + DB-v3-mobile lines": "¡El voto se medirá por aplausómetro!",
+  "Tesseract5 psm6": "¡El voto se medirá por aplausómetro!"
+ },
+ {
+  "crop": "es-pepper-ep06-p04_07",
+  "gt": "...ya no hace falta tener miedo a la muerte gracias a...",
+  "PP naive lines": "...ya no hace falta tener miedo a la muerte gracias a...",
+  "PP + Tesseract lines": "...ya no hace falta tener miedo a la muerte gracias a...",
+  "PP + CRAFT lines": ".ya no hace falta tener miedo a la muerte gracias a.",
+  "PP + DB-v5-server lines": "...ya no hace falta tener miedo a la muerte gracias a..",
+  "PP + DB-v3-mobile lines": "... ya no hace falta tener miedo a la muerte gracias a...",
+  "Tesseract5 psm6": "..-ya no hace falta tener miedo a la muerte gracias a..."
+ },
+ {
+  "crop": "es-pepper-ep06-p04_08",
+  "gt": "... ¡mi poción de ZOMBIFICACIÓN!",
+  "PP naive lines": ". ¡mi poción de ZOMBIFICACIÓN!",
+  "PP + Tesseract lines": "¡mi poción de ZOMBIFICACIÓN!",
+  "PP + CRAFT lines": "imi poción de ZOMBIFICACIÓN!",
+  "PP + DB-v5-server lines": ".. imi poción de ZOMBIFICACIÓN!",
+  "PP + DB-v3-mobile lines": "... imi poción de ZOMBIFICACIÓN!",
+  "Tesseract5 psm6": "... ¡mi poción de — * ZOMBIFICACIÓN!"
+ },
+ {
+  "crop": "es-pepper-ep06-p04_09",
+  "gt": "Y, para comenzar, veamos la demostración de Celandria",
+  "PP naive lines": "Y, para comenzar, veamos la demostración de Celandria",
+  "PP + Tesseract lines": "Y, para comenzar, veamos la demostración de Celandria",
+  "PP + CRAFT lines": "Y, para comenzar, veamos la demostración de Celandria",
+  "PP + DB-v5-server lines": "Y, para comenzar, veamos la demostración de Celandria",
+  "PP + DB-v3-mobile lines": "Y, para comenzar, veamos la demostración de Celandria",
+  "Tesseract5 psm6": "Y, para comenzar, veamos la demostración de Celandria"
+ },
+ {
+  "crop": "es-pepper-ep06-p04_10",
+  "gt": "Damas y caballeros...",
+  "PP naive lines": "Damas y caballeros...",
+  "PP + Tesseract lines": "Damas y caballeros...",
+  "PP + CRAFT lines": "Damas y caballeros...",
+  "PP + DB-v5-server lines": "Damas y caballeros...",
+  "PP + DB-v3-mobile lines": "Damas y caballeros...",
+  "Tesseract5 psm6": "Damas y caballeros..."
+ },
+ {
+  "crop": "es-grandesdet23-p04_00",
+  "gt": "GRANDES DETECTIVES",
+  "PP naive lines": "GRANDES DETECTIVES",
+  "PP + Tesseract lines": "GRANDES DETECTIVES",
+  "PP + CRAFT lines": "GRANDES DETECTIVES",
+  "PP + DB-v5-server lines": "GRANDES DETECTIVES",
+  "PP + DB-v3-mobile lines": "GRANDES DETECTIVES",
+  "Tesseract5 psm6": "GRANDES DETECTIVES"
+ },
+ {
+  "crop": "es-grandesdet23-p04_02",
+  "gt": "¡TODO LO QUE HAGA ESTARÁ DENTRO DE LA LEY!",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "iTODO LO QUE HAGA ESTARA DE TEO DE ZALEY!",
+  "PP + CRAFT lines": "iTODO LO QUE HAGA ESTARA DENTRO DE ZA LEY!",
+  "PP + DB-v5-server lines": "iTODO LO QUE HAGA ESTARA DEMIEO DERA",
+  "PP + DB-v3-mobile lines": "TODO LO QUE HAGA ESTARA DENTRO DE ZA LEY!",
+  "Tesseract5 psm6": "¿7OOO LO QUE HAGA ESTARÁ POLE  SA LEN!"
+ },
+ {
+  "crop": "es-grandesdet23-p04_03",
+  "gt": "¡BAH! ¡EL TRABAJO ES PARA LOS TONTOS! ¡YO SÉ CÓMO HACER DINERO FÁCILMENTE!",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "PARALOS TNTOSITVES PARA LOS TONTOS!L: YO SE COMIO HACER DINIERO FACILMENTEINERO",
+  "PP + CRAFT lines": "IBAH! TEL TRABAJO ES CONO HACER DISIERYO SE FACILMENTET",
+  "PP + DB-v5-server lines": "BAH! EL TRABATO ES PARA LOS TONTOS!I VO SE COMO HACER DINIEROSE FALILMENTETNERO",
+  "PP + DB-v3-mobile lines": "BAH! EL TRABATO ES PARA LOS TONTOS! : YO SE COMO HACER DINERO I FACILMENTE!",
+  "Tesseract5 psm6": "A JAR ES PARA LOS TONTOS, YO SE\" COMO HACER LIMERO  FRCUMENTE € j"
+ },
+ {
+  "crop": "es-grandesdet23-p04_04",
+  "gt": "¡ESTE CUADRO NO CUELGA DERECHO! ¡ESE HOMBRE LO SUSTITUYÓ CON OTRO FALSO!",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "'ETEGI4PROVAaCL GADERELADRESE SUEA BE LO SUSTIYO SEHOM OTRO FALSO?",
+  "PP + CRAFT lines": "GADERELAD ESE HONA BOTER O ALSTYOCON",
+  "PP + DB-v5-server lines": "ESTE CUADRONO CIEL GADEREZHO!ESE HOM BRE LO SUSTITUYO CON OTRO FALSO?",
+  "PP + DB-v3-mobile lines": "",
+  "Tesseract5 psm6": "ALTE ALA TS IDA IA merma  CAPO DES IÓN  DELAS O7RO FALSO,"
+ },
+ {
+  "crop": "es-grandesdet23-p04_05",
+  "gt": "¡EY! ¡MIRE POR DONDE CAMINA!",
+  "PP naive lines": "DONDE ARERPA!",
+  "PP + Tesseract lines": "REYLIMIRE POR DONDE CAMINA!",
+  "PP + CRAFT lines": "DONDE ARERAR",
+  "PP + DB-v5-server lines": "DONDE ARERPA!",
+  "PP + DB-v3-mobile lines": "DONDE ARERPA!",
+  "Tesseract5 psm6": "] EY! [MIRE POR DONDE AMINA!"
+ },
+ {
+  "crop": "es-grandesdet23-p04_06",
+  "gt": "TRES DÍAS MÁS TARDE...",
+  "PP naive lines": "TRES DIAS MAS TAROE.",
+  "PP + Tesseract lines": "TRES DIAS MAS TARDE.",
+  "PP + CRAFT lines": "TRES DIAS MAS TAROE,",
+  "PP + DB-v5-server lines": "TRES DIASMAS TAROE.",
+  "PP + DB-v3-mobile lines": "TRES DIASMAS TAROE.",
+  "Tesseract5 psm6": "TRES DAS MAS ZÁBOE"
+ },
+ {
+  "crop": "es-grandesdet23-p04_07",
+  "gt": "¡NO NOTARÁN QUE NO ES EL ORIGINAL HASTA QUE LO EXAMINEN MINUCIOSAMENTE!",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "NO NOTARAN QUE NOES EL ARIGINAL HASTA QUE LOEXA MINENMINU- CIOSAMENTE",
+  "PP + CRAFT lines": "NOES EL ARIGINALE HASTA QUE LO EXA MINEN MINU- CIOSAMENTE1",
+  "PP + DB-v5-server lines": "¿NO NOTARAN BUE NO ES EL DRIGINAL HASTA QUE LOEXA MINEN MINU- CIOSAMENTE 1E",
+  "PP + DB-v3-mobile lines": "NO NOTARAN ES EL GINAL HASTA QUE LOEXA INEN MINU- CIOSAMENTE 101",
+  "Tesseract5 psm6": "¿NO_NOTARÁN BUE ESTE DIS HASTA QUE LOEXA > AMINEN AAN pe CIOSAMENTE 154 DEA"
+ },
+ {
+  "crop": "es-grandesdet23-p04_08",
+  "gt": "¿PODRÍA DECIRLE AL DIRECTOR DEL MUSEO LO QUE SUCEDIÓ, PERO NO ME CONVIENE!",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "2 POURIA DECIRLE AL DIRECTOR DELRUSED LD QUE SUCEDIO PERO NO ME CONVIENE?",
+  "PP + CRAFT lines": "DIRECTOR DEL MUSEL LD QUE SUCEDIO\" PENV NEN ME",
+  "PP + DB-v5-server lines": "POURIA DECIRLE AL DIRECTOR DEL MUSED LD QUE SUCEDIO\" PERO NO ME CONVIENE!",
+  "PP + DB-v3-mobile lines": "POURIA DECIRLE AL DIRECTOR DEL MUSED LD QUE SUCEDIO\" PERO NO ME CONVIENE.",
+  "Tesseract5 psm6": "FPOORIA DECIRLE AL LLO EE AGO LO QUE SUCEDO: PERO NO ME CONVIEME"
+ },
+ {
+  "crop": "es-grandesdet23-p04_09",
+  "gt": "¡ESE ES EL HOMBRE QUE SE ROBÓ EL CUADRO!",
+  "PP naive lines": "OEOORE",
+  "PP + Tesseract lines": "'OUE SE ROROMERE QUE SE ROB CUAORO!O EL",
+  "PP + CRAFT lines": "'ESE ES EL HOMBRE QUE SE ROBOEL CUAORO",
+  "PP + DB-v5-server lines": "EE EL HOMBRE QUE SE ROBO EL CUAORO!",
+  "PP + DB-v3-mobile lines": "ESE ES EL HOMORE QUE SE ROBUEL CUADRO!",
+  "Tesseract5 psm6": "Y ZSE ES EL PGUBrE DUE SE ROS! CUHORO? 5"
+ },
+ {
+  "crop": "en-pepper-ep06-p05_03",
+  "gt": "...but please, save your applause, people of Komona!",
+  "PP naive lines": "…but please, save your applause, people of Komona!",
+  "PP + Tesseract lines": "...but please, save your applause, people of Komona!",
+  "PP + CRAFT lines": ".but please, save your applause, people of Komona!",
+  "PP + DB-v5-server lines": "...but please, save your applause, people of Komona!",
+  "PP + DB-v3-mobile lines": "...but please, save your applause, people of Komona!",
+  "Tesseract5 psm6": "-»-but please, save your applause, ~ people of Komona!"
+ },
+ {
+  "crop": "en-pepper-ep06-p05_04",
+  "gt": "Because here is MY Potion!",
+  "PP naive lines": "Because here is MY Potion!",
+  "PP + Tesseract lines": "Because here is MY Potion!",
+  "PP + CRAFT lines": "Because here is MY Potion!",
+  "PP + DB-v5-server lines": "Because here is MY Potion!",
+  "PP + DB-v3-mobile lines": "Because here is MY Potion!",
+  "Tesseract5 psm6": "Because here is MY Potion!"
+ },
+ {
+  "crop": "en-pepper-ep06-p05_05",
+  "gt": "The real potion you've all been waiting for: the one which will amaze your neighbors...",
+  "PP naive lines": "The real potion you've all been waiting for the one whichill amaze your neighbors...",
+  "PP + Tesseract lines": "The real potion you've all been waiting for: the one which will amaze your neighbors...",
+  "PP + CRAFT lines": "The real potion you've all been waiting for: the one which will amaze your neighbors...",
+  "PP + DB-v5-server lines": "The real potion you've all been waiting for: the one which will amaze your neighbors...",
+  "PP + DB-v3-mobile lines": "The real potion you've all been waiting for: the one which will amaze your neighbors...",
+  "Tesseract5 psm6": "The real potion you've all been waiting for: the one which will ‘amaze your neighbors..."
+ },
+ {
+  "crop": "en-pepper-ep06-p05_06",
+  "gt": "...make them jealous!",
+  "PP naive lines": "...make them jealous!",
+  "PP + Tesseract lines": "...make them jealous!",
+  "PP + CRAFT lines": ".make them jealous!",
+  "PP + DB-v5-server lines": "...make them jealous!",
+  "PP + DB-v3-mobile lines": "...make them jealous!",
+  "Tesseract5 psm6": "».-make them jealous!"
+ },
+ {
+  "crop": "en-pepper-ep06-p05_07",
+  "gt": "...Potion of POSHNESS!",
+  "PP naive lines": "Potion of POSHNESS!",
+  "PP + Tesseract lines": "...Potion of POSHNESS!",
+  "PP + CRAFT lines": ".Potion of POSHNESS!",
+  "PP + DB-v5-server lines": "...Potion of POSHNESS!",
+  "PP + DB-v3-mobile lines": "...Potion of POSHNESS!",
+  "Tesseract5 psm6": "«+-Potion of POSHNESS/"
+ },
+ {
+  "crop": "en-pepper-ep06-p05_08",
+  "gt": "...all this is possible with the simple application of a single drop of my...",
+  "PP naive lines": "..all this is possible with the simple application of a single drop of my..",
+  "PP + Tesseract lines": "...all this is possible with the simple application of a single drop of my..",
+  "PP + CRAFT lines": ".all this is possible with the simple application of a single drop of my.",
+  "PP + DB-v5-server lines": "...all this is possible with the simple application of a single drop of my...",
+  "PP + DB-v3-mobile lines": "..all this is possible with the simple application of a single drop of my...",
+  "Tesseract5 psm6": "--.alll this is possible with the simple application of a single drop - of my... ."
+ },
+ {
+  "crop": "en-pepper-ep06-p05_10",
+  "gt": "Fantastic! Incredible!",
+  "PP naive lines": "Fantastic! Incredible!",
+  "PP + Tesseract lines": "Fantastic! Incredible!",
+  "PP + CRAFT lines": "Fantastic! Incredible!",
+  "PP + DB-v5-server lines": "Fantastic! Incredible!",
+  "PP + DB-v3-mobile lines": "Fantastic! Incredible!",
+  "Tesseract5 psm6": "Fantastic! Incredible!"
+ },
+ {
+  "crop": "en-pepper-ep06-p05_11",
+  "gt": "This potion could make all of Komona rich!",
+  "PP naive lines": "This potion could make all of Komona rich!",
+  "PP + Tesseract lines": "This potion could make all of Komona rich!",
+  "PP + CRAFT lines": "This potion could make all of Komona rich!",
+  "PP + DB-v5-server lines": "This potion could make all of Komona rich!",
+  "PP + DB-v3-mobile lines": "This potion could make all of Komona rich!",
+  "Tesseract5 psm6": "This potion could make all of Komona rich!"
+ },
+ {
+  "crop": "en-pepper-ep06-p05_12",
+  "gt": "Your applause can't be wrong. Coriander has already been eliminated.",
+  "PP naive lines": "Your applause  can't be wrong. Coriander has already been eliminated.",
+  "PP + Tesseract lines": "Your applause can't be wrong. Coriander has already been eliminated.",
+  "PP + CRAFT lines": "Your applause can't be wrong. Coriander has already been eliminated.",
+  "PP + DB-v5-server lines": "Your applause can't be wrong. Coriander has already been eliminated. e",
+  "PP + DB-v3-mobile lines": "Your applause can't be wrong. Coriander has already been eliminated.",
+  "Tesseract5 psm6": "Your applause can't be wrong. Coriander has already ~~ Baen eliminated:"
+ },
+ {
+  "crop": "es-grandesdet23-p09_00",
+  "gt": "GRANDES DETECTIVES",
+  "PP naive lines": "GRANDES DETECTIVES",
+  "PP + Tesseract lines": "GRANDES DETECTIVES",
+  "PP + CRAFT lines": "GRANDES DETECTIVES",
+  "PP + DB-v5-server lines": "GRANDES DETECTIVES",
+  "PP + DB-v3-mobile lines": "GRANDES DETECTIVES",
+  "Tesseract5 psm6": "GRANDES DETECTIVES"
+ },
+ {
+  "crop": "es-grandesdet23-p09_01",
+  "gt": "¡ESA ES TOTA SANCHEZ!",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "EA OTA SAN UCHEZ!",
+  "PP + CRAFT lines": "AN CHEZ!",
+  "PP + DB-v5-server lines": "",
+  "PP + DB-v3-mobile lines": "AN CHE",
+  "Tesseract5 psm6": "O is 150%,  DÍA SAN >  XX UEZ A"
+ },
+ {
+  "crop": "es-grandesdet23-p09_02",
+  "gt": "¡PARECE QUE LA REINA DE LAS CARTERISTAS HA PERDIDO SU ARTE!",
+  "PP naive lines": "LAAAERIDO",
+  "PP + Tesseract lines": "¿PARECE QLIE LA REINA DE LASAERITAS APEROIDO SU ARTE!.STR",
+  "PP + CRAFT lines": "LAS RERERISTAS HAVPERDIDO SU ARTE!",
+  "PP + DB-v5-server lines": "PARECE QUIE LA REINA DE LAAAERIDO",
+  "PP + DB-v3-mobile lines": "REINA DE PARECE QLIE LA LAS STAS CART HA PERDIDO S ARTE!",
+  "Tesseract5 psm6": "¿CARECE QUE LA RENADE Las. STA 47% PERDIDO METI bel"
+ },
+ {
+  "crop": "es-grandesdet23-p09_03",
+  "gt": "DOWN",
+  "PP naive lines": "DOWN",
+  "PP + Tesseract lines": "DOWN",
+  "PP + CRAFT lines": "DOWN",
+  "PP + DB-v5-server lines": "DOWN",
+  "PP + DB-v3-mobile lines": "DOWN",
+  "Tesseract5 psm6": "DOWN]"
+ },
+ {
+  "crop": "es-grandesdet23-p09_04",
+  "gt": "Liquidación de MEDIAS",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "Liquigarion",
+  "PP + CRAFT lines": "iquidan MEDIAS",
+  "PP + DB-v5-server lines": "iquin MEDIAS",
+  "PP + DB-v3-mobile lines": "iquig de MEDIAS",
+  "Tesseract5 psm6": "guita"
+ },
+ {
+  "crop": "es-grandesdet23-p09_06",
+  "gt": "...ENTONCES LA ARRESTAREMOS",
+  "PP naive lines": "\"ARRESTAREMOS",
+  "PP + Tesseract lines": "ENTONCESLA ARRESTAREMOS",
+  "PP + CRAFT lines": "ENTONCESLA ARRESTAREMOS",
+  "PP + DB-v5-server lines": "ENTONCESEA ARRESTAREMOS",
+  "PP + DB-v3-mobile lines": "ONCES ARRESTAREMOS",
+  "Tesseract5 psm6": "..* ENTOMNESLA ARESTAREMOS"
+ },
+ {
+  "crop": "es-grandesdet23-p09_07",
+  "gt": "¡TAL PARECE QUE QUIERE QUE LA ATRAPEMOS!",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "TAL PARECE QUIE QLUERE QUIE LA ATRAPEMOS!",
+  "PP + CRAFT lines": "QUE QLUERE QUE LA ATRAPEMOS!",
+  "PP + DB-v5-server lines": "TAL PARECE QUE QLUERE QUIE LA ATRAPEMOS!",
+  "PP + DB-v3-mobile lines": "TAL PARECE QUE QLUIERE QLIE LA ATRAPEMOS!",
+  "Tesseract5 psm6": "¿TAL PARECE * QUÉ QUUERE GE, LA ATRÍCEMOS: y"
+ },
+ {
+  "crop": "es-grandesdet23-p09_08",
+  "gt": "¡TODO LO QUE TENEMOS QUE HACER ES SEGUIRLA HASTA LA CALLE!...",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "TODO LO QUE TENEMOS QUE HA- ER ES SEGUIRUA HASTA LACALLE..",
+  "PP + CRAFT lines": "EMO HASTA LA CALLE!..",
+  "PP + DB-v5-server lines": "TODO LE QUE TENEMOS QUE HA- ER ES SEGUIRLA HASTA LACALLE..",
+  "PP + DB-v3-mobile lines": "TODO LO QUIE TENEMOS CUIE ER ES SEGUIRUA HASTA LA CALLE",
+  "Tesseract5 psm6": "*7ODO 0 QUE LMEMES Ge dt LR ES SEGUIRÁ, AAASTA CACHLES.."
+ },
+ {
+  "crop": "en-redsun-bb005-p04_00",
+  "gt": "I DO NOT LIKE THIS THING, SON... BUT OUR LIVES DEPEND ON THE MEAT I CAN BRING TO OUR LODGE. THE MARE IS MY BEST HUNTING HORSE. I CANNOT LET HER DIE FOR A COLT WHO WILL PROBABLY ALWAYS BE LAME!",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "PO NOT LIKE THIS THING, SON.. BUT OUR LIVES DEPEND ON THE MEAT I CAN BRING TO OUR LODGE. THE MARE IS MY BEST HUNTING HORSE. I CANNOT LET HER DIE FOR A COLT WHO WILL PROBABLY ALWAYS BE LAME!",
+  "PP + CRAFT lines": "IDO NOT LIKE THIS THING, SON. BUT OUR LIVES DEPEND ON THE MEAT I CAN BRING TO OUR LODGE. THE MARE IS MY BEST HUNTING HORSE. I CANNOT LET HER DIE FOR A COLT WHO WILL PROBABLY ALWAYS BE LAME!",
+  "PP + DB-v5-server lines": "IDO NOT LIKE THIS THING, SON.. BUT OUR LIVES DEPEND ONTH ME AT I CAN BRING TO OUR LODGE. THE MA E 15 MY BEST HUNTING HORSE. I CANNOT LET HER DIE FOR A COLT WHO WILL PROBABLY ALWAYS BE LAME!",
+  "PP + DB-v3-mobile lines": "IPO NOT LIKE THIS THING, SON.. BUT OUR LIVES DEPEND ON THE MEAT I CAN BRING TO OUR LODGE. THE MARE IS MY BEST HUNTING HORSE. I CANNOT LET HER DIE FOR A COLT WHO WILL PROBABLY ALWAYS BE LAME!",
+  "Tesseract5 psm6": "[190 NOT LIKE THIS THING, BON..BUT OUR LIVES DEPEND ONTHE MEAT I CAN BRING TO OUR LOPGE. THE MARE iS: MY BEST HUNTING HORSE. L CANNOT LET HER DIE  FOR A COLT WHO WILL PROBABLY ALWAYS \\ BE LAME!"
+ },
+ {
+  "crop": "en-redsun-bb005-p04_01",
+  "gt": "And so, the code of the wild is taught to the young Indian boy. His father, chief of his tribe, is a kindly man-but he knows that sometimes a sacrifice must be made. Either the colt must die or the fine mare, mother of the colt, will starve herself to death to stay by the side of her ailing youngster...",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "coded o th CO wild is taught di Indian boy. His t er ceo s tribe, is a kindly man- but he knows that sometimes asone must be made. Either the colt must die or the fine mare, mother of the colt, wiit starve her- to fdeath to stay the side of her ailing youngster...",
+  "PP + CRAFT lines": "And so the code of che Wild is taught  kindly man- but he knows that sometimes sacrifice must be made. Either the colt must die or thetnen colt, will starve her- setf to death to stay by the side of her ailing youngster..",
+  "PP + DB-v5-server lines": "And sa the code of che wild is taught to the young Indian boy. His father, chief of his tribe, is a kindly man- but he knows that sometimes a sacrifice must be made. Either the cole must die or the fine mare, mother of the colt, wiu starve her- setf to death to stay by the side of her ailing youngster.",
+  "PP + DB-v3-mobile lines": "And sa the code of che wild is taught to the young Indian boy. His father, chiefof his tribe, is a kindly man- but he knows that sometimes a sacrifice must be made. Either the colt must die or the fine mare, morher of the colt, will starve her- self to death to stay by the side of her ailing youngster..",
+  "Tesseract5 psm6": "eee CK Wild istaught tothe Sour Indian boy. His father chief of 16 tribe,isa Rindly man- ‘but he knows. that sometimes| a sacrikice must be made. Either the colt must die or the fine mare, mother of the cott, wilt starve her- self to oe to stay the side of her ailing - youngster..."
+ },
+ {
+  "crop": "en-redsun-bb005-p04_02",
+  "gt": "BUT THAT NIGHT BEFORE THE FIRE, LITTLE FOX THOUGHT HARD, FOR HE HATED TO SEE THE BEAUTIFUL LITTLE SORREL COLT DIE... AND QUIETLY AFTER EVERYONE ELSE HAD CRAWLED UNDER BUFFALO ROBES TO SLEEP, HE CREPT OUT OF THE TEPEE, PICKED UP A LEATHER BAG OF GRAIN AND A BRAIDED BRIDLE, AND WENT DOWN THE SLOPE TO THE MARE AND HER COLT...",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "BUT THAT NIGHT BEFORE THE FIRE, LITTLE FOX THOUGHT HARD, FOR HE HATED TO SEE THE BEAUTIFUL LITTLE SORREL COLT DIE... AND QUIETLY AFTER EVERYONE ELSE HAD CEAWLED UNPER BUFFALO ROBES TO SLEEP HE CREPT OUT OF THE TEPEE, PICKED UP A LEATHER BAG OF GRAIN AND A BRAIDED BRIDLE, AND WENT DOWN THE SLOPE TO THE MARE ANP HER COLT...",
+  "PP + CRAFT lines": "BUT THAT NIGHT BEFORE THE FIRE, LITTLE FOX THOUGHT HARD, FOR HE HATED TO SEE THE BEAUTIFUL LITLE SORREL COLT DIE. AND QUIETLY AFTER EVERYONE ELSE HAD CRAWLED UNDER BUFFALO ROBES TO SLEEP? HE CREPT OUT OF THE TEPEE, PICKED UP A LEATHER BAG OF GRAIN AND A BRAIDED BRIDLE, AND WENT DOWN THE SLOPE TO THE MARE ANP HER COLT.",
+  "PP + DB-v5-server lines": "BUT THAT NIGHT BEFORE THE FIRE, LITTLE OR HE HATED TO SEE E SORREL COLT DIE EVERYONE ELSE HAD LO ROBES TO SLEE?, , PICKED UP L AND A BRAIPED AN THE SLOPE TO THE  AND HER COLT...",
+  "PP + DB-v3-mobile lines": "BUT THAT NIGHT BEFORE THE FIRE, LITTLE FOX THOUGHT HARD, FOR HE HATED TO SEE THE BEAUTIFUL LITTLE SORREL COLT DIE.. AND QUIETLY AFTER EVERYONE ELSE HAD CRAWLED UNDER BUFFALO ROBES TO SLEEP, HE CREPT OUT OF THE TEPEE, PICKED UP A LEATHER BAG OF GRAIN AND A BRAIDED BRIDLE, AND WENT POWN THE SLOPE TO THE MARE ANP HER COLT.",
+  "Tesseract5 psm6": "DUT THAT NIGHT BEFORE THE FIRE, LITTLE FOX THOUGHT HARD, FOR HE HATED To SEE THE BEAUTIFUL LITTLE SORREL COLT Die... ANP QUIETLY AFTER EVERYONE ELSE HAD. CRAWLED UNPER BUFFALO ROBES To. ‘SLEEP, HE CREPT OUT OF THE TEPEE, PICKED UP. A LEATHER BAG OF GRAIN AND A BRAIDED BRIDLE, AND WENT [OWN THE SLOPE To. THE MARE ANP HER COLT..."
+ },
+ {
+  "crop": "en-redsun-bb005-p04_03",
+  "gt": "S-O-O, LITTLE HORSE, I HAVE SOMETHING IN THIS BAG YOU WILL LIKE!",
+  "PP naive lines": "HAYS BOMETHUN LIKE",
+  "PP + Tesseract lines": "S-O-O, LITTLE HORSE, I HAVE SOMETHING IN THIS BAG YOU WILL LIKE!",
+  "PP + CRAFT lines": "S-O-O, LITTLE HORSE, I HAVE SOMETHING IN THIS BAG YOU WILL LIKE!",
+  "PP + DB-v5-server lines": "S-O-O, LITTLE HORSE, I THIS BAG YOU WILL",
+  "PP + DB-v3-mobile lines": "S-O-O, LITTLE HORSE, I HAVE SOMETHING IN THIS BAG YOU WILL LIKE!",
+  "Tesseract5 psm6": "$-0-O, LITTLE HORSE, T  HAVE SOMETHING IN!  THIS BAG YOU WILL LIKE! Bs"
+ },
+ {
+  "crop": "en-redsun-bb005-p04_04",
+  "gt": "... LITTLE HORSE, YOU DO NOT RUN, YET I CAN SEE YOU ARE FEARFUL. YOU MUST BE VERY SICK!",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "LITTLE HORSE, YOU DO NOT RUN, YET I CAN SEE YOU ARE FEARFUL. YOU MUST BE VERY YOD MSICK!E VERY",
+  "PP + CRAFT lines": "LITTLE HORSE, YOU DO NOT RUN, YET I CAN SEE YOU ARE FEARFUL. YOU MUST BE VERY SICK!",
+  "PP + DB-v5-server lines": "LE HORSE, YOU DO NOT RI U A YOU MUST ER",
+  "PP + DB-v3-mobile lines": "LITTLE HORSE, YOU DO NOT RUN, YET I CAN SEE YOU ARE FEARFUL. YOU MUST BE VERY SICK!",
+  "Tesseract5 psm6": "~-- LITTLE HORSE, YOU DO NOT RUN, YeT I CAN SEE YOU ARE FEARFUL. YoU MusT BE VERY iB Sick! 3"
+ },
+ {
+  "crop": "en-redsun-bb005-p04_05",
+  "gt": "NOW, WE'RE GETTING ALONG WELL, AREN'T WE? I DON'T THINK YOU'RE AFRAID OF ME, ARE YOU, LITTLE HORSE? BUT WILL YOU FOLLOW ME?",
+  "PP naive lines": "",
+  "PP + Tesseract lines": "NOW, WE'RE GETTING ALONG WELL, AREN'T WE? I DON'T THINK YOU'RE AFRAID OF ME, ARE YOU, LITTLE HORSE? BUT WILL YOU FOLLOW ME?",
+  "PP + CRAFT lines": "NOW, WE'RE GETTING ALONG WELL, AREN'T WE?I DON'T THINK YOU'RE AFRAID OF ME, ARE YOU, LITTLE HORSE BUT WILL YOU FOLLOW ME?",
+  "PP + DB-v5-server lines": "NOW, WE'RE GETTING ALONG DON'T THINK YOU'RE AFRAID OF ME, ARE YOU, LITTLE HORSE BUT WILL YOU FOLLOW ME?",
+  "PP + DB-v3-mobile lines": "NOW, WE'RE GETTING ALONG WELL, AREN'T WE?I DON'T THINK YOUIRE AFRAID OF ME, ARE YOU, LITTLE HORSE? BUT WILL YOU FOLLOW ME?",
+  "Tesseract5 psm6": "NOW, WE'RE GETTING ALONG WELL, AREN'T WE? I DON'T THINK YOU'RE AFRAID OF ME, ARE YOU, LITTLE HORSE? BUT  WILL YOU FOLLOW ME?"
+ }
+]
