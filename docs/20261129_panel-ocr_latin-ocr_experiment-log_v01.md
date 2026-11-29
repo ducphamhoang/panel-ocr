@@ -324,7 +324,7 @@ Frozen in `docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/e2e/e2e_fro
 
 ## 16. End-to-end cleaning study: results (run once, protocol of §15; `e2e/e2e_results_v01.json`)
 
-Data: 60 pages cleaned with the onnx build at commit `2d0f5fe` and the recommended profile; 3,6xx readable lines found on the original pages by the full-page DB detector; 286 before/after items reviewed (all 76 flagged lines + 150 + 30 + 30 unflagged samples, weighted back); two independent model labellers, 97.9 % agreement on the story label (but see damage below). The labellers viewed four pairs per sheet (a deviation from the brief). Ranges = disputed counted as cleaned … as remaining.
+Data: 60 pages cleaned with the onnx build at commit `2d0f5fe` and the recommended profile; 1743 readable lines found on the original pages by the full-page DB detector (76 of them flagged as still readable after cleaning); 286 before/after items reviewed (all 76 flagged lines + 150 + 30 + 30 unflagged samples, weighted back); two independent model labellers, 97.9 % agreement on the story label (but see damage below). The labellers viewed four pairs per sheet (a deviation from the brief). Ranges = disputed counted as cleaned … as remaining.
 
 | Group | pages | weighted story lines | **E1 residual rate** | E3 cause among remaining lines | E4 pages with a remaining story line | **E2 major damage among cleaned lines** | minor or major |
 |---|---:|---:|---:|---|---:|---:|---:|
