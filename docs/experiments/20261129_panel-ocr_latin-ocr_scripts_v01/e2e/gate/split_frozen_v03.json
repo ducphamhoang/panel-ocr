@@ -1,0 +1,32 @@
+{
+ "frozen_on": "2026-11-30, before the 2-D split run; the v02 counts and every rescued block's v02 category and cluster coverages have been seen",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 35 (extends section 34)",
+ "question": "does splitting a rescued box into 2-D connected clusters (instead of 1-D strips along the long side) change how many of the 23 rescued blocks would pass the 0.1 rule on their own?",
+ "population": "the same 23 rescued blocks as sections 30-34",
+ "method": {
+  "presence_threshold_primary": 64,
+  "presence_threshold_sensitivity": [16, 128],
+  "dilation_radius_px_primary": 3,
+  "dilation_radius_px_sensitivity": [1, 6],
+  "connectivity": 8,
+  "min_cluster_present_px": 20,
+  "note": "present = mask >= threshold; dilate the present pixels with a (2r+1)x(2r+1) square, label 8-connected components of the dilated image, assign each undilated present pixel the label of its component; a component with < 20 present pixels is dropped",
+  "sensitivity_grid": "one parameter changed at a time from the primary (threshold 16 or 128 at radius 3; radius 1 or 6 at threshold 64): 4 sensitivity runs"
+ },
+ "coverage_formula": "sum(mask over rect) / (255 * area) (the detector's mask_coverage)",
+ "cluster_rect_conventions": {
+  "tight": "bounding box of the cluster's present pixels (primary)",
+  "padded": "the tight box grown by 4 px on every side and clipped to the original block box (secondary, closer to a real detector box which is not pixel-tight)"
+ },
+ "categories_in_order": {
+  "E": "no present pixel in the block",
+  "M": ">=2 clusters and every cluster has coverage >= 0.1",
+  "P": ">=2 clusters and at least one but not every cluster has coverage >= 0.1",
+  "L": "exactly 1 cluster and its coverage >= 0.1",
+  "S": "exactly 1 cluster (or none passing) and its coverage < 0.1"
+ },
+ "instrument_check": "recomputed whole-block coverage within 0.002 of the recorded value for each block, else category X, excluded from the verdict",
+ "verdict_rules_primary_only": "primary = tight convention, radius 3, threshold 64; shape_problem if (M + L) >= 50 % of N, genuinely_sparse if S >= 50 % of N, else mixed",
+ "expectation_stated_in_advance": "tight boxes are generous (ink-dense), so the tight convention is expected to move most blocks into M/L and so to overstate how fixable the boxes are; the padded convention is the more realistic reading and both are reported side by side, the verdict rule is applied to the primary (tight) only and the padded counts decide how the result is worded",
+ "also_reported": "per block: v02 category, v03 category (tight, padded), number of clusters; how many blocks change category versus v02"
+}
