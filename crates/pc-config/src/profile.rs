@@ -52,6 +52,7 @@ impl Profile {
                 "intra_threads",
                 "inter_threads",
                 "mask_refine_mode",
+                "confidence_rescue_threshold",
             ],
         ),
         (
@@ -192,6 +193,12 @@ pub struct TextDetectorConfig {
     /// `0` delegates inter-op parallelism to ONNX Runtime; positive values pin it.
     pub inter_threads: usize,
     pub mask_refine_mode: MaskRefineMode,
+    /// §8.3 step 6 confidence rescue (§16.56 pending, `DEVIATION(32)`): `0.0` = off; otherwise
+    /// a block below the 0.1 mask coverage is also kept when its confidence `>=` this. Valid
+    /// range `0.0..=1.0`. Any value in `(0.0, 0.4]` is allowed but keeps every block: the
+    /// detector already discards scores `<= 0.4` (`pc-detect` `yolo.rs`), so each block it
+    /// reports has confidence `>= 0.4` after rounding.
+    pub confidence_rescue_threshold: f64,
 }
 
 impl Default for TextDetectorConfig {
@@ -202,6 +209,7 @@ impl Default for TextDetectorConfig {
             intra_threads: 0,
             inter_threads: 0,
             mask_refine_mode: MaskRefineMode::default(),
+            confidence_rescue_threshold: 0.0,
         }
     }
 }

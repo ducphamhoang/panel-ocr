@@ -18,6 +18,7 @@ concurrent_models            = 1
 intra_threads                = 0         # 0 = let ONNX Runtime choose
 inter_threads                = 0         # 0 = let ONNX Runtime choose
 mask_refine_mode             = "annotation"  # simple | annotation (Annotation is the shipped default; `simple` is the opt-out)
+confidence_rescue_threshold  = 0.0       # 0.0 = off; else also keep a block below the 0.1 mask coverage if its confidence >= this (0..1; 0 < t <= 0.4 keeps every block)
 
 [preprocessor]
 box_min_size                 = 400       # 20*20

@@ -1,7 +1,8 @@
 # Aged-print profile (v01, 2026-11-30): the recommended profile with an even smaller LaMa fill.
 #
 #   same as profiles/20261127_..._recommended-tight-fill-and-small-text_v01.toml (box_min_size 100, empty OCR blacklist,
-#   ocr_enabled false) except the five fill radii, which are reduced again:
+#   ocr_enabled false, confidence_rescue_threshold 0.7 -- added to both on 2026-11-30) except the five fill radii,
+#   which are reduced again:
 #   [inpainter]     min_inpainting_radius        3 -> 1   )
 #   [inpainter]     max_inpainting_radius        6 -> 2   )  a hole hardly larger than the letter strokes,
 #   [inpainter]     inpainting_radius_multiplier 0.05 -> 0.01 )  so LaMa has little room to invent structure
@@ -18,7 +19,8 @@
 #
 # Do NOT use it for manga: on 15 Japanese/Vietnamese manga pages the same radii gave worse results than the recommended
 # profile where the mask fit fails (major damage 14% -> 46%, readable text left 0% -> 29%; log section 26), so use the
-# recommended profile for manga. NOT measured: scripts other than Latin, the CUDA path. NOT the built-in
+# recommended profile for manga. NOT measured: scripts other than Latin, the CUDA path, and
+# any of the above with the confidence rescue on (all of it was measured before the rescue was added). NOT the built-in
 # default (the shipped values are upstream's and pinned by the spec). Use with:
 #   panel-ocr clean --profile-path <this file> <paths>
 
@@ -42,6 +44,7 @@ concurrent_models            = 1
 intra_threads                = 0         # 0 = let ONNX Runtime choose
 inter_threads                = 0         # 0 = let ONNX Runtime choose
 mask_refine_mode             = "annotation"  # simple | annotation (Annotation is the shipped default; `simple` is the opt-out)
+confidence_rescue_threshold  = 0.7       # 0.0 = off; else also keep a block below the 0.1 mask coverage if its confidence >= this (0..1; 0 < t <= 0.4 keeps every block)
 
 [preprocessor]
 box_min_size                 = 100       # 20*20

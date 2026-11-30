@@ -102,5 +102,11 @@ pub fn profile_non_default(config: &TextDetectorConfig) -> BTreeMap<String, Valu
             mode_wire(config.mask_refine_mode),
         );
     }
+    if config.confidence_rescue_threshold != shipped.confidence_rescue_threshold {
+        out.insert(
+            "text_detector.confidence_rescue_threshold".into(),
+            Value::from(config.confidence_rescue_threshold),
+        );
+    }
     out
 }

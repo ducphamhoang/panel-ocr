@@ -135,12 +135,19 @@ pub fn run(input: DetectInput, detector: &dyn TextDetector) -> Result<DetectOutp
         MaskRefineMode::Annotation => &prepared_detector_mask,
         MaskRefineMode::Simple => &refined_mask,
     };
+    // DEVIATION(32) (§16.56 pending): opt-in confidence rescue. `0.0` is OFF, so a default
+    // run applies the coverage rule alone. When on, a block below `min_mask_coverage` is also
+    // kept if its confidence is `>=` the threshold, compared in the detector's `f32` domain
+    // (an `f64` comparison would drop a block at exactly `0.7_f32`). A rescued block keeps
+    // its real `mask_coverage`.
+    let rescue_threshold = input.config.confidence_rescue_threshold;
     let blocks = detection
         .blocks
         .into_iter()
         .filter_map(|block| {
             let coverage = mask_coverage(coverage_mask, block.rect);
-            (coverage >= input.min_mask_coverage).then(|| DetectedBlock {
+            let rescued = rescue_threshold > 0.0 && block.confidence >= rescue_threshold as f32;
+            (coverage >= input.min_mask_coverage || rescued).then(|| DetectedBlock {
                 rect: block.rect,
                 language: yolo::class_to_language(block.class_index),
                 confidence: block.confidence,

@@ -415,10 +415,11 @@ Delete the `default_profile` line to go back to the built-in defaults.
 ## Recommended profile
 
 [`profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml`](profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml)
-is the profile we recommend. It is the shipped default plus eight keys:
+is the profile we recommend. It is the shipped default plus nine keys:
 
 | Key | Default | Recommended | Effect |
 |---|---|---|---|
+| `[text_detector] confidence_rescue_threshold` | 0.0 (off) | 0.7 | also keep a text box that the fixed 0.1 mask-coverage filter would drop, if the detector's confidence is at least 0.7 (added 2026-11-30) |
 | `[preprocessor] box_min_size` | 400 | 100 | also clean very small text boxes |
 | `[preprocessor] ocr_blacklist_pattern` | `[～．ー！？０-９~.!?0-9-]*` | `""` | also clean bubbles that contain only `!`, `...` or `?` |
 | `[preprocessor] ocr_enabled` | true | false | skip the OCR pass, which nothing in `clean` uses while the blacklist is empty; the output was byte-identical on 10 pages and the run about 17% faster. Set it back to true if you set `ocr_blacklist_pattern` |
@@ -443,8 +444,9 @@ the shipped binary and this file, the number of destroyed dark line-art pixels i
 (2178 to 199 on 10 pages, 3051 to 318 on 5 pages) with no loss visible in a side-by-side check of every changed area, and
 the gray hatching/seam artifacts seen with the defaults disappeared in those areas.
 
-**What it does not do.** It does not change which text boxes are detected or kept: a fixed minimum mask coverage
-(0.1) still drops some real text (for example tall narrow bubbles), and that value is not configurable from a profile.
+**What it changes in detection.** The fixed minimum mask coverage (0.1) still applies and is not configurable, but
+with `confidence_rescue_threshold = 0.7` a box below it is kept when the detector is at least 0.7 confident (detection only,
+115 pages: 23 boxes added, none drawn art; the fill-area numbers above were measured before this key was added).
 Known costs: some burst stripes get thinner and leader dots (`...`) can be left behind. Not measured: outlined sound
 effects, text lying on screentone, other scripts, the CUDA path, any ground truth, or upstream PanelCleaner's own output.
 

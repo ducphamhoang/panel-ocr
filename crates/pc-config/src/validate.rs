@@ -93,6 +93,14 @@ pub fn validate_text_detector(cfg: &TextDetectorConfig, out: &mut Vec<ConfigErro
             });
         }
     }
+    // §16.56 (pending): a confidence, so finite and within `0.0..=1.0`; `0.0` is OFF.
+    // `RangeInclusive::contains` is false for NaN, so NaN is rejected here as well.
+    if !(0.0..=1.0).contains(&cfg.confidence_rescue_threshold) {
+        out.push(ConfigError::Invalid {
+            field: "text_detector.confidence_rescue_threshold".into(),
+            message: "must be between 0.0 (off) and 1.0 inclusive".into(),
+        });
+    }
 }
 
 pub fn validate_preprocessor(cfg: &PreprocessorConfig, out: &mut Vec<ConfigError>) {

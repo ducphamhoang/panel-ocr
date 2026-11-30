@@ -136,6 +136,15 @@ struct Site {
 // acting. Until then the row stays green over text that reads as false out of context — stated
 // plainly so nobody later mistakes the green for a verification of the claim.
 // ============================================================================================
+// 2026-11-30, Senior Rust Engineer (implementer of the confidence-rescue key, §16.56 pending),
+// MECHANICAL RE-PIN ONLY — no row added, removed or re-worded, and neither count changes.
+// Adding `confidence_rescue_threshold` to `Profile::TABLES` and to `TextDetectorConfig` (doc
+// comment, field, `Default` line) moved the four `crates/pc-config/src/profile.rs` rows. Each
+// PRESENT row was re-derived by SEARCHING FOR ITS OWN TEXT (exactly one hit each); the two
+// ABSENT-only rows, whose text occurs nowhere in the file, by an exact whole-line match of
+// `git show HEAD:crates/pc-config/src/profile.rs` line 208 in the new file (exactly one hit).
+// Old → new: 208→216 (three rows), 217→225; the `:218` quotation named in the ABSENT row's
+// comment below is now at `:226`. The dated history above keeps the line numbers of its time.
 const EXPECTED_ABSENT: usize = 35;
 const EXPECTED_PRESENT: usize = 34;
 
@@ -176,17 +185,17 @@ const ABSENT: &[Site] = &[
     },
     Site {
         path: "crates/pc-config/src/profile.rs",
-        line: 208,
+        line: 216,
         text: "Only `Simple` is implemented",
     },
     Site {
         // Added 2026-08-10 (D4), from D2's independent review finding LOW-4: the PRESENT row at
         // this same line is citation-only, so nothing asserted the ORIGINAL claim had left. The
         // wording is deliberately not "the shipped default is `Simple`" — that phrase occurs
-        // legitimately at `:218` as the verbatim quote of what `DEVIATION(12)`'s retirement is
+        // legitimately at `:226` as the verbatim quote of what `DEVIATION(12)`'s retirement is
         // retiring, and an ABSENT row must not forbid a correctly-scoped quotation.
         path: "crates/pc-config/src/profile.rs",
-        line: 208,
+        line: 216,
         text: "Simple remains the shipped default",
     },
     Site {
@@ -494,7 +503,7 @@ const PRESENT: &[Site] = &[
         // Every OTHER D4 row (README, DETECTOR_ORACLE.md, the spec prose, the code comments
         // elsewhere) is deliberately untouched here.
         path: "crates/pc-config/src/profile.rs",
-        line: 208,
+        line: 216,
         text: "as superseded by §16.46 items 1(a), 2 and 4",
     },
     Site {
@@ -772,7 +781,7 @@ const PRESENT: &[Site] = &[
         // Every OTHER D4 row (README, DETECTOR_ORACLE.md, the spec prose, the code comments
         // elsewhere) is deliberately untouched here.
         path: "crates/pc-config/src/profile.rs",
-        line: 217,
+        line: 225,
         text: "`DEVIATION(12)` is RETIRED here (§16.46 item 2)",
     },
     Site {
