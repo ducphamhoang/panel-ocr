@@ -142,7 +142,7 @@ struct Site {
 // comment, field, `Default` line) moved the four `crates/pc-config/src/profile.rs` rows. Each
 // PRESENT row was re-derived by SEARCHING FOR ITS OWN TEXT (exactly one hit each); the two
 // ABSENT-only rows, whose text occurs nowhere in the file, by an exact whole-line match of
-// `git show HEAD:crates/pc-config/src/profile.rs` line 208 in the new file (exactly one hit).
+// `git show f221a30:crates/pc-config/src/profile.rs` line 208 (the commit before this edit) in the new file (exactly one hit).
 // Old → new: 208→216 (three rows), 217→225; the `:218` quotation named in the ABSENT row's
 // comment below is now at `:226`. The dated history above keeps the line numbers of its time.
 const EXPECTED_ABSENT: usize = 35;

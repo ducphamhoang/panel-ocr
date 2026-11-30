@@ -17,10 +17,11 @@
 # mask-coverage filter alone: residual text blocks were 11 -> 11 and 2 -> 3 (the extra one is three leader dots).
 # The rescue (added 2026-11-30) DOES change which text is detected: a box the 0.1 mask-coverage filter would drop is
 # kept when the detector's confidence is >= 0.7. Measured detection-only on 115 pages (96 English/Spanish, 10 Japanese
-# manga, 4 Little Nemo, 5 Vietnamese): it added 23 boxes, none labelled drawn art by two blind graders; on English/Spanish
+# manga, 4 Little Nemo, 5 Vietnamese): it added 23 boxes, none labelled not-text by two blind model graders; on English/Spanish
 # it mostly added sound effects and titles (experiment log sections 30-36 of
-# docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md). The combination of the rescue with these fill radii was
-# not measured end to end. Known costs: some burst stripes get thinner, and leader dots ("...") can be left behind.
+# docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md). The rescue together with these fill radii was measured end
+# to end only with an out-of-tree experimental build (10 + 5 manga pages: residual text 11 -> 3 on the first series, no
+# change on the second), not with this file and the shipped binary. Known costs: some burst stripes get thinner, and leader dots ("...") can be left behind.
 # NOT measured: outlined sound effects, text lying on screentone, scripts beyond Latin and Japanese, the CUDA path,
 # any ground truth, or upstream PanelCleaner's output.
 #

@@ -381,8 +381,8 @@ panel-ocr clean --profile-path profiles/20261126_panel-ocr_profile_small-text-an
 
 Measured on 9 pages of a single manga series, this roughly halved the text blocks left behind
 (18 → 9 by `panel-ocr residual-check`) and changed only the affected boxes. It has not been tried
-on other material, so treat it as an opt-in, not a recommendation. A third filter (a fixed 0.1
-minimum mask coverage) also drops some real text and cannot be changed from a profile.
+on other material, so treat it as an opt-in, not a recommendation. A third filter (a fixed 0.1 minimum
+mask coverage, not settable) also drops some real text; this profile leaves the `confidence_rescue_threshold` exception off.
 
 ### Make a profile your own default
 
@@ -446,7 +446,7 @@ the gray hatching/seam artifacts seen with the defaults disappeared in those are
 
 **What it changes in detection.** The fixed minimum mask coverage (0.1) still applies and is not configurable, but
 with `confidence_rescue_threshold = 0.7` a box below it is kept when the detector is at least 0.7 confident (detection only,
-115 pages: 23 boxes added, none drawn art; the fill-area numbers above were measured before this key was added).
+115 pages: 23 boxes added, none labelled not-text by two blind model graders; the fill-area numbers above were measured before this key was added).
 Known costs: some burst stripes get thinner and leader dots (`...`) can be left behind. Not measured: outlined sound
 effects, text lying on screentone, other scripts, the CUDA path, any ground truth, or upstream PanelCleaner's own output.
 
