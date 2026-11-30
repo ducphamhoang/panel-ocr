@@ -11,11 +11,12 @@ use std::path::PathBuf;
 const KEY: &str = "confidence_rescue_threshold";
 const FIELD: &str = "text_detector.confidence_rescue_threshold";
 
-/// The two shipped profiles the maintainer decision turns rescue ON in, at 0.7.
-const RESCUE_ON_PROFILES: [&str; 2] = [
-    "20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml",
-    "20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml",
-];
+/// The shipped profile that turns rescue ON, at 0.7. (Maintainer decision 2026-11-30, after the
+/// end-to-end run of log section 38: the aged-print profile names the key but sets 0.0 = off.)
+const RESCUE_ON_PROFILES: [&str; 1] =
+    ["20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml"];
+/// The aged-print profile: names the key explicitly at 0.0 (rescue off), by maintainer decision.
+const AGED_PRINT_PROFILE: &str = "20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml";
 /// The deprecated profile the decision leaves "as is".
 const DEPRECATED_PROFILE: &str = "20261126_panel-ocr_profile_small-text-and-punct-bubbles_v01.toml";
 
@@ -164,7 +165,7 @@ fn the_rescue_threshold_round_trips_through_set_profile_and_saves_as_the_literal
 // Requirement R7: both recommended profiles turn rescue ON at exactly 0.7, as a TOML float in
 // the file itself (read from the document, independent of serde), load with no WARN (so the
 // key is registered), and change nothing else in [text_detector] relative to the default.
-fn both_recommended_profiles_turn_rescue_on_at_0_7() {
+fn the_recommended_profile_turns_rescue_on_at_0_7() {
     for name in RESCUE_ON_PROFILES {
         let path = shipped_profile(name);
         let doc = ProfileDocument::load(&path)
@@ -185,6 +186,22 @@ fn both_recommended_profiles_turn_rescue_on_at_0_7() {
         expected.confidence_rescue_threshold = 0.7;
         assert_eq!(doc.profile().text_detector, expected, "{name}");
     }
+}
+
+#[test]
+// Maintainer decision 2026-11-30 (log section 38): the aged-print profile names the key explicitly
+// at 0.0, so rescue is OFF there and the file says so; every other detector setting is the default.
+fn the_aged_print_profile_names_the_key_at_0_0_so_rescue_is_off() {
+    let path = shipped_profile(AGED_PRINT_PROFILE);
+    let doc = ProfileDocument::load(&path)
+        .unwrap_or_else(|error| panic!("{} must load: {error}", path.display()));
+    assert_eq!(doc.document()["text_detector"][KEY].as_float(), Some(0.0));
+    assert_eq!(doc.profile().text_detector.confidence_rescue_threshold, 0.0);
+    assert_eq!(doc.warnings(), &[]);
+    assert_eq!(
+        doc.profile().text_detector,
+        Profile::default().text_detector
+    );
 }
 
 #[test]

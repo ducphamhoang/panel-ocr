@@ -459,7 +459,8 @@ on 15 pages of two series; treat it as a strong default for your own use, and te
 [`profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml`](profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml)
 is the recommended profile with the five LaMa fill radii reduced further (`min_inpainting_radius` 3 → 1,
 `max_inpainting_radius` 6 → 2, `inpainting_radius_multiplier` 0.05 → 0.01, `inpainting_isolation_radius` 3 → 1,
-`inpainting_fade_radius` 2 → 1). Use it for comics printed on yellowed paper, with halftone or textured backgrounds,
+`inpainting_fade_radius` 2 → 1) and `confidence_rescue_threshold` turned off (0.0; on 12 aged English/Spanish pages the rescue
+removed nothing cleanly and degraded 3 of the 13 boxes it added, experiment log section 38; set it to 0.7 to opt in). Use it for comics printed on yellowed paper, with halftone or textured backgrounds,
 where the mask fit often fails and a larger fill area lets LaMa invent structure around the text.
 
 On 45 English and Spanish pages (34 aged printed, 11 modern digital) it left regions where the mask fit succeeds

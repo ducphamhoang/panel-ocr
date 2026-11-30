@@ -1,8 +1,8 @@
 # Aged-print profile (v01, 2026-11-30): the recommended profile with an even smaller LaMa fill.
 #
 #   same as profiles/20261127_..._recommended-tight-fill-and-small-text_v01.toml (box_min_size 100, empty OCR blacklist,
-#   ocr_enabled false, confidence_rescue_threshold 0.7 -- added to both on 2026-11-30) except the five fill radii,
-#   which are reduced again:
+#   ocr_enabled false) except the five fill radii, which are reduced again, and the confidence rescue, which is OFF here
+#   (see the end of this header):
 #   [inpainter]     min_inpainting_radius        3 -> 1   )
 #   [inpainter]     max_inpainting_radius        6 -> 2   )  a hole hardly larger than the letter strokes,
 #   [inpainter]     inpainting_radius_multiplier 0.05 -> 0.01 )  so LaMa has little room to invent structure
@@ -19,9 +19,13 @@
 #
 # Do NOT use it for manga: on 15 Japanese/Vietnamese manga pages the same radii gave worse results than the recommended
 # profile where the mask fit fails (major damage 14% -> 46%, readable text left 0% -> 29%; log section 26), so use the
-# recommended profile for manga. NOT measured: scripts other than Latin, the CUDA path, and
-# any of the above with the confidence rescue on (all of it was measured before the rescue was added). NOT the built-in
-# default (the shipped values are upstream's and pinned by the spec). Use with:
+# recommended profile for manga. NOT measured: scripts other than Latin, the CUDA path.
+#
+# Confidence rescue (`confidence_rescue_threshold`) is 0.0 = OFF in this profile on purpose. The recommended profile sets
+# 0.7, but an end-to-end run on 12 English/Spanish/Little Nemo pages (13 boxes the rescue would add, experiment log
+# section 38) found no clean improvement: 10 boxes stayed unchanged and 3 were removed with smears or remnants. The
+# fill-area numbers above were measured with the rescue off, which is what this file now does. To try it anyway set
+# the key to 0.7. NOT the built-in default (the shipped values are upstream's and pinned by the spec). Use with:
 #   panel-ocr clean --profile-path <this file> <paths>
 
 [general]
@@ -44,7 +48,7 @@ concurrent_models            = 1
 intra_threads                = 0         # 0 = let ONNX Runtime choose
 inter_threads                = 0         # 0 = let ONNX Runtime choose
 mask_refine_mode             = "annotation"  # simple | annotation (Annotation is the shipped default; `simple` is the opt-out)
-confidence_rescue_threshold  = 0.7       # 0.0 = off; else also keep a block below the 0.1 mask coverage if its confidence >= this (0..1; 0 < t <= 0.4 keeps every block)
+confidence_rescue_threshold  = 0.0       # 0.0 = OFF (the recommended profile sets 0.7); turned off here: no clean gain on aged EN/ES pages, 3 of 13 boxes degraded (log section 38). Set 0.7 to opt in
 
 [preprocessor]
 box_min_size                 = 100       # 20*20
