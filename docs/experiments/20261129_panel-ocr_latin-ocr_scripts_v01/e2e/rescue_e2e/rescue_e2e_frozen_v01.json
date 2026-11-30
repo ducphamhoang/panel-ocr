@@ -1,0 +1,271 @@
+{
+ "frozen_on": "2026-11-30, before any page is cleaned with the shipped build (HEAD 720dc93)",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 37",
+ "question": "with the shipped confidence_rescue_threshold = 0.7 (arm A) versus the same profile file with only that line set to 0.0 (arm B), does the full pipeline (detect, mask, fit, LaMa, export) handle the rescued blocks without harm, and are they actually cleaned?",
+ "pages": {
+  "manga_recommended": [
+   "mg__jp-page17",
+   "mg__jp-page18",
+   "mg__jp-page19",
+   "mg__jp-page20",
+   "mg__jp-page21",
+   "mg__jp-page37",
+   "mg__jp-page38",
+   "mg__jp-page39",
+   "mg__jp-page40",
+   "mg__jp-page41"
+  ],
+  "other_aged_print": [
+   "e2e__en-nemo-p040",
+   "e2e__en-nemo-p140",
+   "e2e__en-nemo-p340",
+   "e2e__es-comicel-p04",
+   "e2e__es-monje-p07",
+   "s2__en-abbott-costello-n2-1948-p10",
+   "s2__en-americas-greatest-comics-01-1941-p16",
+   "s2__en-atomic-war-03-1953-p14",
+   "s2__en-atomic-war-03-1953-p30",
+   "s2__en-daredevil-comics-01-1941-p05",
+   "s2__en-daredevil-comics-01-1941-p45",
+   "s2__es-lorenzo-y-pepita-n85-1957-p10"
+  ]
+ },
+ "arms": {
+  "A": "shipped profile file as committed",
+  "B": "scratch copy of the same file with exactly one line changed: confidence_rescue_threshold = 0.7 -> 0.0 (the script asserts a one-line diff)"
+ },
+ "profiles": {
+  "manga_recommended": "profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml",
+  "other_aged_print": "profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml"
+ },
+ "expected_rescued_blocks": [
+  {
+   "page": "e2e__en-nemo-p040",
+   "rect": [
+    672,
+    536,
+    713,
+    576
+   ]
+  },
+  {
+   "page": "e2e__en-nemo-p140",
+   "rect": [
+    557,
+    1074,
+    637,
+    1098
+   ]
+  },
+  {
+   "page": "e2e__en-nemo-p340",
+   "rect": [
+    555,
+    395,
+    581,
+    435
+   ]
+  },
+  {
+   "page": "e2e__en-nemo-p340",
+   "rect": [
+    314,
+    339,
+    346,
+    359
+   ]
+  },
+  {
+   "page": "e2e__es-comicel-p04",
+   "rect": [
+    1029,
+    205,
+    1524,
+    407
+   ]
+  },
+  {
+   "page": "e2e__es-monje-p07",
+   "rect": [
+    369,
+    965,
+    426,
+    1005
+   ]
+  },
+  {
+   "page": "mg__jp-page17",
+   "rect": [
+    542,
+    661,
+    573,
+    715
+   ]
+  },
+  {
+   "page": "mg__jp-page17",
+   "rect": [
+    482,
+    98,
+    531,
+    395
+   ]
+  },
+  {
+   "page": "mg__jp-page19",
+   "rect": [
+    456,
+    928,
+    498,
+    1033
+   ]
+  },
+  {
+   "page": "mg__jp-page20",
+   "rect": [
+    624,
+    241,
+    640,
+    270
+   ]
+  },
+  {
+   "page": "mg__jp-page37",
+   "rect": [
+    112,
+    660,
+    127,
+    684
+   ]
+  },
+  {
+   "page": "mg__jp-page38",
+   "rect": [
+    144,
+    483,
+    186,
+    544
+   ]
+  },
+  {
+   "page": "mg__jp-page40",
+   "rect": [
+    494,
+    425,
+    637,
+    588
+   ]
+  },
+  {
+   "page": "mg__jp-page40",
+   "rect": [
+    64,
+    427,
+    191,
+    569
+   ]
+  },
+  {
+   "page": "mg__jp-page41",
+   "rect": [
+    243,
+    381,
+    277,
+    451
+   ]
+  },
+  {
+   "page": "mg__jp-page41",
+   "rect": [
+    542,
+    800,
+    558,
+    830
+   ]
+  },
+  {
+   "page": "s2__en-abbott-costello-n2-1948-p10",
+   "rect": [
+    499,
+    376,
+    551,
+    436
+   ]
+  },
+  {
+   "page": "s2__en-americas-greatest-comics-01-1941-p16",
+   "rect": [
+    47,
+    783,
+    131,
+    833
+   ]
+  },
+  {
+   "page": "s2__en-atomic-war-03-1953-p14",
+   "rect": [
+    570,
+    273,
+    676,
+    359
+   ]
+  },
+  {
+   "page": "s2__en-atomic-war-03-1953-p30",
+   "rect": [
+    451,
+    846,
+    552,
+    935
+   ]
+  },
+  {
+   "page": "s2__en-daredevil-comics-01-1941-p05",
+   "rect": [
+    342,
+    821,
+    408,
+    847
+   ]
+  },
+  {
+   "page": "s2__en-daredevil-comics-01-1941-p45",
+   "rect": [
+    82,
+    289,
+    132,
+    321
+   ]
+  },
+  {
+   "page": "s2__es-lorenzo-y-pepita-n85-1957-p10",
+   "rect": [
+    71,
+    46,
+    316,
+    124
+   ]
+  }
+ ],
+ "expected_rescued_note": "the 23 rescued blocks of section 30 (out-of-tree experiment build, same detection code); data, not a result of this study",
+ "metrics": {
+  "M0_instrument": "set of blocks in A's #raw.json not in B's, over all pages, must equal expected_rescued_blocks exactly (page + rect); and for every page without an expected rescued block A and B #raw.json must have identical block lists. If not, report the difference and treat M1-M5 as exploratory",
+  "M1_failures": "pages that fail or write no output in A but not in B",
+  "M2_collateral": "decode the A and B cleaned page images; zone = union of the expected rescued rects grown by 136 px (128 px LaMa context + 8 px JPEG block alignment); count pixels with any difference outside the zone; a page passes if 0. Pages without rescued blocks must be pixel-identical overall",
+  "M3_cleaned": "a rescued block counts as cleaned if >= 10 % of the pixels inside its rect differ by more than 24 grey levels between A and B",
+  "M4_residual": "residual_count from 'panel-ocr residual-check <cleaned jpg> --format json' (no mask, default threshold) on every cleaned page, A vs B; primary reading is the manga sum",
+  "M5_visual": "the orchestrator views a before/B/A crop sheet of every rescued block and labels each: text_removed_clean, text_removed_artefact, text_unchanged, non_text_damaged (author-graded, not blind, stated as a limit)"
+ },
+ "rules": {
+  "PASS": "M0 holds AND M1 = 0 AND M2 passes on every page AND manga residual A <= B AND >= 50 % of the manga rescued blocks are cleaned (M3) AND M5 has 0 non_text_damaged",
+  "FAIL": "M1 > 0, or any page fails M2, or manga residual A > B, or any non_text_damaged",
+  "MIXED": "anything else; report each metric as it is"
+ },
+ "stated_in_advance": [
+  "the manga pages are the same ten used in the earlier out-of-tree experiments (WORKSTATE 2026-11-27/28), so this checks the shipped build and profile key, it is not a new selection",
+  "earlier out-of-tree result for the same pages with the gate: manga residual 11 -> 3 (first series); that is context, not a criterion",
+  "EN/ES and Little Nemo pages use the aged-print profile; their residual counts are reported but the detector residual-check is not a validated measure for aged English/Spanish lettering, so they carry no rule weight",
+  "arm B equals current behaviour: if A and B were both wrong in the same way, this study cannot see it",
+  "22 pages, 23 rescued blocks, one run, no repeats"
+ ]
+}
