@@ -1595,3 +1595,9 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 
 - Criteria frozen at 532b2e7, then run once (`split_results_v03.json`). Primary: M+L 15/23 tight, 13/23 padded (realistic); verdict *shape_problem* in 9 of 10 runs, *mixed* only at presence threshold 16. Versus the 1-D split M rises 2 → 9, P falls 4 → 1. Very small boxes depend on the 20 px cluster minimum (2 Nemo blocks). Still a property of the mask; no detector change tried; product unchanged. The three-option decision (adopt 0.7 / split-tighten boxes / leave) stays open with this additional evidence toward box shape.
 
+
+## 2026-11-30 — Maintainer decision: apply the confidence rescue (0.7) as a config option; planning started
+
+- Decision: add a profile key so the detector keeps a block when `coverage >= 0.1` OR `confidence >= rescue_threshold`; **default off** (current behaviour and all frozen tests/fixtures unchanged); the two shipped profiles (recommended, aged-print) set 0.7; the deprecated profile is left as is. Chosen from three options (config key default-off + on in 2 profiles / global default on / only manga-general profile).
+- Tier: Spec-sensitive (touches §8.3 step 6 and `DEVIATION(17)`'s 0.1 threshold). Step 1 in progress: two independent planners (architect, rust-engineer) dispatched from `scratchpad/conf_rescue/BRIEF_plan.md`; plans due at `plan_architect.md` / `plan_engineer.md`. Next: reconcile plans (Fable only if they disagree), freeze tests, implement, adversarial review, then the ratification transcription goes to the unified spec on the integration line (not committed on this feature line), read by a fresh `fresh-reader`.
+- Nothing in product code changed yet; HEAD at the time of this entry is 6f81c30.
