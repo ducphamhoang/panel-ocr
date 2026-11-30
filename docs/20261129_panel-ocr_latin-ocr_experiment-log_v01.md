@@ -642,3 +642,23 @@ By stratum at T = 64: EN/ES E 4, M 1, L 3, S 1; manga E 1, M 1, P 3, L 4, S 1; N
 
 **Stated in advance.** Tight boxes are ink-dense, so the tight convention is expected to push most blocks into M/L and to overstate how fixable the boxes are; the padded convention is the more realistic reading, so its counts decide how the result is worded even though the frozen verdict rule uses tight. Also reported: how many blocks change category relative to §34. The v02 results were seen before this freeze. Limits as §32: a property of the mask, not of the detector.
 
+## 36. Result of the 2-D connected-cluster split (§35)
+
+Instrument check 23/23 (X = 0). `e2e/gate/split_results_v03.json`. Counts (E / M / P / L / S) and M + L:
+
+| run | tight | padded |
+|---|---|---|
+| primary (T 64, r 3) | 5 / 9 / 1 / 6 / 2, **M+L 15** | 5 / 9 / 1 / 4 / 4, **M+L 13** |
+| T 16 | 3 / 5 / 3 / 6 / 6, 11 | 3 / 5 / 3 / 2 / 10, 7 |
+| T 128 | 9 / 8 / 0 / 4 / 2, 12 | 9 / 8 / 0 / 4 / 2, 12 |
+| r 1 | 5 / 10 / 0 / 6 / 2, 16 | 5 / 9 / 1 / 4 / 4, 13 |
+| r 6 | 5 / 9 / 1 / 6 / 2, 15 | 5 / 9 / 1 / 4 / 4, 13 |
+
+**Frozen verdict (primary, tight):** *shape_problem* (15 of 23 = 65 %). Wording is decided by the padded convention, as stated in advance: 13 of 23 (57 %) at the primary setting, and the verdict is *shape_problem* in 9 of 10 runs, *mixed* only at threshold 16 (11 tight / 7 padded of 23). The dilation radius (1, 3, 6) hardly matters; the presence threshold matters most (M + L from 7 to 13 across 16 / 64 / 128 in the padded convention).
+
+**Versus the 1-D split (§34):** 10 blocks (tight) / 12 (padded) change category. The main change is that M rises from 2 to 9 and P falls from 4 to 1: blocks the strips left half-failing (several Japanese columns, one Spanish multi-line balloon, a Nemo word block) separate into clusters that each pass 0.1 once clusters are also separated across the short side. The five E blocks are unchanged.
+
+**Caveats found in the data.** (1) Two Nemo blocks (p340, 26 × 40 and 32 × 20 px) were L under §34 but S here with no cluster: their ink is under the 20-pixel cluster minimum, so the result for very small boxes depends on that parameter. (2) The single block `es-comicel-p04` (a wide balloon) splits into five clusters but is P: two clusters pass easily, three sit at 0.06–0.17 (padded). (3) The tight convention passes more than the padded one by construction (S 2 vs 4); read the padded number as the realistic one.
+
+**Reading.** Splitting in two dimensions supports §34's direction more strongly: roughly 55–65 % of the rescued blocks would be kept by the plain 0.1 rule if the box were split into clusters and drawn near the ink, 30–45 % would not (P, S, E). It remains a property of the mask, not of the detector; nothing has been tried inside the detector, and the product is unchanged.
+

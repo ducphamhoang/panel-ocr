@@ -1591,3 +1591,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 - Backlog now has three options for the maintainer, none scheduled: adopt 0.7; split/tighten boxes instead or in addition (detector change, Spec-sensitive, untested); leave both.
 - Process note: the bar was run only after a clean machine (one wall-clock perf failure under concurrent build load was re-run green); the unfrozen mask-formula sanity check that exposed v01's flaw is now an in-script instrument check.
 
+## 2026-11-30 — 2-D cluster split of the rescued blocks (log §35–§36)
+
+- Criteria frozen at 532b2e7, then run once (`split_results_v03.json`). Primary: M+L 15/23 tight, 13/23 padded (realistic); verdict *shape_problem* in 9 of 10 runs, *mixed* only at presence threshold 16. Versus the 1-D split M rises 2 → 9, P falls 4 → 1. Very small boxes depend on the 20 px cluster minimum (2 Nemo blocks). Still a property of the mask; no detector change tried; product unchanged. The three-option decision (adopt 0.7 / split-tighten boxes / leave) stays open with this additional evidence toward box shape.
+
