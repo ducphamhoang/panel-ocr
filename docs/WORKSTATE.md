@@ -1583,3 +1583,11 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Confidence gate 0.7 measured (log §31): rule D (underpowered on EN/ES), but informative
 
 - The gate (conf ≥ 0.7 despite coverage < 0.1) added 23 blocks on 115 pages: EN/ES 9 (0.09/page; 3 dialogue, 5 sfx/title/logo, 1 disputed, 0 drawn art), manga jp 10 (all story text, 1/page), Nemo 4, Vietnamese 0. Frozen rule D: no conclusion for EN/ES. Adoption by default is a maintainer judgement: low measured risk, benefit concentrated on sparse-text manga; needs a new config key + detector filter change (Spec-sensitive). Untested hint: a small lower coverage bound would drop most of the display-lettering additions.
+
+## 2026-11-30 — Rescued blocks re-measured by splitting (log §32–§34): about half are box-shape effects
+
+- Trigger: the maintainer noticed one rescued manga block (page17, coverage 0.072) is three clusters that each pass 0.1. Criteria frozen at c3146c5 (§32); the first run (split_results_v01.json) used a binarised mask, a different formula from the detector's `mean(mask)/255`, so it is recorded as invalid and unused; corrected run frozen at 0c9ded5 (§33), then run once (§34, `split_results_v02.json`).
+- Result (23 rescued blocks, instrument check 23/23): at the primary presence threshold 12 would pass 0.1 after splitting/tightening the box (M 2 + L 10), 4 partly, 2 sparse, 5 have almost no mask; at the two sensitivity thresholds only 9 of 23 do (verdict unstable: *mixed*). So §31's "the gate rescues sparse text" holds for only about half; the rest are box shape. Safety finding (0/23 art false positives) unchanged.
+- Backlog now has three options for the maintainer, none scheduled: adopt 0.7; split/tighten boxes instead or in addition (detector change, Spec-sensitive, untested); leave both.
+- Process note: the bar was run only after a clean machine (one wall-clock perf failure under concurrent build load was re-run green); the unfrozen mask-formula sanity check that exposed v01's flaw is now an in-script instrument check.
+

@@ -1,0 +1,522 @@
+{
+ "N_total": 23,
+ "by_threshold": {
+  "64": {
+   "counts": {
+    "X": 0,
+    "E": 5,
+    "M": 2,
+    "P": 4,
+    "L": 10,
+    "S": 2
+   },
+   "per_group": {
+    "tiny": {
+     "X": 0,
+     "E": 0,
+     "M": 0,
+     "P": 1,
+     "L": 3,
+     "S": 0
+    },
+    "enes": {
+     "X": 0,
+     "E": 4,
+     "M": 1,
+     "P": 0,
+     "L": 3,
+     "S": 1
+    },
+    "manga_jp": {
+     "X": 0,
+     "E": 1,
+     "M": 1,
+     "P": 3,
+     "L": 4,
+     "S": 1
+    }
+   }
+  },
+  "16": {
+   "counts": {
+    "X": 0,
+    "E": 3,
+    "M": 1,
+    "P": 3,
+    "L": 8,
+    "S": 8
+   },
+   "per_group": {
+    "tiny": {
+     "X": 0,
+     "E": 0,
+     "M": 0,
+     "P": 0,
+     "L": 2,
+     "S": 2
+    },
+    "enes": {
+     "X": 0,
+     "E": 3,
+     "M": 0,
+     "P": 0,
+     "L": 1,
+     "S": 5
+    },
+    "manga_jp": {
+     "X": 0,
+     "E": 0,
+     "M": 1,
+     "P": 3,
+     "L": 5,
+     "S": 1
+    }
+   }
+  },
+  "128": {
+   "counts": {
+    "X": 0,
+    "E": 9,
+    "M": 1,
+    "P": 4,
+    "L": 8,
+    "S": 1
+   },
+   "per_group": {
+    "tiny": {
+     "X": 0,
+     "E": 2,
+     "M": 0,
+     "P": 0,
+     "L": 2,
+     "S": 0
+    },
+    "enes": {
+     "X": 0,
+     "E": 5,
+     "M": 0,
+     "P": 1,
+     "L": 3,
+     "S": 0
+    },
+    "manga_jp": {
+     "X": 0,
+     "E": 2,
+     "M": 1,
+     "P": 3,
+     "L": 3,
+     "S": 1
+    }
+   }
+  }
+ },
+ "blocks": [
+  {
+   "page": "e2e__en-nemo-p040",
+   "group": "tiny",
+   "rect": [
+    672,
+    536,
+    713,
+    576
+   ],
+   "confidence": 0.892,
+   "coverage": 0.0366,
+   "recomputed_coverage": 0.0366,
+   "category": "L",
+   "cluster_coverages": [
+    0.073,
+    0.152
+   ]
+  },
+  {
+   "page": "e2e__en-nemo-p140",
+   "group": "tiny",
+   "rect": [
+    557,
+    1074,
+    637,
+    1098
+   ],
+   "confidence": 0.892,
+   "coverage": 0.0947,
+   "recomputed_coverage": 0.0947,
+   "category": "P",
+   "cluster_coverages": [
+    0.099,
+    0.152
+   ]
+  },
+  {
+   "page": "e2e__en-nemo-p340",
+   "group": "tiny",
+   "rect": [
+    555,
+    395,
+    581,
+    435
+   ],
+   "confidence": 0.882,
+   "coverage": 0.0745,
+   "recomputed_coverage": 0.0745,
+   "category": "L",
+   "cluster_coverages": [
+    0.286
+   ]
+  },
+  {
+   "page": "e2e__en-nemo-p340",
+   "group": "tiny",
+   "rect": [
+    314,
+    339,
+    346,
+    359
+   ],
+   "confidence": 0.79,
+   "coverage": 0.0731,
+   "recomputed_coverage": 0.0731,
+   "category": "L",
+   "cluster_coverages": [
+    0.263
+   ]
+  },
+  {
+   "page": "e2e__es-comicel-p04",
+   "group": "enes",
+   "rect": [
+    1029,
+    205,
+    1524,
+    407
+   ],
+   "confidence": 0.785,
+   "coverage": 0.0723,
+   "recomputed_coverage": 0.0723,
+   "category": "S",
+   "cluster_coverages": [
+    0.094,
+    0.081,
+    0.059,
+    0.092,
+    0.088
+   ]
+  },
+  {
+   "page": "e2e__es-monje-p07",
+   "group": "enes",
+   "rect": [
+    369,
+    965,
+    426,
+    1005
+   ],
+   "confidence": 0.719,
+   "coverage": 0.0,
+   "recomputed_coverage": 0.0,
+   "category": "E",
+   "cluster_coverages": []
+  },
+  {
+   "page": "mg__jp-page17",
+   "group": "manga_jp",
+   "rect": [
+    542,
+    661,
+    573,
+    715
+   ],
+   "confidence": 0.928,
+   "coverage": 0.0968,
+   "recomputed_coverage": 0.0968,
+   "category": "L",
+   "cluster_coverages": [
+    0.104,
+    0.129
+   ]
+  },
+  {
+   "page": "mg__jp-page17",
+   "group": "manga_jp",
+   "rect": [
+    482,
+    98,
+    531,
+    395
+   ],
+   "confidence": 0.785,
+   "coverage": 0.0721,
+   "recomputed_coverage": 0.0721,
+   "category": "M",
+   "cluster_coverages": [
+    0.116,
+    0.147,
+    0.118
+   ]
+  },
+  {
+   "page": "mg__jp-page19",
+   "group": "manga_jp",
+   "rect": [
+    456,
+    928,
+    498,
+    1033
+   ],
+   "confidence": 0.956,
+   "coverage": 0.0814,
+   "recomputed_coverage": 0.0814,
+   "category": "P",
+   "cluster_coverages": [
+    0.066,
+    0.106
+   ]
+  },
+  {
+   "page": "mg__jp-page20",
+   "group": "manga_jp",
+   "rect": [
+    624,
+    241,
+    640,
+    270
+   ],
+   "confidence": 0.733,
+   "coverage": 0.0424,
+   "recomputed_coverage": 0.0424,
+   "category": "E",
+   "cluster_coverages": []
+  },
+  {
+   "page": "mg__jp-page37",
+   "group": "manga_jp",
+   "rect": [
+    112,
+    660,
+    127,
+    684
+   ],
+   "confidence": 0.762,
+   "coverage": 0.0468,
+   "recomputed_coverage": 0.0468,
+   "category": "L",
+   "cluster_coverages": [
+    0.07,
+    0.175
+   ]
+  },
+  {
+   "page": "mg__jp-page38",
+   "group": "manga_jp",
+   "rect": [
+    144,
+    483,
+    186,
+    544
+   ],
+   "confidence": 0.915,
+   "coverage": 0.0605,
+   "recomputed_coverage": 0.0605,
+   "category": "P",
+   "cluster_coverages": [
+    0.074,
+    0.148
+   ]
+  },
+  {
+   "page": "mg__jp-page40",
+   "group": "manga_jp",
+   "rect": [
+    494,
+    425,
+    637,
+    588
+   ],
+   "confidence": 0.961,
+   "coverage": 0.0906,
+   "recomputed_coverage": 0.0906,
+   "category": "S",
+   "cluster_coverages": [
+    0.092,
+    0.092
+   ]
+  },
+  {
+   "page": "mg__jp-page40",
+   "group": "manga_jp",
+   "rect": [
+    64,
+    427,
+    191,
+    569
+   ],
+   "confidence": 0.954,
+   "coverage": 0.098,
+   "recomputed_coverage": 0.098,
+   "category": "P",
+   "cluster_coverages": [
+    0.05,
+    0.112
+   ]
+  },
+  {
+   "page": "mg__jp-page41",
+   "group": "manga_jp",
+   "rect": [
+    243,
+    381,
+    277,
+    451
+   ],
+   "confidence": 0.945,
+   "coverage": 0.0987,
+   "recomputed_coverage": 0.0987,
+   "category": "L",
+   "cluster_coverages": [
+    0.104,
+    0.141
+   ]
+  },
+  {
+   "page": "mg__jp-page41",
+   "group": "manga_jp",
+   "rect": [
+    542,
+    800,
+    558,
+    830
+   ],
+   "confidence": 0.793,
+   "coverage": 0.0935,
+   "recomputed_coverage": 0.0935,
+   "category": "L",
+   "cluster_coverages": [
+    0.136,
+    0.411
+   ]
+  },
+  {
+   "page": "s2__en-abbott-costello-n2-1948-p10",
+   "group": "enes",
+   "rect": [
+    499,
+    376,
+    551,
+    436
+   ],
+   "confidence": 0.757,
+   "coverage": 0.0442,
+   "recomputed_coverage": 0.0442,
+   "category": "L",
+   "cluster_coverages": [
+    0.141,
+    0.226
+   ]
+  },
+  {
+   "page": "s2__en-americas-greatest-comics-01-1941-p16",
+   "group": "enes",
+   "rect": [
+    47,
+    783,
+    131,
+    833
+   ],
+   "confidence": 0.851,
+   "coverage": 0.0834,
+   "recomputed_coverage": 0.0834,
+   "category": "L",
+   "cluster_coverages": [
+    0.123,
+    0.197
+   ]
+  },
+  {
+   "page": "s2__en-atomic-war-03-1953-p14",
+   "group": "enes",
+   "rect": [
+    570,
+    273,
+    676,
+    359
+   ],
+   "confidence": 0.799,
+   "coverage": 0.0017,
+   "recomputed_coverage": 0.0017,
+   "category": "E",
+   "cluster_coverages": []
+  },
+  {
+   "page": "s2__en-atomic-war-03-1953-p30",
+   "group": "enes",
+   "rect": [
+    451,
+    846,
+    552,
+    935
+   ],
+   "confidence": 0.738,
+   "coverage": 0.0002,
+   "recomputed_coverage": 0.0002,
+   "category": "E",
+   "cluster_coverages": []
+  },
+  {
+   "page": "s2__en-daredevil-comics-01-1941-p05",
+   "group": "enes",
+   "rect": [
+    342,
+    821,
+    408,
+    847
+   ],
+   "confidence": 0.76,
+   "coverage": 0.0664,
+   "recomputed_coverage": 0.0664,
+   "category": "L",
+   "cluster_coverages": [
+    0.093,
+    0.113
+   ]
+  },
+  {
+   "page": "s2__en-daredevil-comics-01-1941-p45",
+   "group": "enes",
+   "rect": [
+    82,
+    289,
+    132,
+    321
+   ],
+   "confidence": 0.846,
+   "coverage": 0.0015,
+   "recomputed_coverage": 0.0015,
+   "category": "E",
+   "cluster_coverages": []
+  },
+  {
+   "page": "s2__es-lorenzo-y-pepita-n85-1957-p10",
+   "group": "enes",
+   "rect": [
+    71,
+    46,
+    316,
+    124
+   ],
+   "confidence": 0.781,
+   "coverage": 0.0595,
+   "recomputed_coverage": 0.0595,
+   "category": "M",
+   "cluster_coverages": [
+    0.113,
+    0.126,
+    0.105
+   ]
+  }
+ ],
+ "verdicts": {
+  "64": "shape_problem",
+  "16": "mixed",
+  "128": "mixed"
+ }
+}

@@ -613,3 +613,24 @@ Detection-only runs G0 (current rule) and G1 (`PC_CONF_GATE=0.7`) on 115 pages (
 
 **Disclosure.** The v01 counts and the page17 numbers were seen before this freeze, so this is not blind; the presence threshold 64 and its sensitivities were fixed here without looking at the soft-mask distribution of any rescued block. Limits as in §32.
 
+## 34. Result of the corrected split run (§33): is the gate compensating for bad boxes?
+
+Instrument check passed for all 23 blocks (recomputed coverage = recorded within 0.002; X = 0). Counts, primary presence threshold 64 (sensitivity 16 / 128), `e2e/gate/split_results_v02.json`:
+
+| | E (no mask) | M (all clusters ≥ 0.1) | P (some clusters ≥ 0.1) | L (tight box ≥ 0.1) | S (sparse) | M + L |
+|---|---|---|---|---|---|---|
+| T = 64 (primary) | 5 | 2 | 4 | 10 | 2 | **12 / 23** |
+| T = 16 | 3 | 1 | 3 | 8 | 8 | 9 / 23 |
+| T = 128 | 9 | 1 | 4 | 8 | 1 | 9 / 23 |
+
+By stratum at T = 64: EN/ES E 4, M 1, L 3, S 1; manga E 1, M 1, P 3, L 4, S 1; Nemo P 1, L 3.
+
+**Frozen verdict:** *shape_problem* at the primary threshold (12 of 23 = 52 %, 12 is the minimum that passes the 50 % rule), but **unstable**: at both sensitivities the verdict is *mixed* (9 of 23 = 39 %). Read together:
+- About **40–50 % of the rescued blocks** (the M and L categories) would be kept by the plain 0.1 rule if the detector's box were split into its clusters (M) or tightened to the ink (L): for them the 0.7 gate repairs a box that is too large or too loose, not sparse text. The maintainer's page17 observation generalises, but only to about half, not to "all".
+- **P (3–4 blocks):** after splitting, some clusters still fail 0.1; the gate would still be needed for part of the block.
+- **S (1–8 blocks, depends on the threshold):** genuinely sparse even in a tight box.
+- **E (3–9 blocks, depends on the threshold; 4–5 EN/ES at the primary):** the box contains almost no mask. These are blocks the detector sees with confidence ≥ 0.7 but the mask does not support; whether they are text the mask missed or detections without text was **not** re-checked here (§31 labels: EN/ES 3 dialogue, 5 sfx/title/logo, 1 disputed). They are the blocks for which the confidence rule is the only thing that would keep them.
+- Sensitivity moves the answer a lot (S from 1 to 8 as the presence threshold goes from 128 to 16), so the honest summary is a range, not the primary count alone.
+
+**What this does and does not change.** It corrects §31's wording: "the gate rescues sparse text" is true for roughly the P/S/E blocks only; about half are box-shape effects. It does **not** show the gate is unsafe (§31's 0/23 art false positives stands) and it does not show a split/tighten step would work: that is a property of the mask, not of the detector (limit stated in §32); implementing box splitting would be a detector change (Spec-sensitive) and was not tried. The two decisions in the backlog remain open and are now three: adopt 0.7; tighten/split boxes instead or as well; or leave both.
+
