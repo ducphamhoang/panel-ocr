@@ -696,3 +696,15 @@ Shipped build at HEAD 1852cd4 (onnx, checked), 22 pages, arm A (shipped profiles
 
 **Maintainer decision (2026-11-30), after §38:** turn the rescue off in the aged-print profile (`confidence_rescue_threshold = 0.0`, key kept in the file so the choice is visible; set 0.7 to opt in). The recommended (manga) profile keeps 0.7. The frozen test `both_recommended_profiles_turn_rescue_on_at_0_7` of this same feature (cr1) asserted 0.7 for both files; it was changed by the maintainer's decision, not to get green: it now covers the recommended profile only, and a new test pins the aged-print file at an explicit 0.0 with every other detector setting at its default.
 
+## 39. Does the rescue help on new English pages? (criteria frozen BEFORE any new page is cleaned)
+
+**Why.** §38 found no clean gain from the rescue on 12 EN/ES/Little Nemo pages (13 added blocks: 0 clean, 3 degraded, 10 unchanged) and the aged-print profile now ships with it off. That sample is small and was assembled for earlier studies. The maintainer asked for an end-to-end run on a few more English pages to see whether the "no gain on English" reading holds.
+
+**Method** (`e2e/rescue_en2/rescue_en2_frozen_v01.json`, `run_rescue_en2.sh`, `analyze_rescue_en2.py`). About 14 English pages not used in any earlier measurement, fetched by an agent by type and source only (quota: 8 aged printed pages from at least 5 books, 3 modern digital, 3 display-lettering pages), local-only because of licences. Arm A = the aged-print profile with the rescue line changed 0.0 → 0.7 (one-line diff asserted), arm B = the shipped aged-print file (rescue off). Full pipeline, one run. The page list and file hashes are frozen in a second commit after the download and before the run.
+
+**Metrics.** M0 instrument: B's blocks ⊆ A's blocks, and every added block has confidence ≥ 0.7 and mask coverage < 0.1. M1 failures. M2: pixels changed outside the rescued zones (rescued rects + 136 px); pages without a rescued block must be pixel-identical. M3 "touched" (≥ 5 pixels inside the rect differ by > 24 grey levels) is reported only; the §37 "cleaned" fraction is not used. M4 residual-check counts, reported only. M5: the orchestrator labels every rescued block on a before/B/A sheet (text_removed_clean / text_removed_artefact / text_unchanged / non_text_damaged).
+
+**Rules (fixed now).** ENABLE_WORTH_REVISITING: ≥ 8 rescued blocks, clean ≥ 60 %, artefact + non-text damage = 0, no M1 failure. CONFIRMS_OFF: ≥ 8 rescued blocks and (clean ≤ 25 % or any non-text damage). UNDERPOWERED: fewer than 8 rescued blocks (no conclusion from the new pages alone). Otherwise MIXED. Pooled counts with the 13 non-manga labels of §38 are reported with no rule weight.
+
+**Stated in advance.** §31 found only 9 EN/ES rescued blocks over 96 pages, so UNDERPOWERED is a real possibility, not a formality. M5 is author-graded and not blind; B is the shipped behaviour, so a defect common to both arms is invisible; residual-check is not validated on aged English lettering; a page may be dropped only if unreadable or not English, with the reason listed before the run.
+

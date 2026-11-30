@@ -1,0 +1,34 @@
+{
+ "frozen_on": "2026-11-30, before any new page is cleaned; the page list is added by a second freeze commit after the pages are downloaded and before any run",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 39",
+ "question": "on NEW English-language comic pages, does the confidence rescue at 0.7 clean the blocks it adds, or does it degrade them (as on the 13 EN/ES/Nemo blocks of section 38)?",
+ "arms": {
+  "A": "aged-print profile file with confidence_rescue_threshold changed 0.0 -> 0.7 (scratch copy; the run script asserts a one-line diff)",
+  "B": "profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml as shipped (rescue 0.0)"
+ },
+ "profile_rationale": "the aged-print profile is the one meant for English/Spanish comics, so the question 'should rescue be on for EN' is asked on it; modern digital pages use it too, as in section 38 (it left modern pages unchanged in section 24)",
+ "pages": "FILLED BY THE SECOND FREEZE: file names + sha256 of every page in scratchpad rescue2/in, with source type (aged | modern | display) from the fetch manifest",
+ "selection_rule": "pages chosen by a fetch agent by type and source only (quota: 8 aged from >= 5 books, 3 modern digital, 3 display-lettering), before any pipeline run; a page may be dropped only if its file is unreadable or not English, and every drop is listed with the reason before the run; no page is added or removed after any output is seen",
+ "metrics": {
+  "M0_instrument": "B's blocks must be a subset of A's blocks on every page; every block in A and not in B (a 'rescued block') must have recorded confidence >= 0.7 and mask_coverage < 0.1; if not, report and treat M1-M5 as exploratory",
+  "M1_failures": "pages with no output or a non-zero exit in A but not in B",
+  "M2_collateral": "for pages with rescued blocks: pixels differing between A and B outside the union of the rescued rects grown by 136 px, reported per page; for pages with NO rescued block: the two outputs must be pixel-identical (any difference is reported as an unexpected change)",
+  "M3_touched": "reported, not used in rules: a rescued block is 'touched' if >= 5 pixels inside its rect differ by more than 24 grey levels between A and B (the section 37 'cleaned' fraction is not used; it was badly designed)",
+  "M4_residual": "residual_count from panel-ocr residual-check on each cleaned page, A vs B (reported; no rule weight on aged English lettering)",
+  "M5_visual": "every rescued block is labelled by the orchestrator on a before/B/A crop sheet: text_removed_clean, text_removed_artefact, text_unchanged, non_text_damaged (author-graded, not blind)"
+ },
+ "rules": {
+  "ENABLE_WORTH_REVISITING": ">= 8 rescued blocks on the new pages AND text_removed_clean >= 60 % of them AND (text_removed_artefact + non_text_damaged) = 0 AND M1 = 0",
+  "CONFIRMS_OFF": ">= 8 rescued blocks AND (text_removed_clean <= 25 % of them OR any non_text_damaged)",
+  "UNDERPOWERED": "fewer than 8 rescued blocks on the new pages: no conclusion from the new pages alone",
+  "MIXED": "anything else",
+  "pooled_context": "also report the new labels pooled with the 13 non-manga labels of section 38 (0 text_removed_clean, 3 text_removed_artefact, 10 text_unchanged; rescue_e2e_m5_labels_v01.json); pooled counts carry no rule weight"
+ },
+ "stated_in_advance": [
+  "a block counts as rescued only if A has it and B does not; the rescue changes nothing else about detection",
+  "arm B is the shipped behaviour, so a defect shared by A and B is invisible",
+  "M5 is author-graded and not blind; residual-check is not validated on aged English lettering",
+  "the new pages are local-only (licence); only scores and labels are committed",
+  "the number of rescued blocks is unknown in advance; the UNDERPOWERED rule exists because section 31 found only 9 EN/ES blocks over 96 pages"
+ ]
+}
