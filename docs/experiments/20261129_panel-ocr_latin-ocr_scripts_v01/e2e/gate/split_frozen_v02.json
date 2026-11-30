@@ -1,0 +1,30 @@
+{
+ "frozen_on": "2026-11-30, after the v01 run was found to use the wrong coverage formula and before the v02 run; v01 counts (M1 P4 L5 S4 E9 at gap 6, verdict mixed) and the page17 numbers have been seen",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 33 (amends section 32)",
+ "what_changed_from_v01": "v01 binarised the detector mask at >127; the detector's coverage is mean(mask)/255 on a soft grey mask (crates/pc-detect/src/lib.rs:56), so v01's E/L/S categories are not comparable with the 0.1 rule. v02 uses the detector's own formula for every coverage and a stated presence threshold only for locating clusters",
+ "coverage_formula": "sum(mask over rect) / (255 * area)  (identical to mask_coverage)",
+ "split": {
+  "axis": "the longer side of the box",
+  "gap_px": 6,
+  "presence_threshold_primary": 64,
+  "presence_threshold_sensitivity": [16, 128],
+  "min_cluster_present_px": 20,
+  "cluster_rect": "segment along the long axis x full cross-axis width of the box",
+  "coverage_threshold": 0.1
+ },
+ "instrument_check": "for each of the 23 blocks the recomputed whole-block coverage must equal the recorded coverage within 0.002; every block that fails is listed and excluded from the verdict counts (reported as X)",
+ "categories_in_order": {
+  "X": "instrument check failed for this block",
+  "E": "no pixel with mask >= presence threshold in the box",
+  "M": ">=2 clusters and every cluster has soft coverage >= 0.1",
+  "P": ">=2 clusters and at least one but not every cluster has soft coverage >= 0.1",
+  "L": "otherwise, and the tight bounding box of the present pixels has soft coverage >= 0.1",
+  "S": "everything else"
+ },
+ "verdict_rules_primary_only": {
+  "shape_problem": "(M + L) >= 50 % of N (N = 23 minus X)",
+  "genuinely_sparse": "S >= 50 % of N",
+  "mixed": "neither"
+ },
+ "sensitivity": "threshold 16 and 128 at gap 6; verdict reported as unstable if it differs from the primary"
+}

@@ -605,3 +605,11 @@ Detection-only runs G0 (current rule) and G1 (`PC_CONF_GATE=0.7`) on 115 pages (
 
 **Limits stated in advance:** a cluster passing 0.1 after splitting is not proof that the detector *would* split there (it is a property of the mask, not of the detector); the 20 px and gap values are chosen by me, not tuned; 23 blocks; nothing here changes the product.
 
+## 33. Amendment to §32: the first run used the wrong coverage formula (criteria for the corrected run frozen BEFORE it is run)
+
+**What happened.** The §32 run (`split_rescued.py`, frozen commit c3146c5) gave E 9, M 1, P 4, L 5, S 4, verdict *mixed*. A sanity check I had not frozen showed it is not valid: the script binarised the detector mask at > 127, but the detector's coverage is `mean(mask)/255` on a soft grey mask (`crates/pc-detect/src/lib.rs:56`). For 9 of the 23 blocks the binarised mask reproduced neither the recorded coverage nor the 0.1 comparison (e.g. Nemo p340: recorded 0.0745, binarised 0.0), so the E/L/S categories of §32 are **not usable and are not used for any conclusion**; the file `split_results_v01.json` is kept as a record of the flawed run.
+
+**Corrected method** (`e2e/gate/split_frozen_v02.json`, `e2e/gate/split_rescued_v02.py`). Same 23 blocks, same categories and verdict rules as §32. Every coverage (block, cluster, tight box) now uses the detector's own formula; a presence threshold (mask ≥ 64; sensitivity 16 and 128) is used only to locate clusters and the tight box; gap 6 px. An **instrument check** is part of the run: each block's recomputed whole-block coverage must equal the recorded coverage within 0.002, otherwise the block is category X and excluded from the verdict.
+
+**Disclosure.** The v01 counts and the page17 numbers were seen before this freeze, so this is not blind; the presence threshold 64 and its sensitivities were fixed here without looking at the soft-mask distribution of any rescued block. Limits as in §32.
+
