@@ -1,0 +1,27 @@
+{
+ "frozen_on": "2026-11-30, before any rescued block was re-measured; the only block seen beforehand is mg__jp-page17 (482,98,531,395), by hand",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 32",
+ "question": "of the blocks the 0.7 gate rescues (G1 minus G0, 23 blocks of section 30), how many are rescued only because the detector box merges several text clusters or is loose, so that splitting or tightening the box would let the 0.1 coverage rule keep them without a confidence rule?",
+ "population": "every block in G1 not in G0 on the 115 pages of gate_frozen_v01.json (same rule as collect.py); no sampling",
+ "split": {
+  "axis": "the longer side of the box",
+  "primary_gap_px": 6,
+  "sensitivity_gap_px": [3, 10],
+  "min_cluster_mask_px": 20,
+  "cluster_rect": "segment along the long axis x full cross-axis width of the box",
+  "coverage_threshold": 0.1
+ },
+ "categories_in_order": {
+  "E": "no mask pixels in the box",
+  "M": ">=2 clusters and every cluster has coverage >= 0.1",
+  "P": ">=2 clusters and at least one but not every cluster has coverage >= 0.1",
+  "L": "otherwise, and the tight bounding box of all mask pixels inside the block has coverage >= 0.1 (block coverage < 0.1 by construction)",
+  "S": "everything else: one cluster (or none passing) whose tight-box coverage is still < 0.1, i.e. genuinely sparse"
+ },
+ "verdict_rules_primary_gap_only": {
+  "shape_problem": "(M + L) >= 50 % of N",
+  "genuinely_sparse": "S >= 50 % of N",
+  "mixed": "neither"
+ },
+ "mask_source": "detector raw mask before the coverage filter, regenerated with the dump build on the recommended profile (--skip-inpaint --skip-denoise); the cached masks of the gate runs no longer exist"
+}
