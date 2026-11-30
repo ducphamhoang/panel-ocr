@@ -162,7 +162,7 @@ fn the_rescue_threshold_round_trips_through_set_profile_and_saves_as_the_literal
 // ------------------------------------------------------------- shipped profiles
 
 #[test]
-// Requirement R7: both recommended profiles turn rescue ON at exactly 0.7, as a TOML float in
+// Requirement R7: the recommended profile turns rescue ON at exactly 0.7, as a TOML float in
 // the file itself (read from the document, independent of serde), load with no WARN (so the
 // key is registered), and change nothing else in [text_detector] relative to the default.
 fn the_recommended_profile_turns_rescue_on_at_0_7() {

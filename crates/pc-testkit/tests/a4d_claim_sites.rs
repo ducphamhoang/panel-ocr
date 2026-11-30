@@ -136,7 +136,7 @@ struct Site {
 // acting. Until then the row stays green over text that reads as false out of context — stated
 // plainly so nobody later mistakes the green for a verification of the claim.
 // ============================================================================================
-// 2026-11-30, Senior Rust Engineer (implementer of the confidence-rescue key, §16.56 pending),
+// 2026-11-30, Senior Rust Engineer (implementer of the confidence-rescue key, §16.56),
 // MECHANICAL RE-PIN ONLY — no row added, removed or re-worded, and neither count changes.
 // Adding `confidence_rescue_threshold` to `Profile::TABLES` and to `TextDetectorConfig` (doc
 // comment, field, `Default` line) moved the four `crates/pc-config/src/profile.rs` rows. Each

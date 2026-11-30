@@ -93,7 +93,7 @@ pub fn validate_text_detector(cfg: &TextDetectorConfig, out: &mut Vec<ConfigErro
             });
         }
     }
-    // §16.56 (pending): a confidence, so finite and within `0.0..=1.0`; `0.0` is OFF.
+    // §16.56: a confidence, so finite and within `0.0..=1.0`; `0.0` is OFF.
     // `RangeInclusive::contains` is false for NaN, so NaN is rejected here as well.
     if !(0.0..=1.0).contains(&cfg.confidence_rescue_threshold) {
         out.push(ConfigError::Invalid {

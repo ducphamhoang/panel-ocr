@@ -1,4 +1,4 @@
-//! Confidence rescue (spec §16.56, PENDING ratification; maintainer decision 2026-11-30):
+//! Confidence rescue (spec §16.56, ratified; maintainer decision 2026-11-30):
 //! the recorder side. Drafted in the architect's plan (§3.4, task T1); `profile_non_default`
 //! is hand-enumerated per field, so a new `TextDetectorConfig` field is silently omitted from
 //! recorded provenance unless it gets its own arm (cookbook rule 14: enumerate the readers).
