@@ -1,0 +1,558 @@
+{
+ "M0_instrument": {
+  "ok": true,
+  "differences": []
+ },
+ "M1_failures": [],
+ "M2_collateral": {
+  "mg__jp-page17": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 5271,
+   "changed_inside_zone": 8095,
+   "has_rescued": true
+  },
+  "mg__jp-page18": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": false
+  },
+  "mg__jp-page19": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 3423,
+   "has_rescued": true
+  },
+  "mg__jp-page20": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "mg__jp-page21": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": false
+  },
+  "mg__jp-page37": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "mg__jp-page38": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 1262,
+   "has_rescued": true
+  },
+  "mg__jp-page39": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": false
+  },
+  "mg__jp-page40": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 761,
+   "changed_inside_zone": 24085,
+   "has_rescued": true
+  },
+  "mg__jp-page41": {
+   "stratum": "manga_recommended",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 3603,
+   "has_rescued": true
+  },
+  "e2e__en-nemo-p040": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "e2e__en-nemo-p140": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 1845,
+   "changed_inside_zone": 1098,
+   "has_rescued": true
+  },
+  "e2e__en-nemo-p340": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "e2e__es-comicel-p04": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 16574,
+   "has_rescued": true
+  },
+  "e2e__es-monje-p07": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "s2__en-abbott-costello-n2-1948-p10": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "s2__en-americas-greatest-comics-01-1941-p16": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 1554,
+   "has_rescued": true
+  },
+  "s2__en-atomic-war-03-1953-p14": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "s2__en-atomic-war-03-1953-p30": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "s2__en-daredevil-comics-01-1941-p05": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "s2__en-daredevil-comics-01-1941-p45": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0,
+   "has_rescued": true
+  },
+  "s2__es-lorenzo-y-pepita-n85-1957-p10": {
+   "stratum": "other_aged_print",
+   "changed_outside_zone": 11160,
+   "changed_inside_zone": 1204,
+   "has_rescued": true
+  }
+ },
+ "M3_cleaned": [
+  {
+   "page": "mg__jp-page17",
+   "stratum": "manga_recommended",
+   "rect": [
+    482,
+    98,
+    531,
+    395
+   ],
+   "frac_changed": 0.06,
+   "cleaned": false
+  },
+  {
+   "page": "mg__jp-page17",
+   "stratum": "manga_recommended",
+   "rect": [
+    542,
+    661,
+    573,
+    715
+   ],
+   "frac_changed": 0.081,
+   "cleaned": false
+  },
+  {
+   "page": "mg__jp-page19",
+   "stratum": "manga_recommended",
+   "rect": [
+    456,
+    928,
+    498,
+    1033
+   ],
+   "frac_changed": 0.067,
+   "cleaned": false
+  },
+  {
+   "page": "mg__jp-page20",
+   "stratum": "manga_recommended",
+   "rect": [
+    624,
+    241,
+    640,
+    270
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "mg__jp-page37",
+   "stratum": "manga_recommended",
+   "rect": [
+    112,
+    660,
+    127,
+    684
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "mg__jp-page38",
+   "stratum": "manga_recommended",
+   "rect": [
+    144,
+    483,
+    186,
+    544
+   ],
+   "frac_changed": 0.053,
+   "cleaned": false
+  },
+  {
+   "page": "mg__jp-page40",
+   "stratum": "manga_recommended",
+   "rect": [
+    64,
+    427,
+    191,
+    569
+   ],
+   "frac_changed": 0.089,
+   "cleaned": false
+  },
+  {
+   "page": "mg__jp-page40",
+   "stratum": "manga_recommended",
+   "rect": [
+    494,
+    425,
+    637,
+    588
+   ],
+   "frac_changed": 0.093,
+   "cleaned": false
+  },
+  {
+   "page": "mg__jp-page41",
+   "stratum": "manga_recommended",
+   "rect": [
+    243,
+    381,
+    277,
+    451
+   ],
+   "frac_changed": 0.08,
+   "cleaned": false
+  },
+  {
+   "page": "mg__jp-page41",
+   "stratum": "manga_recommended",
+   "rect": [
+    542,
+    800,
+    558,
+    830
+   ],
+   "frac_changed": 0.142,
+   "cleaned": true
+  },
+  {
+   "page": "e2e__en-nemo-p040",
+   "stratum": "other_aged_print",
+   "rect": [
+    672,
+    536,
+    713,
+    576
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "e2e__en-nemo-p140",
+   "stratum": "other_aged_print",
+   "rect": [
+    557,
+    1074,
+    637,
+    1098
+   ],
+   "frac_changed": 0.071,
+   "cleaned": false
+  },
+  {
+   "page": "e2e__en-nemo-p340",
+   "stratum": "other_aged_print",
+   "rect": [
+    314,
+    339,
+    346,
+    359
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "e2e__en-nemo-p340",
+   "stratum": "other_aged_print",
+   "rect": [
+    555,
+    395,
+    581,
+    435
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "e2e__es-comicel-p04",
+   "stratum": "other_aged_print",
+   "rect": [
+    1029,
+    205,
+    1524,
+    407
+   ],
+   "frac_changed": 0.076,
+   "cleaned": false
+  },
+  {
+   "page": "e2e__es-monje-p07",
+   "stratum": "other_aged_print",
+   "rect": [
+    369,
+    965,
+    426,
+    1005
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "s2__en-abbott-costello-n2-1948-p10",
+   "stratum": "other_aged_print",
+   "rect": [
+    499,
+    376,
+    551,
+    436
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "s2__en-americas-greatest-comics-01-1941-p16",
+   "stratum": "other_aged_print",
+   "rect": [
+    47,
+    783,
+    131,
+    833
+   ],
+   "frac_changed": 0.091,
+   "cleaned": false
+  },
+  {
+   "page": "s2__en-atomic-war-03-1953-p14",
+   "stratum": "other_aged_print",
+   "rect": [
+    570,
+    273,
+    676,
+    359
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "s2__en-atomic-war-03-1953-p30",
+   "stratum": "other_aged_print",
+   "rect": [
+    451,
+    846,
+    552,
+    935
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "s2__en-daredevil-comics-01-1941-p05",
+   "stratum": "other_aged_print",
+   "rect": [
+    342,
+    821,
+    408,
+    847
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "s2__en-daredevil-comics-01-1941-p45",
+   "stratum": "other_aged_print",
+   "rect": [
+    82,
+    289,
+    132,
+    321
+   ],
+   "frac_changed": 0.0,
+   "cleaned": false
+  },
+  {
+   "page": "s2__es-lorenzo-y-pepita-n85-1957-p10",
+   "stratum": "other_aged_print",
+   "rect": [
+    71,
+    46,
+    316,
+    124
+   ],
+   "frac_changed": 0.013,
+   "cleaned": false
+  }
+ ],
+ "M4_residual": {
+  "mg__jp-page17": {
+   "stratum": "manga_recommended",
+   "A": 0,
+   "B": 2
+  },
+  "mg__jp-page18": {
+   "stratum": "manga_recommended",
+   "A": 0,
+   "B": 0
+  },
+  "mg__jp-page19": {
+   "stratum": "manga_recommended",
+   "A": 0,
+   "B": 1
+  },
+  "mg__jp-page20": {
+   "stratum": "manga_recommended",
+   "A": 2,
+   "B": 2
+  },
+  "mg__jp-page21": {
+   "stratum": "manga_recommended",
+   "A": 0,
+   "B": 0
+  },
+  "mg__jp-page37": {
+   "stratum": "manga_recommended",
+   "A": 1,
+   "B": 1
+  },
+  "mg__jp-page38": {
+   "stratum": "manga_recommended",
+   "A": 0,
+   "B": 1
+  },
+  "mg__jp-page39": {
+   "stratum": "manga_recommended",
+   "A": 0,
+   "B": 0
+  },
+  "mg__jp-page40": {
+   "stratum": "manga_recommended",
+   "A": 0,
+   "B": 2
+  },
+  "mg__jp-page41": {
+   "stratum": "manga_recommended",
+   "A": 0,
+   "B": 2
+  },
+  "e2e__en-nemo-p040": {
+   "stratum": "other_aged_print",
+   "A": 2,
+   "B": 2
+  },
+  "e2e__en-nemo-p140": {
+   "stratum": "other_aged_print",
+   "A": 3,
+   "B": 3
+  },
+  "e2e__en-nemo-p340": {
+   "stratum": "other_aged_print",
+   "A": 5,
+   "B": 5
+  },
+  "e2e__es-comicel-p04": {
+   "stratum": "other_aged_print",
+   "A": 1,
+   "B": 2
+  },
+  "e2e__es-monje-p07": {
+   "stratum": "other_aged_print",
+   "A": 2,
+   "B": 2
+  },
+  "s2__en-abbott-costello-n2-1948-p10": {
+   "stratum": "other_aged_print",
+   "A": 1,
+   "B": 1
+  },
+  "s2__en-americas-greatest-comics-01-1941-p16": {
+   "stratum": "other_aged_print",
+   "A": 2,
+   "B": 3
+  },
+  "s2__en-atomic-war-03-1953-p14": {
+   "stratum": "other_aged_print",
+   "A": 3,
+   "B": 3
+  },
+  "s2__en-atomic-war-03-1953-p30": {
+   "stratum": "other_aged_print",
+   "A": 1,
+   "B": 1
+  },
+  "s2__en-daredevil-comics-01-1941-p05": {
+   "stratum": "other_aged_print",
+   "A": 2,
+   "B": 2
+  },
+  "s2__en-daredevil-comics-01-1941-p45": {
+   "stratum": "other_aged_print",
+   "A": 2,
+   "B": 2
+  },
+  "s2__es-lorenzo-y-pepita-n85-1957-p10": {
+   "stratum": "other_aged_print",
+   "A": 1,
+   "B": 1
+  }
+ },
+ "pages": 22,
+ "M2_summary": {
+  "pages_with_changes_outside_zone": [
+   "mg__jp-page17",
+   "mg__jp-page40",
+   "e2e__en-nemo-p140",
+   "s2__es-lorenzo-y-pepita-n85-1957-p10"
+  ],
+  "pages_without_rescue_not_identical": []
+ },
+ "M3_summary": {
+  "manga": [
+   1,
+   10
+  ],
+  "other": [
+   0,
+   13
+  ]
+ },
+ "M4_summary": {
+  "manga_A": 3,
+  "manga_B": 11,
+  "other_A": 25,
+  "other_B": 27
+ },
+ "mechanical_rules_met_before_visual_check": false
+}

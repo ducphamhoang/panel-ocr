@@ -672,3 +672,25 @@ Instrument check 23/23 (X = 0). `e2e/gate/split_results_v03.json`. Counts (E / M
 
 **Stated in advance.** Same ten manga pages as before, so this checks the shipped build, not a new selection (earlier out-of-tree result with the gate on these pages: residual 11 → 3, context only). EN/ES residual counts carry no rule weight (the detector residual check is not validated for aged English/Spanish lettering). M5 is author-graded and not blind. B is current behaviour, so a failure common to A and B is invisible here. 22 pages, 23 blocks.
 
+## 38. Result of the end-to-end run of the shipped rescue (§37)
+
+Shipped build at HEAD 1852cd4 (onnx, checked), 22 pages, arm A (shipped profiles, 0.7) vs arm B (same files, rescue line 0.0). Frozen formulas applied once (`e2e/rescue_e2e/rescue_e2e_results_v01.json`); M5 labels in `rescue_e2e_m5_labels_v01.json` (author-graded, not blind; crop sheets not committed, licence).
+
+| metric | result |
+|---|---|
+| M0 instrument (A minus B blocks = the 23 expected) | **holds** |
+| M1 failures | **0** |
+| M2 changes outside the rescued zones | **fails on 4 of 22 pages** (manga p17 5271 px, manga p40 761, Nemo p140 1845, Lorenzo y Pepita 11160); the 3 control pages are pixel-identical |
+| M3 "cleaned" (>= 10 % of the rect changed by > 24) | manga **1 / 10**, other 0 / 13 |
+| M4 residual (detector), manga | **A 3, B 11** (EN/ES+Nemo: A 25, B 27, no rule weight) |
+| M5 visual labels, all 23 | clean 5, artefact 6, unchanged 12, **non-text damaged 0** |
+
+**Verdict by the frozen rules: FAIL** (M2 on 4 pages; M3 below the 50 % bar). Everything below is reported next to it, not instead of it.
+
+**Post-hoc diagnostics (looked at after seeing the numbers):**
+- *M3 is a badly chosen metric.* A rescued block has mask coverage < 0.1 by definition, so text ink is under 10 % of its rect and "≥ 10 % of the rect changed" is almost unreachable (measured fractions 0.05–0.14 on blocks visibly cleaned). It is the same kind of instrument error as §33. The visual labels are the usable reading: on manga **5 of 10 cleaned cleanly, 3 more were removed with leftovers (a few leader dots), 2 untouched** (an isolated "!" and a "<" with an empty mask); on EN/ES/Nemo **0 of 13 clean, 3 removed with artefacts (a curved title with end remnants, small copyright print smeared, a lettering smear), 10 unchanged**.
+- *M2 differences are small and sit inside ordinary neighbouring blocks.* In every one of the 4 pages the differing pixels lie inside a different, normally kept block (not the rescued one), with maximum grey difference 27, 55, 23 and 78 and only 1, 13, 0 and 169 pixels above 24 levels; amplified diffs show faint noise and the A and B crops look the same. My zone (rescued rect + 136 px) assumed the LaMa context window; the cause (shared fill context between neighbouring regions) is a hypothesis, not tested. So the rule failed as written, but no visible damage was found.
+- *Residual 11 → 3 on manga reproduces the earlier out-of-tree result* (same pages), now with the shipped build and profile key.
+
+**What this means.** For manga the rescue does what §31/§34 suggested and the shipped path works: no crash, no damage to non-text, residual text down from 11 to 3, with a known cost (leftover leader dots). For aged English/Spanish/Nemo pages the rescue touched 3 of 13 blocks and every touched block was degraded (partial smear or remnants) while none was cleanly improved; that is a reason to reconsider turning it on in the aged-print profile (it adds titles, sound effects and fine print, which are also a policy choice). Limits: 22 pages, one run, author-graded visuals, residual-check unvalidated on aged lettering, arm B is the current behaviour so a defect shared by A and B is invisible.
+

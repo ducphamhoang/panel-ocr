@@ -1,0 +1,258 @@
+{
+ "graded_by": "orchestrator, not blind, 2026-11-30, from before/B/A crop sheets (sheets not committed: licence)",
+ "labels": [
+  {
+   "page": "mg__jp-page17",
+   "rect": [
+    482,
+    98,
+    531,
+    395
+   ],
+   "label": "text_removed_clean",
+   "note": ""
+  },
+  {
+   "page": "mg__jp-page17",
+   "rect": [
+    542,
+    661,
+    573,
+    715
+   ],
+   "label": "text_removed_artefact",
+   "note": "ellipsis dots removed, faint specks left"
+  },
+  {
+   "page": "mg__jp-page19",
+   "rect": [
+    456,
+    928,
+    498,
+    1033
+   ],
+   "label": "text_removed_artefact",
+   "note": "text removed, three leader dots left"
+  },
+  {
+   "page": "mg__jp-page20",
+   "rect": [
+    624,
+    241,
+    640,
+    270
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "mg__jp-page37",
+   "rect": [
+    112,
+    660,
+    127,
+    684
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "mg__jp-page38",
+   "rect": [
+    144,
+    483,
+    186,
+    544
+   ],
+   "label": "text_removed_clean",
+   "note": ""
+  },
+  {
+   "page": "mg__jp-page40",
+   "rect": [
+    64,
+    427,
+    191,
+    569
+   ],
+   "label": "text_removed_clean",
+   "note": ""
+  },
+  {
+   "page": "mg__jp-page40",
+   "rect": [
+    494,
+    425,
+    637,
+    588
+   ],
+   "label": "text_removed_clean",
+   "note": ""
+  },
+  {
+   "page": "mg__jp-page41",
+   "rect": [
+    243,
+    381,
+    277,
+    451
+   ],
+   "label": "text_removed_artefact",
+   "note": "dots removed, one dot left"
+  },
+  {
+   "page": "mg__jp-page41",
+   "rect": [
+    542,
+    800,
+    558,
+    830
+   ],
+   "label": "text_removed_clean",
+   "note": ""
+  },
+  {
+   "page": "e2e__en-nemo-p040",
+   "rect": [
+    672,
+    536,
+    713,
+    576
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "e2e__en-nemo-p140",
+   "rect": [
+    557,
+    1074,
+    637,
+    1098
+   ],
+   "label": "text_removed_artefact",
+   "note": "small copyright print partly smeared"
+  },
+  {
+   "page": "e2e__en-nemo-p340",
+   "rect": [
+    314,
+    339,
+    346,
+    359
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "e2e__en-nemo-p340",
+   "rect": [
+    555,
+    395,
+    581,
+    435
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "e2e__es-comicel-p04",
+   "rect": [
+    1029,
+    205,
+    1524,
+    407
+   ],
+   "label": "text_removed_artefact",
+   "note": "curved title removed, small remnants at both ends"
+  },
+  {
+   "page": "e2e__es-monje-p07",
+   "rect": [
+    369,
+    965,
+    426,
+    1005
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "s2__en-abbott-costello-n2-1948-p10",
+   "rect": [
+    499,
+    376,
+    551,
+    436
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "s2__en-americas-greatest-comics-01-1941-p16",
+   "rect": [
+    47,
+    783,
+    131,
+    833
+   ],
+   "label": "text_removed_artefact",
+   "note": "lettering partly smeared, dots left"
+  },
+  {
+   "page": "s2__en-atomic-war-03-1953-p14",
+   "rect": [
+    570,
+    273,
+    676,
+    359
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "s2__en-atomic-war-03-1953-p30",
+   "rect": [
+    451,
+    846,
+    552,
+    935
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "s2__en-daredevil-comics-01-1941-p05",
+   "rect": [
+    342,
+    821,
+    408,
+    847
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "s2__en-daredevil-comics-01-1941-p45",
+   "rect": [
+    82,
+    289,
+    132,
+    321
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  },
+  {
+   "page": "s2__es-lorenzo-y-pepita-n85-1957-p10",
+   "rect": [
+    71,
+    46,
+    316,
+    124
+   ],
+   "label": "text_unchanged",
+   "note": ""
+  }
+ ]
+}
