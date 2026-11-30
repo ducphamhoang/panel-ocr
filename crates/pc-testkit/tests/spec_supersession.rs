@@ -53,7 +53,7 @@ const MARKER: &str = "**SUPERSEDES:";
 // §16.21 item 6's unconditional "CLOSED" framing and §16.32 item 2(b)'s worker-thread
 // invariant, both narrowed to the condition the process-wide once-flag steal actually
 // depends on -- neither section's substantive conclusions are reversed).
-const EXPECTED_PARSED_CLAIMS: usize = 78;
+const EXPECTED_PARSED_CLAIMS: usize = 80;
 
 /// Claims whose declared sub-item identity must scope the target-side back-pointer independently.
 /// Most historical lettered claims retain §16.26 item 3(a)'s parent-item span. These two are pinned
@@ -453,6 +453,13 @@ const RATIFIED_SUPERSESSIONS: &[(&str, &str)] = &[
     // top of the existing confinement). Raises EXPECTED_PARSED_CLAIMS from 76 to 78.
     ("16.52", "16.21 item 6"),
     ("16.52", "16.32 item 2(b)"),
+    // §16.56's two targets (the opt-in confidence rescue): §8.3 step 6 ("drop blocks with
+    // `mask_coverage < 0.1`") and §6 ("**exactly** upstream's values") each gain one qualification and
+    // stay exactly true at the shipped default; each target carries a back-pointer to §16.56 on its own
+    // line. `("16.56", "6")` is a bare-section target, as `("16.46", "6")` is. Raises
+    // EXPECTED_PARSED_CLAIMS from 78 to 80.
+    ("16.56", "8.3 step 6"),
+    ("16.56", "6"),
 ];
 
 /// Every PROSE-form claim in the file today, measured at `87c74c6`. Layer B's pinned set.
