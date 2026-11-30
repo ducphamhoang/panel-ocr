@@ -7,7 +7,134 @@
   "B": "profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml as shipped (rescue 0.0)"
  },
  "profile_rationale": "the aged-print profile is the one meant for English/Spanish comics, so the question 'should rescue be on for EN' is asked on it; modern digital pages use it too, as in section 38 (it left modern pages unchanged in section 24)",
- "pages": "FILLED BY THE SECOND FREEZE: file names + sha256 of every page in scratchpad rescue2/in, with source type (aged | modern | display) from the fetch manifest",
+ "pages": [
+  {
+   "file": "all-flash-017-p10.jpg",
+   "sha256": "e26e7725bb16f91a09833d0e92fffd48d65d5dd70a71b3d7827d552c3701b6b5",
+   "size": [
+    939,
+    1300
+   ],
+   "type": "aged"
+  },
+  {
+   "file": "crime-does-not-pay-1953-p14.jpg",
+   "sha256": "5b4203a05e0f7f970bd9094aa51223ceed221b465a0d1ca2bccc22407455a087",
+   "size": [
+    925,
+    1300
+   ],
+   "type": "aged"
+  },
+  {
+   "file": "crime-patrol-016-p08.jpg",
+   "sha256": "22444a32ace14e628729bac7135eb486d23139c8866e08eeeb04d8fae3a8f9f7",
+   "size": [
+    973,
+    1300
+   ],
+   "type": "display"
+  },
+  {
+   "file": "crime-patrol-016-p09.jpg",
+   "sha256": "a713f96078ae710590a70c61ba38c7a9dd23b32cf4f9798a0f9e6d67ea06f4d9",
+   "size": [
+    973,
+    1300
+   ],
+   "type": "aged"
+  },
+  {
+   "file": "funny-stuff-wheaties-p14.jpg",
+   "sha256": "4420ce36dc193ab846cbaca5fb208d568c29bda4d72b99ba1e2497cae6d5efbe",
+   "size": [
+    1018,
+    1300
+   ],
+   "type": "aged"
+  },
+  {
+   "file": "love-tales-051-p17.jpg",
+   "sha256": "1ffe81f855e61036580fd6e5ff4d721cc581e429a03beb0312bee68e64d3cacf",
+   "size": [
+    891,
+    1300
+   ],
+   "type": "aged"
+  },
+  {
+   "file": "march-of-comics-004-p14.jpg",
+   "sha256": "9c4d623aa3b64f8f3c0aebccc4ad3d338a056959340716d057b9154c9b985381",
+   "size": [
+    921,
+    1300
+   ],
+   "type": "aged"
+  },
+  {
+   "file": "march-of-comics-004-p31.jpg",
+   "sha256": "e27a213964328f2730cf8b385d39c80cd6ad1f29ae5108066360af097b84323d",
+   "size": [
+    921,
+    1300
+   ],
+   "type": "display"
+  },
+  {
+   "file": "pepper-carrot-e03-p01.jpg",
+   "sha256": "d70502297bc47194f739a28bc40544b49ce3def1eda15967973825030e9b7878",
+   "size": [
+    940,
+    1300
+   ],
+   "type": "modern"
+  },
+  {
+   "file": "pepper-carrot-e06-p02.jpg",
+   "sha256": "2f85d44ae29d0c4d26ac89d61e7f763840fe386de7e86cacb53b1a213ac88301",
+   "size": [
+    940,
+    1300
+   ],
+   "type": "modern"
+  },
+  {
+   "file": "pepper-carrot-e08-p01.jpg",
+   "sha256": "8a0fd2caa245173041601d30eda5aa1dd21242250c7c28c89a5a2ba16c7be28f",
+   "size": [
+    940,
+    1300
+   ],
+   "type": "modern"
+  },
+  {
+   "file": "true-war-romances-01-p20.jpg",
+   "sha256": "f5bb8d10692ba87bb1af6b63c35c2bed0aa0ed8bb90ac07f35a2a9ec67234d1b",
+   "size": [
+    957,
+    1300
+   ],
+   "type": "aged"
+  },
+  {
+   "file": "weird-comics-004-p03.jpg",
+   "sha256": "a8d2e15cf242b75c6ba95937ff59898053b6ad12829f5274fadc1813f1d4754c",
+   "size": [
+    967,
+    1300
+   ],
+   "type": "display"
+  },
+  {
+   "file": "weird-comics-004-p12.jpg",
+   "sha256": "b71f04f8367f18010f78fb1b42fc71db402bee10ab15b8043e130d93c148a5e1",
+   "size": [
+    967,
+    1300
+   ],
+   "type": "aged"
+  }
+ ],
  "selection_rule": "pages chosen by a fetch agent by type and source only (quota: 8 aged from >= 5 books, 3 modern digital, 3 display-lettering), before any pipeline run; a page may be dropped only if its file is unreadable or not English, and every drop is listed with the reason before the run; no page is added or removed after any output is seen",
  "metrics": {
   "M0_instrument": "B's blocks must be a subset of A's blocks on every page; every block in A and not in B (a 'rescued block') must have recorded confidence >= 0.7 and mask_coverage < 0.1; if not, report and treat M1-M5 as exploratory",
@@ -30,5 +157,13 @@
   "M5 is author-graded and not blind; residual-check is not validated on aged English lettering",
   "the new pages are local-only (licence); only scores and labels are committed",
   "the number of rescued blocks is unknown in advance; the UNDERPOWERED rule exists because section 31 found only 9 EN/ES blocks over 96 pages"
+ ],
+ "page_list_frozen_on": "2026-11-30, after the download and before any page is cleaned",
+ "drops": [],
+ "fetch_notes": [
+  "quota met: 8 aged from 8 different books (all-flash-017, crime-does-not-pay-1953, crime-patrol-016, funny-stuff-wheaties, love-tales-051, march-of-comics-004, true-war-romances-01, weird-comics-004), 3 modern (Pepper&Carrot e03 p1, e06 p2, e08 p1), 3 display (march-of-comics-004 p31, crime-patrol-016 p8, weird-comics-004 p3)",
+  "gaps reported by the fetch agent: no true western and no standalone war comic found; display pages were chosen from thumbnails and may have few or unclear balloons; funny-stuff-wheaties is a small-format mini comic upscaled",
+  "Pepper&Carrot e06 appears in the section 6 OCR crop tests (EN p4, p5, ES p4); this run uses a different page (p2); no Pepper&Carrot page of the earlier pipeline measurements (e13, e15, e22, e30, e31) is reused",
+  "rights: archive.org items state no licence (public-domain status unverified, local use only); Pepper&Carrot is CC BY 4.0 (David Revoy); no page image is committed"
  ]
 }

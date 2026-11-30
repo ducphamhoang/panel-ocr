@@ -1626,3 +1626,2551 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 - Transcription committed in `b393f16`, then read once by a fresh `fresh-reader` (step 1a). Findings fixed in the follow-up commit: (1) a false sentence about §16.46 in the new §6 note that also made §16.46's own back-pointer gate unfalsifiable; (2) the `("16.56", "6")` row could not fail because a second `§16.56` mention in §6's validation paragraph satisfied the gate; (3) §6's "exactly true at the default" claim narrowed (the key list differs from upstream's); (4) reasons for the Orchestrator's four small decisions written into §16.56 instead of "in WORKSTATE"; (5) the header and provenance no longer claim an independent reader for `720dc93`/`6f9aa15`, and the `cr1` test change is recorded; (6) the grader scope ("two blind model graders") is quoted beside the 0-of-9 statement; (7) §14's gap note updated (21, 22, 23, 29, 30, 32; 31 reserved); plus wording fixes (FAIL scope, residual count outside the "author-graded" phrase, both grounds of §16.39 item 1(c), blank-line placement, stale "pending" code comments). Probes after the fix: deleting the §6 or §8.3 step 6 back-pointer turns `spec_supersession` red; deleting §6's §16.46 back-pointer is red again.
 - Not checked by the reader: the three Vietnamese maintainer quotes (only the conversation holds them), and that the two plans were written without sight of each other (both files shared a directory).
 
+## 2026-11-30 — New-English-pages rescue run: criteria and page list frozen (log §39); correction about commit 4fc4195
+
+- Criteria frozen at 4fc4195; page list (14 pages, sha256, no drops) frozen in the next commit, before any page is cleaned. Arms: aged-print with the rescue line at 0.7 vs the shipped aged-print file (0.0). The run, analysis and labelling follow.
+- **Correction:** the commit message of 4fc4195 says the bar was green; at that moment 
+running 8 tests
+test ocr::tests::report_profile_overrides_disable_report_filtering ... ok
+test ocr::tests::report_profile_overrides_force_ocr_enabled_back_on ... ok
+test models::tests::expected_size_matches_the_recorded_detector_signature_and_ocr_pins ... ok
+test residual_check::tests::a_block_overlapping_a_masked_pixel_is_flagged ... ok
+test residual_check::tests::no_mask_means_every_confident_block_counts ... ok
+test residual_check::tests::a_block_without_overlap_is_excluded ... ok
+test residual_check::tests::residual_blocks_applies_threshold_and_mask_filtering ... ok
+test ocr::tests::build_factory_reports_the_verbatim_onnx_unavailable_message ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test replay_and_mock_with_ocr_disabled_accept_cuda_without_creating_a_session ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test every_provider_this_build_can_produce_declares_its_construction_failures_run_fatal ... ok
+test without_the_onnx_feature_the_provider_refuses_and_names_the_feature_to_rebuild_with ... ok
+test the_disabled_flag_yields_no_provider_at_all_rather_than_one_that_refuses ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test cli_builds_a_provider_only_when_effectively_enabled ... ok
+test skip_inpaint_parses_as_a_clean_boolean_flag ... ok
+test skip_inpaint_overrides_configured_inpainting_but_absence_preserves_config ... ok
+test cli_provider_is_injected_into_pipeline_context ... ok
+test skip_inpaint_turns_off_the_now_default_on_inpainting ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test pc_cli_reexports_the_pipeline_inpainter_provider_trait ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test cli_sources_have_no_stale_no_engine_warnings ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test mismatched_mask_dimensions_are_a_real_error ... ok
+test json_format_reports_the_documented_shape ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 19 tests
+test clean_requires_at_least_one_path ... ok
+test detector_spec_grammar ... ok
+test clean_parses_paths_and_defaults ... ok
+test models_download_takes_include_optional_and_defaults_it_off ... ok
+test models_path_rejects_include_optional ... ok
+test models_verify_takes_include_optional_and_defaults_it_off ... ok
+test no_cache_conflicts_with_the_cache_flags ... ok
+test profile_selection_is_exclusive ... ok
+test a_missing_replay_fixture_is_a_per_image_error ... ok
+test only_the_mock_and_replay_providers_can_be_built_in_v1 ... ok
+test the_lama_registry_entry_has_a_pinned_expected_size ... ok
+test skip_flags_are_parsed_without_normalisation ... ok
+test save_only_flags_are_mutually_exclusive ... ok
+test the_cache_directory_is_overridable ... ok
+test the_optional_download_hint_names_the_include_optional_flag ... ok
+test the_verify_row_renders_each_status_with_its_diagnostic ... ok
+test the_skipped_optional_notice_names_the_model_and_the_flag ... ok
+test the_management_subcommands_parse ... ok
+test verbosity_maps_to_tracing_levels ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test a_missing_input_is_fatal ... ok
+test an_unsupported_output_suffix_fails_config_validation ... ok
+test a_partly_failing_batch_exits_two ... ok
+test a_mock_run_exports_the_page_and_exits_zero ... ok
+test a_missing_replay_fixture_does_not_abort_the_batch ... ok
+test the_onnx_detector_fails_cleanly_with_an_explanation ... ok
+test help_and_version_work ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+test an_empty_editor_variable_is_treated_as_unset ... ok
+test an_unset_editor_variable_falls_back_to_notepad_on_windows ... ok
+test an_explicit_editor_variable_wins_on_every_platform ... ok
+test an_unset_editor_variable_has_no_fallback_on_linux_or_macos ... ok
+test the_visual_variable_is_not_consulted_on_any_platform ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test ocr_writes_only_its_report ... ok
+test ocr_to_stdout_writes_nothing_to_disk ... ok
+test clean_still_writes_its_cleaned_directory ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test a_page_with_no_detected_boxes_renders_an_empty_report ... ok
+test the_txt_report_carries_both_recognised_strings_for_a_page_with_text ... ok
+test the_csv_report_carries_one_row_per_ocred_box_for_a_page_with_text ... ok
+test a_page_whose_every_box_failed_ocr_renders_an_empty_report_not_a_bare_header ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 14 tests
+test every_platform_root_still_ends_with_the_app_directory_name ... ok
+test the_host_bound_free_functions_delegate_to_the_host_platform_resolver ... ok
+test an_empty_environment_variable_is_treated_as_unset ... ok
+test the_config_path_is_the_config_file_inside_the_config_directory ... ok
+test the_host_platform_constant_matches_the_compilation_target ... ok
+test the_last_resort_fallback_does_not_end_with_the_app_directory_name ... ok
+test the_linux_default_roots_are_unchanged_by_windows_support ... ok
+test the_macos_default_roots_are_unchanged_by_windows_support ... ok
+test the_last_resort_fallback_is_relative_on_every_platform ... ok
+test the_two_xdg_variables_are_resolved_independently ... ok
+test the_windows_cache_root_is_localappdata_and_the_config_root_is_appdata ... ok
+test the_windows_resolver_ignores_home_and_userprofile ... ok
+test the_xdg_cache_variable_wins_on_every_platform ... ok
+test the_xdg_config_variable_wins_on_every_platform ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test the_host_shell_flavor_matches_the_compilation_target ... ok
+test shell_for_target_maps_each_platform_to_its_flavor ... ok
+test powershell_quoting_matches_the_single_quote_doubling_rule ... ok
+test posix_quoting_round_trips_through_a_real_posix_shell ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test only_unsupported_files_is_still_success ... ok
+test a_stray_unsupported_file_does_not_fail_the_batch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test inpaint_parses_required_flags ... ok
+test inpaint_requires_mask_and_output ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test an_opaque_black_paint_stroke_is_still_detected_via_alpha_not_luma ... ok
+test an_unpainted_mask_yields_no_regions ... ok
+test two_disjoint_blobs_become_two_failed_regions_with_matching_bounding_boxes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test mismatched_mask_and_image_dimensions_are_rejected ... ok
+test an_all_transparent_mask_is_rejected_with_no_output_written ... ok
+test a_leaked_combined_mask_visibly_diverges_from_the_transparent_one_in_the_fade_band ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test config_round_trips ... ok
+test defaults_are_empty ... ok
+test default_profile_must_be_a_saved_profile ... ok
+test saved_profiles_serialise_deterministically ... ok
+test unknown_keys_are_preserved_and_warned ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test colored_images_true_warns_exactly_once_per_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test text_detector_confidence_rescue_threshold_defaults_to_the_0_0_off_sentinel ... ok
+test the_aged_print_profile_names_the_key_at_0_0_so_rescue_is_off ... ok
+test a_profile_without_the_key_resolves_to_rescue_off ... ok
+test the_deprecated_small_text_profile_does_not_name_the_key_and_resolves_to_off ... ok
+test the_recommended_profile_turns_rescue_on_at_0_7 ... ok
+test in_range_rescue_thresholds_load_with_their_value ... ok
+test the_rescue_key_is_registered_and_ships_as_float_0_0_in_the_default_document ... ok
+test validate_rejects_an_out_of_range_rescue_threshold_built_in_rust ... ok
+test out_of_range_rescue_thresholds_fail_the_load_naming_the_key ... ok
+test the_rescue_threshold_round_trips_through_set_profile_and_saves_as_the_literal_0_7 ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 27 tests
+test a_non_boolean_mask_fallback_value_fails_load_naming_the_key ... ok
+test annotation_refine_mode_loads_successfully ... ok
+test a_profile_can_opt_back_out_to_simple_and_no_inpainting ... ok
+test default_toml_equals_default_profile ... ok
+test cuda_device_loads_successfully ... ok
+test default_toml_produces_no_warnings ... ok
+test denoiser_defaults ... ok
+test empty_preferred_file_type_means_keep_original ... ok
+test general_defaults ... ok
+test empty_document_is_the_default_profile ... ok
+test enum_spellings_are_snake_case ... ok
+test float_fields_accept_integer_and_float_literals ... ok
+test inpainter_defaults ... ok
+test ocr_language_setting_maps_to_core_language ... ok
+test masker_defaults ... ok
+test preprocessor_defaults ... ok
+test partial_table_takes_defaults_for_absent_keys ... ok
+test text_detector_defaults ... ok
+test inpainting_enabled_true_loads_and_validates ... ok
+test mask_fallback_false_loads_and_validates ... ok
+test table_registry_matches_default_document ... ok
+test the_inpainter_keys_are_registered_and_ship_the_documented_values ... ok
+test the_general_device_key_is_registered_and_ships_as_cpu ... ok
+test the_mask_fallback_key_is_registered_and_ships_as_true ... ok
+test the_shipped_mask_mode_comment_does_not_contradict_the_value_beside_it ... ok
+test unsupported_device_values_fail_load_naming_the_key ... ok
+test unknown_enum_value_fails_load ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 1 test
+test a_tuned_inert_inpainting_radius_warns_exactly_once_per_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+test known_only_document_emits_no_warn ... ok
+test default_profile_round_trips_byte_for_byte ... ok
+test from_profile_round_trips_through_text ... ok
+test malformed_toml_is_a_parse_error ... ok
+test loading_a_missing_file_is_an_io_error ... ok
+test save_then_load_preserves_the_document ... ok
+test general_device_round_trips_through_text_and_set_profile ... ok
+test set_profile_appends_keys_absent_from_the_document ... ok
+test masker_fallback_round_trips_through_text_and_set_profile ... ok
+test unknown_keys_are_reported_as_warnings ... ok
+test set_profile_rejects_an_invalid_edit ... ok
+test unknown_keys_emit_a_tracing_warn ... ok
+test unknown_keys_survive_round_trip_byte_for_byte ... ok
+test set_profile_preserves_unknown_keys_and_comments ... ok
+test the_inpainter_table_round_trips_through_text_and_set_profile ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 31 tests
+test defaults_are_valid ... ok
+test color_filter_strength_must_be_positive ... ok
+test box_overlap_threshold_bounds ... ok
+test each_inpainter_pixel_radius_rejects_a_negative_literal_naming_the_key ... ok
+test empty_suffix_is_legal_only_for_the_cleaned_output ... ok
+test all_supported_suffixes_are_accepted ... ok
+test inpainting_min_std_dev_must_not_be_negative ... ok
+test inpainting_radius_multiplier_must_not_be_negative ... ok
+test filter_strength_must_be_positive ... ok
+test jp2_is_rejected_as_an_output_suffix ... ok
+test mask_growth_step_pixels_at_least_one ... ok
+test mask_growth_steps_at_least_one ... ok
+test mask_improvement_threshold_bounds ... ok
+test mask_max_standard_deviation_must_be_positive ... ok
+test long_strip_aspect_ratio_must_be_positive ... ok
+test min_mask_thickness_non_negative ... ok
+test noise_sizes_non_negative ... ok
+test max_inpainting_radius_must_be_at_least_min ... ok
+test off_white_max_threshold_endpoints_are_legal ... ok
+test ocr_blacklist_pattern_must_compile ... ok
+test off_white_max_threshold_out_of_range_fails_load ... ok
+test parse_runs_validation ... ok
+test onnx_thread_counts_above_ort_limit_fail_at_config_load ... ok
+test search_window_size_odd_and_at_least_three ... ok
+test onnx_thread_counts_default_and_explicit_values_round_trip ... ok
+test unknown_preferred_file_type_fails_validation_naming_the_list ... ok
+test unknown_preferred_mask_file_type_fails_validation ... ok
+test suffix_matching_is_case_insensitive_but_requires_the_dot ... ok
+test validate_all_reports_every_violation ... ok
+test zero_is_valid_for_every_inpainter_pixel_radius ... ok
+test template_window_size_odd_and_at_least_three ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+test a_cpu_request_stays_on_cpu_even_when_cuda_is_available ... ok
+test a_cuda_request_resolves_to_one_error_on_failure_heuristic_registration ... ok
+test a_cuda_request_on_a_cpu_only_build_is_refused_naming_the_device ... ok
+test capability_constants_report_exactly_what_they_name ... ok
+test device_all_is_exactly_cpu_then_cuda ... ok
+test a_cpu_request_resolves_on_a_cpu_only_build ... ok
+test device_defaults_to_cpu ... ok
+test every_report_names_its_device_and_carries_the_per_node_disclaimer ... ok
+test device_wire_spelling_and_as_str_agree_on_frozen_strings ... ok
+test only_a_non_cpu_request_asks_for_an_explicit_provider ... ok
+test provenance_execution_provider_is_derived_for_every_device ... ok
+test policy_reports_name_the_request_and_disclaim_per_node_placement ... ok
+test the_compiled_support_always_includes_cpu ... ok
+test the_not_compiled_in_refusal_message_is_frozen ... ok
+test undocumented_device_spellings_are_rejected_by_serde ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test compiled_support_includes_cuda_exactly_when_the_cuda_feature_is_on ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test error_display_strings ... ok
+test io_error_exposes_source ... ok
+test serde_error_converts_via_from ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test the_not_compiled_in_message_still_names_the_rebuild_flag_and_the_cpu_escape ... ok
+test device_refusal_has_exactly_one_variant_after_the_stage_refusal_deletion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 29 tests
+test area_does_not_overflow_i32 ... ok
+test center_floors_negative_sums ... ok
+test center_floor_divides ... ok
+test contains_is_inclusive_on_both_ends ... ok
+test contains_rect_is_inclusive_and_directional ... ok
+test dimensions_and_area ... ok
+test is_empty_covers_zero_and_inverted ... ok
+test merge_is_bounding_union ... ok
+test overlaps_center_edge_hit_counts ... ok
+test overlaps_center_is_a_disjunction ... ok
+test overlaps_center_mutual_and_disjoint ... ok
+test overlaps_disjoint_boxes_never_overlap ... ok
+test overlaps_divides_by_the_smaller_area ... ok
+test overlaps_threshold_is_strictly_greater_at_the_boundary ... ok
+test overlaps_zero_area_divisor_is_forced_to_one ... ok
+test pad_clamps_all_four_sides ... ok
+test pad_zero_is_identity ... ok
+test padding_tiers_compose ... ok
+test rect_json_round_trips_negatives ... ok
+test rect_json_shape_is_stable ... ok
+test right_pad_only_extends_x2_and_clamps ... ok
+test scale_down_truncates ... ok
+test scale_maps_base_coords_to_original_coords ... ok
+test scale_one_is_identity ... ok
+test scale_truncates_toward_zero ... ok
+test scale_truncation_is_toward_zero_for_negatives ... ok
+test to_crop_clamps_to_canvas ... ok
+test translate_shifts_without_clamping ... ok
+test to_crop_returns_none_when_degenerate ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test from_memory_serves_the_cache_with_no_path ... ok
+test from_path_records_path_without_decoding ... ok
+test clone_shares_the_cache ... ok
+test deserialized_null_path_is_reported_as_unmaterialized ... ok
+test handle_with_a_path_is_checkpointable ... ok
+test load_prefers_cache_over_path ... ok
+test serde_round_trip_drops_the_cache ... ok
+test serialized_shape_is_path_only ... ok
+test unmaterialized_handle_cannot_be_checkpointed ... ok
+test load_of_a_corrupt_file_errors ... ok
+test is_materialized_tracks_disk_presence ... ok
+test load_and_dimensions_fall_back_to_path ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test cache_suffixes_are_upstream_verbatim ... ok
+test output_step_mapping ... ok
+test rtl_set_contains_only_japanese_in_v1 ... ok
+test step_and_output_json_are_snake_case ... ok
+test language_json_is_lowercase_and_unknown_is_null ... ok
+test output_set_is_complete_and_suffixes_are_unique ... ok
+test step_ordering_follows_pipeline_order ... ok
+test step_prev_walks_backwards_and_bottoms_out ... ok
+test step_and_output_round_trip ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 16 tests
+test extended_boxes_must_be_one_per_text_box ... ok
+test all_rects_must_lie_within_image_size ... ok
+test image_size_is_a_json_pair ... ok
+test mask_data_round_trips_including_failures_and_null_thickness ... ok
+test mask_data_std_deviation_survives_json_bit_exactly ... ok
+test ocr_analytic_empty_case ... ok
+test other_analytics_round_trip ... ok
+test ocr_analytic_round_trips ... ok
+test page_data_raw_validates_block_rects ... ok
+test page_data_round_trips_and_stays_valid ... ok
+test page_data_raw_round_trips_losslessly ... ok
+test page_data_with_unmaterialized_handle_cannot_be_checkpointed ... ok
+test page_language_none_serializes_as_null ... ok
+test schema_version_is_first_and_is_one ... ok
+test valid_page_data_passes_validation ... ok
+test reference_must_contain_masking ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test stage_io_is_serde_round_trippable ... ok
+test stage_reports_invalid_input_as_an_error ... ok
+test stage_with_unit_ctx_runs ... ok
+test stage_with_borrowed_ctx_runs ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test a1_grayscale_and_replicated_rgb_agree_exactly ... ok
+test a3_a_sharp_step_edge_is_preserved ... ok
+test a2_gaussian_noise_on_flat_gray_is_suppressed ... ok
+test a4_a_search_window_larger_than_the_image_does_not_panic ... ok
+test a1_constant_image_is_returned_bit_exact ... ok
+test nlm_defaults_are_the_profile_defaults ... ok
+test reflect101_matches_opencv_border_reflect_101 ... ok
+test b12_recorded_opencv_parity ... ok
+test a5_output_is_bit_identical_across_thread_counts_and_repeats ... ok
+test a11_performance_gate_256x256_grayscale_single_threaded ... ok
+test the_invocation_counter_tracks_calls ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+
+
+running 5 tests
+test radius_zero_is_the_identity ... ok
+test a_single_bright_pixel_blurs_to_the_hand_computed_profile ... ok
+test a_constant_image_survives_the_replicate_border ... ok
+test blurring_is_separable_and_monotone_away_from_a_disc ... ok
+test taps_are_normalised_symmetric_and_truncated_at_three_sigma ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test a6_selection_preserves_region_order ... ok
+test a6_region_selection_is_strictly_greater_and_excludes_failures ... ok
+test a10_no_selected_regions_yields_a_fully_transparent_noise_mask ... ok
+test a_degenerate_scaled_rect_has_no_crop ... ok
+test alpha_binary_is_strictly_greater_than_zero ... ok
+test attach_alpha_keeps_the_rgb_and_takes_the_mask_as_alpha ... ok
+test dilation_with_a_zero_kernel_is_the_identity ... ok
+test fade_mask_grows_then_fades_a_single_dot ... ok
+test the_growth_kernel_matches_the_masking_stage_cell_for_cell ... ok
+test a8_layers_land_at_the_region_origin ... ok
+test a9_a_black_filled_mask_still_produces_a_non_empty_noise_mask ... ok
+test a8_build_noise_mask_touches_only_the_grown_and_faded_region ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test a10_zero_qualifying_regions_writes_a_blank_mask_and_the_stage_three_composite ... ok
+test b13_pending_recorded_page_end_to_end_golden ... ignored, pending task F1: needs the recorded page fixture and its committed golden PNGs
+test is_one_bit_reads_the_file_header_not_the_decoded_value ... ok
+test a8_run_changes_nothing_outside_the_padded_region ... ok
+test a_disk_mode_run_is_byte_identical_when_repeated ... ok
+test a7_a_one_bit_original_short_circuits_the_whole_stage ... ok
+test the_dests_field_is_named_denoised ... ok
+test the_input_round_trips_through_a_json_checkpoint ... ok
+test the_stage_impl_is_wired_to_step_denoise ... ok
+test item13_the_upscale_factor_comes_from_the_actual_sizes_not_from_mask_data_scale ... ok
+test item17_a_grayscale_page_stays_grayscale_and_a_colour_page_stays_rgb ... ok
+test item18_denoising_enabled_is_not_consulted_by_the_stage ... ok
+test the_stage_is_deterministic_across_repeats_and_thread_counts ... ok
+
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 2 tests
+test the_noise_masks_faded_rim_keeps_the_layer_colour_and_only_fades_its_alpha ... ok
+test a_uniform_page_denoises_back_to_itself_exactly ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test onnx::decode_tests::decode_outputs_decodes_synthetic_tensors_and_rejects_mismatched_values ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 18 tests
+test candidate_grey_values_rejects_mismatched_sizes_as_invalid_input ... ok
+test erode_rect3x3_is_the_3x3_neighbourhood_minimum ... ok
+test candidate_grey_values_gate_is_strictly_above_127_on_the_eroded_mask ... ok
+test erode_rect3x3_treats_out_of_image_neighbours_as_maximum ... ok
+test expand_text_window_clamps_far_edges_to_size_minus_one ... ok
+test expand_text_window_pads_by_upstreams_divisor_formula ... ok
+test expand_text_window_rounds_halves_to_even_like_python ... ok
+test histogram_255_assigns_numpys_bin_indices_where_a_bare_floor_disagrees ... ok
+test histogram_255_closes_the_last_bin_on_the_right ... ok
+test rgb_to_gray_matches_opencv_bgr2gray_on_oracle_pixels ... ok
+test top_k_colors_appends_the_candidate_that_trips_bin_tol_before_breaking ... ok
+test top_k_colors_breaks_count_ties_toward_the_lower_bin_index ... ok
+test top_k_colors_default_uses_upstreams_literal_arguments ... ok
+test top_k_colors_on_an_all_zero_histogram_returns_the_single_lowest_edge ... ok
+test top_k_colors_skips_candidates_within_color_var_of_a_kept_colour ... ok
+test histogram_255_matches_numpy_on_the_documented_corner_cases ... ok
+test top_k_colors_stops_at_k_and_returns_the_three_most_populous_separated_bins ... ok
+test annotation_topk_path_on_the_recorded_page_matches_the_upstream_oracle ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 19 tests
+test in_range_rounds_its_bounds_half_to_even_and_compares_inclusively ... ok
+test minxor_thresh_keeps_the_positive_mask_when_the_two_scores_tie_exactly ... ok
+test minxor_thresh_rejects_mismatched_sizes_as_invalid_input ... ok
+test minxor_thresh_returns_the_inverted_mask_when_it_scores_strictly_lower ... ok
+test otsu_thresh_mask_list_breaks_a_channel_tie_toward_upstreams_first_channel_blue ... ok
+test otsu_thresh_mask_list_rejects_mismatched_sizes_as_invalid_input ... ok
+test otsu_thresh_mask_list_returns_only_the_lowest_scoring_channels_candidate ... ok
+test otsu_thresh_mask_list_scores_candidates_by_bitwise_xor_not_by_a_boolean_pixel_count ... ok
+test otsu_threshold_breaks_exact_between_class_variance_ties_toward_the_lowest_index ... ok
+test otsu_threshold_matches_opencv_threshold_otsu_on_oracle_arrays ... ok
+test otsu_threshold_of_a_constant_or_empty_image_is_zero ... ok
+test threshold_binary_is_strictly_greater_than_the_threshold ... ok
+test top_k_mask_list_anchors_the_band_at_the_clamped_upper_bound ... ok
+test annotation_top_k_mask_list_on_the_recorded_page_matches_the_upstream_oracle ... ok
+test xor_sum_is_bitwise_over_all_eight_bits ... ok
+test xor_sum_rejects_mismatched_sizes_as_invalid_input ... ok
+test candidate_mask_list_appends_the_otsu_candidate_after_the_top_k_candidates ... ok
+test annotation_otsu_path_on_the_recorded_page_matches_the_upstream_oracle ... ok
+test xor_sum_accumulates_past_the_u32_range ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 22 tests
+test binarize_pred_mask_erodes_then_keeps_only_values_strictly_above_sixty ... ok
+test connected_components_label_numbering_is_first_raster_pixel_order_not_opencvs ... ok
+test connected_components_joins_diagonal_neighbours_as_opencv_default_eight_connectivity_does ... ok
+test connected_components_reports_an_empty_label_zero_when_no_pixel_is_background ... ok
+test connected_components_reports_opencv_stats_for_eight_connected_regions ... ok
+test hole_fill_area_threshold_is_the_second_largest_component_area ... ok
+test merge_components_by_xor_gives_the_same_mask_for_any_visit_order ... ok
+test erode_ellipse3x3_is_the_plus_shaped_minimum_and_differs_from_the_rect_kernel ... ok
+test merge_components_by_xor_is_order_independent_where_the_orders_could_diverge ... ok
+test merge_erodes_the_pred_mask_with_the_plus_kernel_so_diagonal_neighbours_survive ... ok
+test merge_filters_components_by_bounding_box_area_not_pixel_area ... ok
+test merge_fills_a_hole_enclosed_by_an_accepted_component ... ok
+test merge_leaves_a_hole_larger_than_the_second_largest_component_unfilled ... ok
+test merge_rejects_a_candidate_whose_size_differs_from_the_pred_mask_as_per_image ... ok
+test merge_rejects_a_component_that_leaves_the_xor_unchanged ... ok
+test merge_result_depends_on_the_candidate_list_order_when_xor_sums_are_equal ... ok
+test merge_returns_an_all_zero_mask_of_the_pred_mask_size_for_an_empty_candidate_list ... ok
+test merge_returns_an_all_zero_mask_when_every_component_raises_the_xor ... ok
+test merge_scores_against_the_eroded_and_binarised_pred_mask_not_the_raw_mask ... ok
+test merge_treats_a_diagonal_pair_as_one_eight_connected_component ... ok
+test annotation_merge_on_the_recorded_page_matches_the_upstream_oracle ... ok
+test recorded_page_merge_is_unchanged_when_the_label_order_is_reversed ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 26 tests
+test intersection_area_returns_minus_one_only_for_disjoint_boxes ... ok
+test connected_components_global_numbering_is_still_first_raster_pixel_after_the_block_scan_accessor ... ok
+test refine_mask_clamps_the_far_window_edge_one_pixel_inside_the_page ... ok
+test refine_mask_ors_overlapping_windows_instead_of_overwriting_them ... ok
+test refine_mask_rejects_a_block_whose_expanded_window_is_empty ... ok
+test refine_mask_rejects_an_image_and_pred_mask_of_different_sizes ... ok
+test refine_mask_returns_an_all_zero_page_mask_for_an_empty_block_list ... ok
+test refine_mask_writes_each_blocks_merged_mask_at_its_expanded_window ... ok
+test refine_undetected_mask_feeds_the_zeroed_pred_mask_to_the_recursive_driver ... ok
+test refine_mask_page_mask_is_independent_of_the_block_order ... ok
+test refine_undetected_mask_rejects_size_mismatched_operands ... ok
+test refine_undetected_mask_returns_the_incoming_refined_mask_when_nothing_is_invented ... ok
+test refine_undetected_mask_runs_each_invented_block_through_the_page_level_driver ... ok
+test refine_undetected_mask_zeroes_the_callers_pred_mask_where_the_refined_mask_exceeds_thirty ... ok
+test undetected_blocks_drops_the_first_area_filtered_entry_not_the_background_label ... ok
+test undetected_blocks_drops_the_lowest_numbered_survivor_when_the_background_is_filtered_out ... ok
+test undetected_blocks_invents_a_component_that_overlaps_no_detected_block ... ok
+test undetected_blocks_matches_upstreams_block_scan_label_order_when_the_background_is_small ... ok
+test undetected_blocks_rejects_a_component_at_exactly_half_intersection ... ok
+test undetected_blocks_requires_a_component_area_strictly_greater_than_fifty ... ok
+test undetected_blocks_thresholds_the_pred_mask_strictly_above_thirty ... ok
+test undetected_blocks_treats_a_corner_touching_pair_as_one_eight_connected_component ... ok
+test zero_pred_where_refined_uses_a_strict_threshold_of_thirty ... ok
+test refine_mask_does_not_mutate_the_pred_mask ... ok
+test refine_mask_on_the_recorded_page_reproduces_the_upstream_page_mask ... ok
+test refine_undetected_mask_on_the_recorded_page_invents_no_block ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+
+running 3 tests
+test simple_mode_keeps_the_refined_operand_after_the_annotation_change ... ok
+test annotation_coverage_scores_the_unrefined_mask_and_simple_scores_the_refined_one ... ok
+test the_recorded_page_keeps_the_same_block_set_under_both_operands ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+
+running 6 tests
+test run_in_annotation_mode_propagates_an_empty_expanded_window_as_invalid_input ... ok
+test run_in_annotation_mode_reaches_the_undetected_pass_with_zero_detected_blocks ... ok
+test run_in_annotation_mode_refines_with_the_annotation_path_instead_of_refusing ... ok
+test run_in_annotation_mode_writes_the_refined_raw_mask_to_its_destination ... ok
+test run_in_annotation_mode_on_the_recorded_page_produces_the_expected_block_rects ... ok
+test run_in_simple_mode_is_byte_identical_to_the_committed_recorded_mask ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+
+running 5 tests
+test a_single_annotation_run_on_the_recorded_page_is_non_degenerate ... ok
+test annotation_disk_artifacts_are_byte_identical_across_two_runs ... ok
+test the_byte_comparison_these_gates_rest_on_can_tell_two_real_masks_apart ... ok
+test annotation_is_identical_across_ten_sequential_runs_structurally_and_bytewise ... ok
+test annotation_is_identical_under_one_and_eight_rayon_threads_structurally_and_bytewise ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
+
+
+running 9 tests
+test a_detect_input_json_without_the_rescue_key_deserializes_with_rescue_off ... ok
+test an_explicit_threshold_of_0_0_is_off_and_rescues_nothing ... ok
+test default_config_drops_a_zero_coverage_block_even_at_confidence_0_95 ... ok
+test detect_input_round_trips_the_rescue_threshold_through_json ... ok
+test rescue_threshold_1_0_keeps_only_a_confidence_1_0_block ... ok
+test rescue_on_still_drops_a_block_below_both_thresholds ... ok
+test rescue_at_0_7_keeps_the_zero_coverage_0_95_block_with_its_real_coverage ... ok
+test rescue_threshold_is_inclusive_at_exactly_0_7_in_f32 ... ok
+test a_covered_block_is_kept_regardless_of_confidence_with_rescue_off_or_on ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test a1_calculate_new_size_and_scale_matches_the_spec_table ... ok
+test a2_inter_area_4x4_to_2x2_is_the_exact_block_mean ... ok
+test demo_bubbles_take_the_no_resize_path ... ok
+test deviation_1_lower_greater_than_upper_uses_upper_for_both ... ok
+test inter_area_of_a_uniform_image_is_uniform ... ok
+test demo_bubble_pixels_are_untouched_on_the_no_resize_path ... ok
+test inter_area_to_the_same_size_is_the_identity ... ok
+test inter_area_uses_fractional_edge_weights ... ok
+test long_strip_halves_to_500x4000 ... ok
+test round_half_away_from_zero_at_the_exact_boundary ... ok
+test no_resize_leaves_scale_exactly_one ... ok
+test long_strip_resize_produces_the_declared_dimensions ... ok
+test a2_inter_area_matches_the_recorded_opencv_reference ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+
+running 13 tests
+test mock_detector_counts_calls ... ok
+test mock_detector_explicit_mask_wins_over_the_fills ... ok
+test class_index_is_not_recoverable_from_language ... ok
+test mock_detector_block_fill_paints_exclusive_rects ... ok
+test mock_detector_failing_returns_an_error_and_still_counts_the_call ... ok
+test mock_detector_mask_defaults_to_the_image_size ... ok
+test mock_detector_mask_fill_sets_the_background ... ok
+test mock_detector_returns_the_configured_blocks ... ok
+test replay_blocks_json_round_trips_raw_block ... ok
+test text_detector_is_object_safe_and_shareable ... ok
+test replay_detector_exposes_the_section_7_2_1_artifact_names ... ok
+test replay_detector_returns_the_recorded_pair_byte_for_byte ... ok
+test replay_detector_ignores_the_input_image ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 30 tests
+test bind_outputs_binds_by_index_for_the_shipped_model_layout ... ok
+test bind_outputs_errors_name_the_observed_outputs_and_shapes ... ok
+test bind_outputs_rejects_a_blk_column_count_that_is_not_the_frozen_row_stride ... ok
+test bind_outputs_rejects_a_channel_pair_that_is_neither_arrangement ... ok
+test bind_outputs_rejects_a_model_with_the_wrong_number_of_outputs ... ok
+test bind_outputs_swaps_a_mask_and_lines_map_that_arrive_in_the_other_order ... ok
+test constants_match_the_spec ... ok
+test decode_blocks_delegates_to_the_frozen_yolo_postprocess ... ok
+test decode_blocks_of_an_empty_tensor_is_an_empty_block_list ... ok
+test decode_blocks_reads_the_documented_column_meaning ... ok
+test decode_blocks_rejects_a_column_count_that_is_not_the_frozen_row_stride ... ok
+test decode_blocks_rejects_a_payload_that_is_not_a_whole_number_of_rows ... ok
+test decode_mask_crops_the_letterbox_padding_before_resizing ... ok
+test decode_mask_produces_a_mask_at_base_image_size ... ok
+test decode_mask_rejects_a_tensor_that_is_not_net_size_squared ... ok
+test describe_outputs_names_every_output_and_its_shape ... ok
+test ensure_model_file_rejects_a_directory_and_accepts_a_regular_file ... ok
+test ensure_model_file_reports_a_missing_file_by_name ... ok
+test letterbox_of_an_exactly_net_sized_page_is_the_identity ... ok
+test a_letterbox_round_trip_is_exact_for_a_dyadic_geometry ... ok
+test letterbox_pads_the_bottom_edge_when_the_page_is_wider_than_tall ... ok
+test a_letterbox_round_trip_survives_a_non_dyadic_geometry_within_one_pixel ... ok
+test resize_bilinear_rgb_to_the_same_size_is_the_identity ... ok
+test resize_bilinear_rgb_uses_the_same_half_pixel_convention_as_the_mask_resize ... ok
+test to_nchw_divides_by_255_and_not_by_256 ... ok
+test to_nchw_lays_out_planar_rgb_at_the_documented_indices ... ok
+test to_nchw_maps_the_endpoints_exactly ... ok
+test letterbox_pads_the_right_edge_and_leaves_the_top_left_as_content ... ok
+test letterbox_upscales_small_pages_because_upstream_keeps_scaleup ... ok
+test a_letterbox_geometry_matches_the_spec_formula ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test net_size_matches_the_models_declared_input_shape ... ok
+test the_model_declares_exactly_one_input ... ok
+test the_model_declares_three_f32_outputs_named_blk_seg_det_in_that_order ... ok
+test the_model_input_is_f32 ... ok
+test the_model_input_is_named_images ... ok
+test the_recorded_blk_row_count_is_the_three_scale_anchor_grid ... ok
+test the_recorded_mask_and_lines_shapes_are_what_the_swap_guard_expects ... ok
+test the_signature_describes_the_model_the_spec_names ... ok
+test row_stride_matches_the_models_declared_blk_arity ... ok
+test bind_outputs_binds_the_real_model_by_index ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 24 tests
+test a3_class_agnostic_nms_with_both_confidence_gates ... ok
+test class_score_gate_is_a_second_separate_strictly_greater_filter ... ok
+test class_index_maps_to_language_per_spec ... ok
+test constants_match_the_spec ... ok
+test best_class_wins_and_sets_the_class_index ... ok
+test filter_candidates_decodes_xywh_to_xyxy ... ok
+test filter_candidates_preserves_input_order ... ok
+test iou_is_exact_for_a_dyadic_half_overlap ... ok
+test iou_of_degenerate_boxes_is_zero_not_nan ... ok
+test iou_of_identical_boxes_is_one_and_of_disjoint_boxes_is_zero ... ok
+test nms_emits_survivors_in_descending_score_order ... ok
+test nms_keeps_overlaps_at_or_below_the_iou_threshold ... ok
+test nms_caps_survivors_at_max_det ... ok
+test objectness_gate_is_strictly_greater ... ok
+test nms_suppresses_overlaps_above_the_iou_threshold ... ok
+test postprocess_is_filter_then_nms_then_rescale ... ok
+test postprocess_of_an_empty_tensor_is_empty ... ok
+test rescale_clips_boxes_that_overhang_image_bounds ... ok
+test rescale_maps_letterboxed_coordinates_back_to_the_base_image ... ok
+test rescale_rounds_confidence_to_three_decimals ... ok
+test rescale_truncates_toward_zero_before_clipping ... ok
+test resize_ratio_is_the_inverse_letterbox_scale_on_both_axes ... ok
+test round3_rounds_to_three_decimals ... ok
+test unknown_class_indices_map_to_none ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 23 tests
+test crop_letterbox_keeps_the_top_left_region ... ok
+test constants_match_the_spec ... ok
+test a4_threshold_is_strict_at_60 ... ok
+test a4_nothing_survives_outside_the_expanded_boxes ... ok
+test crop_letterbox_rejects_padding_larger_than_the_image ... ok
+test crop_letterbox_with_no_padding_is_the_identity ... ok
+test dilate_l1_radius_3_is_a_25_cell_diamond ... ok
+test dilate_l1_clamps_at_the_image_border ... ok
+test dilate_l1_radius_zero_is_the_identity ... ok
+test dilate_l1_takes_the_maximum_not_a_binarisation ... ok
+test postprocess_mask_rejects_a_length_mismatch ... ok
+test expanded_box_right_edge_is_exclusive ... ok
+test rasterize_union_ignores_degenerate_and_out_of_bounds_rects ... ok
+test rasterize_union_of_nothing_is_all_zero ... ok
+test postprocess_mask_clamps_then_truncates ... ok
+test rasterize_union_unions_overlapping_rects_and_clips_to_the_canvas ... ok
+test resize_bilinear_downscale_averages_neighbouring_pairs ... ok
+test resize_bilinear_of_a_uniform_image_is_uniform ... ok
+test refine_simple_output_is_always_the_base_image_size ... ok
+test refine_simple_with_no_blocks_is_all_zero ... ok
+test resize_bilinear_scales_the_two_axes_independently ... ok
+test resize_bilinear_to_the_same_size_is_the_identity ... ok
+test resize_bilinear_uses_half_pixel_centres_with_border_clamping ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 20 tests
+test a5_coverage_filter_boundary_is_25_vs_26_over_255 ... ok
+test a6_replay_run_is_byte_identical_across_ten_runs ... ok
+test a6_replay_run_is_identical_under_concurrent_shared_detector_use ... ok
+test detect_input_round_trips_through_json ... ok
+test a6_replay_image_content_is_byte_identical_across_ten_runs_and_eight_threads ... ok
+test detect_output_round_trips_through_json ... ok
+test detect_stage_matches_the_free_function ... ok
+test mask_coverage_is_the_mean_over_the_exclusive_rect ... ok
+test mask_coverage_of_a_degenerate_rect_is_zero ... ok
+test disk_mode_writes_both_artifacts_to_their_destinations ... ok
+test memory_mode_writes_nothing_to_disk ... ok
+test run_drops_uncovered_blocks_and_keeps_covered_ones ... ok
+test run_emits_a_page_that_passes_its_own_validate ... ok
+test run_maps_class_index_to_language_per_block ... ok
+test run_preserves_detector_block_order ... ok
+test run_propagates_detector_failure ... ok
+test memory_mode_does_not_write_destination_scratch_or_source_parent ... ok
+test run_records_mask_coverage_on_surviving_blocks ... ok
+test b9_pending_recorded_page_regression_lock ... ok
+test a6_pending_recorded_page_equality_and_determinism ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.38s
+
+
+running 27 tests
+test a_class_duplicate_must_cite_a_paired_upstream_block ... ok
+test a_coverage_claim_whose_evidence_does_not_match_is_rejected ... ok
+test a_monotonicity_row_never_appears_without_an_identity_row ... ok
+test an_empty_oracle_is_an_accounting_failure_not_a_pass ... ok
+test an_extra_block_on_our_side_is_reported_too ... ok
+test a_phantom_unmatched_entry_is_rejected ... ok
+test a_malformed_authored_pairing_is_rejected ... ok
+test an_empty_authored_pairing_can_never_pass ... ok
+test an_open_mechanism_blocks_and_is_never_a_verdict ... ok
+test confidence_and_language_are_diagnostic_and_absence_is_no_oracle ... ok
+test declaring_a_documented_difference_does_not_silence_the_row ... ok
+test each_fault_alone_produces_exactly_its_own_divergence ... ok
+test every_block_on_both_sides_must_be_paired_or_listed ... ok
+test every_pair_reports_both_residual_forms_and_leg_one_is_not_a_gate ... ok
+test partial_oracle_coverage_gates_and_still_reports_the_covered_subset ... ok
+test rect_to_xyxy_is_the_identity_and_keeps_the_exclusive_convention ... ok
+test scale_and_image_size_are_gated_exactly ... ok
+test the_declared_identity_branch_is_verified_and_an_empty_polygon_list_is_line_less ... ok
+test the_derived_accounting_partitions_the_entries_and_both_equations_close ... ok
+test the_divergence_class_partition_is_total_and_gating_excludes_diagnostics ... ok
+test the_line_less_identity_degenerates_to_plain_equality ... ok
+test the_line_union_widens_the_box_and_satisfies_the_identity ... ok
+test the_refuting_pair_is_attributed_to_leg_one_by_the_monotonicity_message ... ok
+test the_unperturbed_pair_produces_no_divergences_and_compares_five_pairs ... ok
+test the_upstream_coverage_filter_case_closes_as_documented_with_verified_evidence ... ok
+test the_oracle_artifact_shape_round_trips_and_rejects_unknown_fields ... ok
+test the_three_injected_faults_are_reported_exactly ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test a_derivation_the_recorder_dropped_is_caught_by_the_signed_pair_and_not_by_silence ... ok
+test a_multi_line_pair_uses_the_combined_line_bbox ... ok
+test a_split_or_scattered_derivation_may_not_be_paired_and_the_leg_one_row_is_not_run ... ok
+test a_split_shaped_unmatched_structure_closes_derived_accounting ... ok
+test a_scattered_upstream_block_closes_on_its_own_mechanism_and_its_own_accounting_term ... ok
+test a_synthesized_corners_pair_closes_with_one_line ... ok
+test dominating_lines_keep_identity_clean_and_isolate_a_yolo_box_error ... ok
+test field_coverage_carries_no_derivation_member ... ok
+test the_leg_one_row_fires_when_our_box_differs_from_the_recorded_yolo_box ... ok
+test the_leg_one_row_is_evaluated_and_passes_where_the_yolo_box_is_not_the_upstream_box ... ok
+test the_signed_derivation_check_is_exact_equality_in_both_directions ... ok
+test the_derivation_enum_is_closed_and_its_four_spellings_are_pinned ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test the_identity_is_evaluated_over_the_pre_expansion_lines_when_they_were_recorded ... ok
+test a_recorded_but_empty_pre_expansion_list_is_line_less_and_is_not_unioned_at_the_origin ... ok
+test the_line_census_counts_the_served_polygons_not_the_pre_expansion_ones ... ok
+test without_recorded_pre_expansion_lines_the_served_lines_remain_the_operand ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test dropping_the_pre_expansion_lines_breaks_the_identity_on_the_real_page ... ok
+test the_recorded_page_matches_the_upstream_oracle_under_the_signed_pairing ... ok
+test removing_the_coverage_filtered_entry_leaves_the_ours_side_unaccounted ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test the_cuda_feature_pulls_in_both_the_onnx_backend_and_orts_cuda_linkage ... ok
+test no_crate_reaches_the_cuda_feature_from_its_default_feature_set ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test production_release_manifest_graph_normal_and_build_edges_exclude_bench_tuning ... ok
+test bench_tuning_still_exists_and_is_enabled_by_xtask ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test alpha_composite_over_opaque_layer_fully_onscreen_replaces_every_pixel ... ok
+test alpha_composite_over_fully_transparent_layer_pixel_is_skipped ... ok
+test alpha_composite_over_opaque_layer_on_transparent_destination_is_the_layer ... ok
+test alpha_composite_over_opaque_layer_partial_overlap_lands_exact_pixels ... ok
+test alpha_composite_over_partial_alpha_blend_matches_the_hand_derived_result ... ok
+test alpha_composite_over_partial_alpha_blend_uses_real_alpha_out_not_the_max_rule ... ok
+test alpha_composite_over_transparent_destination_copies_the_layer_unchanged ... ok
+test blend_channel_matches_the_hand_derived_formula ... ok
+test resize_nearest_rgba_is_identity_when_sizes_already_match ... ok
+test alpha_composite_over_fully_outside_bounds_is_a_complete_noop ... ok
+test resize_nearest_rgba_matches_the_hand_derived_floor_mapping_on_downscale ... ok
+test alpha_composite_over_opaque_destination_still_matches_the_plain_lerp ... ok
+test resize_nearest_rgba_matches_the_hand_derived_floor_mapping_on_upscale ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+test a3_dpi_is_read_from_the_source_header ... ok
+test a9_an_unknown_suffix_is_unsupported_format_and_names_the_supported_list ... ok
+test a9_every_config_supported_suffix_maps_to_a_format ... ok
+test a3_dpi_survives_a_jpeg_to_jpeg_export ... ok
+test alpha_and_dpi_capability_flags_match_the_encoders_image_actually_has ... ok
+test coercion_matches_the_pinned_per_format_table ... ok
+test convert_to_mode_maps_all_four_modes_and_is_a_no_op_when_already_there ... ok
+test dpi_header_parsing_covers_jfif_units_and_png_phys ... ok
+test flatten_onto_white_uses_the_pinned_blend_and_keeps_grayscale_grayscale ... ok
+test a2_png_to_jpeg_export_meets_the_q95_parity_gate ... ok
+test every_format_encodes_every_mode_after_coercion ... ok
+test suffixes_are_normalised_the_same_way_pc_config_normalises_them ... ok
+test a1_png_to_png_export_is_pixel_identical_and_keeps_the_grayscale_mode ... ok
+test png_export_is_lossless_for_every_mode ... ok
+test the_colour_mode_comes_from_the_header_not_from_a_decode ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 11 tests
+test a5_the_denoised_image_wins_over_the_masked_one ... ok
+test a_category_is_requested_when_any_of_its_variants_is_listed ... ok
+test a5_with_denoising_disabled_the_masked_image_wins_even_if_a_denoised_one_is_cached ... ok
+test an_empty_request_or_empty_sources_selects_nothing ... ok
+test narrowing_is_applied_after_precedence_so_the_two_cannot_interact ... ok
+test save_only_cleaned_and_save_only_text_narrow_the_same_way ... ok
+test a6_save_only_mask_selects_no_cleaned_and_no_text ... ok
+test the_category_map_covers_exactly_the_five_export_relevant_outputs ... ok
+test text_selection_is_independent_of_the_denoise_state ... ok
+test the_denoise_composite_branch_needs_both_mask_handles ... ok
+test the_masked_image_is_used_when_no_denoised_one_exists ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 19 tests
+test a4_an_absolute_output_dir_is_used_as_is ... ok
+test a4_a_relative_output_dir_is_relative_to_the_export_paths_parent ... ok
+test a1_the_cleaned_export_keeps_the_originals_colour_mode ... ok
+test a5_exactly_one_cleaned_file_is_written_and_it_is_the_denoised_one ... ok
+test a5_with_denoising_disabled_the_masked_source_is_exported ... ok
+test a4_run_creates_missing_parent_directories ... ok
+test a6_save_only_mask_writes_no_cleaned_and_no_text_file ... ok
+test an_unsupported_preferred_suffix_is_a_stage_error_at_runtime ... ok
+test a7_the_mask_is_upscaled_with_nearest_neighbour_only ... ok
+test a8_a_text_export_to_a_non_alpha_format_flattens_onto_white_instead_of_failing ... ok
+test the_cleaned_suffix_falls_back_to_the_originals_extension ... ok
+test the_export_path_supplies_the_stem_not_the_original_path ... ok
+test nothing_requested_and_nothing_available_are_both_empty_successes ... ok
+test the_stage_impl_is_wired_to_step_export ... ok
+test the_input_carries_a_schema_version_and_serialises_when_its_handles_have_paths ... ok
+test unresolvable_destinations_are_invalid_input_errors ... ok
+test the_text_layer_keeps_its_alpha_when_the_target_supports_it ... ok
+test the_denoise_branch_composites_the_noise_mask_over_the_upscaled_combined_mask ... ok
+test export_is_deterministic_for_identical_inputs ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 8 tests
+test a_file_with_no_boxes_still_gets_its_txt_header ... ok
+test an_empty_analytics_slice_renders_an_empty_string_in_both_formats ... ok
+test b10_csv_reproduces_the_vendored_fixture_byte_for_byte ... ok
+test csv_quoting_is_rfc_4180_minimal ... ok
+test rows_follow_analytics_order_then_removed_order ... ok
+test b10_txt_reproduces_the_vendored_fixture_byte_for_byte ... ok
+test the_csv_header_is_the_spec_literal_and_rows_are_x1_y1_x2_y2 ... ok
+test the_report_reads_removed_not_the_area_vectors ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test an_exported_inpainting_pixel_outside_every_footprint_keeps_its_own_colour ... ok
+test an_exported_noise_pixel_outside_the_mask_footprint_keeps_the_noise_layers_own_colour ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test an_inpainted_mask_without_a_final_mask_selects_no_mask ... ok
+test disabling_inpainting_drops_stale_cleaned_and_mask_artifacts ... ok
+test inpainted_cleaned_source_precedes_denoised_and_masked_when_inpainting_is_enabled ... ok
+test with_inpaint_resolution_keeps_noise_only_when_denoising_is_enabled ... ok
+test exported_inpaint_mask_pixel_is_combined_then_noise_then_inpainting ... ok
+test exported_inpaint_mask_omits_noise_when_denoising_is_disabled ... ok
+test inpainted_cleaned_source_exports_in_the_grayscale_originals_colour_mode ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 22 tests
+test a_flat_row_scores_zero_and_wins_its_window ... ok
+test a_short_image_produces_no_splits ... ok
+test b8_aspect_ratio_gate_rejects_when_ratio_exceeds_max ... ok
+test b8_long_strip_yields_exactly_three_splits ... ok
+test calculate_best_splits_is_deterministic ... ok
+test defaults_match_spec_section_6_general_keys ... ok
+test disabling_split_long_strips_disables_splitting ... ok
+test empty_split_list_yields_the_whole_image_as_one_segment ... ok
+test row_score_is_the_sum_of_squared_horizontal_differences ... ok
+test row_zero_is_never_a_candidate ... ok
+test search_ranges_are_half_open_windows_around_multiples_of_preferred_height ... ok
+test segments_are_contiguous_half_open_ranges ... ok
+test split_and_stitch_are_generic_over_pixel_type ... ok
+test split_rejects_illegal_row_lists ... ok
+test split_then_stitch_arbitrary_rows_is_bit_exact ... ok
+test b8_each_split_lands_in_its_half_open_tolerance_window ... ok
+test stitch_rejects_empty_input ... ok
+test stitch_rejects_mismatched_widths ... ok
+test ties_break_toward_the_smallest_row_index ... ok
+test a7_split_then_stitch_long_strip_is_bit_exact ... ok
+test square_and_wide_images_never_split ... ok
+test b8_each_split_lands_in_a_locally_low_score_band ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+
+running 12 tests
+test and_or_are_pixel_wise ... ok
+test bbox_uses_the_exclusive_convention_and_is_none_when_blank ... ok
+test crop_into_clamps_the_source_and_drops_out_of_target_writes ... ok
+test crop_into_of_a_degenerate_rect_is_blank ... ok
+test crop_into_places_the_window_at_the_offset ... ok
+test from_gray_threshold_is_strict_and_pil_uses_127 ... ok
+test get_outside_the_canvas_is_false_not_a_panic ... ok
+test rasterize_boxes_is_exclusive_on_x2_and_y2 ... ok
+test rasterize_boxes_unions_and_clamps_to_the_canvas ... ok
+test rasterize_boxes_with_no_rects_is_blank ... ok
+test to_gray_emits_only_0_and_255_and_round_trips ... ok
+test and_panics_on_a_dimension_mismatch - should panic ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test the_cuda_features_pull_in_inpaint_ort_and_core_cuda_and_cli_still_forwards_the_rest ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test compare_bytes_on_identical_buffers_reports_no_difference ... ok
+test compare_bytes_rejects_mismatched_lengths_naming_the_mismatch ... ok
+test compare_bytes_where_counts_only_the_selected_positions ... ok
+test compare_bytes_where_rejects_a_mismatched_selector ... ok
+test compare_bytes_reports_the_differing_count_and_max_delta ... ok
+test min_quantization_margin_derives_half_for_byte_exact_samples ... ok
+test min_quantization_margin_on_a_sample_exactly_on_the_boundary_is_zero ... ok
+test min_quantization_margin_panics_on_an_empty_slice - should panic ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test mismatched_mask_frames_and_a_wrongly_sized_noise_mask_are_invalid_input ... ok
+test a_scaled_mask_frame_is_carried_to_the_original_resolution_before_the_tile_loop ... ok
+test a_partially_faded_pixel_equals_the_hand_computed_source_over_lerp ... ok
+test each_window_writes_only_its_own_fill_and_leaves_the_shared_area_alone ... ok
+test only_the_final_mask_area_changes_and_the_kept_region_comes_from_the_original ... ok
+test nothing_eligible_means_zero_model_calls_and_flipping_one_flag_means_one ... ok
+test the_inpainting_artifact_carries_the_final_mask_as_alpha_and_the_original_outside_the_windows ... ok
+test the_cleaned_base_is_rebuilt_from_the_original_plus_the_fill_mask_and_the_noise_mask ... ok
+test when_two_windows_overlap_over_a_filled_area_the_first_in_reading_order_wins ... ok
+test the_fade_yields_partially_blended_pixels_rather_than_a_hard_edge ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+
+running 6 tests
+test a_black_but_opaque_combined_mask_pixel_counts_as_covered_and_a_transparent_white_one_does_not ... ok
+test inpainting_max_mask_radius_never_changes_the_eligible_set ... ok
+test the_deviation_floor_and_the_thickness_ceiling_are_both_inclusive ... ok
+test a_box_mask_row_with_no_thickness_is_never_poorly_fitted_but_the_same_row_with_one_is ... ok
+test the_ratified_inpainter_defaults_are_what_this_suite_assumes ... ok
+test failed_rows_come_first_from_the_raw_mask_then_poorly_fitted_rows_from_the_combined_mask ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test a_fade_radius_of_zero_is_the_hard_mask_lifted_to_eight_bit ... ok
+test the_fade_becomes_visible_at_the_hand_computed_column_for_each_radius ... ok
+test the_fade_of_a_half_plane_reaches_exactly_three_sigma_with_the_hand_computed_endpoints ... ok
+test the_isolation_cut_discards_fade_that_spread_outside_the_isolation_mask ... ok
+test the_fade_rises_monotonically_across_the_transition_band_with_intermediate_levels ... ok
+test the_isolation_cut_never_increases_a_value ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test a_failed_region_samples_the_raw_mask_and_is_pre_grown_by_min_mask_thickness ... ok
+test a_padded_rect_carried_through_the_resize_still_contains_every_resized_fill_pixel ... ok
+test a_failed_regions_fill_tracks_the_raw_mask_and_ignores_the_combined_mask ... ok
+test growth_at_the_frame_edge_matches_the_replicate_padded_oracle ... ok
+test the_min_mask_thickness_growth_is_clipped_at_the_box_edge_not_at_the_page_edge ... ok
+test the_isolation_mask_is_the_fill_mask_grown_again_by_the_isolation_radius ... ok
+test the_page_masks_are_nearest_resized_with_the_pinned_floor_formula ... ok
+test the_two_fill_sources_are_not_interchangeable ... ok
+test the_resized_rect_contains_the_resized_mask_at_every_ratio_tried ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test a_zero_slack_radius_range_pins_growth_to_that_single_value ... ok
+test growth_is_the_hand_computed_table_at_the_ratified_defaults ... ok
+test the_padded_box_is_wide_enough_for_the_fill_growth_and_a_further_isolation_growth ... ok
+test the_padded_box_adds_growth_plus_the_isolation_radius_and_clamps_to_the_canvas ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test a_page_smaller_than_512_is_edge_replicated_into_the_tile_and_the_output_is_cropped_back ... ok
+test an_inpainter_returning_a_wrongly_sized_tile_is_rejected_as_an_inference_error ... ok
+test a_per_tile_inference_failure_surfaces_as_stage_error_inference ... ok
+test a_pass_through_inpainter_leaves_the_page_pixel_identical_which_proves_the_tile_is_the_page_crop ... ok
+test the_mask_handed_to_the_model_is_the_window_crop_of_the_fill_mask ... ok
+test the_tile_side_is_512_and_every_call_receives_exactly_that_shape ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+
+running 13 tests
+test a_rectangle_that_only_intersects_after_a_merge_is_still_absorbed ... ok
+test a_centred_window_is_translated_minimally_to_stay_in_frame ... ok
+test a_rectangle_that_fits_gets_one_window_centred_on_it ... ok
+test a_rectangle_wider_than_512_takes_a_stride_512_lattice_anchored_at_its_own_top_left ... ok
+test clamped_lattice_anchors_that_collapse_onto_each_other_are_not_duplicated ... ok
+test intersecting_rectangles_collapse_transitively_into_their_bounding_union ... ok
+test a_window_with_no_fill_pixel_is_dropped_and_returns_when_a_fill_pixel_appears ... ok
+test rectangles_that_only_touch_along_an_edge_are_not_merged ... ok
+test the_branch_boundary_between_one_window_and_a_lattice_is_at_exactly_512 ... ok
+test the_final_lattice_column_is_translated_inward_to_stay_in_frame ... ok
+test a_pixel_in_two_windows_is_owned_by_the_earlier_one_in_reading_order ... ok
+test every_fill_pixel_has_exactly_one_owning_window_and_the_split_is_the_hand_derived_one ... ok
+test permuting_the_region_order_yields_an_identical_tile_cover ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test decode_output_tile_rejects_a_sample_count_that_does_not_match_its_shape ... ok
+test decode_output_tile_maps_plane_0_to_red_plane_1_to_green_and_plane_2_to_blue ... ok
+test decode_output_tile_refuses_a_non_finite_sample_instead_of_inventing_a_byte_for_it ... ok
+test decode_output_tile_accepts_only_the_runtime_shape_1_3_512_512 ... ok
+test image_and_mask_tensor_builders_reject_a_non_512_square_input_as_an_inference_error ... ok
+test the_two_input_names_channel_counts_and_the_tile_side_are_the_literals_item_1b_decoded ... ok
+test image_to_nchw_writes_three_planes_in_r_g_b_order_each_divided_by_255 ... ok
+test mask_to_nchw_writes_one_plane_holding_1_at_exactly_the_set_positions ... ok
+test decode_output_tile_scales_by_255_rounds_half_away_from_zero_and_clamps_out_of_range ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test a1_kernel_1_is_a_3x3_square_with_zeroed_corners ... ok
+test a1_kernel_0_is_the_single_centre_pixel ... ok
+test a1_kernel_2_is_a_5x5_square_with_zeroed_corners ... ok
+test a1_kernel_3_is_the_exact_opencv_7x7_ellipse ... ok
+test a2_dilation_drops_writes_outside_the_canvas ... ok
+test a2_single_pixel_dilated_by_kernel_4_is_the_kernel_footprint ... ok
+test a2_two_dilations_by_kernel_2_equal_the_minkowski_sum ... ok
+test a3_growth_padding_is_twice_the_larger_of_thickness_and_step ... ok
+test pad_replicate_copies_the_edge_pixels_and_center_crop_inverts_it ... ok
+test a3_candidate_ordering_is_box_first_only_in_fast_mode ... ok
+test a3_growth_candidate_count_and_thicknesses_match_the_defaults ... ok
+test a3_growth_candidates_are_monotonically_larger ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 20 tests
+test a4_an_interior_pixel_of_a_large_block_is_not_an_edge ... ok
+test a4_a_fully_set_3x3_mask_has_eight_edges_its_ring ... ok
+test a4_edges_of_a_3x3_block_are_its_eight_boundary_pixels ... ok
+test a4_an_empty_mask_yields_blank_mask ... ok
+test a5_even_count_median_truncates_after_averaging_the_two_middles ... ok
+test a5_odd_count_median_is_the_middle_element ... ok
+test a5_grayscale_border_std_and_median_are_hand_computed ... ok
+test a5_population_std_divides_by_n_and_sample_std_by_n_minus_1 ... ok
+test a5_sample_std_of_one_value_is_zero_not_nan ... ok
+test a6_off_white_snap_applies_to_the_grayscale_path_too ... ok
+test a6_off_white_snap_fires_on_the_minimum_channel ... ok
+test a7_colour_heuristic_median_fires_on_a_strict_majority ... ok
+test a7_colour_path_is_used_for_an_rgb_canvas_when_colours_are_allowed ... ok
+test a7_geometric_median_of_coincident_points_is_that_point ... ok
+test a7_no_majority_falls_back_to_the_geometric_median ... ok
+test base_canvas_crop_is_none_for_a_degenerate_rect ... ok
+test base_canvas_from_dynamic_maps_luma_sources_to_gray ... ok
+test disallowing_coloured_masks_forces_the_grayscale_path_on_an_rgb_canvas ... ok
+test gray_canvas_luma_at_reads_the_stored_value ... ok
+test pil_luma_uses_the_itu_r_601_2_coefficients_with_truncation ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test a16_black_bubble_fill_colour_is_dark_and_the_off_white_snap_does_not_fire ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 14 tests
+test a11_slow_mode_never_breaks_early ... ok
+test a11_fast_mode_keeps_scoring_while_deviations_are_nonzero ... ok
+test a11_fast_mode_evaluates_exactly_one_candidate_when_the_box_scores_zero ... ok
+test a8_a_blank_candidate_abandons_the_whole_region ... ok
+test a8_a_second_perfect_candidate_wins_because_the_comparison_is_inclusive ... ok
+test a8_nothing_beats_a_perfect_first_candidate_except_another_perfect_one ... ok
+test a8_selection_requires_a_ten_percent_improvement ... ok
+test a10_a_blank_precise_cut_drops_the_region ... ok
+test fit_region_offsets_the_precise_cut_into_the_reference_frame ... ok
+test fit_region_in_fast_mode_takes_the_box_candidate_first ... ok
+test fit_region_skips_a_degenerate_rect_instead_of_erroring ... ok
+test a9_a_deviation_above_the_maximum_fails_the_fit_but_keeps_its_numbers ... ok
+test fit_region_on_a_uniform_background_picks_the_box_candidate ... ok
+test a9_raising_the_maximum_turns_the_same_region_into_a_success ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 30 tests
+test a12_failed_fitments_contribute_nothing ... ok
+test a12_overlapping_fitments_composite_in_region_order ... ok
+test a12_cleaned_differs_from_the_canvas_only_inside_the_chosen_masks ... ok
+test a13_cleaned_image_takes_the_canvas_dimensions ... ok
+test a13_nearest_upscale_of_a_binary_mask_is_exactly_2x2_blocks ... ok
+test a10_a_region_over_no_text_is_absent_from_mask_data_and_analytics ... ok
+test alpha_composite_over_drops_layers_falling_outside_the_canvas ... ok
+test blend_channel_rounds_half_away_from_zero ... ok
+test cleaned_image_is_luma_only_when_the_canvas_is_gray_and_every_fill_is_achromatic ... ok
+test debug_outputs_are_not_written_when_not_requested ... ok
+test is_achromatic_is_channel_equality ... ok
+test mask_data_round_trips_through_json_in_disk_mode ... ok
+test mask_input_round_trips_through_json ... ok
+test mask_overlay_blends_the_debug_colour_at_its_own_alpha ... ok
+test mask_stage_declares_step_mask ... ok
+test a14_disk_mode_writes_byte_identical_artifacts_twice ... ok
+test mask_stage_matches_the_free_function ... ok
+test a14_eight_threads_agree_with_one ... ok
+test run_cleans_exactly_the_text_pixels_on_a_uniform_page ... ok
+test run_emits_one_region_and_one_analytic_per_fitment ... ok
+test run_keeps_rgb_for_a_colour_page ... ok
+test run_on_a_page_with_no_regions_succeeds_with_an_empty_mask ... ok
+test run_rejects_a_page_that_fails_its_own_invariants ... ok
+test run_extracts_the_text_layer_only_when_asked ... ok
+test run_passes_through_the_page_identity_fields ... ok
+test run_writes_a_grayscale_cleaned_image_for_a_grayscale_page ... ok
+test text_layer_keeps_only_what_the_mask_covers ... ok
+test scale_below_one_produces_a_cleaned_image_at_the_original_size ... ok
+test run_writes_every_requested_destination_and_returns_path_bearing_handles ... ok
+test a14_twenty_runs_produce_identical_masks_and_regions ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 3 tests
+test pc_mask_alpha_composite_over_drops_a_layer_that_lands_outside_the_destination ... ok
+test pc_mask_alpha_composite_over_matches_the_hand_derived_real_source_over ... ok
+test pc_mask_composite_rgb_matches_the_hand_derived_branch_table ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test a_dropped_region_produces_no_report_at_all ... ok
+test fast_mode_reports_only_the_candidates_it_actually_scored ... ok
+test a_failed_region_still_reports_its_whole_candidate_ladder ... ok
+test every_candidate_is_reported_and_the_greedy_index_indexes_it ... ok
+test the_reported_deviations_are_consistent_with_the_fitment_on_every_fixture ... ok
+test no_rescue_is_reported_on_a_fixture_where_no_rescue_is_possible ... ok
+test fit_region_returns_exactly_the_fitment_field_of_fit_region_scored ... ok
+test fitment_failed_is_equivalent_to_the_deviation_exceeding_the_maximum ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 16 tests
+test a_fast_mode_run_that_broke_on_a_zero_deviation_can_never_rescue ... ok
+test a_blank_candidate_abandons_the_region_before_any_rescue_can_apply ... ok
+test a_tie_at_the_very_end_of_the_ladder_still_resolves_to_the_earlier_candidate ... ok
+test a_scored_candidate_converts_into_the_frozen_selected_type_field_for_field ... ok
+test fast_mode_reports_only_the_candidates_it_actually_scored ... ok
+test fit_accepted_is_inclusive_at_the_maximum_and_exclusive_just_above_it ... ok
+test select_candidate_agrees_with_the_scored_ladders_greedy_field_on_every_shape ... ok
+test switching_the_rescue_off_returns_the_ratchets_pick_on_the_very_same_ladder ... ok
+test the_greedy_index_always_indexes_the_reported_deviation_vector ... ok
+test the_lowest_field_is_the_argmin_and_can_differ_from_the_ratchets_pick ... ok
+test the_rescue_cannot_paint_a_candidate_above_the_maximum ... ok
+test the_rescue_holds_p1_and_p2_across_every_ladder_in_a_six_by_three_grid ... ok
+test the_rescue_leaves_an_acceptable_ratchet_pick_alone_even_when_a_lower_one_was_discarded ... ok
+test the_rescue_paints_the_lowest_candidate_only_when_the_ratchet_would_be_discarded ... ok
+test the_scored_ladder_reports_every_candidate_and_the_ratchets_own_pick ... ok
+test ties_on_the_lowest_deviation_resolve_to_the_lowest_index ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test switching_the_rescue_off_reproduces_the_ratchets_pick_on_the_rescue_eligible_fixture ... ok
+test the_rescue_declines_the_ramp_because_even_its_argmin_fails_the_fail_safe ... ok
+test the_rescue_fires_on_a_real_candidate_ladder_and_picks_its_argmin ... ok
+test the_rescue_leaves_the_uniform_pages_pick_alone_although_its_argmin_is_candidate_zero ... ok
+test the_policy_and_the_report_agree_on_which_candidate_the_ratchet_chose ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test a_successful_region_debugs_the_full_deviation_vector ... ok
+test diagnostics_do_not_expand_mask_data_or_analytics_json ... ok
+test a_region_that_fails_even_with_the_rescue_warns_with_greedy_and_lowest_deviations ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test default_on_fit_region_rescues_the_real_ladder_and_reports_the_rescued_candidate ... ok
+test disabling_the_flag_reproduces_the_pre_t5_selection_output_on_the_same_fixture ... ok
+test run_propagates_the_rescue_to_mask_data_analytics_and_pixels_without_schema_growth ... ok
+test the_rescued_fit_preserves_failed_equivalence_and_the_existing_threshold ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 16 tests
+test d1_real_download_smoke_test ... ignored, opt-in: performs a REAL ~90 MB network download. Run with `PANEL_OCR_ALLOW_NETWORK=1 cargo test -p pc-models --test d1_install -- --ignored --nocapture`
+test ensure_available_fails_when_a_corrupt_entry_cannot_be_replaced ... ok
+test ensure_available_offline_message_is_actionable ... ok
+test ensure_available_uses_an_override_verbatim_without_a_digest_requirement ... ok
+test ensure_available_returns_a_valid_cache_entry_without_fetching ... ok
+test ensure_available_replaces_a_corrupt_cache_entry ... ok
+test ensure_available_fails_when_the_replacement_download_also_mismatches ... ok
+test install_cleans_up_after_an_interrupted_transfer ... ok
+test install_refuses_to_publish_a_payload_whose_digest_is_wrong ... ok
+test install_reports_an_unknown_total_as_none_and_still_succeeds ... ok
+test install_never_exposes_a_partial_file_at_the_destination_path ... ok
+test install_creates_the_models_directory_when_it_is_absent ... ok
+test partial_path_is_a_sibling_of_the_destination ... ok
+test the_fetcher_seam_is_object_safe_and_shareable ... ok
+test install_writes_the_verified_payload_to_the_managed_cache_entry ... ok
+test install_reports_start_then_every_byte_then_finish ... ok
+
+test result: ok. 15 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 26 tests
+test download_with_the_flag_selects_every_registry_entry ... ok
+test an_absent_lama_artifact_now_fails_models_verify_instead_of_being_reported_as_optional ... ok
+test comic_text_detector_spec_matches_the_spec_url_and_digest ... ok
+test all_lists_every_model_the_cli_can_manage ... ok
+test download_without_the_flag_selects_exactly_the_required_models ... ok
+test every_declared_digest_is_lowercase_hex_of_the_right_length ... ok
+test manga_ocr_decoder_spec_matches_the_spec_url_and_digest ... ok
+test lama_manga_inpainter_spec_matches_the_ratified_artifact_pin ... ok
+test manga_ocr_encoder_spec_matches_the_spec_url_and_digest ... ok
+test model_errors_convert_into_stage_errors_without_losing_the_message ... ok
+test resolve_does_not_create_the_models_directory ... ok
+test resolve_reports_a_corrupt_cache_entry_as_cached_not_missing ... ok
+test resolve_honours_an_explicit_override_verbatim ... ok
+test selected_and_skipped_partition_the_whole_registry_at_both_flag_settings ... ok
+test resolve_rejects_an_override_that_does_not_exist ... ok
+test sha256_hex_matches_the_published_test_vectors ... ok
+test resolve_reports_an_existing_cache_entry_as_cached ... ok
+test the_manga_ocr_decoder_registry_entry_matches_the_pc_testkit_pin ... ok
+test sha256_hex_of_a_missing_file_is_an_io_error ... ok
+test the_manga_ocr_encoder_registry_entry_matches_the_pc_testkit_pin ... ok
+test the_required_optional_partition_is_pinned_by_name ... ok
+test the_recorded_model_signature_was_taken_from_the_declared_artifact ... ok
+test resolve_without_an_override_points_into_the_managed_cache ... ok
+test the_skipped_set_is_empty_at_both_flag_settings_now_that_nothing_is_optional ... ok
+test sha256_hex_returns_lowercase_hex ... ok
+test verify_sha256_is_case_insensitive_and_reports_both_digests ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 9 tests
+test a_required_model_present_with_the_wrong_bytes_is_a_failure ... ok
+test an_optional_model_absent_from_the_cache_is_reported_and_is_not_a_failure ... ok
+test a_required_model_absent_from_the_cache_is_a_failure_labelled_missing ... ok
+test not_installed_is_the_only_non_ok_status_that_is_not_a_failure ... ok
+test an_optional_model_present_with_the_wrong_bytes_is_still_a_failure ... ok
+test the_absent_optional_label_is_textually_distinguishable_from_missing ... ok
+test a_present_model_with_the_declared_bytes_verifies_ok_at_either_requirement ... ok
+test verify_creates_nothing_and_modifies_nothing ... ok
+test an_optional_model_present_with_the_wrong_size_is_still_a_failure ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test device_divergence::tests::a_strict_prefix_is_a_divergence_at_the_shorter_length ... ok
+test device_divergence::tests::identical_vectors_have_zero_differences ... ok
+test device_divergence::tests::differing_sequences_report_the_first_differing_index ... ok
+test device_divergence::tests::identical_sequences_have_no_first_divergence ... ok
+test device_divergence::tests::min_top2_margin_takes_the_minimum_across_rows ... ok
+test device_divergence::tests::mismatch_is_a_bitwise_and_numeric_divergence ... ok
+test device_divergence::tests::mismatched_lengths_are_an_error ... ok
+test device_divergence::tests::same_bit_nan_is_not_bitwise_differing ... ok
+test device_divergence::tests::min_top2_margin_panics_on_a_single_logit_row - should panic ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 1 test
+test the_cuda_features_pull_in_ocr_ort_and_core_cuda_and_cli_still_forwards_the_detector ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test compare_tensors_reports_one_bitwise_and_half_a_unit_delta ... ok
+test compare_tensors_on_mismatched_lengths_errors ... ok
+test compare_tensors_on_same_bit_nan_pairs_is_not_bitwise_differing ... ok
+test compare_tensors_on_two_identical_vectors_is_identical ... ok
+test first_divergence_index_on_identical_sequences_is_none ... ok
+test first_divergence_index_counts_a_strict_prefix_as_a_divergence ... ok
+test first_divergence_index_reports_the_first_differing_position ... ok
+test min_top2_margin_takes_the_minimum_margin_across_rows ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test a_calls_made_through_the_factory_are_visible_on_the_owned_engine ... ok
+test a_default_engine_returns_empty_text_for_every_crop ... ok
+test a_denying_factory_never_returns_an_engine ... ok
+test a_default_factory_offers_its_engine_for_every_language_including_unknown ... ok
+test a_failing_engine_yields_an_inference_error ... ok
+test a_languages_are_reported_as_configured ... ok
+test a_factory_routes_only_the_languages_it_accepts ... ok
+test a_scripted_responses_are_returned_in_call_order_then_fall_back ... ok
+test a_engine_records_the_dimensions_of_every_crop_it_saw ... ok
+test a_traits_are_object_safe_and_shareable_across_threads ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test case1_basic_beam_mechanics_the_locally_best_first_token_does_not_win ... ok
+test case4_length_penalty_two_point_zero_favors_the_longer_higher_total_score_path ... ok
+test case2_no_repeat_ngram_size_three_bans_a_third_repeated_trigram ... ok
+test case3_max_length_truncates_without_appending_eos_when_sep_never_competes ... ok
+test case5_length_penalty_zero_point_zero_favors_the_shorter_path_on_the_same_logits ... ok
+test manga_ocr_beam_config_matches_the_ratified_spec_16_30_item_4_values ... ok
+test the_loop_reseeds_with_the_configured_start_token_and_reruns_the_full_prefix_each_step ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test post_process_removes_every_whitespace_character_including_u3000 ... ok
+test post_process_maps_printable_ascii_to_the_fullwidth_block ... ok
+test post_process_collapses_runs_of_two_or_more_dots_or_middle_dots_into_that_many_dots ... ok
+test post_process_leaves_a_lone_middle_dot_unchanged ... ok
+test post_process_rewrites_the_horizontal_ellipsis_before_collapsing ... ok
+test post_process_strips_the_c0_control_chars_python_str_split_treats_as_whitespace ... ok
+test the_twelve_published_manga_ocr_labels_are_reproduced_from_their_token_ids ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test pil_luma_is_exact_on_achromatic_pixels ... ok
+test pillow_bilinear_downscale_matches_pillow_on_the_four_by_four_ramp ... ok
+test pil_luma_uses_pillows_l24_fixed_point_rule ... ok
+test pillow_bilinear_matches_pillow_when_the_two_axes_scale_differently ... ok
+test pillow_bilinear_resize_of_the_handwritten_bubble_reproduces_pillows_bytes ... ok
+test pillow_bilinear_upscale_matches_pillow_on_the_two_by_two_checker ... ok
+test pillow_bilinear_resize_of_the_square_bubble_reproduces_pillows_bytes ... ok
+test pixel_values_are_nchw_with_three_identical_planes ... ok
+test pixel_values_normalize_black_to_minus_one_and_white_to_plus_one ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test dim_fixed_and_symbol_discriminate_the_two_variants ... ok
+test both_graphs_report_opset_14 ... ok
+test decoder_signature_matches_its_pin_and_graph_metadata ... ok
+test encoder_signature_has_zero_concrete_dimensions_deliberately ... ok
+test decoder_logits_width_matches_the_frozen_vocabulary ... ok
+test encoder_signature_matches_its_pin_and_graph_metadata ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test the_embedded_vocab_is_the_pinned_khawhite_file ... ok
+test the_embedded_vocab_contains_no_carriage_return ... ok
+test decode_skip_special_joins_tokens_with_no_separator ... ok
+test the_printable_ascii_block_is_contiguous_from_id_15 ... ok
+test decode_skip_special_omits_the_five_bracket_tokens_wherever_they_appear ... ok
+test the_vocab_has_6144_entries_and_the_five_special_ids_at_0_through_4 ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test a_logits_batch_failure_aborts_the_step_and_propagates_the_source_error ... ok
+test an_empty_logits_row_is_rejected_by_its_row_index_not_silently_skipped ... ok
+test a_row_count_that_disagrees_with_the_prefix_count_is_an_error_not_a_truncation ... ok
+test beam_search_presents_all_four_live_beams_in_one_logits_batch_call_per_step ... ok
+test overriding_logits_batch_yields_the_same_decoded_sequence_as_the_default_fan_out ... ok
+test the_default_logits_batch_calls_logits_once_per_prefix_in_the_given_order ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test a_subnormal_f32_flushes_to_zero_inside_the_guards_scope_and_survives_after_its_drop ... ok
+test ftz_and_daz_are_independently_verifiable_bits_neither_probe_satisfied_by_the_other ... ok
+test nested_guards_restore_each_layers_own_saved_word_in_order ... ok
+test guards_on_two_threads_are_independent_even_when_their_scopes_interleave ... ok
+test the_guard_restores_the_exact_prior_mxcsr_word_rather_than_a_hard_coded_default ... ok
+test enabling_the_guard_does_not_change_the_flush_state_of_an_already_running_thread ... ok
+test the_guard_restores_the_saved_word_even_when_its_scope_panics ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 2 tests
+test single::tests::no_text_for_ignores_the_removed_list_and_reads_num_boxes_only ... ok
+test single::tests::no_text_for_matches_the_truth_table_declared_in_16_34_item_2 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test with_the_default_profile_the_uncovered_block_is_not_checkpointed ... ok
+test the_profile_rescue_threshold_reaches_the_detect_stage ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test split_params_mirror_the_general_section ... ok
+test only_tall_narrow_images_are_split ... ok
+test a_normal_page_is_not_split ... ok
+test the_manifest_suffix_is_not_an_output_variant ... ok
+test the_long_strip_splits_into_four_segments_and_a_manifest ... ok
+test merged_strip_export_reproduces_the_original_dimensions ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.50s
+
+
+running 9 tests
+test for_output_uses_the_upstream_name_format ... ok
+test from_existing_rejects_names_without_a_uuid_or_a_known_suffix ... ok
+test from_existing_round_trips_every_output ... ok
+test new_generates_distinct_uuids ... ok
+test discover_finds_the_entry_for_an_image ... ok
+test suffixes_are_matched_longest_first ... ok
+test split_artifacts_have_pipeline_local_names ... ok
+test discover_returns_none_when_nothing_matches ... ok
+test discover_is_deterministic_with_several_candidates ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test a_detector_error_fails_the_image_at_the_detect_step ... ok
+test a_refusing_detector_provider_fails_only_that_image ... ok
+test resuming_without_a_cache_entry_fails_the_image ... ok
+test a_page_without_text_is_skipped_but_still_exported ... ok
+test memory_mode_writes_exports_but_no_cache ... ok
+test a_page_with_text_completes_and_leaves_every_checkpoint ... ok
+test skip_denoise_leaves_no_denoise_artifacts ... ok
+test skip_text_detection_reuses_the_cached_raw_json ... ok
+test two_identical_runs_produce_identical_exports ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 6 tests
+test page_raw_round_trips_through_a_checkpoint ... ok
+test a_checkpoint_referencing_missing_images_is_rejected ... ok
+test mask_data_round_trips_and_validates_its_handles ... ok
+test an_unknown_schema_version_is_rejected ... ok
+test writing_an_unmaterialized_handle_is_refused ... ok
+test write_json_creates_the_parent_directory ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test denoise_destinations_vanish_when_denoising_is_off ... ok
+test disk_mode_destinations_are_gated_by_their_flags ... ok
+test memory_mode_needs_one_image_no_debug_and_no_cache ... ok
+test memory_mode_produces_no_destinations ... ok
+test debug_outputs_are_inactive_in_memory_mode ... ok
+test requested_outputs_follow_the_category_map ... ok
+test skip_flags_normalise_to_a_prefix ... ok
+test start_step_follows_the_skip_level ... ok
+test a_profile_can_disable_denoising_on_its_own ... ok
+test thread_budget_is_bounded_by_the_image_count ... ok
+test cache_paths_resolution_follows_the_start_step ... ok
+test skip_denoise_disables_the_stage_without_moving_the_start_step ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test a_normal_page_is_untouched_by_the_split_branch ... ok
+test memory_mode_processes_the_strip_whole_and_still_exports ... ok
+test the_config_key_disables_splitting ... ok
+test a_split_image_collapses_to_one_outcome_per_original_input ... ok
+test a_long_strip_is_split_by_a_default_run ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.04s
+
+
+running 3 tests
+test the_check_precedes_detection_and_covers_a_suffixless_file ... ok
+test a_corrupt_supported_file_still_fails ... ok
+test an_unsupported_file_is_skipped_and_the_batch_still_succeeds ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 10 tests
+test detector_provider_fatality_defaults_to_false ... ok
+test exit_codes_follow_the_outcome_mix ... ok
+test panic_messages_are_prefixed_and_never_lose_the_payload ... ok
+test fail_fast_stops_after_the_first_failure ... ok
+test provider_declared_fatality_controls_batch_outcome ... ok
+test a_failing_image_does_not_stop_the_batch ... ok
+test the_summary_names_failed_and_skipped_images ... ok
+test results_are_deterministic_across_thread_counts ... ok
+test process_image_isolated_contains_a_panic ... ok
+test a_panicking_stage_is_contained ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 5 tests
+test pc_denoise_kernel_matches_the_hand_derived_opencv_ellipse_oracle_for_thickness_0_through_7 ... ok
+test both_crates_dilate_a_corner_dot_to_the_hand_written_clipped_kernel_2_footprint ... ok
+test both_crates_dilate_a_single_interior_dot_to_the_hand_written_kernel_1_footprint ... ok
+test both_crates_dilate_with_the_thickness_0_kernel_as_the_identity ... ok
+test pc_mask_kernel_matches_the_hand_derived_opencv_ellipse_oracle_for_thickness_0_through_7 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test pc_export_resize_nearest_rgba_matches_the_hand_derived_floor_mapping ... ok
+test pc_export_blend_channel_matches_the_hand_computed_lerp ... ok
+test resize_nearest_rgba_agrees_and_matches_the_hand_derived_floor_mapping ... ok
+test the_blend_matches_the_hand_computed_lerp_in_all_three_crates ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test both_inpainting_suffixes_round_trip_through_cache_name_recovery ... ok
+test no_known_cache_suffix_is_a_proper_tail_of_another ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test disabled_ordinary_stage_does_not_request_provider ... ok
+test all_ineligible_three_segment_strip_uses_fallback_pixels_and_no_l6_pngs ... ok
+test memory_failed_region_uses_raw_mask_for_tile_fill_bit ... ok
+test ordinary_ineligible_page_without_provider_exports_non_inpainted_bytes ... ok
+test ordinary_acquired_inference_failure_names_inpaint_step_and_is_not_run_fatal ... ok
+test mixed_three_segment_strip_preserves_ineligible_spans_and_uses_one_eligible_segment ... ok
+test resumed_from_mask_predecessor_executes_inpaint_and_writes_png_pair ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 9 tests
+test acquisition_error_classification_follows_provider_predicate ... ok
+test eligible_page_without_provider_is_an_explicit_stage_wiring_error ... ok
+test export_sources_maps_all_seven_handles_by_identity_and_pixels ... ok
+test ineligible_page_returns_none_before_decode_or_provider_request ... ok
+test disk_success_materializes_both_png_artifacts_at_the_authored_paths ... ok
+test eligible_page_requests_provider_once_and_passes_original_and_fill_mask ... ok
+test denoise_mask_some_and_none_are_distinguishable_in_clean_inpaint ... ok
+test memory_success_returns_pathless_images_and_writes_no_artifact ... ok
+test post_acquisition_inference_failure_is_per_image_stage_error ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test an_ocr_batch_over_one_page_with_text_summarises_as_one_completed_zero_skipped ... ok
+test an_ocr_run_over_two_detected_boxes_completes_and_carries_both_boxes_in_its_analytic ... ok
+test an_ocr_run_over_a_page_with_no_detected_boxes_is_skipped_as_no_text_detected ... ok
+test a_clean_run_whose_ocr_filter_discarded_every_box_is_still_skipped_and_exported ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test a1_a_small_box_with_a_language_survives_the_suspicious_rule ... ok
+test detect_page_overwrites_every_box_language_and_the_other_settings_do_not ... ok
+test a1_size_filters_are_strict_and_the_suspicious_rule_only_hits_unknown_boxes ... ok
+test detect_modes_keep_each_blocks_detected_language ... ok
+test detect_page_propagates_an_unknown_page_language_to_every_box ... ok
+test filtering_preserves_detector_order ... ok
+test language_assignment_preserves_rects_and_detector_order ... ok
+test page_language_is_none_when_no_box_has_one ... ok
+test page_language_is_the_mode_of_the_known_languages ... ok
+test page_language_ties_are_broken_by_first_occurrence ... ok
+test pinned_settings_overwrite_every_blocks_language ... ok
+test strict_language_drops_unknown_boxes_only_while_performing_ocr ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test a3_mutually_centered_boxes_merge_and_the_earliest_language_wins ... ok
+test a2_a_zero_area_box_does_not_panic ... ok
+test a2_overlap_threshold_is_strictly_greater ... ok
+test a3_non_overlapping_boxes_pass_through_unchanged_and_in_order ... ok
+test overlap_resolution_preserves_index_order_of_the_survivors ... ok
+test a4_overlap_resolution_is_a_single_pass_with_no_transitive_chaining ... ok
+test a4_the_partner_set_is_snapshotted_before_any_merge_widens_the_box ... ok
+test overlap_resolution_of_an_empty_list_is_empty ... ok
+test total_overlap_resolution_absorbs_several_partners_into_one_box ... ok
+test total_overlap_resolution_of_an_empty_page_is_empty ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test a5_manga_and_auto_japanese_read_right_to_left ... ok
+test a5_equal_keys_retain_detector_order ... ok
+test a5_comic_and_auto_english_read_left_to_right ... ok
+test sort_key_uses_the_specified_factors ... ok
+test sorting_an_empty_or_single_box_page_is_a_no_op ... ok
+test sorting_reads_row_by_row_when_the_vertical_offset_dominates ... ok
+test a5_direction_resolution_covers_every_reading_order_and_page_language ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 17 tests
+test a6_every_tier_clamps_on_all_four_sides ... ok
+test a7_every_emitted_page_satisfies_the_section_2_5_invariants ... ok
+test a6_right_padding_clamps_to_the_canvas ... ok
+test a9_an_empty_page_is_a_success_with_empty_tiers ... ok
+test ocr_analytic_is_absent_when_no_factory_is_supplied ... ok
+test padding_tiers_apply_the_configured_amounts_in_order ... ok
+test b11_pending_recorded_page_tier_arithmetic ... ok
+test preprocess_input_round_trips_through_json ... ok
+test preprocess_output_round_trips_through_json ... ok
+test a10_run_is_byte_identical_across_one_hundred_iterations ... ok
+test run_applies_the_reading_order_to_the_tight_tier ... ok
+test preprocess_stage_matches_the_free_function ... ok
+test run_merges_overlapping_extended_boxes_into_fewer_masking_regions ... ok
+test run_builds_the_three_box_tiers_from_one_block ... ok
+test run_passes_the_page_header_through_untouched ... ok
+test run_rejects_an_input_page_whose_blocks_escape_the_canvas ... ok
+test run_sets_the_page_language_and_honours_detect_page ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 18 tests
+test a8_an_uncompilable_blacklist_is_invalid_input ... ok
+test a8_the_blacklist_is_anchored_at_both_ends ... ok
+test a9_an_unusable_page_scale_falls_back_to_an_unscaled_report ... ok
+test a9_removed_boxes_are_reported_in_original_image_coordinates ... ok
+test a8_the_default_blacklist_drops_punctuation_and_keeps_real_text ... ok
+test a8_blacklisted_boxes_are_dropped_and_others_survive ... ok
+test a8_the_blacklist_matches_with_dotall_semantics ... ok
+test a9_the_analytic_records_areas_texts_and_original_coordinates ... ok
+test a_denying_factory_leaves_every_box_in_place ... ok
+test a_box_with_no_engine_for_its_language_is_kept_and_not_counted ... ok
+test an_uncompilable_blacklist_fails_the_stage ... ok
+test engine_failure_keeps_the_box_and_does_not_fail_the_page ... ok
+test a_pass_with_no_candidates_still_emits_an_empty_analytic ... ok
+test boxes_at_or_above_ocr_max_size_are_never_ocred ... ok
+test removal_preserves_the_reading_order_of_the_survivors ... ok
+test performing_ocr_with_strict_language_drops_unknown_boxes_before_the_pass ... ok
+test the_ocr_pass_does_not_run_when_ocr_is_disabled ... ok
+test the_engine_receives_a_crop_the_size_of_the_box ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test a4d_claim_sites_match_the_ratified_cleanup ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 11 tests
+test agent_directory_contains_exact_expected_set ... ok
+test agent_frontmatter_has_opening_and_closing_delimiters ... ok
+test agent_names_match_filename_stems ... ok
+test every_agent_has_required_frontmatter_keys ... ok
+test agent_models_are_allowed_and_pinned_by_role ... ok
+test frontmatter_blocks_pass_the_acceptance_gate ... ok
+test read_only_agents_disclose_the_bash_limitation ... ok
+test pinned_read_only_agents_have_no_mutating_tools ... ok
+test rust_engineer_has_edit_and_write_tools ... ok
+test the_acceptance_gate_accepts_and_rejects_the_recorded_frontmatter_cases ... ok
+test claude_md_discloses_the_bash_limitation ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test the_default_test_tier_runs_on_all_three_supported_platforms ... ok
+test the_onnx_tier_never_makes_windows_a_required_check ... ok
+test the_default_test_tier_builds_the_whole_workspace ... ok
+test no_ci_job_that_targets_windows_invokes_cargo_xtask ... ok
+test the_workflow_declares_the_expected_job_set ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test every_pc_imageops_morph_and_composite_reexport_site_is_the_pinned_set ... ok
+test the_six_hoisted_primitives_are_defined_only_where_this_gate_pins_them ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test three_signatures_are_recorded_role_distinct_and_non_self ... ok
+test field_column_matches_serialized_keys_both_directions ... ok
+test no_open_row_once_the_fixture_is_present ... ok
+test every_explained_anchor_resolves_in_the_spec ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test every_digest_pinned_text_artifact_exists_in_the_checkout ... ok
+test every_digest_pinned_text_artifact_is_still_pinned_by_a_provenance_record ... ok
+test the_digest_pinned_text_artifact_count_is_pinned ... ok
+test ordinary_documentation_stays_under_gits_default_end_of_line_handling ... ok
+test the_vendored_vocab_file_keeps_its_end_of_line_protection ... ok
+test every_digest_pinned_text_artifact_path_appears_verbatim_in_the_ratification ... ok
+test every_digest_pinned_text_artifact_is_declared_binary_for_end_of_line_purposes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 3 tests
+test required_execution_provider_is_the_cpu_device_spelling ... ok
+test committed_provenance_files_remain_byte_for_byte_unchanged ... ok
+test golden_calibration_inlines_the_complete_detector_provenance ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+test assert_met_passes_on_a_perfect_report ... ok
+test assert_images_identical_passes_on_equal_images ... ok
+test is_within_dilated_matches_the_report ... ok
+test jpeg_q95_thresholds_match_the_spec ... ok
+test markdown_row_is_a_single_well_formed_line ... ok
+test nlm_parity_thresholds_match_the_spec ... ok
+test producing_a_report_never_panics_however_bad_the_numbers ... ok
+test report_of_identical_images_is_perfect ... ok
+test report_values_are_the_underlying_metrics ... ok
+test shape_metric_derives_g_and_o_from_the_source ... ok
+test shape_subset_check_honours_the_dilation_radius ... ok
+test unmet_lists_every_failing_metric_with_its_value ... ok
+test unset_thresholds_are_not_checked ... ok
+test assert_images_identical_reports_the_differing_pixel_count - should panic ... ok
+test assert_met_panics_naming_the_failing_metric - should panic ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 10 tests
+test difference_is_absolute_and_symmetric ... ok
+test identical_images_score_zero_difference ... ok
+test max_and_mean_measure_different_things ... ok
+test rgb_metrics_hand_computed ... ok
+test mean_does_not_overflow_on_large_images ... ok
+test rgba_exact_equality_requires_every_channel ... ok
+test rgba_metrics_include_the_alpha_channel ... ok
+test gray_metrics_hand_computed ... ok
+test gray_metrics_panic_on_dimension_mismatch - should panic ... ok
+test rgba_metrics_panic_on_dimension_mismatch - should panic ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 17 tests
+test diff_set_of_identical_images_is_empty ... ok
+test dilate_clamps_at_the_canvas_edge ... ok
+test diff_set_is_the_set_of_differing_pixels ... ok
+test dilate_by_zero_is_the_identity ... ok
+test dilate_uses_a_chebyshev_square ... ok
+test dilation_contains_the_original ... ok
+test iou_is_symmetric ... ok
+test iou_of_a_subset_hand_computed ... ok
+test iou_of_disjoint_sets_is_zero ... ok
+test iou_of_empty_against_non_empty_is_zero ... ok
+test iou_of_identical_sets_is_one ... ok
+test iou_of_two_empty_sets_is_one ... ok
+test iou_partial_overlap_hand_computed ... ok
+test sets_deduplicate_and_iterate_in_sorted_order ... ok
+test subset_of_dilated_discriminates_a_small_shift_from_a_large_one ... ok
+test inserting_out_of_bounds_panics - should panic ... ok
+test iou_panics_on_canvas_mismatch - should panic ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 12 tests
+test ssim_is_symmetric ... ok
+test images_smaller_than_the_window_are_a_single_tile ... ok
+test partial_edge_tiles_are_included_and_not_area_weighted ... ok
+test ssim_of_a_checkerboard_and_its_inverse_is_negative ... ok
+test global_ssim_is_the_unweighted_mean_over_tiles ... ok
+test ssim_of_an_image_against_itself_is_one ... ok
+test ssim_of_two_constant_images_is_the_luminance_term ... ok
+test ssim_stays_within_minus_one_and_one ... ok
+test ssim_tile_matches_the_hand_computed_values ... ok
+test stability_constants ... ok
+test window_size_parameter_changes_the_tiling ... ok
+test ssim_panics_on_dimension_mismatch - should panic ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 11 tests
+test a_signature_missing_required_fields_is_rejected ... ok
+test lookup_by_name_resolves_and_parse_preserves_recorded_order ... ok
+test the_committed_signature_parses_into_the_typed_schema ... ok
+test the_committed_provenance_describes_the_committed_signature_byte_for_byte ... ok
+test the_element_type_spelling_is_pinned_once_and_is_f32_agrees_with_it ... ok
+test the_model_signature_group_declares_exactly_one_record ... ok
+test the_named_convenience_loader_matches_the_general_one ... ok
+test the_signature_group_records_its_provenance ... ok
+test the_signature_fixture_lives_in_its_own_group_directory ... ok
+test an_unknown_output_name_panics_listing_the_recorded_names - should panic ... ok
+test a_missing_signature_panics_with_the_xtask_hint_rather_than_skipping - should panic ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+running 3 tests
+test dim_rejects_json_float ... ok
+test symbolic_signature_round_trips_mixed_shape_dimensions ... ok
+test integer_signature_rejects_symbolic_shape_dimensions ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test fixture_roots_are_absolute_and_exist ... ok
+test fixture_roots_nest_correctly ... ok
+test demo_bubble_sizes_match_attribution ... ok
+test demo_bubbles_are_eight_bit_grayscale ... ok
+test demo_bubble_pairs_share_a_size ... ok
+test ocr_output_fixtures_exist ... ok
+test recorded_opt_returns_none_for_a_missing_fixture ... ok
+test resolution_is_independent_of_cwd ... ok
+test missing_upstream_fixture_panics_naming_the_path - should panic ... ok
+test missing_recorded_fixture_panics_with_the_xtask_hint - should panic ... ok
+test unknown_demo_bubble_name_panics_listing_valid_names - should panic ... ok
+test long_strip_dimensions ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 6 tests
+test every_enumerated_platform_claim_site_still_exists ... ok
+test a_claim_that_wraps_across_lines_is_invisible_to_a_line_based_scan_and_visible_to_this_one ... ok
+test the_enumerated_platform_claim_site_count_is_pinned ... ok
+test every_enumerated_platform_claim_site_points_at_the_ratification ... ok
+test every_two_platform_phrase_at_an_enumerated_site_has_a_nearby_ratification_pointer ... ok
+test the_ratification_section_exemption_is_load_bearing_and_narrow ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 32 tests
+test a_digest_hidden_in_a_detector_profile_map_is_rejected_on_both_sides ... ok
+test a_group_must_name_the_tool_that_produced_it ... ok
+test a_group_must_record_the_command_line_that_produced_it ... ok
+test a_digest_hidden_in_params_is_rejected_by_key_and_by_value ... ok
+test a_digest_shaped_version_string_is_rejected ... ok
+test a_group_name_disagreeing_with_its_directory_is_rejected ... ok
+test a_mask_refine_mode_contradicting_its_own_profile_override_is_rejected ... ok
+test a_non_canonical_digest_is_rejected ... ok
+test a_non_cpu_execution_provider_is_rejected_and_thread_counts_are_free ... ok
+test a_source_digest_without_its_source_path_is_rejected ... ok
+test an_absolute_or_escaping_path_is_rejected ... ok
+test an_absent_option_is_omitted_from_the_json_never_written_as_null ... ok
+test an_empty_or_stale_document_is_rejected ... ok
+test duplicate_record_names_are_rejected ... ok
+test duplicate_record_outputs_are_rejected_within_a_group ... ok
+test each_side_must_say_which_artifact_it_decoded ... ok
+test our_side_must_pin_a_full_panel_ocr_commit ... ok
+test each_side_must_declare_its_own_backend ... ok
+test r6_reaches_the_source_and_input_page_digest_slots_too ... ok
+test every_walker_visible_digest_has_its_sibling_path ... ok
+test r8_reaches_the_source_and_input_page_path_slots_too ... ok
+test every_recorded_group_parses_and_validates ... ok
+test the_committed_flag_must_agree_with_the_path_shape ... ok
+test the_detector_block_is_required_exactly_in_the_detector_group ... ok
+test the_canonical_types_round_trip_through_json ... ok
+test the_detector_document_is_walker_safe ... ok
+test the_input_page_may_not_also_be_a_record_output ... ok
+test the_mask_refine_mode_field_accepts_the_two_wire_spellings_and_rejects_anything_else ... ok
+test the_model_must_be_a_bare_filename_with_a_canonical_digest ... ok
+test the_two_sides_must_declare_the_same_decoded_rgb_buffer ... ok
+test the_upstream_side_must_be_fully_pinned ... ok
+test the_valid_control_documents_have_no_violations ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test mask_data_handles_are_rebased ... ok
+test rebasing_does_not_disturb_other_fields ... ok
+test absolute_handles_are_left_alone_and_rebasing_is_idempotent ... ok
+test relative_handles_are_rebased_onto_the_root ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test recorded_provenance_declared_digests_are_covered ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 7 tests
+test a_handle_outside_the_root_is_reported_and_left_unchanged ... ok
+test rebase_undoes_relativize_on_absolute_handles_under_the_root ... ok
+test mask_data_handles_are_relativized_and_round_trip ... ok
+test a_path_less_handle_is_left_as_none_and_not_reported ... ok
+test relativize_is_idempotent ... ok
+test relativize_undoes_rebase_on_relative_handles ... ok
+test relativizing_does_not_disturb_other_fields ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+test a_numeric_prefix_does_not_satisfy_a_back_pointer ... ok
+test a_back_pointer_outside_the_target_span_does_not_satisfy_the_gate ... ok
+test a_multiset_diff_catches_a_moved_marker_that_a_set_diff_would_miss ... ok
+test a_same_line_prose_claim_survives_marker_masking_without_emitting_the_marker_target ... ok
+test a_deleted_sub_item_marker_padded_by_a_duplicate_sibling_fails_the_identity_diff ... ok
+test parse_anchor_rejects_non_numeric_section_placeholder ... ok
+test pinned_annotation_accepts_only_the_two_declared_markdown_forms ... ok
+test pinned_sibling_sub_items_use_distinct_spans_and_require_annotations ... ok
+test nonexistent_three_component_anchor_does_not_resolve ... ok
+test every_pinned_pre_convention_target_still_resolves ... ok
+test every_supersession_marker_has_a_back_pointer_at_its_target ... ok
+test the_ratified_supersessions_are_each_covered ... ok
+test the_parsed_supersession_claim_count_is_pinned ... ok
+test prose_form_claims_match_the_recorded_pre_convention_set ... ok
+test section_16_40s_two_item_25_back_pointers_are_independently_load_bearing ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 7 tests
+test the_ratified_literal_counts_are_pinned ... ok
+test the_windows_root_deviation_is_registered_in_section_14 ... ok
+test each_ratified_resolution_table_holds_exactly_its_rows_in_order_under_its_own_lead_in_label ... ok
+test this_files_two_hardcoded_literal_lists_agree_with_each_other ... ok
+test no_ratified_resolution_row_appears_twice_in_the_ratification_section ... ok
+test the_windows_root_literals_appear_verbatim_in_the_decisions_register ... ok
+test every_ratified_scope_phrase_appears_verbatim_in_both_documents ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 114 tests
+test bench::tests::summarise_refuses_fewer_than_three_kept_samples ... ok
+test bench::tests::oracle_arms_render_skip_and_measured_reports ... ok
+test bench::tests::the_first_variant_is_marked_as_baseline_even_when_it_is_not_pinned ... ok
+test bench::tests::summarise_drops_the_warmup_and_reports_median_min_max ... ok
+test bench::tests::the_variant_menu_includes_the_shipped_default_and_no_flush_control ... ok
+test bench::tests::the_oracle_result_rejects_a_digest_for_a_different_input_tensor ... ok
+test calibrate::tests::authored_expectations_have_not_changed_since_manual_frozen_test_verification ... ok
+test calibrate::tests::a_blocked_detector_section_still_inlines_detector_provenance ... ok
+test calibrate::tests::blocked_section_emits_the_downgrade_warning_when_requested ... ok
+test calibrate::tests::chained_error_formatting_keeps_the_innermost_cause ... ok
+test calibrate::tests::demo_bubbles_calibration_outputs_are_scratch_only ... ok
+test calibrate::tests::demo_bubbles_calibration_plans_the_exact_seven_crops ... ok
+test calibrate::tests::demo_bubbles_section_explains_expected_shortfall_without_gating ... ok
+test calibrate::tests::demo_bubbles_section_is_blocked_actionably_without_onnx ... ok
+test calibrate::tests::demo_bubbles_section_reports_failed_regions_and_vacuous_subset_checks ... ok
+test calibrate::tests::demo_bubbles_section_uses_all_golden_report_metrics ... ok
+test calibrate::tests::dropped_masking_regions_are_reported_explicitly ... ok
+test calibrate::tests::downgrade_regression_test_name_describes_measurements_not_warning_emission ... ok
+test calibrate::tests::missing_external_model_message_keeps_the_requested_path ... ok
+test calibrate::tests::one_demo_bubble_failure_does_not_suppress_other_measurements ... ok
+test calibrate::tests::every_unpaired_box_on_both_sides_carries_a_named_mechanism ... ok
+test calibrate::tests::a_missing_detector_fixture_returns_a_blocked_section_instead_of_panicking ... ok
+test calibrate::tests::prior_measurement_detection_uses_the_requested_output_path ... ok
+test calibrate::tests::section_inter_area_blocks_a_missing_source_without_aborting ... ok
+test calibrate::tests::section_inter_area_blocks_a_reference_dimension_mismatch_without_aborting ... ok
+test calibrate::tests::section_inter_area_blocks_a_corrupt_reference_without_aborting ... ok
+test calibrate::tests::section_inter_area_uses_the_supplied_recorded_root_for_diagnostics ... ok
+test calibrate::tests::section_nlm_blocks_a_missing_source_without_aborting ... ok
+test calibrate::tests::section_nlm_blocks_a_reference_dimension_mismatch_without_aborting ... ok
+test calibrate::tests::the_blocked_detector_reason_keeps_error_detail_without_workspace_paths ... ok
+test calibrate::tests::the_box_count_section_explains_the_ratified_class_duplicate_deviation ... ok
+test calibrate::tests::the_calibration_prose_names_the_mode_the_run_actually_uses ... ok
+test calibrate::tests::the_committed_demo_bubbles_measurements_have_not_been_silently_downgraded ... ok
+test calibrate::tests::blocked_demo_bubbles_status_reaches_the_verdict ... ok
+test calibrate::tests::section_nlm_blocks_a_corrupt_reference_without_aborting ... ok
+test calibrate::tests::section_nlm_blocks_all_references_with_spacing_before_provenance ... ok
+test calibrate::tests::the_committed_document_matches_render_document_outside_section_four ... ok
+test calibrate::tests::the_demo_bubbles_report_is_explicitly_blocked_when_onnx_is_unavailable ... ok
+test calibrate::tests::the_recorded_page_box_counts_match_the_signed_hand_derivation ... ok
+test calibrate::tests::the_rendered_section_prints_the_facts_it_was_given_and_not_a_transcription ... ok
+test calibrate::tests::the_detector_provenance_inlines_json_content_not_just_its_path ... ok
+test calibrate::tests::the_status_rule_is_emitted_even_when_every_tracked_test_is_live ... ok
+test calibrate::tests::the_status_section_prints_each_measured_ignore_reason ... ok
+test calibrate::tests::tracked_status_reads_the_real_tree ... ok
+test calibrate::tests::tracked_status_reports_unknown_for_a_missing_fn ... ok
+test calibrate::tests::tracked_status_sees_an_ignore_above_intervening_attributes ... ok
+test calibrate::tests::xtask_authors_only_citation_verified_mechanisms ... ok
+test calibrate::tests::zero_detected_boxes_are_a_plain_measurement ... ok
+test env::tests::detector_backend_status_uses_the_supplied_workspace_root_for_the_page_check ... ok
+test env::tests::model_resolution_is_independent_of_the_maintainer_manga_page ... ok
+test mask_sweep::tests::aggregation_distinguishes_accepted_rescued_failed_and_dropped_regions ... ok
+test mask_sweep::tests::renderer_uses_six_decimals_and_keeps_signed_fields_literal ... ok
+test mask_sweep::tests::the_rendered_report_states_the_pinned_mask_refine_mode ... ok
+test mode_bench::tests::a_blocked_cell_does_not_poison_the_intersection_even_though_it_was_requested ... ok
+test mode_bench::tests::a_blocked_cell_renders_as_blocked_without_removing_other_cells_rows ... ok
+test mode_bench::tests::a_cells_mask_mode_and_inpainting_flag_decompose_the_two_factors ... ok
+test calibrate::tests::the_document_headings_are_numbered_in_order ... ok
+test mode_bench::tests::a_lama_cell_that_inpainted_nowhere_is_excluded_from_the_eligibility_restricted_mean ... ok
+test mode_bench::tests::a_failed_acquisition_marks_every_page_of_the_cell_once_and_erases_no_measurement ... ok
+test calibrate::tests::the_generated_document_no_longer_claims_stale_d1_d4_blocking ... ok
+test mode_bench::tests::a_mean_over_zero_contributing_rows_is_none_rather_than_zero ... ok
+test mode_bench::tests::a_per_page_failure_marks_only_that_page_leaving_the_cells_other_pages_measured ... ok
+test calibrate::tests::the_report_does_not_claim_the_demo_bubbles_report_needs_a_maintainer_manga_page ... ok
+test mode_bench::tests::a_recorded_measurement_wins_over_a_cell_level_block ... ok
+test mode_bench::tests::a_replay_invocation_reports_the_inpainter_as_not_attempted_over_an_eligible_page ... ok
+test mode_bench::tests::a_source_without_a_reference_says_so_instead_of_claiming_a_comparison ... ok
+test mode_bench::tests::an_empty_cell_token_is_rejected_rather_than_silently_dropped ... ok
+test mode_bench::tests::an_empty_common_eligible_intersection_states_so_and_prints_no_mean ... ok
+test mode_bench::tests::an_intersection_over_only_blocked_cells_is_empty_not_a_false_full_match ... ok
+test mode_bench::tests::a_per_page_inference_failure_leaves_the_cells_other_page_genuinely_inpainted ... ok
+test mode_bench::tests::an_unknown_cell_name_is_rejected_and_the_error_names_every_accepted_value ... ok
+test mode_bench::tests::annotation_plus_lama_is_an_accepted_value_and_all_expands_to_the_four_cells ... ok
+test mode_bench::tests::common_eligible_is_the_intersection_over_the_cells_actually_run ... ok
+test mode_bench::tests::default_cells_spec_parses_to_simple_annotation_and_simple_plus_lama ... ok
+test mode_bench::tests::each_cells_eligible_subset_is_its_own_page_set_not_a_shared_one ... ok
+test mode_bench::tests::every_requested_cell_gets_a_row_for_every_page ... ok
+test mode_bench::tests::full_population_holds_every_page_and_its_cross_cell_mean_is_computable ... ok
+test mode_bench::tests::no_cell_asks_pc_mask_to_write_any_file_so_no_two_cells_can_share_an_output_path ... ok
+test mode_bench::tests::per_stage_rows_carry_only_per_stage_facts_and_cross_reference_the_one_statement ... ok
+test mode_bench::tests::repeated_cell_names_collapse_keeping_first_occurrence_order ... ok
+test mode_bench::tests::an_undecodable_page_fails_only_its_own_rows_and_leaves_the_other_page_measured ... ok
+test mode_bench::tests::the_detector_and_inpainter_rows_disclose_their_two_device_mechanisms_verbatim ... ok
+test mode_bench::tests::the_detector_config_a_cell_runs_under_carries_that_cells_own_refine_mode ... ok
+test mode_bench::tests::the_device_policy_report_is_printed_verbatim_exactly_once ... ok
+test mode_bench::tests::the_eligibility_predicate_matches_the_hand_derived_upstream_cases ... ok
+test mode_bench::tests::the_inpainter_stage_row_appears_only_when_an_inpainting_cell_was_requested ... ok
+test mode_bench::tests::the_intersection_caption_names_the_cell_set_it_was_computed_over ... ok
+test mode_bench::tests::the_per_cell_subset_table_is_captioned_not_cross_comparable ... ok
+test mode_bench::tests::the_reference_column_is_headed_as_agreement_and_never_as_quality ... ok
+test mode_bench::tests::the_reference_section_states_all_three_of_d5s_binding_conditions ... ok
+test mode_bench::tests::the_report_carries_the_generated_in_full_and_non_gating_banner ... ok
+test mode_bench::tests::the_report_states_that_it_does_not_close_decision_point_d2 ... ok
+test mode_bench::tests::the_three_reasons_inpainting_did_not_run_render_as_three_distinct_sentences ... ok
+test mode_bench::tests::replay_never_asks_the_provider_for_a_model_while_pages_with_the_same_input_does ... ok
+test mode_bench::tests::the_two_cells_configs_take_different_detector_branches_on_the_replay_fixture ... ok
+test mode_bench::tests::the_verdict_never_ranks_cells_on_distance_to_the_reference ... ok
+test ocr_model_signature::tests::symbolic_parser_accepts_mixed_symbolic_and_fixed_shape ... ok
+test ocr_model_signature::tests::symbolic_parser_rejects_both_set_dimension ... ok
+test ocr_model_signature::tests::symbolic_parser_rejects_neither_set_dimension ... ok
+test record::detector_recording_tests::model_digest_failure_precedes_inference_closure ... ok
+test record::detector_recording_tests::plan_is_the_literal_detector_artifact_set ... ok
+test record::detector_recording_tests::provenance_for_is_validated_without_filesystem_or_model ... ok
+test record::detector_recording_tests::provenance_negative_controls_name_the_specific_violation ... ok
+test record::provenance_is_current_falsification::a_committed_declaration_whose_bytes_changed_is_not_current ... ok
+test record::provenance_is_current_falsification::a_detector_groups_input_page_declared_only_via_detector_input_page_is_still_current ... ok
+test record::provenance_is_current_falsification::a_provenance_at_another_schema_version_is_not_current ... ok
+test record::provenance_is_current_falsification::a_structurally_invalid_provenance_is_not_current ... ok
+test record::provenance_is_current_falsification::an_undeclared_file_in_the_group_directory_is_not_current ... ok
+test record::provenance_is_current_falsification::an_unreadable_or_unparsable_provenance_is_not_current ... ok
+test record::provenance_is_current_falsification::parameter_drift_with_unchanged_bytes_is_not_detected_known_gap ... ok
+test record::provenance_is_current_falsification::tool_version_drift_is_not_detected_known_gap ... ok
+test mode_bench::tests::the_two_synthetic_pages_really_do_differ_in_eligibility ... ok
+test mode_bench::tests::a_lama_cell_with_nothing_eligible_reports_the_same_reference_numbers_as_its_sibling ... ok
+test mode_bench::tests::a_lama_cell_that_inpainted_scores_strictly_closer_to_the_white_reference_than_its_sibling ... ok
+
+test result: ok. 114 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.10s
+
+
+running 1 test
+test calibrate_goldens_prints_a_downgrade_warning_to_stderr ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+
+running 2 tests
+test profile_non_default_reports_a_set_rescue_threshold ... ok
+test the_recording_config_keeps_the_rescue_off ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test bench_reports_the_resolved_device_instead_of_refusing_it ... ok
+test record_fixtures_cuda_is_refused_before_detector_dispatch ... ok
+test calibrate_goldens_cuda_is_refused_before_writing_or_session_work ... ok
+test all_five_sessionless_groups_are_still_refused_at_request_level ... ok
+test the_six_record_fixture_group_spellings_are_all_covered ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s
+
+
+running 3 tests
+test calibrate_goldens_refuses_a_resolved_cuda_policy_before_session_construction ... ok
+test detector_provenance_is_derived_from_the_resolved_policy_and_actual_session_config ... ok
+test detector_recording_refuses_a_resolved_cuda_policy_before_session_construction ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test help_exposes_the_replay_and_maintainer_local_modes_without_loading_a_model ... ok
+test replay_mode_measures_the_committed_detector_fixture_and_writes_a_non_gating_report ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+
+running 7 tests
+test an_unknown_cell_name_is_a_usage_error_naming_the_accepted_values ... ok
+test help_exposes_the_three_input_sources_and_the_cell_and_device_flags ... ok
+test the_default_cell_set_is_d1s_three_cells_and_all_four_are_accepted_values ... ok
+test the_three_input_sources_are_mutually_exclusive_and_one_is_required ... ok
+test cuda_is_a_hard_refusal_carrying_pc_cores_own_message_and_writes_no_report ... ok
+test replay_mode_writes_a_report_with_the_ratified_structure ... ok
+test cpu_is_accepted_so_the_cuda_refusal_test_is_refusing_cuda_and_not_the_subcommand ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+
+running 3 tests
+test demo_bubbles_without_a_detector_is_a_usage_error_naming_the_missing_flag ... ok
+test replay_refuses_a_detector_so_the_ci_runnable_source_can_never_load_a_model ... ok
+test supplying_a_detector_satisfies_the_requirement_so_the_test_above_is_not_vacuous ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 7 tests
+test sha256_agrees_with_a_known_vector ... ok
+test every_bare_model_source_is_pinned_to_a_known_digest ... ok
+test the_detector_group_model_digest_equals_the_pc_models_constant ... ok
+test the_model_signature_source_digest_equals_the_pc_models_constant ... ok
+test the_detector_group_pad_value_equals_the_implementation_constant ... ok
+test every_upstream_source_consumed_by_a_recording_group_hashes_to_its_literal ... ok
+test our_recorded_decoded_rgb_digest_equals_the_decoded_committed_page ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 9 tests
+test profile_non_default_reports_exactly_the_fields_that_differ_from_the_shipped_default ... ok
+test the_census_comment_rule_has_no_block_comment_blind_spot ... ok
+test the_recorded_mode_spelling_is_the_same_text_a_profile_would_write ... ok
+test the_recording_detector_config_pins_simple_as_a_literal ... ok
+test the_ours_pins_schema_accepts_the_mode_field_and_still_parses_a_document_without_it ... ok
+test the_recording_pin_moves_the_mask_mode_and_nothing_else ... ok
+test the_report_facing_mode_names_are_the_fully_qualified_variants ... ok
+test the_recording_mode_constant_is_a_literal_and_never_reads_the_shipped_default ... ok
+test every_bare_default_detector_config_under_xtask_src_is_declared ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test crates/pc-testkit/src/images.rs - images::gray_from_rows (line 37) ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s had in fact exited 101 (the wall-clock gate , with a download agent running concurrently) and my chained command committed anyway. Re-run on an idle machine afterwards: 1522 passed, exit 0. The commit contains only documentation, scripts and a JSON file, so the red could not have come from it. Same lesson as COOKBOOK §11: gate the commit on each exit code () and keep the machine idle while the bar runs.
+
