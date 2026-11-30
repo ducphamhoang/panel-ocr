@@ -1579,3 +1579,7 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 ## 2026-11-30 — Confidence gate 0.7 safety measurement: criteria frozen (log §30)
 
 - Detection-only G0 vs G1 (`PC_CONF_GATE=0.7`) on 115 pages (96 EN/ES, 10 manga jp, 5 vi, 4 Nemo); rescued blocks labelled by two blind graders; rules A (always on) / B (profile key) / C (drop) / D (underpowered) frozen in `docs/experiments/…/e2e/gate/gate_frozen_v01.json` before running. Reminder: the gate is NOT in the product (only an env switch in the out-of-tree patch); `min_mask_coverage` is a fixed constant 0.1 and no profile key exists.
+
+## 2026-11-30 — Confidence gate 0.7 measured (log §31): rule D (underpowered on EN/ES), but informative
+
+- The gate (conf ≥ 0.7 despite coverage < 0.1) added 23 blocks on 115 pages: EN/ES 9 (0.09/page; 3 dialogue, 5 sfx/title/logo, 1 disputed, 0 drawn art), manga jp 10 (all story text, 1/page), Nemo 4, Vietnamese 0. Frozen rule D: no conclusion for EN/ES. Adoption by default is a maintainer judgement: low measured risk, benefit concentrated on sparse-text manga; needs a new config key + detector filter change (Spec-sensitive). Untested hint: a small lower coverage bound would drop most of the display-lettering additions.

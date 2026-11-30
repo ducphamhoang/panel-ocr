@@ -1,0 +1,76 @@
+{
+ "enes": {
+  "blocks_reviewed": 9,
+  "weighted_blocks": 9.0,
+  "per_page": 0.094,
+  "labels": {
+   "disputed": 1,
+   "sfx_or_title": 5,
+   "text": 3
+  },
+  "P1_precision_pct_[pess,opt]": [
+   33.3,
+   44.4
+  ],
+  "P2_not_text_per_page_[pess_low,high]": [
+   0.0,
+   0.0
+  ],
+  "median_conf": {
+   "text": 0.76,
+   "not_text": null,
+   "sfx_or_title": 0.781,
+   "unclear": null
+  }
+ },
+ "manga_jp": {
+  "blocks_reviewed": 10,
+  "weighted_blocks": 10.0,
+  "per_page": 1.0,
+  "labels": {
+   "text": 10
+  },
+  "P1_precision_pct_[pess,opt]": [
+   100.0,
+   100.0
+  ],
+  "P2_not_text_per_page_[pess_low,high]": [
+   0.0,
+   0.0
+  ],
+  "median_conf": {
+   "text": 0.928,
+   "not_text": null,
+   "sfx_or_title": null,
+   "unclear": null
+  }
+ },
+ "vietnamese": {
+  "blocks": 0
+ },
+ "tiny": {
+  "blocks_reviewed": 4,
+  "weighted_blocks": 4.0,
+  "per_page": 1.0,
+  "labels": {
+   "text": 3,
+   "sfx_or_title": 1
+  },
+  "P1_precision_pct_[pess,opt]": [
+   75.0,
+   75.0
+  ],
+  "P2_not_text_per_page_[pess_low,high]": [
+   0.0,
+   0.0
+  ],
+  "median_conf": {
+   "text": 0.882,
+   "not_text": null,
+   "sfx_or_title": 0.892,
+   "unclear": null
+  }
+ },
+ "decision": "D underpowered (fewer than 20 rescued EN/ES blocks)",
+ "agreement_pct": 95.7
+}

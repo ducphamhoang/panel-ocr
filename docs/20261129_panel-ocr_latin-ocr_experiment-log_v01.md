@@ -579,3 +579,18 @@ Same 137-item table (116 aged, 21 manga, 10 sources), features F6 and F7 compute
 - **C:** otherwise do not pursue.
 - **D (underpowered):** fewer than 20 rescued blocks on EN/ES: no conclusion for EN/ES; the gate stays unscheduled.
 Limits stated in advance: model graders; a rescued block labelled "text" is a gain only if cleaning then removes it (not measured here; on manga §5 of the earlier table showed residual 11 → 3 with the gate); the experiment binary was built from an earlier commit with the same detection code; whether the gate helps is a different question from whether it is safe.
+
+## 31. Confidence gate 0.7: results (run once, rules of §30; `e2e/gate/gate_results_v01.json`)
+
+Detection-only runs G0 (current rule) and G1 (`PC_CONF_GATE=0.7`) on 115 pages (all 115 runs completed, no errors). **The gate added 23 blocks in total**: EN/ES (96 pages) **9**, manga_jp (10 pages) **10**, *Little Nemo* (4 pages) **4**, Vietnamese (5 pages) **0**. All 23 were labelled by two blind model graders (agreement 95.7 %).
+
+| Group | pages | blocks added | per page | text | sfx/title | not text | disputed | P1 precision (pess–opt) | blocks labelled not-text per page |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| **EN/ES (gating)** | 96 | 9 | 0.09 | 3 | 5 | **0** | 1 | 33.3 – 44.4 % | 0.00 |
+| manga_jp | 10 | 10 | 1.00 | **10** | 0 | 0 | 0 | 100 % | 0.00 |
+| tiny (Little Nemo) | 4 | 4 | 1.00 | 3 | 1 | 0 | 0 | 75 % | 0.00 |
+| Vietnamese | 5 | 0 | 0 | – | – | – | – | – | – |
+
+**Rule outcome: D (underpowered): the gate adds fewer than 20 blocks on EN/ES (9), so the frozen rules give no conclusion for EN/ES.** What the numbers do say: (1) on EN/ES the gate hardly ever fires (0.09 blocks per page); (2) of the 9 blocks it added, none was drawn art mistaken for text (0 of 9 labelled not-text) but five were sound effects, titles or logos (*Lorenzo y Pepita* title block, *Atomic War!* and *Daredevil* lettering, a *Monje* sign) and only 3 were dialogue (with 1 disputed): its "precision" for story text is low on EN/ES simply because it mostly finds display lettering there; (3) on manga it fires about once per page and all 10 additions were story text (dot ellipses, "!", single kana, narrow columns, thin-stroke dialogue), the case for which it helps; (4) the added blocks that were sfx/title had mask coverage near zero (0.0002 – 0.0017 on four of five), the text blocks 0.044 – 0.083 — a hint (not tested, not pre-registered) that a small lower coverage bound alongside the confidence test would drop most display lettering.
+
+**Reading for "when to use 0.7".** It is an automatic per-block rule; no per-book decision is needed to *use* it. The measured risk is low (no art false positives in 23 blocks), the measured benefit is concentrated in manga with sparse text, and on EN/ES it mostly touches display lettering whose cleaning is a policy decision (sound effects have been left alone so far). Whether to adopt it by default is therefore a maintainer judgement, not something the frozen rules settle. Implementing it would still need a new config key (`min_mask_coverage` is a fixed constant today) plus a change to the detector's filtering: Spec-sensitive. **Limits:** 9 EN/ES blocks only; model graders; whether a rescued text block is then cleaned well was not measured here (earlier, manga: residual text 11 → 3).
