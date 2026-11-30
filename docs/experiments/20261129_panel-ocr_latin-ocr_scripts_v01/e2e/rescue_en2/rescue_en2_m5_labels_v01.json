@@ -1,0 +1,38 @@
+{
+ "graded_by": "orchestrator, not blind, 2026-11-30, from the before/B/A crop sheets (not committed: licence)",
+ "labels": [
+  {
+   "page": "crime-does-not-pay-1953-p14",
+   "rect": [
+    57,
+    958,
+    146,
+    1174
+   ],
+   "label": "text_removed_artefact",
+   "note": "narrow caption strip: lettering partly erased and garbled in A, partly left"
+  },
+  {
+   "page": "crime-does-not-pay-1953-p14",
+   "rect": [
+    306,
+    664,
+    362,
+    699
+   ],
+   "label": "text_unchanged",
+   "note": "HELP! balloon, mask coverage 0.0, output identical in the rect"
+  },
+  {
+   "page": "love-tales-051-p17",
+   "rect": [
+    731,
+    288,
+    856,
+    433
+   ],
+   "label": "non_text_damaged",
+   "note": "the box lies on a drawn patterned sleeve, not on lettering; A repainted part of the pattern (dark smudges)"
+  }
+ ]
+}

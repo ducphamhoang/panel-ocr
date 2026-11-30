@@ -708,3 +708,23 @@ Shipped build at HEAD 1852cd4 (onnx, checked), 22 pages, arm A (shipped profiles
 
 **Stated in advance.** §31 found only 9 EN/ES rescued blocks over 96 pages, so UNDERPOWERED is a real possibility, not a formality. M5 is author-graded and not blind; B is the shipped behaviour, so a defect common to both arms is invisible; residual-check is not validated on aged English lettering; a page may be dropped only if unreadable or not English, with the reason listed before the run.
 
+## 40. Result of the new-English-pages rescue run (§39): UNDERPOWERED, and the first drawn-art false positive
+
+14 pages (8 aged printed from 8 books, 3 modern, 3 display lettering), arm A (aged-print with the rescue at 0.7) vs arm B (shipped aged-print, off). Frozen formulas applied once (`e2e/rescue_en2/rescue_en2_results_v01.json`); labels in `rescue_en2_m5_labels_v01.json` (author-graded, not blind; sheets not committed, licence).
+
+| metric | result |
+|---|---|
+| M0 instrument | holds (B's blocks ⊆ A's; every added block has confidence ≥ 0.7 and coverage < 0.1) |
+| M1 failures | 0 |
+| rescued blocks | **3**, on 2 of the 14 pages (crime-does-not-pay p14: 2, love-tales p17: 1); the 12 other pages are pixel-identical between A and B |
+| M2 collateral | fails on 1 of 2 pages with a rescue: love-tales p17, 30,370 px differ outside the rescued zone (max grey difference 54, 39 px above 24 levels, faint noise inside neighbouring cleaned balloons as in §38) |
+| M3 touched | 2 of 3 |
+| M4 residual (detector) | A 10, B 10 |
+| M5 labels | text_removed_artefact 1, text_unchanged 1, **non_text_damaged 1**, clean 0 |
+
+**Frozen verdict: UNDERPOWERED** (3 rescued blocks, fewer than 8): no conclusion from the new pages alone. The rescue added far fewer blocks than on the earlier pages (3 over 14 pages, 0.21 per page).
+
+**What the 3 blocks show.** (1) A narrow caption strip on a coloured ground: lettering partly erased and garbled, partly left. (2) A "HELP!" balloon with mask coverage 0.0: nothing changed. (3) **A box on a drawn, patterned sleeve (confidence 0.852, coverage 0.040): it is not lettering, and A repainted part of the pattern with dark smudges.** This is the first rescued block found to be drawn art in all measurements so far (§31: 0 of 23 labelled not-text; §38: 0 non-text damaged in 23 blocks), now 1 of 26 rescued blocks overall. Pooled with the 13 non-manga labels of §38 (0 clean, 3 artefact, 10 unchanged): 0 clean, 4 artefact, 11 unchanged, 1 non-text damaged, of 16; no rule weight.
+
+**What this means.** (a) It adds a second independent line of evidence for keeping the rescue off in the aged-print profile: still no clean gain on English, and now one case of damage to drawn art. (b) It shows the failure mode exists at a high confidence (0.852) on a pattern; the recommended (manga) profile, which keeps the rescue on at 0.7, has 20 rescued manga blocks (§31, §38) with no such case, so this is a reason to watch, not yet a measured risk there. (c) Limits: 14 pages, one run, author-graded labels, sparse rescue (3 blocks), the three display pages were chosen from thumbnails, no western or standalone war comic, an unverified-rights source set (local only).
+

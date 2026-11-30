@@ -1,0 +1,221 @@
+{
+ "pages": 14,
+ "M0_instrument": {
+  "ok": true,
+  "problems": []
+ },
+ "M1_failures": [],
+ "M2": {
+  "all-flash-017-p10": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "crime-does-not-pay-1953-p14": {
+   "rescued": 2,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 14233
+  },
+  "crime-patrol-016-p08": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "crime-patrol-016-p09": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "funny-stuff-wheaties-p14": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "love-tales-051-p17": {
+   "rescued": 1,
+   "changed_outside_zone": 30370,
+   "changed_inside_zone": 24552
+  },
+  "march-of-comics-004-p14": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "march-of-comics-004-p31": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "pepper-carrot-e03-p01": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "pepper-carrot-e06-p02": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "pepper-carrot-e08-p01": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "true-war-romances-01-p20": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "weird-comics-004-p03": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "weird-comics-004-p12": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  }
+ },
+ "M3_touched": [
+  {
+   "page": "crime-does-not-pay-1953-p14",
+   "rect": [
+    57,
+    958,
+    146,
+    1174
+   ],
+   "touched": true
+  },
+  {
+   "page": "crime-does-not-pay-1953-p14",
+   "rect": [
+    306,
+    664,
+    362,
+    699
+   ],
+   "touched": false
+  },
+  {
+   "page": "love-tales-051-p17",
+   "rect": [
+    731,
+    288,
+    856,
+    433
+   ],
+   "touched": true
+  }
+ ],
+ "M4_residual": {
+  "all-flash-017-p10": {
+   "A": 0,
+   "B": 0
+  },
+  "crime-does-not-pay-1953-p14": {
+   "A": 4,
+   "B": 4
+  },
+  "crime-patrol-016-p08": {
+   "A": 1,
+   "B": 1
+  },
+  "crime-patrol-016-p09": {
+   "A": 0,
+   "B": 0
+  },
+  "funny-stuff-wheaties-p14": {
+   "A": 0,
+   "B": 0
+  },
+  "love-tales-051-p17": {
+   "A": 2,
+   "B": 2
+  },
+  "march-of-comics-004-p14": {
+   "A": 1,
+   "B": 1
+  },
+  "march-of-comics-004-p31": {
+   "A": 1,
+   "B": 1
+  },
+  "pepper-carrot-e03-p01": {
+   "A": 0,
+   "B": 0
+  },
+  "pepper-carrot-e06-p02": {
+   "A": 0,
+   "B": 0
+  },
+  "pepper-carrot-e08-p01": {
+   "A": 0,
+   "B": 0
+  },
+  "true-war-romances-01-p20": {
+   "A": 0,
+   "B": 0
+  },
+  "weird-comics-004-p03": {
+   "A": 0,
+   "B": 0
+  },
+  "weird-comics-004-p12": {
+   "A": 1,
+   "B": 1
+  }
+ },
+ "rescued": [
+  {
+   "page": "crime-does-not-pay-1953-p14",
+   "rect": [
+    57,
+    958,
+    146,
+    1174
+   ],
+   "confidence": 0.773,
+   "coverage": 0.0609
+  },
+  {
+   "page": "crime-does-not-pay-1953-p14",
+   "rect": [
+    306,
+    664,
+    362,
+    699
+   ],
+   "confidence": 0.712,
+   "coverage": 0.0
+  },
+  {
+   "page": "love-tales-051-p17",
+   "rect": [
+    731,
+    288,
+    856,
+    433
+   ],
+   "confidence": 0.852,
+   "coverage": 0.0404
+  }
+ ],
+ "M2_summary": {
+  "pages_with_rescue": [
+   "crime-does-not-pay-1953-p14",
+   "love-tales-051-p17"
+  ],
+  "pages_with_changes_outside_zone": [
+   "love-tales-051-p17"
+  ],
+  "pages_without_rescue_but_different": []
+ },
+ "M4_summary": {
+  "A": 10,
+  "B": 10
+ },
+ "rescued_total": 3,
+ "touched_total": 2
+}
