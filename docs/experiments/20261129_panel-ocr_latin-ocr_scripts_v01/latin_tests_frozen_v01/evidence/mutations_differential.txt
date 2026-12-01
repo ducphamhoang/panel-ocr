@@ -1,0 +1,12 @@
+M02 score: f32 running sum instead of f64 mean cast
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 52.63s
+   real-map differential: 1049 maps, 4103 reference boxes, 4103 boxes from line_boxes, 0 maps differ
+M13 area: `< 8` -> `<= 8`
+   test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 25 filtered out; finished in 26.71s
+   real-map differential: 1049 maps, 4103 reference boxes, 4097 boxes from line_boxes, 6 maps differ
+M15 contours: hole contours dropped
+   test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 25 filtered out; finished in 26.23s
+   real-map differential: 1049 maps, 4103 reference boxes, 4095 boxes from line_boxes, 7 maps differ
+M18 score: mean over the component's own (foreground) pixels only
+   test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 25 filtered out; finished in 27.50s
+   real-map differential: 1049 maps, 4103 reference boxes, 4117 boxes from line_boxes, 11 maps differ

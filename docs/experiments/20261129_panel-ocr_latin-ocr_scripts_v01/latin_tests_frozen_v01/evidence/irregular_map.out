@@ -1,0 +1,16 @@
+contours 344: holes 10 (kept 1), dropped by area 334, dropped by score 3, kept 7
+    {'kind': 'outer', 'area': 234.0, 'rect': (140, 119, 40, 7), 's64cast': 0.8500000238418579, 's32pairwise': 0.8499999642372131, 'fate': 'kept'}
+    {'kind': 'outer', 'area': 743.0, 'rect': (20, 119, 40, 22), 's64cast': 0.5006234645843506, 's32pairwise': 0.5006234645843506, 'fate': 'score'}
+    {'kind': 'hole', 'area': 14.0, 'rect': (215, 105, 5, 5), 's64cast': 0.6499999761581421, 's32pairwise': 0.6499999761581421, 'fate': 'kept'}
+    {'kind': 'outer', 'area': 226.0, 'rect': (210, 100, 16, 17), 's64cast': 0.9247081875801086, 's32pairwise': 0.9247080683708191, 'fate': 'kept'}
+    {'kind': 'hole', 'area': 3670.0, 'rect': (122, 98, 76, 50), 's64cast': 0.14348800480365753, 's32pairwise': 0.14348800480365753, 'fate': 'score'}
+    {'kind': 'outer', 'area': 4188.5, 'rect': (120, 95, 81, 55), 's64cast': 0.24211013317108154, 's32pairwise': 0.24211011826992035, 'fate': 'score'}
+    {'kind': 'outer', 'area': 346.0, 'rect': (16, 94, 74, 12), 's64cast': 0.7954285740852356, 's32pairwise': 0.7954285740852356, 'fate': 'kept'}
+    {'kind': 'outer', 'area': 634.0, 'rect': (140, 71, 96, 15), 's64cast': 0.7976464033126831, 's32pairwise': 0.7976464033126831, 'fate': 'kept'}
+    {'kind': 'outer', 'area': 1473.0, 'rect': (30, 44, 170, 17), 's64cast': 0.7972428202629089, 's32pairwise': 0.7972428202629089, 'fate': 'kept'}
+    {'kind': 'outer', 'area': 661.0, 'rect': (20, 23, 100, 15), 's64cast': 0.7981828451156616, 's32pairwise': 0.7981828451156616, 'fate': 'kept'}
+decisions changed by an own-pixels mean: 2
+O1 boxes: [(0, 0, 48, 7), (0, 0, 89, 20), (49, 14, 96, 31), (0, 27, 32, 40), (90, 35, 94, 39), (85, 30, 96, 45), (51, 41, 76, 48)]
+RUST: b(0, 0, 48, 7), b(0, 0, 89, 20), b(49, 14, 96, 31), b(0, 27, 32, 40), b(90, 35, 94, 39), b(85, 30, 96, 45), b(51, 41, 76, 48)
+sum of all map values (f64): 5749.29998935014 foreground pixels: 6617
+sha256 of the map as little-endian f32, row-major: 376f902394c4496f7fe4ee0f738d380d3b772a399e05bb0e5a09fbb9c4f49050

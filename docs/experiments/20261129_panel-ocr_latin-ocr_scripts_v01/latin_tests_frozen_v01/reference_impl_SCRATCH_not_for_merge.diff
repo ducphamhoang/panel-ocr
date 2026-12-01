@@ -1,0 +1,685 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -38,7 +38,7 @@
+ image = { version = "0.25.5", default-features = false, features = [
+     "png", "jpeg", "webp", "tiff", "bmp", "pnm",
+ ] }
+-imageproc = "0.25.0"
++imageproc = { version = "0.25.0", default-features = false }
+ ndarray   = "0.16.1"
+ 
+ # --- concurrency ---
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3,6 +3,22 @@
+ version = 4
+ 
+ [[package]]
++name = "ab_glyph"
++version = "0.2.32"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "01c0457472c38ea5bd1c3b5ada5e368271cb550be7a4ca4a0b4634e9913f6cc2"
++dependencies = [
++ "ab_glyph_rasterizer",
++ "owned_ttf_parser",
++]
++
++[[package]]
++name = "ab_glyph_rasterizer"
++version = "0.1.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "366ffbaa4442f4684d91e2cd7c5ea7c4ed8add41959a31447066e279e432b618"
++
++[[package]]
+ name = "adler2"
+ version = "2.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -181,7 +197,7 @@
+ dependencies = [
+  "cfg-if",
+  "cpufeatures 0.3.0",
+- "rand_core",
++ "rand_core 0.10.1",
+ ]
+ 
+ [[package]]
+@@ -515,7 +531,7 @@
+  "js-sys",
+  "libc",
+  "r-efi",
+- "rand_core",
++ "rand_core 0.10.1",
+  "wasm-bindgen",
+ ]
+ 
+@@ -795,6 +811,23 @@
+ ]
+ 
+ [[package]]
++name = "imageproc"
++version = "0.25.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "602b4e8a4cc3e98372b766cd184ab532999bc0e839b7469e759511ccabc65d77"
++dependencies = [
++ "ab_glyph",
++ "approx",
++ "getrandom 0.2.17",
++ "image",
++ "itertools",
++ "nalgebra",
++ "num",
++ "rand 0.8.8",
++ "rand_distr",
++]
++
++[[package]]
+ name = "indexmap"
+ version = "2.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -830,6 +863,15 @@
+ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
+ 
+ [[package]]
++name = "itertools"
++version = "0.12.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ba291022dbbd398a455acf126c1e341954079855bc60dfdda641363bd6922569"
++dependencies = [
++ "either",
++]
++
++[[package]]
+ name = "itoa"
+ version = "1.0.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -859,6 +901,12 @@
+ checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
+ 
+ [[package]]
++name = "libm"
++version = "0.2.16"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
++
++[[package]]
+ name = "linux-raw-sys"
+ version = "0.12.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -945,6 +993,21 @@
+ ]
+ 
+ [[package]]
++name = "nalgebra"
++version = "0.32.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7b5c17de023a86f59ed79891b2e5d5a94c705dbe904a5b5c9c952ea6221b03e4"
++dependencies = [
++ "approx",
++ "matrixmultiply",
++ "num-complex",
++ "num-rational",
++ "num-traits",
++ "simba",
++ "typenum",
++]
++
++[[package]]
+ name = "ndarray"
+ version = "0.17.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -969,6 +1032,30 @@
+ ]
+ 
+ [[package]]
++name = "num"
++version = "0.4.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "35bd024e8b2ff75562e5f34e7f4905839deb4b22955ef5e73d2fea1b9813cb23"
++dependencies = [
++ "num-bigint",
++ "num-complex",
++ "num-integer",
++ "num-iter",
++ "num-rational",
++ "num-traits",
++]
++
++[[package]]
++name = "num-bigint"
++version = "0.4.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367"
++dependencies = [
++ "num-integer",
++ "num-traits",
++]
++
++[[package]]
+ name = "num-complex"
+ version = "0.4.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -987,12 +1074,34 @@
+ ]
+ 
+ [[package]]
++name = "num-iter"
++version = "0.1.46"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c92800bd69a1eac91786bcfe9da64a897eb72911b8dc3095decbd07429e8048b"
++dependencies = [
++ "num-integer",
++ "num-traits",
++]
++
++[[package]]
++name = "num-rational"
++version = "0.4.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824"
++dependencies = [
++ "num-bigint",
++ "num-integer",
++ "num-traits",
++]
++
++[[package]]
+ name = "num-traits"
+ version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+ dependencies = [
+  "autocfg",
++ "libm",
+ ]
+ 
+ [[package]]
+@@ -1038,6 +1147,21 @@
+ ]
+ 
+ [[package]]
++name = "owned_ttf_parser"
++version = "0.25.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "36820e9051aca1014ddc75770aab4d68bc1e9e632f0f5627c4086bc216fb583b"
++dependencies = [
++ "ttf-parser",
++]
++
++[[package]]
++name = "paste"
++version = "1.0.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
++
++[[package]]
+ name = "pc-cli"
+ version = "1.6.0"
+ dependencies = [
+@@ -1198,11 +1322,13 @@
+ version = "1.6.0"
+ dependencies = [
+  "image",
++ "imageproc",
+  "ort",
+  "pc-core",
+  "pc-ocr",
+  "pc-ort",
+  "pc-testkit",
++ "serde_json",
+  "sha2",
+  "tempfile",
+  "toml_edit",
+@@ -1320,6 +1446,15 @@
+ ]
+ 
+ [[package]]
++name = "ppv-lite86"
++version = "0.2.21"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9"
++dependencies = [
++ "zerocopy",
++]
++
++[[package]]
+ name = "proc-macro2"
+ version = "1.0.107"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1369,7 +1504,7 @@
+  "bytes",
+  "getrandom 0.4.3",
+  "lru-slab",
+- "rand",
++ "rand 0.10.2",
+  "rand_pcg",
+  "ring",
+  "rustc-hash",
+@@ -1413,13 +1548,43 @@
+ 
+ [[package]]
+ name = "rand"
++version = "0.8.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c"
++dependencies = [
++ "libc",
++ "rand_chacha",
++ "rand_core 0.6.4",
++]
++
++[[package]]
++name = "rand"
+ version = "0.10.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c7f5fa3a058cd35567ef9bfa5e75732bee0f9e4c55fa90477bef2dfcdbc4be80"
+ dependencies = [
+  "chacha20",
+  "getrandom 0.4.3",
+- "rand_core",
++ "rand_core 0.10.1",
++]
++
++[[package]]
++name = "rand_chacha"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
++dependencies = [
++ "ppv-lite86",
++ "rand_core 0.6.4",
++]
++
++[[package]]
++name = "rand_core"
++version = "0.6.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
++dependencies = [
++ "getrandom 0.2.17",
+ ]
+ 
+ [[package]]
+@@ -1429,12 +1594,22 @@
+ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+ 
+ [[package]]
++name = "rand_distr"
++version = "0.4.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "32cb0b9bc82b0a0876c2dd994a7e7a2683d3e7390ca40e6886785ef0c7e3ee31"
++dependencies = [
++ "num-traits",
++ "rand 0.8.8",
++]
++
++[[package]]
+ name = "rand_pcg"
+ version = "0.10.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "caa0f4137e1c0a72f4c651489402276c8e8e1cf081f3b0ba156d2cbeef09e86a"
+ dependencies = [
+- "rand_core",
++ "rand_core 0.10.1",
+ ]
+ 
+ [[package]]
+@@ -1616,6 +1791,15 @@
+ checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
+ 
+ [[package]]
++name = "safe_arch"
++version = "0.7.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "96b02de82ddbe1b636e6170c21be622223aea188ef2e139be0a5b219ec215323"
++dependencies = [
++ "bytemuck",
++]
++
++[[package]]
+ name = "serde"
+ version = "1.0.229"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1706,6 +1890,19 @@
+ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+ 
+ [[package]]
++name = "simba"
++version = "0.8.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "061507c94fc6ab4ba1c9a0305018408e312e17c041eb63bef8aa726fa33aceae"
++dependencies = [
++ "approx",
++ "num-complex",
++ "num-traits",
++ "paste",
++ "wide",
++]
++
++[[package]]
+ name = "simd-adler32"
+ version = "0.3.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2064,6 +2261,12 @@
+ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
+ 
+ [[package]]
++name = "ttf-parser"
++version = "0.25.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d2df906b07856748fa3f6e0ad0cbaa047052d4a7dd609e231c4f72cee8c36f31"
++
++[[package]]
+ name = "typenum"
+ version = "1.20.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2289,6 +2492,16 @@
+ checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
+ 
+ [[package]]
++name = "wide"
++version = "0.7.33"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0ce5da8ecb62bcd8ec8b7ea19f69a51275e91299be594ea5cc6ef7819e16cd03"
++dependencies = [
++ "bytemuck",
++ "safe_arch",
++]
++
++[[package]]
+ name = "winapi"
+ version = "0.3.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+--- a/crates/pc-ocr/Cargo.toml
++++ b/crates/pc-ocr/Cargo.toml
+@@ -27,6 +27,7 @@
+ image   = { workspace = true }
+ tracing = { workspace = true }
+ ort     = { workspace = true, optional = true }
++imageproc = { workspace = true }
+ 
+ [dev-dependencies]
+ # Self dev-dependency so integration tests (which link this crate as an external lib,
+@@ -36,3 +37,4 @@
+ sha2 = { workspace = true }
+ tempfile = { workspace = true }
+ toml_edit = { workspace = true }
++serde_json = { workspace = true }
+--- a/crates/pc-ocr/src/lib.rs
++++ b/crates/pc-ocr/src/lib.rs
+@@ -13,6 +13,7 @@
+ pub mod decode;
+ pub mod device_divergence;
+ pub mod engine;
++pub mod latin;
+ pub mod onnx;
+ pub mod post;
+ pub mod preprocess;
+--- /dev/null
++++ b/crates/pc-ocr/src/latin/charset.rs
+@@ -0,0 +1,35 @@
++//! PP-OCRv5 Latin character set.
++use std::sync::OnceLock;
++pub const LATIN_DICT_TXT: &str = include_str!("../../assets/ppocrv5_latin_dict.txt");
++pub const LATIN_NUM_CLASSES: usize = 838;
++pub struct LatinCharset {
++    symbols: Vec<&'static str>,
++}
++impl LatinCharset {
++    pub fn embedded() -> &'static LatinCharset {
++        static CS: OnceLock<LatinCharset> = OnceLock::new();
++        CS.get_or_init(|| {
++            let mut symbols = vec![""];
++            symbols.extend(
++                LATIN_DICT_TXT
++                    .strip_suffix('\n')
++                    .unwrap_or(LATIN_DICT_TXT)
++                    .split('\n'),
++            );
++            symbols.push(" ");
++            LatinCharset { symbols }
++        })
++    }
++    pub fn len(&self) -> usize {
++        self.symbols.len()
++    }
++    pub fn is_empty(&self) -> bool {
++        self.symbols.is_empty()
++    }
++    pub fn symbol(&self, class: usize) -> Option<&'static str> {
++        if class == 0 {
++            return None;
++        }
++        self.symbols.get(class).copied()
++    }
++}
+--- /dev/null
++++ b/crates/pc-ocr/src/latin/ctc.rs
+@@ -0,0 +1,34 @@
++//! CTC greedy decode with numpy-argmax (first maximum) semantics.
++use super::charset::{LatinCharset, LATIN_NUM_CLASSES};
++use pc_core::StageError;
++pub fn greedy_decode(scores: &[f32], num_classes: usize) -> Result<String, StageError> {
++    if num_classes != LATIN_NUM_CLASSES {
++        return Err(StageError::Inference(format!(
++            "recogniser has {num_classes} classes, expected {LATIN_NUM_CLASSES}"
++        )));
++    }
++    if !scores.len().is_multiple_of(num_classes) {
++        return Err(StageError::Inference(
++            "score buffer is not whole rows".into(),
++        ));
++    }
++    if scores.iter().any(|v| !v.is_finite()) {
++        return Err(StageError::Inference("non-finite recogniser score".into()));
++    }
++    let cs = LatinCharset::embedded();
++    let mut out = String::new();
++    let mut prev = usize::MAX;
++    for row in scores.chunks_exact(num_classes) {
++        let mut best = 0;
++        for (i, &v) in row.iter().enumerate() {
++            if v > row[best] {
++                best = i;
++            }
++        }
++        if best != prev && best != 0 {
++            out.push_str(cs.symbol(best).unwrap_or(""));
++        }
++        prev = best;
++    }
++    Ok(out)
++}
+--- /dev/null
++++ b/crates/pc-ocr/src/latin/db.rs
+@@ -0,0 +1,97 @@
++//! DB post-processing (imageproc recipe from the adjudicator's probe).
++use super::{geometry::LineBox, params::DbParams};
++use pc_core::StageError;
++pub struct ProbMap<'a> {
++    pub width: usize,
++    pub height: usize,
++    pub data: &'a [f32],
++}
++fn shoelace(p: &[(i64, i64)]) -> f64 {
++    let n = p.len();
++    if n < 3 {
++        return 0.0;
++    }
++    let mut s = 0i64;
++    for i in 0..n {
++        let (x0, y0) = p[i];
++        let (x1, y1) = p[(i + 1) % n];
++        s += x0 * y1 - x1 * y0;
++    }
++    (s as f64 / 2.0).abs()
++}
++fn inside_or_on(p: &[(i64, i64)], x: i64, y: i64) -> bool {
++    let n = p.len();
++    for i in 0..n {
++        let (ax, ay) = p[i];
++        let (bx, by) = p[(i + 1) % n];
++        let cross = (bx - ax) * (y - ay) - (by - ay) * (x - ax);
++        if cross == 0 && x >= ax.min(bx) && x <= ax.max(bx) && y >= ay.min(by) && y <= ay.max(by) {
++            return true;
++        }
++    }
++    let (px, py) = (x as f64, y as f64);
++    let mut c = false;
++    for i in 0..n {
++        let (ax, ay) = (p[i].0 as f64, p[i].1 as f64);
++        let (bx, by) = (p[(i + 1) % n].0 as f64, p[(i + 1) % n].1 as f64);
++        if (ay > py) != (by > py) && px < (bx - ax) * (py - ay) / (by - ay) + ax {
++            c = !c;
++        }
++    }
++    c
++}
++pub fn line_boxes(
++    map: &ProbMap<'_>,
++    pw: u32,
++    ph: u32,
++    cw: u32,
++    ch: u32,
++    p: &DbParams,
++) -> Result<Vec<LineBox>, StageError> {
++    if map.width == 0 || map.height == 0 || map.data.len() != map.width * map.height {
++        return Err(StageError::Inference("probability map size".into()));
++    }
++    if map.data.iter().any(|v| !v.is_finite()) {
++        return Err(StageError::Inference("non-finite probability".into()));
++    }
++    let bin = image::GrayImage::from_fn(map.width as u32, map.height as u32, |x, y| {
++        image::Luma([u8::from(
++            map.data[y as usize * map.width + x as usize] > p.db_thresh,
++        )])
++    });
++    let contours = imageproc::contours::find_contours::<i64>(&bin);
++    let (fx, fy) = (pw as f64 / map.width as f64, ph as f64 / map.height as f64);
++    let mut out = Vec::new();
++    for c in contours {
++        let pts: Vec<(i64, i64)> = c.points.iter().map(|q| (q.x, q.y)).collect();
++        if shoelace(&pts) < p.min_area {
++            continue;
++        }
++        let x = pts.iter().map(|q| q.0).min().unwrap();
++        let y = pts.iter().map(|q| q.1).min().unwrap();
++        let bw = pts.iter().map(|q| q.0).max().unwrap() - x + 1;
++        let bh = pts.iter().map(|q| q.1).max().unwrap() - y + 1;
++        let (mut s, mut n) = (0f64, 0usize);
++        for yy in y..y + bh {
++            for xx in x..x + bw {
++                if inside_or_on(&pts, xx, yy) {
++                    s += map.data[yy as usize * map.width + xx as usize] as f64;
++                    n += 1;
++                }
++            }
++        }
++        if ((s / n as f64) as f32) < p.box_thresh {
++            continue;
++        }
++        let (bwf, bhf) = (bw as f64, bh as f64);
++        let d = bwf * bhf * p.unclip / (2.0 * (bwf + bhf));
++        let pad = p.pad as f64;
++        out.push(LineBox {
++            x0: (((x as f64 - d) * fx - pad).max(0.0)) as i64,
++            y0: (((y as f64 - d) * fy - pad).max(0.0)) as i64,
++            x1: (((x as f64 + bwf + d) * fx - pad).min(cw as f64)) as i64,
++            y1: (((y as f64 + bhf + d) * fy - pad).min(ch as f64)) as i64,
++        });
++    }
++    Ok(out)
++}
+--- /dev/null
++++ b/crates/pc-ocr/src/latin/geometry.rs
+@@ -0,0 +1,29 @@
++//! Input sizes and line crops.
++use super::params::{DbParams, LINE_PAD, MIN_LINE_SIDE, REC_HEIGHT, REC_MIN_WIDTH};
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
++pub struct LineBox {
++    pub x0: i64,
++    pub y0: i64,
++    pub x1: i64,
++    pub y1: i64,
++}
++pub fn det_input_size(padded_w: u32, padded_h: u32, p: &DbParams) -> (u32, u32) {
++    let (w, h) = (padded_w as f64, padded_h as f64);
++    let sc = p.scale.min(p.max_side / w.max(h));
++    let nh = ((h * sc / 32.0).round_ties_even() as u32 * 32).max(32);
++    let nw = ((w * sc / 32.0).round_ties_even() as u32 * 32).max(32);
++    (nw, nh)
++}
++pub fn rec_input_width(w: u32, h: u32) -> u32 {
++    ((REC_HEIGHT as f64 * w as f64 / h as f64).round_ties_even() as u32).max(REC_MIN_WIDTH)
++}
++pub fn line_crop_rect(b: &LineBox, crop_w: u32, crop_h: u32) -> Option<(u32, u32, u32, u32)> {
++    let pad = LINE_PAD as i64;
++    let x0 = (b.x0 - pad).max(0);
++    let y0 = (b.y0 - pad).max(0);
++    let x1 = (b.x1 + pad).min(crop_w as i64);
++    let y1 = (b.y1 + pad).min(crop_h as i64);
++    let (w, h) = (x1 - x0, y1 - y0);
++    let m = MIN_LINE_SIDE as i64;
++    (w >= m && h >= m).then_some((x0 as u32, y0 as u32, w as u32, h as u32))
++}
+--- /dev/null
++++ b/crates/pc-ocr/src/latin/mod.rs
+@@ -0,0 +1,7 @@
++//! SCRATCH reference implementation of the Latin engine's model-free parts (NOT for merge).
++pub mod charset;
++pub mod ctc;
++pub mod db;
++pub mod geometry;
++pub mod order;
++pub mod params;
+--- /dev/null
++++ b/crates/pc-ocr/src/latin/order.rs
+@@ -0,0 +1,22 @@
++//! O1 reading order (total order) and the line join.
++use super::geometry::LineBox;
++pub fn order_o1(mut boxes: Vec<LineBox>) -> Vec<LineBox> {
++    boxes.sort_by(|a, b| {
++        let ca = (a.y0 + a.y1) as f64 / 2.0;
++        let cb = (b.y0 + b.y1) as f64 / 2.0;
++        ca.total_cmp(&cb)
++            .then(a.x0.cmp(&b.x0))
++            .then(a.y0.cmp(&b.y0))
++            .then(a.x1.cmp(&b.x1))
++            .then(a.y1.cmp(&b.y1))
++    });
++    boxes
++}
++pub fn join_lines<S: AsRef<str>>(lines: &[S]) -> String {
++    lines
++        .iter()
++        .map(|l| l.as_ref().trim())
++        .filter(|l| !l.is_empty())
++        .collect::<Vec<_>>()
++        .join(" ")
++}
+--- /dev/null
++++ b/crates/pc-ocr/src/latin/params.rs
+@@ -0,0 +1,24 @@
++//! Frozen detector constants (spec 16.57 item 1).
++#[derive(Debug, Clone, Copy, PartialEq)]
++pub struct DbParams {
++    pub scale: f64,
++    pub max_side: f64,
++    pub db_thresh: f32,
++    pub box_thresh: f32,
++    pub unclip: f64,
++    pub min_area: f64,
++    pub pad: u32,
++}
++pub const FROZEN_DB_PARAMS: DbParams = DbParams {
++    scale: 2.0,
++    max_side: 960.0,
++    db_thresh: 0.3,
++    box_thresh: 0.6,
++    unclip: 1.5,
++    min_area: 8.0,
++    pad: 16,
++};
++pub const LINE_PAD: u32 = 4;
++pub const MIN_LINE_SIDE: u32 = 6;
++pub const REC_HEIGHT: u32 = 48;
++pub const REC_MIN_WIDTH: u32 = 16;

@@ -1,0 +1,64 @@
+M01 score: keep iff mean > 0.6 (`<` -> `<=` at box_thresh)
+   red: 1 -> the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6
+M02 score: f32 running sum instead of f64 mean cast
+   red: 1 -> the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6
+M03 score: uncast f64 mean compared with 0.6_f64
+   red: 1 -> the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6
+M04 score: uncast f64 mean compared with 0.6_f32 widened
+   red: 1 -> the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6
+M05 crop: numpy wrap-around on negative end index
+   red: 1 -> a_line_box_ending_in_the_padding_yields_no_crop_instead_of_numpy_wrap
+M06 O1: stable sort on (centre_y, x0) only
+   red: 1 -> o1_is_a_total_order_so_ties_do_not_depend_on_input_order
+M07 O1: tie key order x1 before y0
+   red: 1 -> o1_is_a_total_order_so_ties_do_not_depend_on_input_order
+M08 O1: floor-division centre (g8 harness)
+   red: 2 -> an_irregular_map_yields_the_reference_line_boxes, o1_compares_the_centre_as_a_half_integer
+M09 O1: deduplicate equal boxes
+   red: 1 -> o1_is_a_total_order_so_ties_do_not_depend_on_input_order
+M10 join: no trim (drop only empty strings)
+   red: 2 -> line_texts_are_trimmed_empty_ones_dropped_and_joined_with_one_space, the_join_keeps_inner_spaces_and_blank_lines_give_empty_text
+M11 join: trim but keep empty lines
+   red: 2 -> line_texts_are_trimmed_empty_ones_dropped_and_joined_with_one_space, the_join_keeps_inner_spaces_and_blank_lines_give_empty_text
+M12 join: collapse inner whitespace
+   red: 1 -> the_join_keeps_inner_spaces_and_blank_lines_give_empty_text
+M13 area: `< 8` -> `<= 8`
+   red: 1 -> contour_area_is_the_border_polygon_area_and_8_is_kept
+M14 area: pixel count of the filled contour instead of shoelace
+   red: 2 -> an_irregular_map_yields_the_reference_line_boxes, contour_area_is_the_border_polygon_area_and_8_is_kept
+M15 contours: hole contours dropped
+   red: 3 -> a_hole_contour_is_scored_like_any_other_and_can_be_kept, an_irregular_map_yields_the_reference_line_boxes, far_edges_in_the_padding_truncate_toward_zero
+M16 contours: outer borders only, nothing inside a hole (RETR_EXTERNAL)
+   red: 3 -> a_hole_contour_is_scored_like_any_other_and_can_be_kept, a_line_nested_inside_a_hollow_frame_is_still_found, an_irregular_map_yields_the_reference_line_boxes
+M17 unclip from minAreaRect-like point extents (bw-1, bh-1)
+   red: 11 -> a_hole_contour_is_scored_like_any_other_and_can_be_kept, a_line_nested_inside_a_hollow_frame_is_still_found, a_solid_rectangle_becomes_one_unclipped_line_box, an_irregular_map_yields_the_reference_line_boxes, contour_area_is_the_border_polygon_area_and_8_is_kept, db_thresh_is_strict_and_compared_in_f32, diagonally_touching_regions_form_one_line, far_edges_in_the_padding_truncate_toward_zero, o1_orders_by_centre_y_not_by_top_edge, o1_reads_a_row_left_to_right, the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6
+M18 score: mean over the component's own (foreground) pixels only
+   red: 3 -> a_line_nested_inside_a_hollow_frame_is_still_found, an_irregular_map_yields_the_reference_line_boxes, the_score_covers_enclosed_holes_so_a_hollow_ring_is_dropped
+M19 binarise: `>=` instead of `>`
+   red: 1 -> db_thresh_is_strict_and_compared_in_f32
+M20 binarise: f64 compare
+   red: 1 -> db_thresh_is_strict_and_compared_in_f32
+M21 db: no non-finite check
+   red: 1 -> a_non_finite_map_value_is_an_inference_error_even_outside_any_line
+M22 db: non-finite check only on the pixels a scored contour covers (global check removed)
+   red: 1 -> a_non_finite_map_value_is_an_inference_error_even_outside_any_line
+M23 db: floor instead of trunc on far edges
+   red: 1 -> far_edges_in_the_padding_truncate_toward_zero
+M24 db: wrong-length map returns Ok(vec![]) instead of Err
+   red: 1 -> a_map_of_the_wrong_length_is_an_inference_error
+M25 ctc: no non-finite check
+   red: 1 -> a_non_finite_score_is_an_inference_error_not_a_character
+M26 ctc: non-finite checked only for NaN
+   red: 1 -> a_non_finite_score_is_an_inference_error_not_a_character
+M27 ctc: argmax takes the last maximum
+   red: 2 -> a_tie_with_the_blank_class_emits_nothing, argmax_ties_pick_the_lowest_class_index_like_numpy
+M28 ctc: no repeat collapse
+   red: 1 -> greedy_decode_collapses_repeats_drops_blanks_and_splits_on_blank
+M29 geometry: det size rounds ties away
+   red: 1 -> det_input_size_rounds_half_to_even_like_python
+M30 geometry: crop min side 5
+   red: 1 -> line_crops_pad_by_4_clamp_and_require_6_px
+M31 charset: no trailing space class
+   red: 3 -> charset_maps_pinned_indices_to_the_official_dictionary_order, the_charset_has_838_classes, the_space_class_decodes_to_a_space_between_words
+M32 db: scale with map/padded inverted (fx = 1)
+   red: 2 -> an_irregular_map_yields_the_reference_line_boxes, boxes_are_scaled_back_from_the_resized_map_and_clamped

@@ -1,0 +1,52 @@
+   Compiling pc-ocr v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/ocr_tests_final/work/repo/crates/pc-ocr)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2.35s
+     Running tests/lo1_latin_ctc.rs (target/debug/deps/lo1_latin_ctc-5c779584a7cc243c)
+
+running 12 tests
+test a_tie_with_the_blank_class_emits_nothing ... ok
+test a_non_finite_score_is_an_inference_error_not_a_character ... ok
+test a_buffer_that_is_not_whole_rows_is_an_inference_error ... ok
+test argmax_ties_pick_the_lowest_class_index_like_numpy ... ok
+test charset_maps_pinned_indices_to_the_official_dictionary_order ... ok
+test duplicate_dictionary_entries_keep_their_own_indices ... ok
+test the_charset_has_838_classes ... ok
+test greedy_decode_collapses_repeats_drops_blanks_and_splits_on_blank ... ok
+test the_space_class_decodes_to_a_space_between_words ... ok
+test the_vendored_dictionary_is_the_pinned_official_file_byte_for_byte ... ok
+test a_class_count_other_than_838_is_an_inference_error ... ok
+test zero_time_steps_decode_to_the_empty_string ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lo2_latin_lines.rs (target/debug/deps/lo2_latin_lines-aa37b4c0839fe30e)
+
+running 26 tests
+test a_line_box_ending_in_the_padding_yields_no_crop_instead_of_numpy_wrap ... ok
+test a_map_of_the_wrong_length_is_an_inference_error ... ok
+test a_non_finite_map_value_is_an_inference_error_even_outside_any_line ... ok
+test a_region_scoring_below_box_thresh_is_dropped ... ok
+test a_hole_contour_is_scored_like_any_other_and_can_be_kept ... ok
+test a_solid_rectangle_becomes_one_unclipped_line_box ... ok
+test contour_area_is_the_border_polygon_area_and_8_is_kept ... ok
+test db_thresh_is_strict_and_compared_in_f32 ... ok
+test det_input_size_rounds_half_to_even_like_python ... ok
+test diagonally_touching_regions_form_one_line ... ok
+test far_edges_in_the_padding_truncate_toward_zero ... ok
+test line_crops_pad_by_4_clamp_and_require_6_px ... ok
+test line_texts_are_trimmed_empty_ones_dropped_and_joined_with_one_space ... ok
+test o1_compares_the_centre_as_a_half_integer ... ok
+test o1_is_a_total_order_so_ties_do_not_depend_on_input_order ... ok
+test o1_orders_by_centre_y_not_by_top_edge ... ok
+test o1_reads_a_row_left_to_right ... ok
+test real_probability_maps_give_the_opencv_reference_box_multiset ... ignored, opt-in differential: needs locally dumped real probability maps in $PANEL_OCR_LATIN_DB_MAPS
+test rec_input_width_rounds_half_to_even_and_floors_at_16 ... ok
+test the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6 ... ok
+test the_db_constants_are_the_frozen_experiment_values ... ok
+test the_join_keeps_inner_spaces_and_blank_lines_give_empty_text ... ok
+test the_score_covers_enclosed_holes_so_a_hollow_ring_is_dropped ... ok
+test a_line_nested_inside_a_hollow_frame_is_still_found ... ok
+test an_irregular_map_yields_the_reference_line_boxes ... ok
+test boxes_are_scaled_back_from_the_resized_map_and_clamped ... ok
+
+test result: ok. 25 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

@@ -1,0 +1,65 @@
+rect: O1 [(9, 0, 38, 16)]
+     {'kind': 'outer', 'area': 133.0, 'rect': (30, 20, 20, 8), 's64cast': 0.8999999761581421, 's32pairwise': 0.8999999761581421, 'fate': 'kept'}
+lowscore: O1 []
+     {'kind': 'outer', 'area': 133.0, 'rect': (30, 20, 20, 8), 's64cast': 0.5, 's32pairwise': 0.5, 'fate': 'score'}
+exact0.3: O1 []
+halo: O1 [(9, 0, 38, 16)]
+     {'kind': 'outer', 'area': 133.0, 'rect': (30, 20, 20, 8), 's64cast': 0.8999999761581421, 's32pairwise': 0.8999999761581421, 'fate': 'kept'}
+3x4: O1 []
+     {'kind': 'outer', 'area': 6.0, 'rect': (30, 20, 4, 3), 'fate': 'area'}
+4x4: O1 [(12, 2, 19, 9)]
+     {'kind': 'outer', 'area': 9.0, 'rect': (30, 20, 4, 4), 's64cast': 0.9900000095367432, 's32pairwise': 0.9900000095367432, 'fate': 'kept'}
+3x5 (area exactly 8): O1 [(12, 2, 20, 8)]
+     {'kind': 'outer', 'area': 8.0, 'rect': (30, 20, 5, 3), 's64cast': 0.9900000095367432, 's32pairwise': 0.9899998903274536, 'fate': 'kept'}
+ring: O1 []
+     {'kind': 'hole', 'area': 649.0, 'rect': (24, 14, 32, 22), 's64cast': 0.12857142090797424, 's32pairwise': 0.12857143580913544, 'fate': 'score'}
+     {'kind': 'outer', 'area': 1131.0, 'rect': (20, 10, 40, 30), 's64cast': 0.44999998807907104, 's32pairwise': 0.44999998807907104, 'fate': 'score'}
+pinhole: O1 [(0, 0, 56, 32)]
+     {'kind': 'hole', 'area': 7.0, 'rect': (38, 23, 4, 4), 'fate': 'area'}
+     {'kind': 'outer', 'area': 1131.0, 'rect': (20, 10, 40, 30), 's64cast': 0.8969999551773071, 's32pairwise': 0.8970000147819519, 'fate': 'kept'}
+corner-touch: O1 [(0, 0, 21, 21)]
+     {'kind': 'outer', 'area': 162.0, 'rect': (10, 10, 20, 20), 's64cast': 0.8999999761581421, 's32pairwise': 0.8999999165534973, 'fate': 'kept'}
+nested: O1 [(8, 0, 49, 19)]
+     {'kind': 'outer', 'area': 261.0, 'rect': (30, 20, 30, 10), 's64cast': 0.949999988079071, 's32pairwise': 0.9499998688697815, 'fate': 'kept'}
+     {'kind': 'hole', 'area': 3598.0, 'rect': (7, 7, 81, 46), 's64cast': 0.13605588674545288, 's32pairwise': 0.13605588674545288, 'fate': 'score'}
+     {'kind': 'outer', 'area': 4116.0, 'rect': (5, 5, 85, 50), 's64cast': 0.23096470534801483, 's32pairwise': 0.23096470534801483, 'fate': 'score'}
+scaled: O1 [(0, 0, 199, 8)]
+     {'kind': 'outer', 'area': 8257.0, 'rect': (40, 20, 360, 24), 's64cast': 0.800000011920929, 's32pairwise': 0.8000001311302185, 'fate': 'kept'}
+far-edge-trunc: O1 [(0, 0, -3, -9)]
+     {'kind': 'outer', 'area': 27.0, 'rect': (0, 0, 10, 4), 's64cast': 0.8999999761581421, 's32pairwise': 0.8999999761581421, 'fate': 'kept'}
+order: O1 [(41, 0, 64, 8), (0, 0, 19, 29)]
+     {'kind': 'outer', 'area': 57.0, 'rect': (60, 18, 20, 4), 's64cast': 0.8999999761581421, 's32pairwise': 0.8999999761581421, 'fate': 'kept'}
+     {'kind': 'outer', 'area': 261.0, 'rect': (20, 10, 10, 30), 's64cast': 0.8999999761581421, 's32pairwise': 0.8999999761581421, 'fate': 'kept'}
+same-row: O1 [(1, 11, 26, 20), (41, 11, 64, 20)]
+     {'kind': 'outer', 'area': 57.0, 'rect': (60, 30, 20, 4), 's64cast': 0.8999999761581421, 's32pairwise': 0.8999999761581421, 'fate': 'kept'}
+     {'kind': 'outer', 'area': 57.0, 'rect': (20, 30, 20, 4), 's64cast': 0.8999999761581421, 's32pairwise': 0.8999999761581421, 'fate': 'kept'}
+kept-hole: O1 [(20, 5, 28, 13), (0, 0, 56, 32)]
+     {'kind': 'hole', 'area': 14.0, 'rect': (38, 23, 5, 5), 's64cast': 0.6214285492897034, 's32pairwise': 0.6214284896850586, 'fate': 'kept'}
+     {'kind': 'outer', 'area': 1131.0, 'rect': (20, 10, 40, 30), 's64cast': 0.8951249718666077, 's32pairwise': 0.8951250314712524, 'fate': 'kept'}
+score-keep f64-cast 0.6000000238418579 == 0.6f32: True | f32 pairwise 0.5999999046325684 | f32 sequential 0.5999999642372131 | f64 uncast 0.5999999986961484
+score-keep: O1 [(11, 1, 25, 15)]
+     {'kind': 'outer', 'area': 49.0, 'rect': (30, 20, 8, 8), 's64cast': 0.6000000238418579, 's32pairwise': 0.5999999046325684, 'fate': 'kept'}
+score-drop f64-cast 0.5999999642372131 == 0.6f32: False | f32 pairwise 0.6000000238418579 | f32 sequential 0.6000001430511475 | f64 uncast 0.5999999921768904
+score-drop: O1 []
+     {'kind': 'outer', 'area': 21.0, 'rect': (30, 20, 8, 4), 's64cast': 0.5999999642372131, 's32pairwise': 0.6000000238418579, 'fate': 'score'}
+o1 half [(50, 0, 60, 30), (0, 0, 10, 31)] | floor-division centre (g8 harness) would give [(0, 0, 10, 31), (50, 0, 60, 30)]
+o1 ties [(5, 10, 20, 20), (5, 10, 20, 20), (5, 10, 30, 20), (5, 12, 20, 18), (5, 12, 30, 18)] centres [15.0, 15.0, 15.0, 15.0, 15.0]
+crop (10, 10, 50, 30) ratified (6, 6, 48, 28) numpy-wrap (6, 6, 48, 28)
+crop (0, 0, 3, 3) ratified (0, 0, 7, 7) numpy-wrap (0, 0, 7, 7)
+crop (0, 0, 1, 1) ratified None numpy-wrap None
+crop (98, 98, 100, 100) ratified (94, 94, 6, 6) numpy-wrap (94, 94, 6, 6)
+crop (0, 0, 40, -15) ratified None numpy-wrap (0, 0, 44, 89)
+crop (0, 0, -11, 20) ratified None numpy-wrap (0, 0, 93, 24)
+det_size 232x40 (448, 64)
+det_size 64x64 (128, 128)
+det_size 33x33 (64, 64)
+det_size 5000x32 (960, 32)
+det_size 1000x200 (960, 192)
+det_size 136x72 (256, 128)
+rec_width (27, 32) 40
+rec_width (81, 32) 122
+rec_width (5, 96) 16
+rec_width (100, 48) 100
+rec_width (300, 20) 720
+join 'Hello world !' | plain join '  Hello       world  ! ' | trim, keep empty 'Hello   world !'
+join 'a  b c' '' ''

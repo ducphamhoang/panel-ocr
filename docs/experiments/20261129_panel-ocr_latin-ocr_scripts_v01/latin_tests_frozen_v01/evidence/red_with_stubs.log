@@ -1,0 +1,931 @@
+   Compiling pc-ocr v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/ocr_tests_final/work/repo/crates/pc-ocr)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2.02s
+     Running tests/lo1_latin_ctc.rs (target/debug/deps/lo1_latin_ctc-5c779584a7cc243c)
+
+running 12 tests
+test a_non_finite_score_is_an_inference_error_not_a_character ... FAILED
+test a_tie_with_the_blank_class_emits_nothing ... FAILED
+test a_buffer_that_is_not_whole_rows_is_an_inference_error ... FAILED
+test a_class_count_other_than_838_is_an_inference_error ... FAILED
+test duplicate_dictionary_entries_keep_their_own_indices ... FAILED
+test charset_maps_pinned_indices_to_the_official_dictionary_order ... FAILED
+test argmax_ties_pick_the_lowest_class_index_like_numpy ... FAILED
+test the_charset_has_838_classes ... FAILED
+test greedy_decode_collapses_repeats_drops_blanks_and_splits_on_blank ... FAILED
+test the_vendored_dictionary_is_the_pinned_official_file_byte_for_byte ... ok
+test the_space_class_decodes_to_a_space_between_words ... FAILED
+test zero_time_steps_decode_to_the_empty_string ... FAILED
+
+failures:
+
+---- a_non_finite_score_is_an_inference_error_not_a_character stdout ----
+
+thread 'a_non_finite_score_is_an_inference_error_not_a_character' (31874) panicked at crates/pc-ocr/src/latin/ctc.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::ctc::greedy_decode
+             at ./src/latin/ctc.rs:3:5
+   4: a_non_finite_score_is_an_inference_error_not_a_character
+             at ./tests/lo1_latin_ctc.rs:180:19
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:172:62
+   6: call_once<lo1_latin_ctc::a_non_finite_score_is_an_inference_error_not_a_character::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_tie_with_the_blank_class_emits_nothing stdout ----
+
+thread 'a_tie_with_the_blank_class_emits_nothing' (31875) panicked at crates/pc-ocr/src/latin/ctc.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::ctc::greedy_decode
+             at ./src/latin/ctc.rs:3:5
+   4: a_tie_with_the_blank_class_emits_nothing
+             at ./tests/lo1_latin_ctc.rs:125:16
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:121:46
+   6: call_once<lo1_latin_ctc::a_tie_with_the_blank_class_emits_nothing::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_buffer_that_is_not_whole_rows_is_an_inference_error stdout ----
+
+thread 'a_buffer_that_is_not_whole_rows_is_an_inference_error' (31872) panicked at crates/pc-ocr/src/latin/ctc.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::ctc::greedy_decode
+             at ./src/latin/ctc.rs:3:5
+   4: a_buffer_that_is_not_whole_rows_is_an_inference_error
+             at ./tests/lo1_latin_ctc.rs:160:9
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:157:59
+   6: call_once<lo1_latin_ctc::a_buffer_that_is_not_whole_rows_is_an_inference_error::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_class_count_other_than_838_is_an_inference_error stdout ----
+
+thread 'a_class_count_other_than_838_is_an_inference_error' (31873) panicked at crates/pc-ocr/src/latin/ctc.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::ctc::greedy_decode
+             at ./src/latin/ctc.rs:3:5
+   4: a_class_count_other_than_838_is_an_inference_error
+             at ./tests/lo1_latin_ctc.rs:148:11
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:146:56
+   6: call_once<lo1_latin_ctc::a_class_count_other_than_838_is_an_inference_error::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- duplicate_dictionary_entries_keep_their_own_indices stdout ----
+
+thread 'duplicate_dictionary_entries_keep_their_own_indices' (31878) panicked at crates/pc-ocr/src/latin/charset.rs:6:9:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::charset::LatinCharset::embedded
+             at ./src/latin/charset.rs:6:9
+   4: duplicate_dictionary_entries_keep_their_own_indices
+             at ./tests/lo1_latin_ctc.rs:87:14
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:86:57
+   6: call_once<lo1_latin_ctc::duplicate_dictionary_entries_keep_their_own_indices::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- charset_maps_pinned_indices_to_the_official_dictionary_order stdout ----
+
+thread 'charset_maps_pinned_indices_to_the_official_dictionary_order' (31877) panicked at crates/pc-ocr/src/latin/charset.rs:6:9:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::charset::LatinCharset::embedded
+             at ./src/latin/charset.rs:6:9
+   4: charset_maps_pinned_indices_to_the_official_dictionary_order
+             at ./tests/lo1_latin_ctc.rs:70:14
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:69:66
+   6: call_once<lo1_latin_ctc::charset_maps_pinned_indices_to_the_official_dictionary_order::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- argmax_ties_pick_the_lowest_class_index_like_numpy stdout ----
+
+thread 'argmax_ties_pick_the_lowest_class_index_like_numpy' (31876) panicked at crates/pc-ocr/src/latin/ctc.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::ctc::greedy_decode
+             at ./src/latin/ctc.rs:3:5
+   4: argmax_ties_pick_the_lowest_class_index_like_numpy
+             at ./tests/lo1_latin_ctc.rs:115:16
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:111:56
+   6: call_once<lo1_latin_ctc::argmax_ties_pick_the_lowest_class_index_like_numpy::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_charset_has_838_classes stdout ----
+
+thread 'the_charset_has_838_classes' (31880) panicked at crates/pc-ocr/src/latin/charset.rs:6:9:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::charset::LatinCharset::embedded
+             at ./src/latin/charset.rs:6:9
+   4: the_charset_has_838_classes
+             at ./tests/lo1_latin_ctc.rs:62:16
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:60:33
+   6: call_once<lo1_latin_ctc::the_charset_has_838_classes::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- greedy_decode_collapses_repeats_drops_blanks_and_splits_on_blank stdout ----
+
+thread 'greedy_decode_collapses_repeats_drops_blanks_and_splits_on_blank' (31879) panicked at crates/pc-ocr/src/latin/ctc.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::ctc::greedy_decode
+             at ./src/latin/ctc.rs:3:5
+   4: greedy_decode_collapses_repeats_drops_blanks_and_splits_on_blank
+             at ./tests/lo1_latin_ctc.rs:105:16
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:101:70
+   6: call_once<lo1_latin_ctc::greedy_decode_collapses_repeats_drops_blanks_and_splits_on_blank::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_space_class_decodes_to_a_space_between_words stdout ----
+
+thread 'the_space_class_decodes_to_a_space_between_words' (31881) panicked at crates/pc-ocr/src/latin/ctc.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::ctc::greedy_decode
+             at ./src/latin/ctc.rs:3:5
+   4: the_space_class_decodes_to_a_space_between_words
+             at ./tests/lo1_latin_ctc.rs:132:16
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:130:54
+   6: call_once<lo1_latin_ctc::the_space_class_decodes_to_a_space_between_words::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- zero_time_steps_decode_to_the_empty_string stdout ----
+
+thread 'zero_time_steps_decode_to_the_empty_string' (31883) panicked at crates/pc-ocr/src/latin/ctc.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::ctc::greedy_decode
+             at ./src/latin/ctc.rs:3:5
+   4: zero_time_steps_decode_to_the_empty_string
+             at ./tests/lo1_latin_ctc.rs:138:16
+   5: {closure#0}
+             at ./tests/lo1_latin_ctc.rs:137:48
+   6: call_once<lo1_latin_ctc::zero_time_steps_decode_to_the_empty_string::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    a_buffer_that_is_not_whole_rows_is_an_inference_error
+    a_class_count_other_than_838_is_an_inference_error
+    a_non_finite_score_is_an_inference_error_not_a_character
+    a_tie_with_the_blank_class_emits_nothing
+    argmax_ties_pick_the_lowest_class_index_like_numpy
+    charset_maps_pinned_indices_to_the_official_dictionary_order
+    duplicate_dictionary_entries_keep_their_own_indices
+    greedy_decode_collapses_repeats_drops_blanks_and_splits_on_blank
+    the_charset_has_838_classes
+    the_space_class_decodes_to_a_space_between_words
+    zero_time_steps_decode_to_the_empty_string
+
+test result: FAILED. 1 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+error: test failed, to rerun pass `-p pc-ocr --test lo1_latin_ctc`
+     Running tests/lo2_latin_lines.rs (target/debug/deps/lo2_latin_lines-aa37b4c0839fe30e)
+
+running 26 tests
+test a_hole_contour_is_scored_like_any_other_and_can_be_kept ... FAILED
+test a_map_of_the_wrong_length_is_an_inference_error ... FAILED
+test a_line_box_ending_in_the_padding_yields_no_crop_instead_of_numpy_wrap ... FAILED
+test a_line_nested_inside_a_hollow_frame_is_still_found ... FAILED
+test a_non_finite_map_value_is_an_inference_error_even_outside_any_line ... FAILED
+test a_solid_rectangle_becomes_one_unclipped_line_box ... FAILED
+test a_region_scoring_below_box_thresh_is_dropped ... FAILED
+test contour_area_is_the_border_polygon_area_and_8_is_kept ... FAILED
+test boxes_are_scaled_back_from_the_resized_map_and_clamped ... FAILED
+test det_input_size_rounds_half_to_even_like_python ... FAILED
+test db_thresh_is_strict_and_compared_in_f32 ... FAILED
+test diagonally_touching_regions_form_one_line ... FAILED
+test line_crops_pad_by_4_clamp_and_require_6_px ... FAILED
+test far_edges_in_the_padding_truncate_toward_zero ... FAILED
+test line_texts_are_trimmed_empty_ones_dropped_and_joined_with_one_space ... FAILED
+test o1_compares_the_centre_as_a_half_integer ... FAILED
+test o1_orders_by_centre_y_not_by_top_edge ... FAILED
+test real_probability_maps_give_the_opencv_reference_box_multiset ... ignored, opt-in differential: needs locally dumped real probability maps in $PANEL_OCR_LATIN_DB_MAPS
+test an_irregular_map_yields_the_reference_line_boxes ... FAILED
+test o1_reads_a_row_left_to_right ... FAILED
+test o1_is_a_total_order_so_ties_do_not_depend_on_input_order ... FAILED
+test rec_input_width_rounds_half_to_even_and_floors_at_16 ... FAILED
+test the_db_constants_are_the_frozen_experiment_values ... ok
+test the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6 ... FAILED
+test the_join_keeps_inner_spaces_and_blank_lines_give_empty_text ... FAILED
+test the_score_covers_enclosed_holes_so_a_hollow_ring_is_dropped ... FAILED
+
+failures:
+
+---- a_hole_contour_is_scored_like_any_other_and_can_be_kept stdout ----
+
+thread 'a_hole_contour_is_scored_like_any_other_and_can_be_kept' (31885) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: a_hole_contour_is_scored_like_any_other_and_can_be_kept
+             at ./tests/lo2_latin_lines.rs:259:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:255:61
+   7: call_once<lo2_latin_lines::a_hole_contour_is_scored_like_any_other_and_can_be_kept::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_map_of_the_wrong_length_is_an_inference_error stdout ----
+
+thread 'a_map_of_the_wrong_length_is_an_inference_error' (31888) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: a_map_of_the_wrong_length_is_an_inference_error
+             at ./tests/lo2_latin_lines.rs:315:15
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:308:53
+   6: call_once<lo2_latin_lines::a_map_of_the_wrong_length_is_an_inference_error::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_line_box_ending_in_the_padding_yields_no_crop_instead_of_numpy_wrap stdout ----
+
+thread 'a_line_box_ending_in_the_padding_yields_no_crop_instead_of_numpy_wrap' (31886) panicked at crates/pc-ocr/src/latin/geometry.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::geometry::line_crop_rect
+             at ./src/latin/geometry.rs:16:5
+   4: a_line_box_ending_in_the_padding_yields_no_crop_instead_of_numpy_wrap
+             at ./tests/lo2_latin_lines.rs:683:16
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:682:75
+   6: call_once<lo2_latin_lines::a_line_box_ending_in_the_padding_yields_no_crop_instead_of_numpy_wrap::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_line_nested_inside_a_hollow_frame_is_still_found stdout ----
+
+thread 'a_line_nested_inside_a_hollow_frame_is_still_found' (31887) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: a_line_nested_inside_a_hollow_frame_is_still_found
+             at ./tests/lo2_latin_lines.rs:281:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:276:56
+   7: call_once<lo2_latin_lines::a_line_nested_inside_a_hollow_frame_is_still_found::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_non_finite_map_value_is_an_inference_error_even_outside_any_line stdout ----
+
+thread 'a_non_finite_map_value_is_an_inference_error_even_outside_any_line' (31889) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: a_non_finite_map_value_is_an_inference_error_even_outside_any_line
+             at ./tests/lo2_latin_lines.rs:333:19
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:328:72
+   6: call_once<lo2_latin_lines::a_non_finite_map_value_is_an_inference_error_even_outside_any_line::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_solid_rectangle_becomes_one_unclipped_line_box stdout ----
+
+thread 'a_solid_rectangle_becomes_one_unclipped_line_box' (31891) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: a_solid_rectangle_becomes_one_unclipped_line_box
+             at ./tests/lo2_latin_lines.rs:152:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:150:54
+   7: call_once<lo2_latin_lines::a_solid_rectangle_becomes_one_unclipped_line_box::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_region_scoring_below_box_thresh_is_dropped stdout ----
+
+thread 'a_region_scoring_below_box_thresh_is_dropped' (31890) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: a_region_scoring_below_box_thresh_is_dropped
+             at ./tests/lo2_latin_lines.rs:159:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:157:50
+   7: call_once<lo2_latin_lines::a_region_scoring_below_box_thresh_is_dropped::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- contour_area_is_the_border_polygon_area_and_8_is_kept stdout ----
+
+thread 'contour_area_is_the_border_polygon_area_and_8_is_kept' (31894) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: contour_area_is_the_border_polygon_area_and_8_is_kept
+             at ./tests/lo2_latin_lines.rs:222:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:220:59
+   7: call_once<lo2_latin_lines::contour_area_is_the_border_polygon_area_and_8_is_kept::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- boxes_are_scaled_back_from_the_resized_map_and_clamped stdout ----
+
+thread 'boxes_are_scaled_back_from_the_resized_map_and_clamped' (31893) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_are_scaled_back_from_the_resized_map_and_clamped
+             at ./tests/lo2_latin_lines.rs:289:24
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:287:60
+   6: call_once<lo2_latin_lines::boxes_are_scaled_back_from_the_resized_map_and_clamped::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- det_input_size_rounds_half_to_even_like_python stdout ----
+
+thread 'det_input_size_rounds_half_to_even_like_python' (31896) panicked at crates/pc-ocr/src/latin/geometry.rs:10:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::geometry::det_input_size
+             at ./src/latin/geometry.rs:10:5
+   4: det_input_size_rounds_half_to_even_like_python
+             at ./tests/lo2_latin_lines.rs:126:16
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:125:52
+   6: call_once<lo2_latin_lines::det_input_size_rounds_half_to_even_like_python::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- db_thresh_is_strict_and_compared_in_f32 stdout ----
+
+thread 'db_thresh_is_strict_and_compared_in_f32' (31895) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: db_thresh_is_strict_and_compared_in_f32
+             at ./tests/lo2_latin_lines.rs:203:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:201:45
+   7: call_once<lo2_latin_lines::db_thresh_is_strict_and_compared_in_f32::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- diagonally_touching_regions_form_one_line stdout ----
+
+thread 'diagonally_touching_regions_form_one_line' (31897) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: diagonally_touching_regions_form_one_line
+             at ./tests/lo2_latin_lines.rs:269:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:265:47
+   7: call_once<lo2_latin_lines::diagonally_touching_regions_form_one_line::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- line_crops_pad_by_4_clamp_and_require_6_px stdout ----
+
+thread 'line_crops_pad_by_4_clamp_and_require_6_px' (31899) panicked at crates/pc-ocr/src/latin/geometry.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::geometry::line_crop_rect
+             at ./src/latin/geometry.rs:16:5
+   4: line_crops_pad_by_4_clamp_and_require_6_px
+             at ./tests/lo2_latin_lines.rs:662:9
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:660:48
+   6: call_once<lo2_latin_lines::line_crops_pad_by_4_clamp_and_require_6_px::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- far_edges_in_the_padding_truncate_toward_zero stdout ----
+
+thread 'far_edges_in_the_padding_truncate_toward_zero' (31898) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: far_edges_in_the_padding_truncate_toward_zero
+             at ./tests/lo2_latin_lines.rs:302:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:300:51
+   7: call_once<lo2_latin_lines::far_edges_in_the_padding_truncate_toward_zero::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- line_texts_are_trimmed_empty_ones_dropped_and_joined_with_one_space stdout ----
+
+thread 'line_texts_are_trimmed_empty_ones_dropped_and_joined_with_one_space' (31900) panicked at crates/pc-ocr/src/latin/order.rs:6:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::order::join_lines
+             at ./src/latin/order.rs:6:5
+   4: line_texts_are_trimmed_empty_ones_dropped_and_joined_with_one_space
+             at ./tests/lo2_latin_lines.rs:639:9
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:637:73
+   6: call_once<lo2_latin_lines::line_texts_are_trimmed_empty_ones_dropped_and_joined_with_one_space::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- o1_compares_the_centre_as_a_half_integer stdout ----
+
+thread 'o1_compares_the_centre_as_a_half_integer' (31901) panicked at crates/pc-ocr/src/latin/order.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: order_o1
+             at ./src/latin/order.rs:3:5
+   4: o1_compares_the_centre_as_a_half_integer
+             at ./tests/lo2_latin_lines.rs:575:19
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:574:46
+   6: call_once<lo2_latin_lines::o1_compares_the_centre_as_a_half_integer::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- o1_orders_by_centre_y_not_by_top_edge stdout ----
+
+thread 'o1_orders_by_centre_y_not_by_top_edge' (31903) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: o1_orders_by_centre_y_not_by_top_edge
+             at ./tests/lo2_latin_lines.rs:545:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:541:43
+   7: call_once<lo2_latin_lines::o1_orders_by_centre_y_not_by_top_edge::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- an_irregular_map_yields_the_reference_line_boxes stdout ----
+
+thread 'an_irregular_map_yields_the_reference_line_boxes' (31892) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: an_irregular_map_yields_the_reference_line_boxes
+             at ./tests/lo2_latin_lines.rs:422:24
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:403:54
+   6: call_once<lo2_latin_lines::an_irregular_map_yields_the_reference_line_boxes::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- o1_reads_a_row_left_to_right stdout ----
+
+thread 'o1_reads_a_row_left_to_right' (31904) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: o1_reads_a_row_left_to_right
+             at ./tests/lo2_latin_lines.rs:562:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:558:34
+   7: call_once<lo2_latin_lines::o1_reads_a_row_left_to_right::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- o1_is_a_total_order_so_ties_do_not_depend_on_input_order stdout ----
+
+thread 'o1_is_a_total_order_so_ties_do_not_depend_on_input_order' (31902) panicked at crates/pc-ocr/src/latin/order.rs:3:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: order_o1
+             at ./src/latin/order.rs:3:5
+   4: o1_is_a_total_order_so_ties_do_not_depend_on_input_order
+             at ./tests/lo2_latin_lines.rs:626:20
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:608:62
+   6: call_once<lo2_latin_lines::o1_is_a_total_order_so_ties_do_not_depend_on_input_order::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- rec_input_width_rounds_half_to_even_and_floors_at_16 stdout ----
+
+thread 'rec_input_width_rounds_half_to_even_and_floors_at_16' (31905) panicked at crates/pc-ocr/src/latin/geometry.rs:13:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::geometry::rec_input_width
+             at ./src/latin/geometry.rs:13:5
+   4: rec_input_width_rounds_half_to_even_and_floors_at_16
+             at ./tests/lo2_latin_lines.rs:138:16
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:137:58
+   6: call_once<lo2_latin_lines::rec_input_width_rounds_half_to_even_and_floors_at_16::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6 stdout ----
+
+thread 'the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6' (31906) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6
+             at ./tests/lo2_latin_lines.rs:180:9
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:173:66
+   7: call_once<lo2_latin_lines::the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_join_keeps_inner_spaces_and_blank_lines_give_empty_text stdout ----
+
+thread 'the_join_keeps_inner_spaces_and_blank_lines_give_empty_text' (31908) panicked at crates/pc-ocr/src/latin/order.rs:6:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::order::join_lines
+             at ./src/latin/order.rs:6:5
+   4: the_join_keeps_inner_spaces_and_blank_lines_give_empty_text
+             at ./tests/lo2_latin_lines.rs:650:16
+   5: {closure#0}
+             at ./tests/lo2_latin_lines.rs:649:65
+   6: call_once<lo2_latin_lines::the_join_keeps_inner_spaces_and_blank_lines_give_empty_text::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_score_covers_enclosed_holes_so_a_hollow_ring_is_dropped stdout ----
+
+thread 'the_score_covers_enclosed_holes_so_a_hollow_ring_is_dropped' (31909) panicked at crates/pc-ocr/src/latin/db.rs:16:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::db::line_boxes
+             at ./src/latin/db.rs:16:5
+   4: boxes_96x64
+             at ./tests/lo2_latin_lines.rs:80:14
+   5: the_score_covers_enclosed_holes_so_a_hollow_ring_is_dropped
+             at ./tests/lo2_latin_lines.rs:247:16
+   6: {closure#0}
+             at ./tests/lo2_latin_lines.rs:243:65
+   7: call_once<lo2_latin_lines::the_score_covers_enclosed_holes_so_a_hollow_ring_is_dropped::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    a_hole_contour_is_scored_like_any_other_and_can_be_kept
+    a_line_box_ending_in_the_padding_yields_no_crop_instead_of_numpy_wrap
+    a_line_nested_inside_a_hollow_frame_is_still_found
+    a_map_of_the_wrong_length_is_an_inference_error
+    a_non_finite_map_value_is_an_inference_error_even_outside_any_line
+    a_region_scoring_below_box_thresh_is_dropped
+    a_solid_rectangle_becomes_one_unclipped_line_box
+    an_irregular_map_yields_the_reference_line_boxes
+    boxes_are_scaled_back_from_the_resized_map_and_clamped
+    contour_area_is_the_border_polygon_area_and_8_is_kept
+    db_thresh_is_strict_and_compared_in_f32
+    det_input_size_rounds_half_to_even_like_python
+    diagonally_touching_regions_form_one_line
+    far_edges_in_the_padding_truncate_toward_zero
+    line_crops_pad_by_4_clamp_and_require_6_px
+    line_texts_are_trimmed_empty_ones_dropped_and_joined_with_one_space
+    o1_compares_the_centre_as_a_half_integer
+    o1_is_a_total_order_so_ties_do_not_depend_on_input_order
+    o1_orders_by_centre_y_not_by_top_edge
+    o1_reads_a_row_left_to_right
+    rec_input_width_rounds_half_to_even_and_floors_at_16
+    the_box_score_is_the_f64_mean_cast_to_f32_compared_below_0_6
+    the_join_keeps_inner_spaces_and_blank_lines_give_empty_text
+    the_score_covers_enclosed_holes_so_a_hollow_ring_is_dropped
+
+test result: FAILED. 1 passed; 24 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+error: test failed, to rerun pass `-p pc-ocr --test lo2_latin_lines`
+error: 2 targets failed:
+    `-p pc-ocr --test lo1_latin_ctc`
+    `-p pc-ocr --test lo2_latin_lines`

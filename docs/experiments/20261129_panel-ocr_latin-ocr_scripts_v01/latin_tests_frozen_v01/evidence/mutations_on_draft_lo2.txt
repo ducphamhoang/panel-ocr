@@ -1,0 +1,16 @@
+M02 score: f32 running sum instead of f64 mean cast
+   red: 1 -> o1_is_stable_on_exact_ties
+M05 crop: numpy wrap-around on negative end index
+   red: 2 -> a_line_box_ending_in_the_padding_yields_no_crop_instead_of_numpy_wrap, o1_is_stable_on_exact_ties
+M06 O1: stable sort on (centre_y, x0) only
+   red: 0 -> NONE (stays green)
+M08 O1: floor-division centre (g8 harness)
+   red: 1 -> o1_is_stable_on_exact_ties
+M13 area: `< 8` -> `<= 8`
+   red: 1 -> o1_is_stable_on_exact_ties
+M15 contours: hole contours dropped
+   red: 2 -> far_edges_in_the_padding_truncate_toward_zero, o1_is_stable_on_exact_ties
+M16 contours: outer borders only, nothing inside a hole (RETR_EXTERNAL)
+   red: 2 -> a_line_nested_inside_a_hollow_frame_is_still_found, o1_is_stable_on_exact_ties
+M21 db: no non-finite check
+   red: 1 -> o1_is_stable_on_exact_ties
