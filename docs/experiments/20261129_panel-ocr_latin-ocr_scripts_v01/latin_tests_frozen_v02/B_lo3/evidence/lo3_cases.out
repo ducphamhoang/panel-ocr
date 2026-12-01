@@ -1,0 +1,45 @@
+cv_up size=23x13 sha=b6c48585fae567a1242d45ae5da1bf578b92273dcf007a747563318a82c2a667 px(0,0)=[0, 29, 58] px(1,0)=[0, 29, 59] px(12,6)=[57, 86, 115] px(22,12)=[108, 137, 166]
+cv_mixed size=32x32 sha=86de860069980360f91aab9f922c13571c31ff90b48361066ab37a46e9bb4b5d px(9,0)=[82, 111, 139] px(5,16)=[153, 182, 211] px(31,31)=[231, 40, 33]
+cv_down size=17x13 sha=47365921c987c8ee0b41c7726c5796c849e80e5fbcaf5bf90b8e9c8505f3df7a px(0,0)=[17, 46, 75] px(8,6)=[118, 147, 176] px(16,12)=[219, 228, 21]
+cv_one_by_one size=5x3 sha=2311a24cbe7f1a7cde9fc70f8be1d9c6ee2f43af80ec9af536e4d1dc5d9e89eb px(0,0)=[0, 29, 58] px(4,2)=[0, 29, 58]
+cv_one_column size=4x11 sha=455829938ea85b51beeae7a5cf0e7cc6aa3fa807276c3d3e259268ef2e0ea713 px(3,0)=[0, 29, 58] px(2,10)=[78, 107, 136]
+cv_one_row size=15x2 sha=14b8aeca3029268434ed0a603aa1acad4b00c09d1f65330a7f517acb13e0ef0a px(2,0)=[4, 33, 62] px(14,1)=[42, 71, 100]
+cv_half size=10x7 sha=e17d5fa3d1800f5fff95c3149a32fa0fb56412e48ead955c4bf90b8c3dfef06d px(0,0)=[10, 39, 68] px(9,6)=[36, 65, 94]
+cv_same size=13x7 sha=de7d37c4b1b36bb7b1931240c1cc3745fd3898d0ea67ba5c7e68b7463480408c px(12,6)=[162, 191, 220]
+pil_up order=horizontal_first
+pil_up size=24x48 sha=69c4ba76fdae8e2ca8a2d0d3524d09d1e8e669f62a29b4865834cced271121e4 px(0,0)=[0, 27, 56] px(11,20)=[135, 164, 193] px(23,47)=[56, 85, 114]
+pil_down order=horizontal_first
+pil_down size=150x48 sha=d75f5ee900827c1f2a687c7567d713d1c7abd448ac2a5ce7928acbc6758fd6f8 px(75,24)=[149, 178, 206]
+pil_vertical_first order=vertical_first
+pil_vertical_first size=16x48 sha=ca1bc58b79ffd7a5e089ab3798ece52ebdc478903e2760915f0e339fb0bb4d7d px(0,0)=[0, 28, 57] px(8,24)=[92, 121, 150] px(15,47)=[168, 197, 226]
+pil_down_vertical_first order=vertical_first
+pil_down_vertical_first size=16x48 sha=16db15471a7be7a5ae60731fa83bc4e9671847e1ea11dd89a92d06d00c8987f9 px(8,24)=[59, 67, 99]
+pil_twice_boundary order=horizontal_first
+pil_twice_boundary size=24x48 sha=deb3083a978ec2e5f35612dbcf8c6a0a52873e4c750e5494b01a23d0af80508d px(12,24)=[145, 178, 214]
+pil_between_once_and_twice order=horizontal_first
+pil_between_once_and_twice size=29x48 sha=42d2567b0951636eeb2e1234fbd3f2af44257777f4ad568045be9b5a6d0617fd px(14,24)=[42, 41, 79]
+pil_one_by_one order=either
+pil_one_by_one size=16x48 sha=8c344c4cff0ac5db89a2143d8df5b050c793a1cbc6d2d69039bec12275a80312 px(0,0)=[0, 29, 58] px(15,47)=[0, 29, 58]
+pil_horizontal_only size=50x48 sha=a37958dee8c25eab32ebca50f5e9e48d45a851547d347443d7ae58dbb5b54616 px(25,24)=[160, 189, 218]
+pil_vertical_only size=20x48 sha=4553b2ae0c3adb2e8064799dca6a04e1e3717bc79904cd59774b934b57e2c305 px(10,24)=[42, 36, 65]
+pil_same size=30x48 sha=45d0753c6f4f95a4593670a9a1e282b639c7bc302b62b3e93f435134d586909b px(29,47)=[46, 75, 104]
+det_tiny in=4x2 padded=36x34 size=64x64 len=12288 sha=4441a45182d87787788c605c22ccc54978c0aef67199cd0d12555aac626461f1 t(0,0,0)=0x400fee1d t(2,32,32)=0xbfb5e366
+det_tie_even in=200x8 padded=232x40 size=448x64 len=86016 sha=07d9e24f37edb17bac7e180a71d0cb342440bfe688644f1c8a644a20ea0ddaea t(0,0,0)=0x400fee1d t(1,32,224)=0xbfd7c0e5
+det_odd in=61x23 padded=93x55 size=192x96 len=55296 sha=a38508be6f4b95403516e26252410e0fecfd3e78826bc3a344090f2c7f7e9502 t(0,0,0)=0x400fee1d t(2,48,96)=0xbcda73e4
+det_cap_tie_even in=608x64 padded=640x96 size=960x128 len=368640 sha=6017828c3ca0d7714cda66286881d78219a1e896816efb427ce7e75bdb0c9c62 t(0,0,0)=0x400fee1d t(0,64,480)=0xbfb99ade
+det_cap_tie_up in=608x128 padded=640x160 size=960x256 len=737280 sha=2e157349bcbb2ea4464dd2f22d9ec619ed662dbe950fafd12359c0679d33413b t(0,0,0)=0x400fee1d t(2,128,480)=0x3f22b97e
+det_floor in=2000x1 padded=2032x33 size=960x32 len=92160 sha=e9491f3facce6832793cd8bcb62a3a657316c6cf323ae2d37d942fbd7e248dd9 t(0,0,0)=0x400fee1d t(1,16,480)=0x3fa532ea
+rec_tie_even in=27x32 width=40 len=5760 sha=4ff182a96d983825381d9f5f92b313e5d2c67d6fd0dc7d3d7a362af32a966083 t(0,0,0)=0xbf0d8d8e t(2,47,39)=0xbed6d6d6
+rec_down in=300x96 width=150 len=21600 sha=a5dcb1165f23edc3ecf85fbbf7eb03660d42bd3f5d2a1b29a7bc331d616ee6ae t(0,24,75)=0x3f1d9d9e
+rec_min_width in=7x50 width=16 len=2304 sha=22322aa8127c9a2f86b1f4a572f65e53347e6b4497245b9543243592f267d128 t(0,0,0)=0xbf0d8d8e t(2,47,15)=0x3ea2a2a4
+rec_tie_even_above_min in=37x96 width=18 len=2592 sha=1e06344a40558974a88f5fa05cc320a69ff7194572bd8268781501cfdd7ff117 t(1,24,9)=0xbf5fdfe0
+rec_very_wide in=2000x8 width=12000 len=1728000 sha=c4af887e1cd10e2b49d457904790e9486b3924c6c29ac0151167aa9e84bfd7c3 t(0,24,6000)=0x3efafafc t(2,47,11999)=0xbf800000
+rec_wide_down in=4000x200 width=960 len=138240 sha=9a9ec6491cce1a01d6c8e8eefca42452b617f968ed35cb75b8399f533dfaad00 t(1,24,480)=0xbd50d0d0
+rec_down_vertical_first in=100x300 width=16 len=2304 sha=e591b6db26d892de952c2075bf6cbf70a0cd62a0205a78bafee9f55b68a80576 t(0,24,8)=0xbe64e4e4
+rec_identity in=30x48 width=30 len=4320 sha=5258c58b191fd265750c188ddca35e45c0149bf7f7c189e9ebdec43814dc3553 t(2,47,29)=0xbf23a3a4
+det_norm(255,128,0) BGR=0xc0078bbd,0x3e521b48,0x4028f5c3
+rec_norm(255,128,0) BGR=0xbf800000,0x3b808100,0x3f800000
+det_norm_table sha=d49052ac37e22e7a62a6079331d1ee06d83cfd033494f239daf41b99dbc4fc7e
+rec_norm_table sha=1a5d5a34bcfa8812d604287abae851a237bfe677a9d1cdfde5f5f76f74d107dd
+pattern(13,7) sha=de7d37c4b1b36bb7b1931240c1cc3745fd3898d0ea67ba5c7e68b7463480408c
+pattern(30,48) sha=45d0753c6f4f95a4593670a9a1e282b639c7bc302b62b3e93f435134d586909b

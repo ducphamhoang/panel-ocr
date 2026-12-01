@@ -1,0 +1,9 @@
+agreement: 45 canonical lines identical between lo3_cases.py and lo3_check.py
+literals: 34 sha256 digests and 21 f32 bit patterns in the test file, all present in the oracle lines
+bound: 42 pixel spots and tensor case rows matched to the oracle line of their own case
+oracle digests not used by the test file: 0 []
+clip: pil_up first pass range [-22, 277], second pass [-25, 269]; no clip between passes changes 179 bytes
+vertical border: cv_up px(1,0) is [0, 29, 59], [1, 30, 59] if the vertical coefficients were clamped
+ties: 14.5 (det_tie_even), 4.5 (det_cap_tie_even), 7.5 (det_cap_tie_up), 40.5 (rec_tie_even), 18.5 (rec_tie_even_above_min) are exact; det_floor rounds to 0 before the 32 floor
+sweep: 1500 random size pairs x 2 images x 2 resizers = 6000 comparisons, 0 mismatches
+check-exit=0

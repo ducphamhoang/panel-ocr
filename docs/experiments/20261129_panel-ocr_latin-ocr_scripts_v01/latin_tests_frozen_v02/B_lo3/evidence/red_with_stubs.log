@@ -1,0 +1,483 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 2.79s
+     Running tests/lo3_latin_preprocess.rs (target/debug/deps/lo3_latin_preprocess-58edef0c5af6a29f)
+
+running 18 tests
+test cv2_linear_one_pixel_sources_match_opencv_byte_for_byte ... FAILED
+test cv2_linear_exact_half_matches_opencv_byte_for_byte ... FAILED
+test cv2_linear_downscale_with_odd_sizes_matches_opencv_byte_for_byte ... FAILED
+test cv2_linear_mixed_scale_matches_opencv_byte_for_byte ... FAILED
+test cv2_linear_same_size_returns_the_source_unchanged ... FAILED
+test cv2_linear_upscale_matches_opencv_byte_for_byte_including_the_unclamped_vertical_border ... FAILED
+test det_normalisation_is_bgr_imagenet_in_f32 ... FAILED
+test det_tensor_pads_scales_resizes_and_normalises_bit_for_bit ... FAILED
+test pillow_bicubic_downscale_matches_pillow_byte_for_byte ... FAILED
+test pillow_bicubic_keeps_the_horizontal_pass_first_up_to_twice_the_width_shrink ... FAILED
+test pillow_bicubic_runs_the_vertical_pass_first_when_the_height_shrinks_more ... FAILED
+test pillow_bicubic_same_size_returns_the_source_unchanged ... FAILED
+test rec_normalisation_is_bgr_symmetric_in_f32 ... FAILED
+test pillow_bicubic_upscale_clips_overshoot_to_u8_between_and_after_the_passes ... FAILED
+test pillow_bicubic_single_axis_and_one_pixel_sources_match_pillow_byte_for_byte ... FAILED
+test zero_sizes_are_inference_errors_for_both_resizers ... FAILED
+test rec_tensor_sizes_resizes_and_normalises_bit_for_bit ... FAILED
+test zero_size_crops_are_inference_errors_for_both_tensor_builders ... FAILED
+
+failures:
+
+---- cv2_linear_one_pixel_sources_match_opencv_byte_for_byte stdout ----
+
+thread 'cv2_linear_one_pixel_sources_match_opencv_byte_for_byte' (7669) panicked at crates/pc-ocr/src/latin/preprocess.rs:8:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::cv2_resize_linear_u8
+             at ./src/latin/preprocess.rs:8:5
+   4: cv2
+             at ./tests/lo3_latin_preprocess.rs:76:5
+   5: cv2_linear_one_pixel_sources_match_opencv_byte_for_byte
+             at ./tests/lo3_latin_preprocess.rs:154:15
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:153:61
+   7: call_once<lo3_latin_preprocess::cv2_linear_one_pixel_sources_match_opencv_byte_for_byte::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cv2_linear_exact_half_matches_opencv_byte_for_byte stdout ----
+
+thread 'cv2_linear_exact_half_matches_opencv_byte_for_byte' (7667) panicked at crates/pc-ocr/src/latin/preprocess.rs:8:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::cv2_resize_linear_u8
+             at ./src/latin/preprocess.rs:8:5
+   4: cv2
+             at ./tests/lo3_latin_preprocess.rs:76:5
+   5: cv2_linear_exact_half_matches_opencv_byte_for_byte
+             at ./tests/lo3_latin_preprocess.rs:141:15
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:140:56
+   7: call_once<lo3_latin_preprocess::cv2_linear_exact_half_matches_opencv_byte_for_byte::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cv2_linear_downscale_with_odd_sizes_matches_opencv_byte_for_byte stdout ----
+
+thread 'cv2_linear_downscale_with_odd_sizes_matches_opencv_byte_for_byte' (7666) panicked at crates/pc-ocr/src/latin/preprocess.rs:8:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::cv2_resize_linear_u8
+             at ./src/latin/preprocess.rs:8:5
+   4: cv2
+             at ./tests/lo3_latin_preprocess.rs:76:5
+   5: cv2_linear_downscale_with_odd_sizes_matches_opencv_byte_for_byte
+             at ./tests/lo3_latin_preprocess.rs:126:15
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:125:70
+   7: call_once<lo3_latin_preprocess::cv2_linear_downscale_with_odd_sizes_matches_opencv_byte_for_byte::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cv2_linear_mixed_scale_matches_opencv_byte_for_byte stdout ----
+
+thread 'cv2_linear_mixed_scale_matches_opencv_byte_for_byte' (7668) panicked at crates/pc-ocr/src/latin/preprocess.rs:8:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::cv2_resize_linear_u8
+             at ./src/latin/preprocess.rs:8:5
+   4: cv2
+             at ./tests/lo3_latin_preprocess.rs:76:5
+   5: cv2_linear_mixed_scale_matches_opencv_byte_for_byte
+             at ./tests/lo3_latin_preprocess.rs:113:15
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:112:57
+   7: call_once<lo3_latin_preprocess::cv2_linear_mixed_scale_matches_opencv_byte_for_byte::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cv2_linear_same_size_returns_the_source_unchanged stdout ----
+
+thread 'cv2_linear_same_size_returns_the_source_unchanged' (7670) panicked at crates/pc-ocr/src/latin/preprocess.rs:8:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::cv2_resize_linear_u8
+             at ./src/latin/preprocess.rs:8:5
+   4: cv2_linear_same_size_returns_the_source_unchanged
+             at ./tests/lo3_latin_preprocess.rs:183:15
+   5: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:181:55
+   6: call_once<lo3_latin_preprocess::cv2_linear_same_size_returns_the_source_unchanged::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- cv2_linear_upscale_matches_opencv_byte_for_byte_including_the_unclamped_vertical_border stdout ----
+
+thread 'cv2_linear_upscale_matches_opencv_byte_for_byte_including_the_unclamped_vertical_border' (7671) panicked at crates/pc-ocr/src/latin/preprocess.rs:8:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::cv2_resize_linear_u8
+             at ./src/latin/preprocess.rs:8:5
+   4: cv2
+             at ./tests/lo3_latin_preprocess.rs:76:5
+   5: cv2_linear_upscale_matches_opencv_byte_for_byte_including_the_unclamped_vertical_border
+             at ./tests/lo3_latin_preprocess.rs:97:15
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:96:93
+   7: call_once<lo3_latin_preprocess::cv2_linear_upscale_matches_opencv_byte_for_byte_including_the_unclamped_vertical_border::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- det_normalisation_is_bgr_imagenet_in_f32 stdout ----
+
+thread 'det_normalisation_is_bgr_imagenet_in_f32' (7672) panicked at crates/pc-ocr/src/latin/preprocess.rs:14:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::det_normalize
+             at ./src/latin/preprocess.rs:14:5
+   4: det_normalisation_is_bgr_imagenet_in_f32
+             at ./tests/lo3_latin_preprocess.rs:318:14
+   5: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:316:46
+   6: call_once<lo3_latin_preprocess::det_normalisation_is_bgr_imagenet_in_f32::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- det_tensor_pads_scales_resizes_and_normalises_bit_for_bit stdout ----
+
+thread 'det_tensor_pads_scales_resizes_and_normalises_bit_for_bit' (7673) panicked at crates/pc-ocr/src/latin/preprocess.rs:33:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::det_tensor
+             at ./src/latin/preprocess.rs:33:5
+   4: det_tensor_pads_scales_resizes_and_normalises_bit_for_bit
+             at ./tests/lo3_latin_preprocess.rs:410:17
+   5: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:364:63
+   6: call_once<lo3_latin_preprocess::det_tensor_pads_scales_resizes_and_normalises_bit_for_bit::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- pillow_bicubic_downscale_matches_pillow_byte_for_byte stdout ----
+
+thread 'pillow_bicubic_downscale_matches_pillow_byte_for_byte' (7674) panicked at crates/pc-ocr/src/latin/preprocess.rs:11:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::pil_resize_bicubic_rgb
+             at ./src/latin/preprocess.rs:11:5
+   4: pil
+             at ./tests/lo3_latin_preprocess.rs:80:5
+   5: pillow_bicubic_downscale_matches_pillow_byte_for_byte
+             at ./tests/lo3_latin_preprocess.rs:218:15
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:217:59
+   7: call_once<lo3_latin_preprocess::pillow_bicubic_downscale_matches_pillow_byte_for_byte::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- pillow_bicubic_keeps_the_horizontal_pass_first_up_to_twice_the_width_shrink stdout ----
+
+thread 'pillow_bicubic_keeps_the_horizontal_pass_first_up_to_twice_the_width_shrink' (7675) panicked at crates/pc-ocr/src/latin/preprocess.rs:11:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::pil_resize_bicubic_rgb
+             at ./src/latin/preprocess.rs:11:5
+   4: pil
+             at ./tests/lo3_latin_preprocess.rs:80:5
+   5: pillow_bicubic_keeps_the_horizontal_pass_first_up_to_twice_the_width_shrink
+             at ./tests/lo3_latin_preprocess.rs:256:20
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:255:81
+   7: call_once<lo3_latin_preprocess::pillow_bicubic_keeps_the_horizontal_pass_first_up_to_twice_the_width_shrink::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- pillow_bicubic_runs_the_vertical_pass_first_when_the_height_shrinks_more stdout ----
+
+thread 'pillow_bicubic_runs_the_vertical_pass_first_when_the_height_shrinks_more' (7676) panicked at crates/pc-ocr/src/latin/preprocess.rs:11:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::pil_resize_bicubic_rgb
+             at ./src/latin/preprocess.rs:11:5
+   4: pil
+             at ./tests/lo3_latin_preprocess.rs:80:5
+   5: pillow_bicubic_runs_the_vertical_pass_first_when_the_height_shrinks_more
+             at ./tests/lo3_latin_preprocess.rs:233:14
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:232:78
+   7: call_once<lo3_latin_preprocess::pillow_bicubic_runs_the_vertical_pass_first_when_the_height_shrinks_more::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- pillow_bicubic_same_size_returns_the_source_unchanged stdout ----
+
+thread 'pillow_bicubic_same_size_returns_the_source_unchanged' (7677) panicked at crates/pc-ocr/src/latin/preprocess.rs:11:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::pil_resize_bicubic_rgb
+             at ./src/latin/preprocess.rs:11:5
+   4: pillow_bicubic_same_size_returns_the_source_unchanged
+             at ./tests/lo3_latin_preprocess.rs:300:15
+   5: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:298:59
+   6: call_once<lo3_latin_preprocess::pillow_bicubic_same_size_returns_the_source_unchanged::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- rec_normalisation_is_bgr_symmetric_in_f32 stdout ----
+
+thread 'rec_normalisation_is_bgr_symmetric_in_f32' (7680) panicked at crates/pc-ocr/src/latin/preprocess.rs:17:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::rec_normalize
+             at ./src/latin/preprocess.rs:17:5
+   4: rec_normalisation_is_bgr_symmetric_in_f32
+             at ./tests/lo3_latin_preprocess.rs:336:14
+   5: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:334:47
+   6: call_once<lo3_latin_preprocess::rec_normalisation_is_bgr_symmetric_in_f32::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- pillow_bicubic_upscale_clips_overshoot_to_u8_between_and_after_the_passes stdout ----
+
+thread 'pillow_bicubic_upscale_clips_overshoot_to_u8_between_and_after_the_passes' (7679) panicked at crates/pc-ocr/src/latin/preprocess.rs:11:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::pil_resize_bicubic_rgb
+             at ./src/latin/preprocess.rs:11:5
+   4: pil
+             at ./tests/lo3_latin_preprocess.rs:80:5
+   5: pillow_bicubic_upscale_clips_overshoot_to_u8_between_and_after_the_passes
+             at ./tests/lo3_latin_preprocess.rs:200:15
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:199:79
+   7: call_once<lo3_latin_preprocess::pillow_bicubic_upscale_clips_overshoot_to_u8_between_and_after_the_passes::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- pillow_bicubic_single_axis_and_one_pixel_sources_match_pillow_byte_for_byte stdout ----
+
+thread 'pillow_bicubic_single_axis_and_one_pixel_sources_match_pillow_byte_for_byte' (7678) panicked at crates/pc-ocr/src/latin/preprocess.rs:11:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::pil_resize_bicubic_rgb
+             at ./src/latin/preprocess.rs:11:5
+   4: pil
+             at ./tests/lo3_latin_preprocess.rs:80:5
+   5: pillow_bicubic_single_axis_and_one_pixel_sources_match_pillow_byte_for_byte
+             at ./tests/lo3_latin_preprocess.rs:274:15
+   6: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:273:81
+   7: call_once<lo3_latin_preprocess::pillow_bicubic_single_axis_and_one_pixel_sources_match_pillow_byte_for_byte::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- zero_sizes_are_inference_errors_for_both_resizers stdout ----
+
+thread 'zero_sizes_are_inference_errors_for_both_resizers' (7683) panicked at crates/pc-ocr/src/latin/preprocess.rs:8:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::cv2_resize_linear_u8
+             at ./src/latin/preprocess.rs:8:5
+   4: zero_sizes_are_inference_errors_for_both_resizers
+             at ./tests/lo3_latin_preprocess.rs:547:18
+   5: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:543:55
+   6: call_once<lo3_latin_preprocess::zero_sizes_are_inference_errors_for_both_resizers::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- rec_tensor_sizes_resizes_and_normalises_bit_for_bit stdout ----
+
+thread 'rec_tensor_sizes_resizes_and_normalises_bit_for_bit' (7681) panicked at crates/pc-ocr/src/latin/preprocess.rs:36:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::rec_tensor
+             at ./src/latin/preprocess.rs:36:5
+   4: rec_tensor_sizes_resizes_and_normalises_bit_for_bit
+             at ./tests/lo3_latin_preprocess.rs:502:17
+   5: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:442:57
+   6: call_once<lo3_latin_preprocess::rec_tensor_sizes_resizes_and_normalises_bit_for_bit::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- zero_size_crops_are_inference_errors_for_both_tensor_builders stdout ----
+
+thread 'zero_size_crops_are_inference_errors_for_both_tensor_builders' (7682) panicked at crates/pc-ocr/src/latin/preprocess.rs:33:5:
+not yet implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:150:5
+   3: pc_ocr::latin::preprocess::det_tensor
+             at ./src/latin/preprocess.rs:33:5
+   4: zero_size_crops_are_inference_errors_for_both_tensor_builders
+             at ./tests/lo3_latin_preprocess.rs:524:19
+   5: {closure#0}
+             at ./tests/lo3_latin_preprocess.rs:521:67
+   6: call_once<lo3_latin_preprocess::zero_size_crops_are_inference_errors_for_both_tensor_builders::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    cv2_linear_downscale_with_odd_sizes_matches_opencv_byte_for_byte
+    cv2_linear_exact_half_matches_opencv_byte_for_byte
+    cv2_linear_mixed_scale_matches_opencv_byte_for_byte
+    cv2_linear_one_pixel_sources_match_opencv_byte_for_byte
+    cv2_linear_same_size_returns_the_source_unchanged
+    cv2_linear_upscale_matches_opencv_byte_for_byte_including_the_unclamped_vertical_border
+    det_normalisation_is_bgr_imagenet_in_f32
+    det_tensor_pads_scales_resizes_and_normalises_bit_for_bit
+    pillow_bicubic_downscale_matches_pillow_byte_for_byte
+    pillow_bicubic_keeps_the_horizontal_pass_first_up_to_twice_the_width_shrink
+    pillow_bicubic_runs_the_vertical_pass_first_when_the_height_shrinks_more
+    pillow_bicubic_same_size_returns_the_source_unchanged
+    pillow_bicubic_single_axis_and_one_pixel_sources_match_pillow_byte_for_byte
+    pillow_bicubic_upscale_clips_overshoot_to_u8_between_and_after_the_passes
+    rec_normalisation_is_bgr_symmetric_in_f32
+    rec_tensor_sizes_resizes_and_normalises_bit_for_bit
+    zero_size_crops_are_inference_errors_for_both_tensor_builders
+    zero_sizes_are_inference_errors_for_both_resizers
+
+test result: FAILED. 0 passed; 18 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+error: test failed, to rerun pass `-p pc-ocr --test lo3_latin_preprocess`

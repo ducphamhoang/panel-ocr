@@ -1,0 +1,112 @@
+diff --git a/crates/pc-config/src/default_profile.toml b/crates/pc-config/src/default_profile.toml
+index aac7307..85b3ccc 100644
+--- a/crates/pc-config/src/default_profile.toml
++++ b/crates/pc-config/src/default_profile.toml
+@@ -26,6 +26,7 @@ suspicious_box_min_size      = 40000     # 200*200
+ box_overlap_threshold        = 20.0
+ ocr_enabled                  = true
+ ocr_language                 = "detect_box"   # detect_box | detect_page | jpn | eng
++ocr_engine                   = "manga_ocr"    # manga_ocr | latin (§16.57; `latin` = opt-in PP-OCR Latin engine)
+ reading_order                = "auto"         # auto | manga | comic
+ ocr_max_size                 = 3000      # 30*100
+ ocr_blacklist_pattern        = "[～．ー！？０-９~.!?0-9-]*"
+diff --git a/crates/pc-config/src/lib.rs b/crates/pc-config/src/lib.rs
+index 7e6f28b..a9f2e2c 100644
+--- a/crates/pc-config/src/lib.rs
++++ b/crates/pc-config/src/lib.rs
+@@ -22,7 +22,7 @@ pub mod validate;
+ pub use config::Config;
+ pub use error::{ConfigError, ConfigWarning};
+ pub use profile::{
+-    DenoiserConfig, GeneralConfig, InpainterConfig, MaskRefineMode, MaskerConfig,
++    DenoiserConfig, GeneralConfig, InpainterConfig, MaskRefineMode, MaskerConfig, OcrEngine,
+     OcrLanguageSetting, PreprocessorConfig, Profile, ReadingOrder, TextDetectorConfig,
+ };
+ pub use round_trip::{ConfigDocument, ProfileDocument};
+diff --git a/crates/pc-config/src/profile.rs b/crates/pc-config/src/profile.rs
+index 626b5d5..9f5720a 100644
+--- a/crates/pc-config/src/profile.rs
++++ b/crates/pc-config/src/profile.rs
+@@ -63,6 +63,7 @@ impl Profile {
+                 "box_overlap_threshold",
+                 "ocr_enabled",
+                 "ocr_language",
++                "ocr_engine",
+                 "reading_order",
+                 "ocr_max_size",
+                 "ocr_blacklist_pattern",
+@@ -266,6 +267,8 @@ pub struct PreprocessorConfig {
+     pub box_overlap_threshold: f64,
+     pub ocr_enabled: bool,
+     pub ocr_language: OcrLanguageSetting,
++    /// §16.57 item 2: which OCR engine reads the boxes. Strict values, default manga-ocr.
++    pub ocr_engine: OcrEngine,
+     pub reading_order: ReadingOrder,
+     pub ocr_max_size: i64,
+     /// Must compile as a regex (§6). Applied as a **full match** (§9.7(A)8).
+@@ -286,6 +289,7 @@ impl Default for PreprocessorConfig {
+             box_overlap_threshold: 20.0,
+             ocr_enabled: true,
+             ocr_language: OcrLanguageSetting::default(),
++            ocr_engine: OcrEngine::default(),
+             reading_order: ReadingOrder::default(),
+             ocr_max_size: 3000,
+             ocr_blacklist_pattern: "[～．ー！？０-９~.!?0-9-]*".into(),
+@@ -328,6 +332,17 @@ impl OcrLanguageSetting {
+     }
+ }
+ 
++/// §16.57 item 2. `DEVIATION(33)`: upstream has no Latin engine. Strict serde names
++/// `"manga_ocr"` and `"latin"`; any other value (upstream's `auto`, `manga-ocr`, `tesseract`)
++/// fails the load naming `preprocessor.ocr_engine`.
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
++#[serde(rename_all = "snake_case")]
++pub enum OcrEngine {
++    #[default]
++    MangaOcr,
++    Latin,
++}
++
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+ #[serde(rename_all = "snake_case")]
+ pub enum ReadingOrder {
+diff --git a/crates/pc-testkit/tests/a4d_claim_sites.rs b/crates/pc-testkit/tests/a4d_claim_sites.rs
+index 1fa5a1a..46b698a 100644
+--- a/crates/pc-testkit/tests/a4d_claim_sites.rs
++++ b/crates/pc-testkit/tests/a4d_claim_sites.rs
+@@ -198,7 +198,7 @@ const ABSENT: &[Site] = &[
+     },
+     Site {
+         path: "crates/pc-config/src/profile.rs",
+-        line: 216,
++        line: 217,
+         text: "Only `Simple` is implemented",
+     },
+     Site {
+@@ -208,7 +208,7 @@ const ABSENT: &[Site] = &[
+         // legitimately at `:226` as the verbatim quote of what `DEVIATION(12)`'s retirement is
+         // retiring, and an ABSENT row must not forbid a correctly-scoped quotation.
+         path: "crates/pc-config/src/profile.rs",
+-        line: 216,
++        line: 217,
+         text: "Simple remains the shipped default",
+     },
+     Site {
+@@ -516,7 +516,7 @@ const PRESENT: &[Site] = &[
+         // Every OTHER D4 row (README, DETECTOR_ORACLE.md, the spec prose, the code comments
+         // elsewhere) is deliberately untouched here.
+         path: "crates/pc-config/src/profile.rs",
+-        line: 216,
++        line: 217,
+         text: "as superseded by §16.46 items 1(a), 2 and 4",
+     },
+     Site {
+@@ -794,7 +794,7 @@ const PRESENT: &[Site] = &[
+         // Every OTHER D4 row (README, DETECTOR_ORACLE.md, the spec prose, the code comments
+         // elsewhere) is deliberately untouched here.
+         path: "crates/pc-config/src/profile.rs",
+-        line: 225,
++        line: 226,
+         text: "`DEVIATION(12)` is RETIRED here (§16.46 item 2)",
+     },
+     Site {

@@ -1,0 +1,25 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 3.14s
+     Running tests/lo3_latin_preprocess.rs (target/debug/deps/lo3_latin_preprocess-58edef0c5af6a29f)
+
+running 18 tests
+test cv2_linear_downscale_with_odd_sizes_matches_opencv_byte_for_byte ... ok
+test cv2_linear_exact_half_matches_opencv_byte_for_byte ... ok
+test cv2_linear_mixed_scale_matches_opencv_byte_for_byte ... ok
+test cv2_linear_one_pixel_sources_match_opencv_byte_for_byte ... ok
+test cv2_linear_same_size_returns_the_source_unchanged ... ok
+test cv2_linear_upscale_matches_opencv_byte_for_byte_including_the_unclamped_vertical_border ... ok
+test det_normalisation_is_bgr_imagenet_in_f32 ... ok
+test pillow_bicubic_runs_the_vertical_pass_first_when_the_height_shrinks_more ... ok
+test pillow_bicubic_same_size_returns_the_source_unchanged ... ok
+test pillow_bicubic_keeps_the_horizontal_pass_first_up_to_twice_the_width_shrink ... ok
+test pillow_bicubic_upscale_clips_overshoot_to_u8_between_and_after_the_passes ... ok
+test pillow_bicubic_single_axis_and_one_pixel_sources_match_pillow_byte_for_byte ... ok
+test rec_normalisation_is_bgr_symmetric_in_f32 ... ok
+test pillow_bicubic_downscale_matches_pillow_byte_for_byte ... ok
+test zero_size_crops_are_inference_errors_for_both_tensor_builders ... ok
+test zero_sizes_are_inference_errors_for_both_resizers ... ok
+test det_tensor_pads_scales_resizes_and_normalises_bit_for_bit ... ok
+test rec_tensor_sizes_resizes_and_normalises_bit_for_bit ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
