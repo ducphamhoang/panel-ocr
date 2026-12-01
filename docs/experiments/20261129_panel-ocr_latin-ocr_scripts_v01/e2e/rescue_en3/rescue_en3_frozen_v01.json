@@ -15,7 +15,668 @@
   "pages": "every page with >= 1 rescued block in stage 1, plus 3 control pages with none (the first three in sorted file-name order among pages without a rescued block)",
   "what": "full pipeline, both arms, analysed exactly as section 39-40 (M0-M5): pixel difference outside the rescued zones (zone = rescued rects + 136 px), pages without a rescued block must be pixel-identical, residual-check counts, and the orchestrator's labels text_removed_clean / text_removed_artefact / text_unchanged / non_text_damaged on a before/B/A sheet for EVERY rescued block"
  },
- "pages": "FILLED BY THE SECOND FREEZE: file names, sha256, language and type from the fetch manifest",
+ "pages": [
+  {
+   "file": "animal-comics-08-1944-p10.jpg",
+   "sha256": "91042f52beead8babcd2d7050894f32b237b0621e2645748b1d57b942fbf4bf0",
+   "size": [
+    856,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Animal Comics #8"
+  },
+  {
+   "file": "animal-comics-08-1944-p25.jpg",
+   "sha256": "8463a9991736df34fe723478e1af21c7020402d2c07eb4feb77f9927e1af28a0",
+   "size": [
+    856,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Animal Comics #8"
+  },
+  {
+   "file": "battle-picture-library-29-1961-p10.jpg",
+   "sha256": "674644dc671eb3dd4dcf84b4f2413fcc9c8f6982d56b8c49e6951742d05180b5",
+   "size": [
+    882,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Battle Picture Library #29 (Jaws of Hell)"
+  },
+  {
+   "file": "battle-picture-library-29-1961-p30.jpg",
+   "sha256": "59258ba74c2b6bfcb021332b93a797e5a51bb3285f9bbc2a4eb6fe95b7df1111",
+   "size": [
+    882,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Battle Picture Library #29 (Jaws of Hell)"
+  },
+  {
+   "file": "captain-science-04-1951-p07.jpg",
+   "sha256": "76782e9b756dd9381a6815445789df556cec433b26841f126c72925efeb5470d",
+   "size": [
+    820,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Captain Science #4"
+  },
+  {
+   "file": "captain-science-04-1951-p11.jpg",
+   "sha256": "49e536f9e608fc79c38fcdb4a1ee9b9b191b774e021b0d22d0694ae33ac6d00e",
+   "size": [
+    848,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Captain Science #4"
+  },
+  {
+   "file": "chilling-tales-16-1953-p08.jpg",
+   "sha256": "aa753e28c3b52152f52afef4252e125129fa3f7205c4a90d51ceda29d5f8b41a",
+   "size": [
+    883,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Chilling Tales #16"
+  },
+  {
+   "file": "chilling-tales-16-1953-p17.jpg",
+   "sha256": "080916689dd3e05595269d5c72348b9e194f877191cac01b7d04ba9b750fd8ff",
+   "size": [
+    833,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Chilling Tales #16"
+  },
+  {
+   "file": "es-capitan-trueno-093-p06.jpg",
+   "sha256": "08a73aef8035e1ccc1339cd7fac6f0d95a3468025e198b5e5fd1c158247fde14",
+   "size": [
+    829,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "El Capitan Trueno (Edicion Historica) 093 Peligro Oculto"
+  },
+  {
+   "file": "es-capitan-trueno-093-p14.jpg",
+   "sha256": "fab7ac4316b3f82dbbe082b0ffe42281ba45516eee4d21c036acde9657682a14",
+   "size": [
+    829,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "El Capitan Trueno (Edicion Historica) 093 Peligro Oculto"
+  },
+  {
+   "file": "es-capitan-trueno-093-p22.jpg",
+   "sha256": "c4295ff9db9a267cac3d67bfbbddede55f36e05c1d7bebe8fbb6a6f2c6bfbccb",
+   "size": [
+    825,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "El Capitan Trueno (Edicion Historica) 093 Peligro Oculto"
+  },
+  {
+   "file": "es-gran-pulgarcito-03-p08.jpg",
+   "sha256": "43f526ab9a05622ebbefcce20e9910164509815880c92f98813909f3404d9a48",
+   "size": [
+    840,
+    1200
+   ],
+   "language": "es",
+   "type": "display",
+   "book": "Gran Pulgarcito 03 (Bruguera)"
+  },
+  {
+   "file": "es-gran-pulgarcito-03-p10.jpg",
+   "sha256": "8e58580057c4a6825389c1247e6098a24116cdea69902ac89fa60d36764205f3",
+   "size": [
+    840,
+    1200
+   ],
+   "language": "es",
+   "type": "display",
+   "book": "Gran Pulgarcito 03 (Bruguera)"
+  },
+  {
+   "file": "es-gran-pulgarcito-03-p14.jpg",
+   "sha256": "f6866ea848b5bc5795e9284531f11a1bed0288eb590246c2524fa5e8c44aaddb",
+   "size": [
+    840,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "Gran Pulgarcito 03 (Bruguera)"
+  },
+  {
+   "file": "es-grandes-detectives-023-1958-p08.jpg",
+   "sha256": "70002da5949e787a5cf2cb5ddf6326f3b72e7adcef07d8a0c8e41895d90d0dba",
+   "size": [
+    823,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "Grandes Detectives 023 (Export Newspaper Service)"
+  },
+  {
+   "file": "es-guerrero-antifaz-001-p10.jpg",
+   "sha256": "fba1825925f7ac134e1100295e9a1f2ecc9b087dc04830499e6ef43a1a86fbcc",
+   "size": [
+    1819,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "El Guerrero del Antifaz (001)"
+  },
+  {
+   "file": "es-guerrero-antifaz-001-p40.jpg",
+   "sha256": "a9c6a17ddc956c9a72e4f440629d924fc0a2cbacd753d5a3ad5676132800c11a",
+   "size": [
+    1758,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "El Guerrero del Antifaz (001)"
+  },
+  {
+   "file": "es-jabato-019-p06.jpg",
+   "sha256": "7e975cad00210b71f864fff297b0d8af7400cf06463e28ef139209da4c833563",
+   "size": [
+    873,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "El Jabato (Ed. Historica) 019 El Monstruo Aterrador"
+  },
+  {
+   "file": "es-jabato-019-p15.jpg",
+   "sha256": "1ef6aeba9cb3e17660d366b0bbcfe96f17259940df7a44da290abe3b9b4f4b45",
+   "size": [
+    873,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "El Jabato (Ed. Historica) 019 El Monstruo Aterrador"
+  },
+  {
+   "file": "es-jabato-019-p24.jpg",
+   "sha256": "336683f83abb8beb41616629875f3eeee19b85d3acc42068569447e37cdddaba",
+   "size": [
+    873,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "El Jabato (Ed. Historica) 019 El Monstruo Aterrador"
+  },
+  {
+   "file": "es-memin-pinguin-01-p05.jpg",
+   "sha256": "5ca5071d6ddff59171947b6046adc26ca0a8f842c340b4081fd685697735cd70",
+   "size": [
+    1699,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "Memin Pinguin #1"
+  },
+  {
+   "file": "es-memin-pinguin-01-p10.jpg",
+   "sha256": "3a83659888ec635ea3d4e4ca2d032b2100485ee732f5cd55abaaf131bc8c9ca8",
+   "size": [
+    1699,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "Memin Pinguin #1"
+  },
+  {
+   "file": "es-patoruzito-02-1945-p06.jpg",
+   "sha256": "130d4028a613d08ca442808c26dd810f631b5c5d87be51a09671cf2581728614",
+   "size": [
+    934,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "Patoruzito N 2 (18 Oct 1945)"
+  },
+  {
+   "file": "es-patoruzito-02-1945-p14.jpg",
+   "sha256": "a25834f30c9c8d4560dea1eaa378a9b4c98f365c6823d604a0dfbc7d01877a24",
+   "size": [
+    934,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "Patoruzito N 2 (18 Oct 1945)"
+  },
+  {
+   "file": "es-roberto-alcazar-pedrin-p20.jpg",
+   "sha256": "5d6721eaa0679bf0e9287c5397c65f9ccfd9873bb2bf415eb8e7c63b04eba79a",
+   "size": [
+    864,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "Roberto Alcazar y Pedrin Vol.1 Libro 1"
+  },
+  {
+   "file": "es-roberto-alcazar-pedrin-p90.jpg",
+   "sha256": "eef014d58140585e57a061f4345e3f5a9d403d88853eca0352ff03299b7ac00b",
+   "size": [
+    857,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "Roberto Alcazar y Pedrin Vol.1 Libro 1"
+  },
+  {
+   "file": "es-tbo-01-p08.jpg",
+   "sha256": "de89d23c72edb190acb88dc8e4557e20d4901c6ee98623294fc56cbce60a5b39",
+   "size": [
+    878,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "TBO 01"
+  },
+  {
+   "file": "es-tbo-01-p32.jpg",
+   "sha256": "42c265730c9187eb91d57e44b2e2c1f22748e650bbdd897dc754643ba5ed6536",
+   "size": [
+    878,
+    1200
+   ],
+   "language": "es",
+   "type": "aged",
+   "book": "TBO 01"
+  },
+  {
+   "file": "fox-and-the-crow-009-1953-p07.jpg",
+   "sha256": "e227d26246c79bdc31080284b9533fe8b8a25b817e31e7455453bb46833351d2",
+   "size": [
+    843,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Fox and the Crow #9 (DC)"
+  },
+  {
+   "file": "fox-and-the-crow-009-1953-p15.jpg",
+   "sha256": "c6a45b7755173f73478603af9f8bc374e2d05039480f32a869766994f4a69b9a",
+   "size": [
+    824,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Fox and the Crow #9 (DC)"
+  },
+  {
+   "file": "gangsters-gun-molls-03-1952-p06.jpg",
+   "sha256": "b05770443f76fbb46d2bf9fec5069b326ac070f85ee28db7a10bfb4bb315c53b",
+   "size": [
+    797,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Gangsters and Gun Molls #3 (Avon)"
+  },
+  {
+   "file": "gangsters-gun-molls-03-1952-p15.jpg",
+   "sha256": "3b380044953ea1ea81c2adbc56ea466d5429f381550c3be54d5c3879b22dc65a",
+   "size": [
+    826,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Gangsters and Gun Molls #3 (Avon)"
+  },
+  {
+   "file": "gi-joe-v2-07-1951-p03.jpg",
+   "sha256": "c24a6570f8488b891b48ca1c3ae61bb9f9c6d4e8f708dbda69fb2f02385dcbb6",
+   "size": [
+    842,
+    1200
+   ],
+   "language": "en",
+   "type": "display",
+   "book": "G.I. Joe v2 #7 (Ziff-Davis)"
+  },
+  {
+   "file": "gi-joe-v2-07-1951-p44.jpg",
+   "sha256": "8c7ad43e012cbef59384638b6d32320f166efe3201ee37b55fda81ab2f213fcb",
+   "size": [
+    850,
+    1200
+   ],
+   "language": "en",
+   "type": "display",
+   "book": "G.I. Joe v2 #7 (Ziff-Davis)"
+  },
+  {
+   "file": "haunt-of-fear-01-1950-p07.jpg",
+   "sha256": "921c991474e6d34bc9c9fc3f8f5f53fc60e6002b5aa5f90fa624dceaf4828828",
+   "size": [
+    864,
+    1200
+   ],
+   "language": "en",
+   "type": "display",
+   "book": "Haunt of Fear #1 remastered (EC)"
+  },
+  {
+   "file": "haunt-of-fear-01-1950-p12.jpg",
+   "sha256": "ea50444881bc844412e73a23df5e89a2454924aa8fd64c130ef12b7f6084890e",
+   "size": [
+    870,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Haunt of Fear #1 remastered (EC)"
+  },
+  {
+   "file": "journey-into-mystery-117-1965-p12.jpg",
+   "sha256": "ed7064efd08f2010eb2524e27d9abedf857f974b7c2637a3ef97018341b6938a",
+   "size": [
+    823,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Journey into Mystery #117 (Marvel)"
+  },
+  {
+   "file": "journey-into-mystery-117-1965-p22.jpg",
+   "sha256": "19f70ae0844fa5bda907825d6001251393cdd037f34d5004f79f8bc5281d8134",
+   "size": [
+    823,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Journey into Mystery #117 (Marvel)"
+  },
+  {
+   "file": "last-of-the-comanches-1953-p06.jpg",
+   "sha256": "df87753a8b43825ec5d527d369c9424935c0296faa59adab3e85f9e0c7e42084",
+   "size": [
+    827,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Last of the Comanches (Avon)"
+  },
+  {
+   "file": "last-of-the-comanches-1953-p16.jpg",
+   "sha256": "a84776cafc1355a0fca51fc8f7efaacacad3d70d574ebf57c5fe6aecf6853d2e",
+   "size": [
+    879,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Last of the Comanches (Avon)"
+  },
+  {
+   "file": "my-secret-affair-002-1950-p06.jpg",
+   "sha256": "59a5832db75e49f9d85ef4fd14b98c979df8e88279a012f5707bf902e1a4f765",
+   "size": [
+    825,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "My Secret Affair #2 (Superior)"
+  },
+  {
+   "file": "my-secret-affair-002-1950-p14.jpg",
+   "sha256": "a4e680019aaa87cd905d1e5ca3faeea74ad7d6cb2e6d9114107042965b83b935",
+   "size": [
+    832,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "My Secret Affair #2 (Superior)"
+  },
+  {
+   "file": "pc-en-e09-p01.jpg",
+   "sha256": "bb6283b6245a23c0665c803f2fba71bf4315f4250072df5950facfbf5587dcb2",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "en",
+   "type": "display",
+   "book": "Pepper&Carrot ep09 The-Remedy (en)"
+  },
+  {
+   "file": "pc-en-e12-p03.jpg",
+   "sha256": "8f5df6565ffc11b678dac5b0fa9972eb84ed97c2076e99c784941c28d5d7a2ef",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "en",
+   "type": "modern",
+   "book": "Pepper&Carrot ep12 Autumn-Clearout (en)"
+  },
+  {
+   "file": "pc-en-e19-p02.jpg",
+   "sha256": "bedc9c73c5eb09d428b41ab53a70a44e473c01e4778a78429bb061fa64a44c46",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "en",
+   "type": "modern",
+   "book": "Pepper&Carrot ep19 Pollution (en)"
+  },
+  {
+   "file": "pc-en-e25-p04.jpg",
+   "sha256": "e0cb4c5a7a6a91d43fca9ee063ca12a5efd96cb3c36650452506647836c4fe95",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "en",
+   "type": "modern",
+   "book": "Pepper&Carrot ep25 There-are-no-Shortcuts (en)"
+  },
+  {
+   "file": "pc-en-e28-p03.jpg",
+   "sha256": "ea84feb84688b6a1839f160ed7e44e6edd875ae98c74f38db2fdff17e3c735fd",
+   "size": [
+    1200,
+    1132
+   ],
+   "language": "en",
+   "type": "modern",
+   "book": "Pepper&Carrot ep28 The-Festivities (en)"
+  },
+  {
+   "file": "pc-en-e33-p03.jpg",
+   "sha256": "bbd4f70d50c137d51e5e71af8a0d144df86103bf035e054f5c2bde2f0d808347",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "en",
+   "type": "modern",
+   "book": "Pepper&Carrot ep33 Spell-of-War (en)"
+  },
+  {
+   "file": "pc-es-e02-p01.jpg",
+   "sha256": "3284beb9c6fdce78340e8b2c13db8ff32cbd7f50dade1cb0886d93851cba61a7",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "es",
+   "type": "modern",
+   "book": "Pepper&Carrot ep02 Rainbow-potions (es)"
+  },
+  {
+   "file": "pc-es-e05-p02.jpg",
+   "sha256": "91d6ebd618c1910f3222e72dcda16e2220c03feb7578eba2076ea7aa7928e302",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "es",
+   "type": "modern",
+   "book": "Pepper&Carrot ep05 Special-holiday-episode (es)"
+  },
+  {
+   "file": "pc-es-e09-p01.jpg",
+   "sha256": "708aa01f73ff4143827680ecd55eb853b030ff4940b08297b6a48c4ec18d1dae",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "es",
+   "type": "modern",
+   "book": "Pepper&Carrot ep09 The-Remedy (es)"
+  },
+  {
+   "file": "pc-es-e14-p02.jpg",
+   "sha256": "989c2a9fc382fb0a364bfb8fe8e71892cedd838240b9376be45cf8c6f58d4108",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "es",
+   "type": "modern",
+   "book": "Pepper&Carrot ep14 The-Dragon-s-Tooth (es)"
+  },
+  {
+   "file": "pc-es-e19-p03.jpg",
+   "sha256": "6eac31a0abe3d85998b7913cf4bcc6de3df0424b01d99d9b9216632ca36d2026",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "es",
+   "type": "modern",
+   "book": "Pepper&Carrot ep19 Pollution (es)"
+  },
+  {
+   "file": "pc-es-e25-p04.jpg",
+   "sha256": "369d9380da7cc241195ba78cdfb24e854f95d63f0b2a8de9aad110625f9473b0",
+   "size": [
+    940,
+    1300
+   ],
+   "language": "es",
+   "type": "modern",
+   "book": "Pepper&Carrot ep25 There-are-no-Shortcuts (es)"
+  },
+  {
+   "file": "romantic-hearts-003-1951-p06.jpg",
+   "sha256": "0c62bce318eeba3792e529c664d76ccd1cf56902ef9de98cefdfc2b824a791d1",
+   "size": [
+    837,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Romantic Hearts #3 (Story Comics)"
+  },
+  {
+   "file": "romantic-hearts-003-1951-p15.jpg",
+   "sha256": "ea716442da9a25a9948f476b6790564c28855cf22041a6038da46e7847e98f47",
+   "size": [
+    826,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Romantic Hearts #3 (Story Comics)"
+  },
+  {
+   "file": "weird-science-013-1950-p19.jpg",
+   "sha256": "7183181f4e3aacc31d1a5ea4f2265ba57d2f46735353fa892d29b32f85764759",
+   "size": [
+    885,
+    1200
+   ],
+   "language": "en",
+   "type": "display",
+   "book": "Weird Science #13 (EC)"
+  },
+  {
+   "file": "weird-science-013-1950-p27.jpg",
+   "sha256": "f086d415b701f9749beb4d288bf292315f091282de1f97dc03778ed39e30f385",
+   "size": [
+    906,
+    1200
+   ],
+   "language": "en",
+   "type": "display",
+   "book": "Weird Science #13 (EC)"
+  },
+  {
+   "file": "whiz-comics-083-1947-p08.jpg",
+   "sha256": "9fa87addf9385601ace86c43c04fc0f1800c1dec6253d9026a65ba023e8cbb92",
+   "size": [
+    865,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Whiz Comics #83 (Fawcett)"
+  },
+  {
+   "file": "whiz-comics-083-1947-p20.jpg",
+   "sha256": "74e8c990d9c1c549a51c8307c901eb3e824d2e9bf4aadcfa541c988218870bc7",
+   "size": [
+    873,
+    1200
+   ],
+   "language": "en",
+   "type": "aged",
+   "book": "Whiz Comics #83 (Fawcett)"
+  }
+ ],
  "selection_rule": "pages chosen by a fetch agent by type and source only, before any pipeline run; a page may be dropped only if its file is unreadable or in the wrong language, each drop listed with the reason before stage 1; no page added or removed after any output is seen",
  "rules_on_the_new_pages_only": {
   "ENABLE_WORTH_REVISITING": ">= 12 rescued blocks AND text_removed_clean >= 60 % of them AND (text_removed_artefact + non_text_damaged) = 0 AND no M1 failure",
@@ -31,5 +692,22 @@
   "section 31 found 9 EN/ES rescued blocks on 96 pages and section 40 found 3 on 14; about 60 pages are therefore expected to give roughly 6-12 blocks and UNDERPOWERED is a real possibility",
   "labels are author-graded and not blind; arm B is the shipped behaviour so a defect common to both is invisible; residual-check is not validated on aged lettering",
   "pages are local-only (licences); only scores and labels are committed; Pepper&Carrot is CC BY 4.0, archive.org items are uploader-asserted or unstated"
+ ],
+ "page_list_frozen_on": "2026-12-01, after the download and before any page is detected or cleaned",
+ "drops": [
+  {
+   "item": "Condorito #3",
+   "reason": "Brazilian Portuguese, not Spanish; dropped by the fetch agent before any run and replaced by Gran Pulgarcito"
+  },
+  {
+   "item": "Chanoc",
+   "reason": "download failed (curl error 22); unused"
+  }
+ ],
+ "fetch_notes": [
+  "quota: 60 pages; English aged 28 incl. display (14 books, 2 pages each), Spanish vintage 20 incl. display (9 books, mostly Spain, one Argentine and one Mexican book), modern 12 (Pepper&Carrot 6 EN + 6 ES, episodes not used before); 8 pages typed display, chosen from thumbnails",
+  "no book of rescue3/existing_books.txt or rescue3/used_books_rescue2.txt is reused; Pepper&Carrot episodes used here: EN e09 e12 e19 e25 e28 e33, ES e02 e05 e09 e14 e19 e25",
+  "uncertain, reported by the fetch agent: Spanish pages judged for language by eye, the Pepper&Carrot pages were not all viewed; Memin Pinguin pages are small low-resolution spreads; Guerrero del Antifaz pages are small-format strip scans; EN Pepper&Carrot e28 is a short-caption page of 1200x1132",
+  "rights: archive.org items state no rights or carry an uploader-asserted public-domain mark, several are fan scans; Pepper&Carrot is CC BY 4.0 (David Revoy), not re-checked per page; local use only, no page image is committed"
  ]
 }
