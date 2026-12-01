@@ -596,6 +596,16 @@ a claim, not a verification.** Re-run the suite yourself; read the diff.
   was green was wrong for that commit (corrected in `docs/WORKSTATE.md`). Wait for the background
   job, read the tier's own pass/fail totals, and gate the commit on them (`&&`), not on the order of
   the commands.
+- **The `a11` wall-clock gate also fails with NO background job: run it alone** (measured
+  2026-12-01). Inside `cargo test --workspace` it shares its test binary with the other `n1_nlm`
+  tests, which run in parallel threads and compete for the same cores: it measured 1.41 s against
+  the 1.2 s limit there, and 0.75-0.79 s (three runs) when run alone, on an otherwise quiet
+  4-core container, so the failure was intra-binary contention, not machine load and not a code
+  regression. It is a frozen test, so the fix is in how the bar is run, not in the test. The bar
+  that gates a commit is therefore: `cargo test --workspace -- --skip a11_performance_gate`, then
+  `cargo test -p pc-denoise --test n1_nlm a11_performance_gate` (the gate, alone, must pass), then
+  the onnx tier with the same `--skip`, then clippy and fmt, each chained with `&&`. Coverage is
+  unchanged (the gate still runs, isolated); say in the commit message that this is how it was run.
 - **A subagent's transcript output file is NOT a progress signal.** It is not written
   incrementally, so size and mtime stay frozen while the agent works. Judging by it declared a
   live reader dead twice; one of those was producing a 99k-token review that found four
