@@ -158,13 +158,24 @@ struct Site {
 // added, removed or re-worded, neither count changes): the insertions moved the spec rows below them. Each was re-derived by mapping its
 // own pinned line to the identical line in the edited file (a line-level diff, not a delta), asserting byte-identical content.
 // Distinct old -> new: 10177->10180.
+// 2026-12-01, Senior Rust Engineer (implementer of the `ocr_engine` key, §16.57 item 2, task LO-5a), MECHANICAL RE-PIN
+// ONLY — no row added, removed or re-worded, and neither count changes. Adding `ocr_engine` to `Profile::TABLES` (one line
+// above every pinned row) moved the four `crates/pc-config/src/profile.rs` rows. The two PRESENT rows were re-derived by
+// SEARCHING FOR THEIR OWN TEXT (exactly one hit each); the two ABSENT-only rows, whose text occurs nowhere in the file, by an
+// exact whole-line match of `git show HEAD:crates/pc-config/src/profile.rs` line 216 (HEAD = 4e106bb, the commit before this
+// edit) in the new file (exactly one hit in each tree). Old -> new: 216->217 (three rows), 225->226; the quotation named in
+// the ABSENT row's comment below moved `:226` -> `:227` (searched: exactly one hit). No spec row moved.
+// 2026-12-01 (§6 gets the `ocr_engine` TOML line and a back-pointer to §16.57; MECHANICAL RE-PIN ONLY — no row added, removed or
+// re-worded, neither count changes): the two inserted lines moved the spec rows below them. Each was re-derived by mapping its own
+// pinned line to the identical line in the edited file (a line-level diff, not a delta), asserting byte-identical content.
+// Distinct old -> new: 502->503, 703->705, 1498->1500, 1550->1552, 2834->2836, 3854->3856, 3934->3936, 1463->1465, 3845->3847, 3857->3859, 3877->3879, 3896->3898, 3941->3943, 10180->10182.
 const EXPECTED_ABSENT: usize = 35;
 const EXPECTED_PRESENT: usize = 34;
 
 const ABSENT: &[Site] = &[
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 502,
+        line: 503,
         text: "annotation\" rejected in v1",
     },
     Site {
@@ -173,22 +184,22 @@ const ABSENT: &[Site] = &[
         // Still present at `:9167`, inside item 5's own verbatim quote of what it superseded —
         // which is correct, and harmless here because an ABSENT row checks only THIS line.
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 502,
+        line: 503,
         text: "Annotation is opt-in; Simple remains the default",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 703,
+        line: 705,
         text: "only `Simple` is implemented in v1",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1498,
+        line: 1500,
         text: "rejected by `pc-detect`",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1550,
+        line: 1552,
         text: "can reject `MaskRefineMode::Annotation`",
     },
     Site {
@@ -198,17 +209,17 @@ const ABSENT: &[Site] = &[
     },
     Site {
         path: "crates/pc-config/src/profile.rs",
-        line: 216,
+        line: 217,
         text: "Only `Simple` is implemented",
     },
     Site {
         // Added 2026-08-10 (D4), from D2's independent review finding LOW-4: the PRESENT row at
         // this same line is citation-only, so nothing asserted the ORIGINAL claim had left. The
         // wording is deliberately not "the shipped default is `Simple`" — that phrase occurs
-        // legitimately at `:226` as the verbatim quote of what `DEVIATION(12)`'s retirement is
+        // legitimately at `:227` as the verbatim quote of what `DEVIATION(12)`'s retirement is
         // retiring, and an ABSENT row must not forbid a correctly-scoped quotation.
         path: "crates/pc-config/src/profile.rs",
-        line: 216,
+        line: 217,
         text: "Simple remains the shipped default",
     },
     Site {
@@ -378,7 +389,7 @@ const ABSENT: &[Site] = &[
         //     shipped-defaults ratification plus its ten supersession back-pointers,
         //     inserted above this point). Re-derived by content, not by adding a delta.
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 2834,
+        line: 2836,
         text: "pc-detect's `refine_simple`",
     },
     Site {
@@ -399,7 +410,7 @@ const ABSENT: &[Site] = &[
         // → 3841 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by grep, still vacuously absent).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3854,
+        line: 3856,
         text: "`MaskRefineMode::Annotation`; and",
     },
     Site {
@@ -422,7 +433,7 @@ const ABSENT: &[Site] = &[
         // → 3921 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by grep, still vacuously absent).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3934,
+        line: 3936,
         text: "**Annotation** last",
     },
 ];
@@ -479,22 +490,22 @@ const PRESENT: &[Site] = &[
         // 5's own verbatim quote at `:9167`, which the paired ABSENT row at this line accounts
         // for. Re-derived by content: exactly one hit for the new text, at 501.
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 502,
+        line: 503,
         text: "Annotation is the shipped default; `simple` is the opt-out",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 703,
+        line: 705,
         text: "`Annotation` is the opt-in upstream refinement path",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1498,
+        line: 1500,
         text: "accepted by config and selects the upstream refinement path",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1550,
+        line: 1552,
         text: "stage selects the `MaskRefineMode::Annotation` refinement path",
     },
     Site {
@@ -516,7 +527,7 @@ const PRESENT: &[Site] = &[
         // Every OTHER D4 row (README, DETECTOR_ORACLE.md, the spec prose, the code comments
         // elsewhere) is deliberately untouched here.
         path: "crates/pc-config/src/profile.rs",
-        line: 216,
+        line: 217,
         text: "as superseded by §16.46 items 1(a), 2 and 4",
     },
     Site {
@@ -548,7 +559,7 @@ const PRESENT: &[Site] = &[
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1463,
+        line: 1465,
         text: "The door is open: A4 ships `Annotation`",
     },
     Site {
@@ -561,7 +572,7 @@ const PRESENT: &[Site] = &[
         // → 3832 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3845,
+        line: 3847,
         text: "§16.39 later ratified and landed that opt-in path",
     },
     Site {
@@ -574,7 +585,7 @@ const PRESENT: &[Site] = &[
         //   → 3844 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //     above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3857,
+        line: 3859,
         text: "The 2026-07-29 plan recorded these as v1.5 scope",
     },
     Site {
@@ -589,7 +600,7 @@ const PRESENT: &[Site] = &[
         // → 3864 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3877,
+        line: 3879,
         text: "Historical sequencing (2026-07-29)",
     },
     Site {
@@ -604,7 +615,7 @@ const PRESENT: &[Site] = &[
         // → 3883 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3896,
+        line: 3898,
         text: "§16.39 subsequently landed the path",
     },
     Site {
@@ -619,7 +630,7 @@ const PRESENT: &[Site] = &[
         // → 3928 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3941,
+        line: 3943,
         text: "historical final step; §16.39 subsequently landed it",
     },
     Site {
@@ -717,7 +728,7 @@ const PRESENT: &[Site] = &[
         //     added 16 net lines before this site; re-derived by grep for the exact
         //     claim text, single occurrence confirmed, not incremented blindly).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 10180,
+        line: 10182,
         text: "Upstream `refine_mask`/`refine_undetected_mask`",
     },
     Site {
@@ -783,7 +794,7 @@ const PRESENT: &[Site] = &[
         //     shipped-defaults ratification plus its ten supersession back-pointers,
         //     inserted above this point). Re-derived by content, not by adding a delta.
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 2834,
+        line: 2836,
         text: "DEVIATION(12)` on the default `Simple` variant of `MaskRefineMode`",
     },
     Site {
@@ -794,7 +805,7 @@ const PRESENT: &[Site] = &[
         // Every OTHER D4 row (README, DETECTOR_ORACLE.md, the spec prose, the code comments
         // elsewhere) is deliberately untouched here.
         path: "crates/pc-config/src/profile.rs",
-        line: 225,
+        line: 226,
         text: "`DEVIATION(12)` is RETIRED here (§16.46 item 2)",
     },
     Site {

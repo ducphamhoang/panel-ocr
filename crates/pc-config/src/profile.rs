@@ -63,6 +63,7 @@ impl Profile {
                 "box_overlap_threshold",
                 "ocr_enabled",
                 "ocr_language",
+                "ocr_engine",
                 "reading_order",
                 "ocr_max_size",
                 "ocr_blacklist_pattern",
@@ -266,6 +267,9 @@ pub struct PreprocessorConfig {
     pub box_overlap_threshold: f64,
     pub ocr_enabled: bool,
     pub ocr_language: OcrLanguageSetting,
+    /// Which OCR engine reads the boxes (§16.57 item 2): strict values, default manga-ocr.
+    /// Not wired to any engine yet; `ocr_language` does not choose the engine.
+    pub ocr_engine: OcrEngine,
     pub reading_order: ReadingOrder,
     pub ocr_max_size: i64,
     /// Must compile as a regex (§6). Applied as a **full match** (§9.7(A)8).
@@ -286,6 +290,7 @@ impl Default for PreprocessorConfig {
             box_overlap_threshold: 20.0,
             ocr_enabled: true,
             ocr_language: OcrLanguageSetting::default(),
+            ocr_engine: OcrEngine::default(),
             reading_order: ReadingOrder::default(),
             ocr_max_size: 3000,
             ocr_blacklist_pattern: "[～．ー！？０-９~.!?0-9-]*".into(),
@@ -326,6 +331,19 @@ impl OcrLanguageSetting {
             Self::DetectBox | Self::DetectPage => None,
         }
     }
+}
+
+// DEVIATION(33) (§14 item 33; §16.57): opt-in Latin OCR engine. Upstream has no Latin engine;
+// the default `MangaOcr` is upstream's behaviour with Tesseract off. Upstream's `auto` and
+// `tesseract` are reserved (never to be given a non-upstream meaning) and, like every value
+// other than `"manga_ocr"` and `"latin"` (including upstream's `manga-ocr`), fail the load
+// naming `preprocessor.ocr_engine` (§16.57 item 2). No aliases.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum OcrEngine {
+    #[default]
+    MangaOcr,
+    Latin,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]

@@ -26,6 +26,7 @@ suspicious_box_min_size      = 40000     # 200*200
 box_overlap_threshold        = 20.0
 ocr_enabled                  = true
 ocr_language                 = "detect_box"   # detect_box | detect_page | jpn | eng
+ocr_engine                   = "manga_ocr"    # manga_ocr | latin (opt-in); `auto` and `tesseract` are reserved and refused
 reading_order                = "auto"         # auto | manga | comic
 ocr_max_size                 = 3000      # 30*100
 ocr_blacklist_pattern        = "[～．ー！？０-９~.!?0-9-]*"

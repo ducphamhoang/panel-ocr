@@ -53,7 +53,7 @@ const MARKER: &str = "**SUPERSEDES:";
 // §16.21 item 6's unconditional "CLOSED" framing and §16.32 item 2(b)'s worker-thread
 // invariant, both narrowed to the condition the process-wide once-flag steal actually
 // depends on -- neither section's substantive conclusions are reversed).
-const EXPECTED_PARSED_CLAIMS: usize = 83;
+const EXPECTED_PARSED_CLAIMS: usize = 84;
 
 /// Claims whose declared sub-item identity must scope the target-side back-pointer independently.
 /// Most historical lettered claims retain §16.26 item 3(a)'s parent-item span. These two are pinned
@@ -471,6 +471,10 @@ const RATIFIED_SUPERSESSIONS: &[(&str, &str)] = &[
     // empty stops holding (two Optional entries, joint ruling in §16.57 item 10); the back-pointer is a
     // line inside §16.46 item 11. Raises EXPECTED_PARSED_CLAIMS from 82 to 83.
     ("16.57", "16.46 item 11(c)"),
+    // §16.57's fourth marker: §6's "exactly upstream's values" framing gains a second key, `ocr_engine`,
+    // that reuses an upstream key name with a different value set; the back-pointer is a note line in §6
+    // (the key's TOML line was added with it). Raises EXPECTED_PARSED_CLAIMS from 83 to 84.
+    ("16.57", "6"),
 ];
 
 /// Every PROSE-form claim in the file today, measured at `87c74c6`. Layer B's pinned set.

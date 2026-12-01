@@ -22,7 +22,7 @@ pub mod validate;
 pub use config::Config;
 pub use error::{ConfigError, ConfigWarning};
 pub use profile::{
-    DenoiserConfig, GeneralConfig, InpainterConfig, MaskRefineMode, MaskerConfig,
+    DenoiserConfig, GeneralConfig, InpainterConfig, MaskRefineMode, MaskerConfig, OcrEngine,
     OcrLanguageSetting, PreprocessorConfig, Profile, ReadingOrder, TextDetectorConfig,
 };
 pub use round_trip::{ConfigDocument, ProfileDocument};
