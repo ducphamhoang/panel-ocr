@@ -1,0 +1,220 @@
+{
+ "pages": 60,
+ "instrument_ok": true,
+ "problems": [],
+ "missing": [],
+ "rescued": [
+  {
+   "page": "es-gran-pulgarcito-03-p08",
+   "group": "es-display",
+   "rect": [
+    699,
+    784,
+    768,
+    839
+   ],
+   "confidence": 0.813,
+   "coverage": 0.0317
+  },
+  {
+   "page": "es-patoruzito-02-1945-p06",
+   "group": "es-aged",
+   "rect": [
+    377,
+    553,
+    444,
+    618
+   ],
+   "confidence": 0.737,
+   "coverage": 0.0017
+  },
+  {
+   "page": "es-roberto-alcazar-pedrin-p90",
+   "group": "es-aged",
+   "rect": [
+    470,
+    411,
+    630,
+    555
+   ],
+   "confidence": 0.916,
+   "coverage": 0.0413
+  },
+  {
+   "page": "es-tbo-01-p08",
+   "group": "es-aged",
+   "rect": [
+    611,
+    811,
+    775,
+    910
+   ],
+   "confidence": 0.89,
+   "coverage": 0.0931
+  },
+  {
+   "page": "journey-into-mystery-117-1965-p12",
+   "group": "en-aged",
+   "rect": [
+    173,
+    265,
+    281,
+    315
+   ],
+   "confidence": 0.765,
+   "coverage": 0.0413
+  },
+  {
+   "page": "pc-es-e02-p01",
+   "group": "es-modern",
+   "rect": [
+    245,
+    541,
+    311,
+    596
+   ],
+   "confidence": 0.73,
+   "coverage": 0.0256
+  }
+ ],
+ "per_page": {
+  "animal-comics-08-1944-p10": 0,
+  "animal-comics-08-1944-p25": 0,
+  "battle-picture-library-29-1961-p10": 0,
+  "battle-picture-library-29-1961-p30": 0,
+  "captain-science-04-1951-p07": 0,
+  "captain-science-04-1951-p11": 0,
+  "chilling-tales-16-1953-p08": 0,
+  "chilling-tales-16-1953-p17": 0,
+  "es-capitan-trueno-093-p06": 0,
+  "es-capitan-trueno-093-p14": 0,
+  "es-capitan-trueno-093-p22": 0,
+  "es-gran-pulgarcito-03-p08": 1,
+  "es-gran-pulgarcito-03-p10": 0,
+  "es-gran-pulgarcito-03-p14": 0,
+  "es-grandes-detectives-023-1958-p08": 0,
+  "es-guerrero-antifaz-001-p10": 0,
+  "es-guerrero-antifaz-001-p40": 0,
+  "es-jabato-019-p06": 0,
+  "es-jabato-019-p15": 0,
+  "es-jabato-019-p24": 0,
+  "es-memin-pinguin-01-p05": 0,
+  "es-memin-pinguin-01-p10": 0,
+  "es-patoruzito-02-1945-p06": 1,
+  "es-patoruzito-02-1945-p14": 0,
+  "es-roberto-alcazar-pedrin-p20": 0,
+  "es-roberto-alcazar-pedrin-p90": 1,
+  "es-tbo-01-p08": 1,
+  "es-tbo-01-p32": 0,
+  "fox-and-the-crow-009-1953-p07": 0,
+  "fox-and-the-crow-009-1953-p15": 0,
+  "gangsters-gun-molls-03-1952-p06": 0,
+  "gangsters-gun-molls-03-1952-p15": 0,
+  "gi-joe-v2-07-1951-p03": 0,
+  "gi-joe-v2-07-1951-p44": 0,
+  "haunt-of-fear-01-1950-p07": 0,
+  "haunt-of-fear-01-1950-p12": 0,
+  "journey-into-mystery-117-1965-p12": 1,
+  "journey-into-mystery-117-1965-p22": 0,
+  "last-of-the-comanches-1953-p06": 0,
+  "last-of-the-comanches-1953-p16": 0,
+  "my-secret-affair-002-1950-p06": 0,
+  "my-secret-affair-002-1950-p14": 0,
+  "pc-en-e09-p01": 0,
+  "pc-en-e12-p03": 0,
+  "pc-en-e19-p02": 0,
+  "pc-en-e25-p04": 0,
+  "pc-en-e28-p03": 0,
+  "pc-en-e33-p03": 0,
+  "pc-es-e02-p01": 1,
+  "pc-es-e05-p02": 0,
+  "pc-es-e09-p01": 0,
+  "pc-es-e14-p02": 0,
+  "pc-es-e19-p03": 0,
+  "pc-es-e25-p04": 0,
+  "romantic-hearts-003-1951-p06": 0,
+  "romantic-hearts-003-1951-p15": 0,
+  "weird-science-013-1950-p19": 0,
+  "weird-science-013-1950-p27": 0,
+  "whiz-comics-083-1947-p08": 0,
+  "whiz-comics-083-1947-p20": 0
+ },
+ "groups": {
+  "en-aged": {
+   "pages": 23,
+   "pages_with_rescue": 1,
+   "rescued_blocks": 1,
+   "wilson95_pages_with_rescue": [
+    0.008,
+    0.21
+   ]
+  },
+  "es-aged": {
+   "pages": 18,
+   "pages_with_rescue": 3,
+   "rescued_blocks": 3,
+   "wilson95_pages_with_rescue": [
+    0.058,
+    0.392
+   ]
+  },
+  "es-display": {
+   "pages": 2,
+   "pages_with_rescue": 1,
+   "rescued_blocks": 1,
+   "wilson95_pages_with_rescue": [
+    0.095,
+    0.905
+   ]
+  },
+  "en-display": {
+   "pages": 6,
+   "pages_with_rescue": 0,
+   "rescued_blocks": 0,
+   "wilson95_pages_with_rescue": [
+    0.0,
+    0.39
+   ]
+  },
+  "en-modern": {
+   "pages": 5,
+   "pages_with_rescue": 0,
+   "rescued_blocks": 0,
+   "wilson95_pages_with_rescue": [
+    -0.0,
+    0.434
+   ]
+  },
+  "es-modern": {
+   "pages": 6,
+   "pages_with_rescue": 1,
+   "rescued_blocks": 1,
+   "wilson95_pages_with_rescue": [
+    0.03,
+    0.564
+   ]
+  }
+ },
+ "rescued_total": 6,
+ "pages_with_rescue": 6,
+ "wilson95_pages_with_rescue": [
+  0.047,
+  0.201
+ ],
+ "stage2_pages": [
+  "es-gran-pulgarcito-03-p08",
+  "es-patoruzito-02-1945-p06",
+  "es-roberto-alcazar-pedrin-p90",
+  "es-tbo-01-p08",
+  "journey-into-mystery-117-1965-p12",
+  "pc-es-e02-p01",
+  "animal-comics-08-1944-p10",
+  "animal-comics-08-1944-p25",
+  "battle-picture-library-29-1961-p10"
+ ],
+ "stage2_controls": [
+  "animal-comics-08-1944-p10",
+  "animal-comics-08-1944-p25",
+  "battle-picture-library-29-1961-p10"
+ ]
+}
