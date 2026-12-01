@@ -17,9 +17,10 @@
 //! tracer whose kept-box multiset equals OpenCV's on 1049 of 1049 real maps. Each contour is used
 //! through its full border chain only: the shoelace area over the chain, the bounding rectangle of
 //! the chain points, and an inside-or-on fill of the chain polygon. `RETR_LIST` semantics: every
-//! border, outer or hole, is scored like any other, and **no decision reads
-//! `Contour::border_type`** -- `imageproc` 0.25.1 labels an outer border that it starts at column
-//! 0 as `Hole`, so the label is not trustworthy.
+//! border, outer or hole, is scored like any other, so **no decision reads
+//! `Contour::border_type`**: the label never matters under that rule. (`imageproc` 0.25.1 also
+//! labels an outer border that it starts at column 0 as `Hole`; the background frame below removes
+//! that situation, but the rule does not depend on it.)
 
 use super::{geometry::LineBox, params::DbParams};
 use imageproc::contours::find_contours;
@@ -71,8 +72,10 @@ pub fn line_boxes(
     }
     // The binary image carries a one-pixel background frame. `find_contours` only starts a border
     // at a pixel whose in-image left or right neighbour is background, so without the frame a
-    // region spanning the full map width is never traced at all; OpenCV treats the outside as
-    // background. The frame changes no coordinate: points are shifted back by one below.
+    // region is missed entirely only when every row it occupies is foreground across the whole
+    // map width (a region with a full-width part and an interior hole loses its outer border);
+    // OpenCV treats the outside as background. The frame changes no coordinate: points are
+    // shifted back by one below.
     let (Ok(fw), Ok(fh)) = (u32::try_from(w + 2), u32::try_from(h + 2)) else {
         return Err(StageError::Inference(format!(
             "Latin detector map is too large ({w}x{h})"

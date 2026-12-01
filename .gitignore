@@ -14,3 +14,6 @@
 
 # Personal Claude Code permission overrides -- never commit
 /.claude/settings.local.json
+
+# Python bytecode written when the oracle producers under crates/pc-ocr/tests/oracle run
+__pycache__/

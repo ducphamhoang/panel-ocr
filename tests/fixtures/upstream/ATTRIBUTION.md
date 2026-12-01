@@ -158,3 +158,35 @@ Chosen over `mayocream/manga-ocr-onnx`'s copy of the same file (30,216 bytes, CR
 per Fable's ruling — see `docs/PIPELINE_SPEC_V1.md` §16.30 item 2 and `docs/RULINGS.md`'s
 "P7 manga-ocr artifact, vocab, task split" entry for the full reasoning and the CRLF-hazard
 arithmetic (30,216 = 24,072 + 6,144 line endings).
+
+---
+
+## `crates/pc-ocr/assets/ppocrv5_latin_dict.txt` (PP-OCRv5 Latin character dictionary, §16.57)
+
+Not from PanelCleaner or this directory; recorded here per the convention of the `vocab.txt` entry
+above (§16.30 item 2: "attribution is owed regardless of which directory the file lands in"). The
+file lives under `crates/pc-ocr/assets/` because the `pc-ocr` crate embeds it (`include_str!`).
+
+| | |
+|---|---|
+| Project | PaddleOCR (PaddlePaddle) |
+| Repository | https://github.com/PaddlePaddle/PaddleOCR |
+| Upstream path | `ppocr/utils/dict/ppocrv5_latin_dict.txt` (branch `main` when retrieved; the upstream commit was not recorded) |
+| License | Apache License 2.0 — full text at `crates/pc-ocr/assets/LICENSE-APACHE-2.0.txt` |
+| Vendored file | `crates/pc-ocr/assets/ppocrv5_latin_dict.txt` |
+| Size | 2,616 bytes, 836 lines, LF only |
+| sha256 | `ccbcc45730b3fbbd9050c5bc74db6a99067141ef1035e3d14889a84a6b9b1aff` |
+| Retrieved | 2026-12-01 |
+| Modified | No — byte-for-byte as served; a `.gitattributes` entry marks the vendored copy `-text` so end-of-line normalisation cannot alter it on checkout (gate: `crates/pc-testkit/tests/latin_dict_eol.rs`) |
+
+**Identity pin.** Because the upstream commit was not recorded, the file's identity rests on its
+sha256 and on this equality, checked entry for entry (836 of 836, 0 differences) by the reviewer of
+the LO-1/LO-2 implementation: the file equals `PostProcess.character_dict` in `inference.yml` of the
+official model repository `PaddlePaddle/latin_PP-OCRv5_mobile_rec` at revision
+`ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57` (the model the recogniser classes — blank, these 836
+entries, space — belong to; spec §16.57 item 4).
+
+**Not checked, owed before a release:** whether PaddleOCR ships a `NOTICE` file that Apache-2.0 §4(d)
+would require redistributing (GitHub access to that repository was refused in the session that
+vendored the file).
+

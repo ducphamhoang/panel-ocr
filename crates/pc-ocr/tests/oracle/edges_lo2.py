@@ -6,7 +6,8 @@
 # Regions that touch the map's left or right edge. OpenCV's findContours treats everything
 # outside the image as background; imageproc 0.25.1's find_contours only starts a border at a
 # pixel whose IN-IMAGE left or right neighbour is background, so without a background frame
-# it never traces a region spanning the full width. Each case prints the RETR_LIST contour table
+# a region is missed entirely only when every row it occupies is foreground across the whole
+# width (a region with a full-width part and an interior hole loses its outer border). Each case prints the RETR_LIST contour table
 # and the O1-ordered kept boxes of the reference (ref.axis_boxes) for a 96x64 map that is the
 # padded crop (padded 96x64, crop 64x32), the same geometry as lo2_latin_lines.rs.
 import os, sys

@@ -4,9 +4,11 @@
 //! the 2026-12-01 freeze), because the implementation adds a step the frozen tests do not reach:
 //! the binary image handed to `imageproc::contours::find_contours` carries a one-pixel background
 //! frame. `imageproc` 0.25.1 starts a border only at a pixel whose IN-IMAGE left or right
-//! neighbour is background, so without the frame a region spanning the full map width is never
-//! traced; OpenCV, the oracle of §16.57 item 1, treats the outside of the image as background and
-//! finds it. The frozen tests and the 1049-map differential contain no full-width region.
+//! neighbour is background, so without the frame a region is missed entirely only when every row
+//! it occupies is foreground across the whole map width (a region with a full-width part and an
+//! interior hole loses its outer border); OpenCV, the oracle of §16.57 item 1, treats the outside
+//! of the image as background and finds it. The frozen tests and the 1049-map differential
+//! contain no such region. Each fixture below is full-width on every row it occupies.
 //!
 //! Every expected box is a literal printed (and asserted) by `oracle/edges_lo2.py`, which runs the
 //! OpenCV reference `oracle/ref.py` (Python 3.13.18, opencv-python-headless 5.1.0.95, numpy
