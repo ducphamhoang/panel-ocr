@@ -135,6 +135,7 @@ pub fn run(input: DetectInput, detector: &dyn TextDetector) -> Result<DetectOutp
         MaskRefineMode::Annotation => &prepared_detector_mask,
         MaskRefineMode::Simple => &refined_mask,
     };
+    // DEVIATION(17) (§14 item 17): this filter applies to every block, not only line-less ones.
     // DEVIATION(32) (§16.56): opt-in confidence rescue. `0.0` is OFF, so a default
     // run applies the coverage rule alone. When on, a block below `min_mask_coverage` is also
     // kept if its confidence is `>=` the threshold, compared in the detector's `f32` domain

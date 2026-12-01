@@ -9,6 +9,26 @@ Internal-only work (spec ratifications, test-suite cleanups, and inconclusive
 investigations with no shipped code) is not listed here even when it produced commits —
 see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
 
+## [Unreleased]
+
+### Added
+- **Optional confidence rescue for the text-box filter** (`[text_detector]
+  confidence_rescue_threshold`, `0.0` = off, range 0–1). By default a detected text box
+  whose mask covers less than 10% of its area is dropped. With a threshold set (say
+  `0.7`), such a box is also kept when the detector is at least that confident, so that
+  sparse text — ellipsis dots, narrow vertical lines, a lone `!` — is no longer skipped.
+  Measured on manga it cut text left behind on cleaned pages from 11 blocks to 3 across
+  10 pages, at the cost of some leftover leader dots; on English/Spanish comics it gave no
+  clean gain (and once repainted part of a drawn pattern), so it is off by default.
+  The default behaviour is unchanged.
+
+### Changed
+- **The recommended profile** (`profiles/…recommended-tight-fill-and-small-text_v01.toml`)
+  now sets `confidence_rescue_threshold = 0.7`; its header and the README describe the
+  effect and the measurements. The aged-print profile names the key at `0.0` (off) on
+  purpose; set `0.7` there to opt in. Use the recommended profile for manga and the
+  aged-print profile for aged English/Spanish comics (README, "Which profile should I use?").
+
 ## [1.6.0] — 2026-08-17
 
 ### Added

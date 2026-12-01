@@ -116,6 +116,29 @@ fn in_range_rescue_thresholds_load_with_their_value() {
 }
 
 #[test]
+// Other literal spellings a user may write (added after the independent review, which found them
+// accepted but unpinned): a TOML integer loads as the float, and `-0.0` loads and is OFF, because
+// the filter's guard is `threshold > 0.0`, which negative zero does not satisfy.
+fn integer_exponent_and_negative_zero_spellings_load_as_expected() {
+    for (literal, expected) in [("1", 1.0), ("0", 0.0), ("7e-1", 0.7), ("-0.0", 0.0)] {
+        let doc = ProfileDocument::parse(&format!("[text_detector]\n{KEY} = {literal}\n"))
+            .unwrap_or_else(|error| panic!("{literal} must load: {error}"));
+        let value = doc.profile().text_detector.confidence_rescue_threshold;
+        assert_eq!(value, expected, "for {literal}");
+        assert_eq!(doc.warnings(), &[], "for {literal}");
+    }
+    let negative_zero = ProfileDocument::parse(&format!("[text_detector]\n{KEY} = -0.0\n"))
+        .expect("-0.0 loads")
+        .profile()
+        .text_detector
+        .confidence_rescue_threshold;
+    assert!(
+        negative_zero.is_sign_negative() && negative_zero <= 0.0,
+        "-0.0 must stay a negative zero and must not count as a rescue threshold"
+    );
+}
+
+#[test]
 // Requirement R5 at the typed layer: `validate_all` reports the key for a profile built in
 // Rust (the path `ProfileDocument::from_profile`/`set_profile` take), not only for TOML text.
 fn validate_rejects_an_out_of_range_rescue_threshold_built_in_rust() {
