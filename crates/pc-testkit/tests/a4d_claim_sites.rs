@@ -154,6 +154,10 @@ struct Site {
 // count changes): the spec insertions (back-pointers at §9.3 and §16, §14 item 33, the new §16.57 entry) moved the
 // spec rows below them. Each was re-derived by mapping its own pinned line to the identical line in the edited file
 // (a line-level diff, not a delta), asserting the line is byte-identical before and after. Distinct old -> new: 1493->1498, 1545->1550, 2829->2834, 3849->3854, 3929->3934, 1458->1463, 3840->3845, 3852->3857, 3872->3877, 3891->3896, 3936->3941, 10155->10177.
+// 2026-12-01 (joint ruling on E1 added to §16.57 as item 10, plus the back-pointer at §16.46 item 11(c); MECHANICAL RE-PIN ONLY — no row
+// added, removed or re-worded, neither count changes): the insertions moved the spec rows below them. Each was re-derived by mapping its
+// own pinned line to the identical line in the edited file (a line-level diff, not a delta), asserting byte-identical content.
+// Distinct old -> new: 10177->10180.
 const EXPECTED_ABSENT: usize = 35;
 const EXPECTED_PRESENT: usize = 34;
 
@@ -713,7 +717,7 @@ const PRESENT: &[Site] = &[
         //     added 16 net lines before this site; re-derived by grep for the exact
         //     claim text, single occurrence confirmed, not incremented blindly).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 10177,
+        line: 10180,
         text: "Upstream `refine_mask`/`refine_undetected_mask`",
     },
     Site {
