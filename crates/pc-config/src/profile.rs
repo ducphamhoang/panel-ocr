@@ -337,7 +337,9 @@ impl OcrLanguageSetting {
 // the default `MangaOcr` is upstream's behaviour with Tesseract off. Upstream's `auto` and
 // `tesseract` are reserved (never to be given a non-upstream meaning) and, like every value
 // other than `"manga_ocr"` and `"latin"` (including upstream's `manga-ocr`), fail the load
-// naming `preprocessor.ocr_engine` (§16.57 item 2). No aliases.
+// naming `preprocessor.ocr_engine` (§16.57 item 2). No aliases. Known limitation, shared by every enum key
+// of this file and not accepted on purpose: toml_edit/serde also read a TOML table such as `{ latin = {} }` as the
+// unit variant `Latin` (found by the independent review; the frozen test covers only `{ latin = true }`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OcrEngine {
