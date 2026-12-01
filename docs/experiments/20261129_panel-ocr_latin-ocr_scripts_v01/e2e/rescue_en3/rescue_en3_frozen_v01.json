@@ -1,0 +1,35 @@
+{
+ "frozen_on": "2026-12-01, before any new page is cleaned or detected; the page list is added by a second freeze commit after the download and before any run",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 41",
+ "question": "over a larger set of NEW English and Spanish pages, (1) how often does the confidence rescue at 0.7 add a block, and (2) when end-to-end cleaned, are the added blocks cleaned well or degraded, and how often is one drawn art (as the single love-tales case of section 40)?",
+ "arms": {
+  "A": "aged-print profile with confidence_rescue_threshold changed 0.0 -> 0.7 (scratch copy, one-line diff asserted)",
+  "B": "profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml as shipped (rescue 0.0)"
+ },
+ "stage1": {
+  "what": "detection only (--skip-inpaint --skip-denoise, --keep-cache) on every new page, both arms; rescued block = in A's #raw.json and not in B's",
+  "report": "rescued blocks per page and per group (en aged, es aged, modern, display), with Wilson 95 % intervals for the per-page rate",
+  "instrument": "B's blocks must be a subset of A's on every page; every rescued block has confidence >= 0.7 and mask_coverage < 0.1"
+ },
+ "stage2": {
+  "pages": "every page with >= 1 rescued block in stage 1, plus 3 control pages with none (the first three in sorted file-name order among pages without a rescued block)",
+  "what": "full pipeline, both arms, analysed exactly as section 39-40 (M0-M5): pixel difference outside the rescued zones (zone = rescued rects + 136 px), pages without a rescued block must be pixel-identical, residual-check counts, and the orchestrator's labels text_removed_clean / text_removed_artefact / text_unchanged / non_text_damaged on a before/B/A sheet for EVERY rescued block"
+ },
+ "pages": "FILLED BY THE SECOND FREEZE: file names, sha256, language and type from the fetch manifest",
+ "selection_rule": "pages chosen by a fetch agent by type and source only, before any pipeline run; a page may be dropped only if its file is unreadable or in the wrong language, each drop listed with the reason before stage 1; no page added or removed after any output is seen",
+ "rules_on_the_new_pages_only": {
+  "ENABLE_WORTH_REVISITING": ">= 12 rescued blocks AND text_removed_clean >= 60 % of them AND (text_removed_artefact + non_text_damaged) = 0 AND no M1 failure",
+  "CONFIRMS_OFF": ">= 12 rescued blocks AND (text_removed_clean <= 25 % of them OR any non_text_damaged)",
+  "UNDERPOWERED": "fewer than 12 rescued blocks: no conclusion on cleaning quality from the new pages alone; the rescue rate from stage 1 is still reported",
+  "MIXED": "anything else"
+ },
+ "also_reported_no_rule_weight": [
+  "non_text_damaged count among all rescued blocks, with 'rule of three' upper bound 3/n when it is 0, and the pooled count with the 3 blocks of section 40 and the 13 non-manga blocks of section 38 (16 earlier EN/ES/Nemo blocks)",
+  "for every rescued block of stages 1-2 and of the earlier EN/ES blocks: mask_coverage, confidence and the label; whether a coverage floor (a lower bound on mask_coverage for rescued blocks) would have excluded the damaged ones and what it would have excluded among clean ones (exploratory, descriptive; no floor is adopted or tested for adoption here)"
+ ],
+ "stated_in_advance": [
+  "section 31 found 9 EN/ES rescued blocks on 96 pages and section 40 found 3 on 14; about 60 pages are therefore expected to give roughly 6-12 blocks and UNDERPOWERED is a real possibility",
+  "labels are author-graded and not blind; arm B is the shipped behaviour so a defect common to both is invisible; residual-check is not validated on aged lettering",
+  "pages are local-only (licences); only scores and labels are committed; Pepper&Carrot is CC BY 4.0, archive.org items are uploader-asserted or unstated"
+ ]
+}
