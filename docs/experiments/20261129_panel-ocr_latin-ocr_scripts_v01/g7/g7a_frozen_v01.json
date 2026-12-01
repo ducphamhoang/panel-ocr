@@ -1,0 +1,17 @@
+{
+ "frozen_on": "2026-12-01, before any box is timed",
+ "protocol": "docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md section 43",
+ "question": "gate G7 of log section 8.2: is the Latin OCR path (official PP-OCRv3 mobile detector + PP-OCRv5 Latin recogniser, ordering O1, frozen detector settings) fast enough per box on one CPU thread?",
+ "gate": "median wall time per box <= 0.3 s (section 8.2, G7)",
+ "decision_rule": {"go": "median <= 0.2 s", "go_with_early_in_rust_check": "0.2 s < median <= 0.3 s", "stop_and_report": "median > 0.3 s: report to the maintainer; remedies (line batching, scale 1, quantisation) each need new evidence"},
+ "population": "every detector block of the 60 pages of the larger English/Spanish run (docs/.../e2e/rescue_en3/rescue_en3_frozen_v01.json, sha256 frozen there), taken from the arm-B detection output (shipped aged-print profile, rescue off), page scale 1.0 only (a page with another scale is skipped and listed)",
+ "box_crop": "the block rect grown by 2 px on every side and 3 px more on the right (spec 9.3 step 5 as read by the architect planner), clamped to the page; cut from the ORIGINAL page image",
+ "algorithm": "docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/order/ocr_order.py, functions rec_text/detect/run_variant executed unmodified for variant O1 (the source is loaded and only the two session constructors and the argv line are replaced); models: ocrlab/g8/off_det3 and off_rec official_converted.onnx",
+ "timing": "wall clock (time.perf_counter) per box around run_variant(rgb, 'O1') = detection + all line recognitions, model load excluded; 3 warm-up boxes not counted; onnxruntime intra_op_num_threads = 1, inter_op_num_threads = 1, sequential execution, CPUExecutionProvider; one process, boxes timed in page order, no concurrency with any other job",
+ "reported": ["number of pages, boxes, skipped pages", "median, mean, p90, p95, max per box", "median by box-area class (area < 5000 px, 5000-20000, > 20000)", "boxes whose text is empty", "CPU model, onnxruntime / OpenCV / numpy / Pillow versions, number of cores"],
+ "stated_in_advance": [
+  "this machine is a cloud container (Intel Xeon 2.3 GHz, 4 cores) and not the maintainer's computer; absolute times will differ on other CPUs; the result is a go / no-go screen, not a performance guarantee",
+  "this measures the Python reference with onnxruntime, not a Rust implementation; the Rust ONNX Runtime kernels are the same but the glue code differs; the in-pipeline Rust measurement stays a later task (the plans' G7b)",
+  "the text is not read or scored here; only time is measured",
+  "the pages are local-only (licences); only timings are committed"]
+}
