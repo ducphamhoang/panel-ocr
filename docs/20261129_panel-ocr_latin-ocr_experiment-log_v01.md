@@ -766,3 +766,20 @@ Shipped build at HEAD 1852cd4 (onnx, checked), 22 pages, arm A (shipped profiles
 
 **Stated in advance.** This is a cloud container (Xeon 2.3 GHz, 4 cores), not the maintainer's computer, so it is a go/no-go screen, not a guarantee. It times the Python reference, not a Rust implementation; the Rust in-pipeline measurement remains a later task. Text is not read or scored here. Pages are local-only; only timings are committed.
 
+## 44. Result of G7a (§43): GO
+
+736 detector blocks on the 60 pages (no page skipped); one intra-op and one inter-op thread, sequential, CPU; Intel Xeon 2.3 GHz, 4 cores; onnxruntime 1.32.0, OpenCV 5.1.0, numpy 2.5.5, Pillow 13.0.0 (`g7/g7a_results_v01.json`; per-box times, no text).
+
+| | seconds per box |
+|---|---|
+| **median** | **0.093** |
+| mean | 0.119 |
+| p90 | 0.245 |
+| p95 | 0.307 |
+| max | 0.838 |
+| median, area < 5,000 px (202 boxes) | 0.033 |
+| median, 5,000-20,000 px (427 boxes) | 0.111 |
+| median, > 20,000 px (107 boxes) | 0.255 |
+
+Empty-text boxes: 1 of 736. **Frozen rule: median ≤ 0.2 s: GO** (gate G7: median ≤ 0.3 s, passed with a wide margin). Reading: the typical box costs about a tenth of a second; the slowest 5 % of boxes (large boxes with several lines) exceed 0.3 s, which does not affect the gate (a median) but matters for a page with many large balloons. **Limits (stated before the run):** a cloud container, not the maintainer's computer; the Python reference with onnxruntime, not a Rust implementation; speed only, text not scored. The measurement inside the real Rust pipeline (G7b) remains a later task.
+
