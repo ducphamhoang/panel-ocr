@@ -461,8 +461,8 @@ const RATIFIED_SUPERSESSIONS: &[(&str, &str)] = &[
     ("16.56", "8.3 step 6"),
     ("16.56", "6"),
     // §16.57's two markers (the opt-in Latin OCR engine): §9.3's "out of scope" clause about `ocr_engine`
-    // selection and Tesseract, and §16's "Tesseract / non-Japanese OCR engines" bullet each lose one
-    // clause and keep the rest; each target carries a back-pointer to §16.57 on its own line. The
+    // selection beyond manga-ocr, and §16's "Tesseract / non-Japanese OCR engines" bullet each lose one
+    // clause and keep the rest (Tesseract itself stays out of scope); each target carries a back-pointer to §16.57 on its own line. The
     // back-pointers at §6 and §16.46 item 11(c) are added with the code that makes them true.
     // Raises EXPECTED_PARSED_CLAIMS from 80 to 82.
     ("16.57", "9.3"),
