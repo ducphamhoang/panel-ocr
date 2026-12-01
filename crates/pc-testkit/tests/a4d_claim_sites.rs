@@ -150,6 +150,10 @@ struct Site {
 // 32, the new §16.56 entry) moved every spec row below them. Each was re-derived by mapping its own pinned
 // line to the identical line in the edited file (a line-level diff, not a delta), asserting the line is
 // byte-identical before and after. Distinct old -> new: 501->502, 701->703, 1487->1493, 1539->1545, 2823->2829, 3843->3849, 3923->3929, 1452->1458, 3834->3840, 3846->3852, 3866->3872, 3885->3891, 3930->3936, 10133->10155.
+// 2026-12-01 (§16.57 ratification, MECHANICAL RE-PIN ONLY — no row added, removed or re-worded, and neither
+// count changes): the spec insertions (back-pointers at §9.3 and §16, §14 item 33, the new §16.57 entry) moved the
+// spec rows below them. Each was re-derived by mapping its own pinned line to the identical line in the edited file
+// (a line-level diff, not a delta), asserting the line is byte-identical before and after. Distinct old -> new: 1493->1498, 1545->1550, 2829->2834, 3849->3854, 3929->3934, 1458->1463, 3840->3845, 3852->3857, 3872->3877, 3891->3896, 3936->3941, 10155->10177.
 const EXPECTED_ABSENT: usize = 35;
 const EXPECTED_PRESENT: usize = 34;
 
@@ -175,12 +179,12 @@ const ABSENT: &[Site] = &[
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1493,
+        line: 1498,
         text: "rejected by `pc-detect`",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1545,
+        line: 1550,
         text: "can reject `MaskRefineMode::Annotation`",
     },
     Site {
@@ -370,7 +374,7 @@ const ABSENT: &[Site] = &[
         //     shipped-defaults ratification plus its ten supersession back-pointers,
         //     inserted above this point). Re-derived by content, not by adding a delta.
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 2829,
+        line: 2834,
         text: "pc-detect's `refine_simple`",
     },
     Site {
@@ -391,7 +395,7 @@ const ABSENT: &[Site] = &[
         // → 3841 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by grep, still vacuously absent).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3849,
+        line: 3854,
         text: "`MaskRefineMode::Annotation`; and",
     },
     Site {
@@ -414,7 +418,7 @@ const ABSENT: &[Site] = &[
         // → 3921 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by grep, still vacuously absent).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3929,
+        line: 3934,
         text: "**Annotation** last",
     },
 ];
@@ -481,12 +485,12 @@ const PRESENT: &[Site] = &[
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1493,
+        line: 1498,
         text: "accepted by config and selects the upstream refinement path",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1545,
+        line: 1550,
         text: "stage selects the `MaskRefineMode::Annotation` refinement path",
     },
     Site {
@@ -540,7 +544,7 @@ const PRESENT: &[Site] = &[
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1458,
+        line: 1463,
         text: "The door is open: A4 ships `Annotation`",
     },
     Site {
@@ -553,7 +557,7 @@ const PRESENT: &[Site] = &[
         // → 3832 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3840,
+        line: 3845,
         text: "§16.39 later ratified and landed that opt-in path",
     },
     Site {
@@ -566,7 +570,7 @@ const PRESENT: &[Site] = &[
         //   → 3844 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //     above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3852,
+        line: 3857,
         text: "The 2026-07-29 plan recorded these as v1.5 scope",
     },
     Site {
@@ -581,7 +585,7 @@ const PRESENT: &[Site] = &[
         // → 3864 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3872,
+        line: 3877,
         text: "Historical sequencing (2026-07-29)",
     },
     Site {
@@ -596,7 +600,7 @@ const PRESENT: &[Site] = &[
         // → 3883 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3891,
+        line: 3896,
         text: "§16.39 subsequently landed the path",
     },
     Site {
@@ -611,7 +615,7 @@ const PRESENT: &[Site] = &[
         // → 3928 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3936,
+        line: 3941,
         text: "historical final step; §16.39 subsequently landed it",
     },
     Site {
@@ -709,7 +713,7 @@ const PRESENT: &[Site] = &[
         //     added 16 net lines before this site; re-derived by grep for the exact
         //     claim text, single occurrence confirmed, not incremented blindly).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 10155,
+        line: 10177,
         text: "Upstream `refine_mask`/`refine_undetected_mask`",
     },
     Site {
@@ -775,7 +779,7 @@ const PRESENT: &[Site] = &[
         //     shipped-defaults ratification plus its ten supersession back-pointers,
         //     inserted above this point). Re-derived by content, not by adding a delta.
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 2829,
+        line: 2834,
         text: "DEVIATION(12)` on the default `Simple` variant of `MaskRefineMode`",
     },
     Site {

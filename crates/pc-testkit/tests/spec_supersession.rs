@@ -53,7 +53,7 @@ const MARKER: &str = "**SUPERSEDES:";
 // §16.21 item 6's unconditional "CLOSED" framing and §16.32 item 2(b)'s worker-thread
 // invariant, both narrowed to the condition the process-wide once-flag steal actually
 // depends on -- neither section's substantive conclusions are reversed).
-const EXPECTED_PARSED_CLAIMS: usize = 80;
+const EXPECTED_PARSED_CLAIMS: usize = 82;
 
 /// Claims whose declared sub-item identity must scope the target-side back-pointer independently.
 /// Most historical lettered claims retain §16.26 item 3(a)'s parent-item span. These two are pinned
@@ -460,6 +460,13 @@ const RATIFIED_SUPERSESSIONS: &[(&str, &str)] = &[
     // EXPECTED_PARSED_CLAIMS from 78 to 80.
     ("16.56", "8.3 step 6"),
     ("16.56", "6"),
+    // §16.57's two markers (the opt-in Latin OCR engine): §9.3's "out of scope" clause about `ocr_engine`
+    // selection and Tesseract, and §16's "Tesseract / non-Japanese OCR engines" bullet each lose one
+    // clause and keep the rest; each target carries a back-pointer to §16.57 on its own line. The
+    // back-pointers at §6 and §16.46 item 11(c) are added with the code that makes them true.
+    // Raises EXPECTED_PARSED_CLAIMS from 80 to 82.
+    ("16.57", "9.3"),
+    ("16.57", "16"),
 ];
 
 /// Every PROSE-form claim in the file today, measured at `87c74c6`. Layer B's pinned set.
