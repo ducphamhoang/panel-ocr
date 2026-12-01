@@ -38,7 +38,9 @@ toml_edit  = { version = "0.22.22", features = ["serde"] }
 image = { version = "0.25.5", default-features = false, features = [
     "png", "jpeg", "webp", "tiff", "bmp", "pnm",
 ] }
-imageproc = "0.25.0"
+# default-features = false (§16.57 item 6): imageproc's defaults are `rayon` and `image/default`,
+# and the latter would widen the `image` codec set above. Only `contours` is used.
+imageproc = { version = "0.25.0", default-features = false }
 ndarray   = "0.16.1"
 
 # --- concurrency ---

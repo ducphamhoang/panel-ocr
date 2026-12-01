@@ -13,6 +13,7 @@
 pub mod decode;
 pub mod device_divergence;
 pub mod engine;
+pub mod latin;
 pub mod onnx;
 pub mod post;
 pub mod preprocess;

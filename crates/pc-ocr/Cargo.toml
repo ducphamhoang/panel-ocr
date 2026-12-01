@@ -27,6 +27,8 @@ pc-ort  = { path = "../pc-ort" }
 image   = { workspace = true }
 tracing = { workspace = true }
 ort     = { workspace = true, optional = true }
+# Contour tracing for the Latin engine's DB post-processing (§16.57 item 6).
+imageproc = { workspace = true }
 
 [dev-dependencies]
 # Self dev-dependency so integration tests (which link this crate as an external lib,
@@ -36,3 +38,4 @@ pc-testkit = { path = "../pc-testkit" }
 sha2 = { workspace = true }
 tempfile = { workspace = true }
 toml_edit = { workspace = true }
+serde_json = { workspace = true }

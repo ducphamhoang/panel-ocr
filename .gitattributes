@@ -6,6 +6,9 @@ docs/GOLDEN_CALIBRATION.md -text
 # crates/pc-ocr/assets/vocab.txt is a hash-pinned vendored file (§16.30 item 2, Fable ruling).
 # -text prevents eol normalization from silently rewriting the pinned bytes on checkout/commit.
 crates/pc-ocr/assets/vocab.txt -text
+# crates/pc-ocr/assets/ppocrv5_latin_dict.txt is a hash-pinned vendored file (§16.57 item 1; sha256 pinned in
+# crates/pc-ocr/tests/lo1_latin_ctc.rs). -text for the same reason as vocab.txt above.
+crates/pc-ocr/assets/ppocrv5_latin_dict.txt -text
 tests/fixtures/recorded/detector/ja_Pepper-and-Carrot_by-David-Revoy_E01P01_detector_blocks.json -text
 tests/fixtures/recorded/detector/ja_Pepper-and-Carrot_by-David-Revoy_E01P01#raw.json -text
 tests/fixtures/recorded/detector/ja_Pepper-and-Carrot_by-David-Revoy_E01P01_upstream_oracle.json -text
