@@ -738,3 +738,19 @@ Shipped build at HEAD 1852cd4 (onnx, checked), 22 pages, arm A (shipped profiles
 
 **Stated in advance.** About 60 pages are expected to give roughly 6–12 blocks, so UNDERPOWERED is a real possibility; labels are author-graded and not blind; arm B is the shipped behaviour so a common defect is invisible; page list and hashes are frozen in a second commit after the download and before stage 1; pages are not committed (licences).
 
+## 42. Result of the larger English/Spanish rescue run (§41): UNDERPOWERED again, and a coverage floor would not separate the cases
+
+60 new pages (34 English, 26 Spanish; 23 + 18 aged printed, 11 modern digital, 8 display), frozen at 9f126fc. Stage 1 (detection only, both arms) `rescue_en3_stage1_results_v01.json`; stage 2 (full pipeline on the 6 pages with a rescued block plus 3 controls) `rescue_en3_stage2_results_v01.json`; labels `rescue_en3_m5_labels_v01.json` (author-graded, not blind; sheets not committed, licence).
+
+**Stage 1.** Instrument holds. **6 rescued blocks on 60 pages** (one on each of 6 pages): English aged 1 of 23 pages, Spanish aged 3 of 18, Spanish display 1 of 2, Spanish modern 1 of 6, English display 0 of 6, English modern 0 of 5. Pages with a rescued block: 6 of 60 (10 %, Wilson 95 % interval 4.7–20.1 %). The per-group differences rest on 1–3 blocks each and are not read as a difference.
+
+**Stage 2.** M0 holds; no failure; **no pixel differs outside the rescued zones on any page** and the 3 controls are pixel-identical (the §38/§40 collateral failures did not recur); residual-check A 16, B 17 (no rule weight); 1 of 6 blocks touched. Labels: text_removed_clean 0, text_removed_artefact 1 (a sound effect removed except one leftover letter), text_unchanged 4 (lettering painted on a sign, a drawn object, a handwritten note, a wooden sign), non_text_untouched 1 (a drawn landscape; no lettering, no change), non_text_damaged 0.
+
+**Frozen verdict: UNDERPOWERED** (6 rescued blocks, fewer than 12). The reading for English/Spanish is unchanged: the rescue fires rarely (about 0.1 block per page), and when it fires the block is usually left unchanged by the pipeline or degraded; none was cleaned cleanly.
+
+**Pooled, no rule weight.** Non-manga rescued blocks measured end to end so far (§38 13, §40 3, §42 6 = 22): text_removed_clean 0, text_removed_artefact 5, text_unchanged 15, non_text_untouched 1, **non_text_damaged 1** (the §40 patterned sleeve). Drawn-art damage 1 of 22 (Wilson 95 % 0.8–21.8 %): the sample cannot exclude a rate of several percent.
+
+**Exploratory: would a lower coverage bound on rescued blocks help?** Coverage of the EN/ES blocks that were damaged or degraded: 0.040 (the drawn-art damage) and, for the five degraded blocks, 0.061, 0.072, 0.083, 0.093 and 0.095; coverage of the five manga blocks that were cleaned cleanly (§38): 0.061, 0.072, 0.091, 0.094, 0.098. The two ranges overlap, so no single bound separates the damaged from the clean blocks; the only block a bound near 0.05 would remove is the drawn-art damage, which would also remove no clean block. One case is too few to adopt a floor, and the manga blocks that were untouched or cleaned include coverages down to 0.042. Nothing here is a test of a floor.
+
+**What this means.** More English/Spanish pages did not change the picture: the rescue adds blocks rarely, never cleanly in this material, and once damaged drawn art. The aged-print profile keeps it off. Limits: 60 pages, one run, author-graded labels, a rare event (6 blocks), unverified rights (local only), 3 display pages and the Spanish set mostly from one country.
+

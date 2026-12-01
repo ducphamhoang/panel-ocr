@@ -1,0 +1,83 @@
+{
+ "graded_by": "orchestrator, not blind, 2026-12-01, from the before/B/A crop sheets (not committed: licence)",
+ "labels": [
+  {
+   "page": "es-gran-pulgarcito-03-p08",
+   "rect": [
+    699,
+    784,
+    768,
+    839
+   ],
+   "confidence": 0.813,
+   "coverage": 0.0317,
+   "label": "text_unchanged",
+   "note": "lettering on a drawn sign; output identical in the rect"
+  },
+  {
+   "page": "es-patoruzito-02-1945-p06",
+   "rect": [
+    377,
+    553,
+    444,
+    618
+   ],
+   "confidence": 0.737,
+   "coverage": 0.0017,
+   "label": "text_unchanged",
+   "note": "lettering on a drawn object; output identical"
+  },
+  {
+   "page": "es-roberto-alcazar-pedrin-p90",
+   "rect": [
+    470,
+    411,
+    630,
+    555
+   ],
+   "confidence": 0.916,
+   "coverage": 0.0413,
+   "label": "text_unchanged",
+   "note": "handwritten note; output identical"
+  },
+  {
+   "page": "es-tbo-01-p08",
+   "rect": [
+    611,
+    811,
+    775,
+    910
+   ],
+   "confidence": 0.89,
+   "coverage": 0.0931,
+   "label": "text_removed_artefact",
+   "note": "sound-effect lettering removed except one leftover letter"
+  },
+  {
+   "page": "journey-into-mystery-117-1965-p12",
+   "rect": [
+    173,
+    265,
+    281,
+    315
+   ],
+   "confidence": 0.765,
+   "coverage": 0.0413,
+   "label": "non_text_untouched",
+   "note": "the box lies on a drawn landscape with small figures, no lettering; A identical to B (no damage). This label is outside the four frozen ones and has no rule effect"
+  },
+  {
+   "page": "pc-es-e02-p01",
+   "rect": [
+    245,
+    541,
+    311,
+    596
+   ],
+   "confidence": 0.73,
+   "coverage": 0.0256,
+   "label": "text_unchanged",
+   "note": "lettering on a drawn wooden sign; output identical"
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "pages": 9,
+ "M0_instrument": {
+  "ok": true,
+  "problems": []
+ },
+ "M1_failures": [],
+ "M2": {
+  "animal-comics-08-1944-p10": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "animal-comics-08-1944-p25": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "battle-picture-library-29-1961-p10": {
+   "rescued": 0,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "es-gran-pulgarcito-03-p08": {
+   "rescued": 1,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "es-patoruzito-02-1945-p06": {
+   "rescued": 1,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "es-roberto-alcazar-pedrin-p90": {
+   "rescued": 1,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "es-tbo-01-p08": {
+   "rescued": 1,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 5976
+  },
+  "journey-into-mystery-117-1965-p12": {
+   "rescued": 1,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  },
+  "pc-es-e02-p01": {
+   "rescued": 1,
+   "changed_outside_zone": 0,
+   "changed_inside_zone": 0
+  }
+ },
+ "M3_touched": [
+  {
+   "page": "es-gran-pulgarcito-03-p08",
+   "rect": [
+    699,
+    784,
+    768,
+    839
+   ],
+   "touched": false
+  },
+  {
+   "page": "es-patoruzito-02-1945-p06",
+   "rect": [
+    377,
+    553,
+    444,
+    618
+   ],
+   "touched": false
+  },
+  {
+   "page": "es-roberto-alcazar-pedrin-p90",
+   "rect": [
+    470,
+    411,
+    630,
+    555
+   ],
+   "touched": false
+  },
+  {
+   "page": "es-tbo-01-p08",
+   "rect": [
+    611,
+    811,
+    775,
+    910
+   ],
+   "touched": true
+  },
+  {
+   "page": "journey-into-mystery-117-1965-p12",
+   "rect": [
+    173,
+    265,
+    281,
+    315
+   ],
+   "touched": false
+  },
+  {
+   "page": "pc-es-e02-p01",
+   "rect": [
+    245,
+    541,
+    311,
+    596
+   ],
+   "touched": false
+  }
+ ],
+ "M4_residual": {
+  "animal-comics-08-1944-p10": {
+   "A": 1,
+   "B": 1
+  },
+  "animal-comics-08-1944-p25": {
+   "A": 0,
+   "B": 0
+  },
+  "battle-picture-library-29-1961-p10": {
+   "A": 0,
+   "B": 0
+  },
+  "es-gran-pulgarcito-03-p08": {
+   "A": 5,
+   "B": 5
+  },
+  "es-patoruzito-02-1945-p06": {
+   "A": 7,
+   "B": 7
+  },
+  "es-roberto-alcazar-pedrin-p90": {
+   "A": 1,
+   "B": 1
+  },
+  "es-tbo-01-p08": {
+   "A": 0,
+   "B": 1
+  },
+  "journey-into-mystery-117-1965-p12": {
+   "A": 1,
+   "B": 1
+  },
+  "pc-es-e02-p01": {
+   "A": 1,
+   "B": 1
+  }
+ },
+ "rescued": [
+  {
+   "page": "es-gran-pulgarcito-03-p08",
+   "rect": [
+    699,
+    784,
+    768,
+    839
+   ],
+   "confidence": 0.813,
+   "coverage": 0.0317
+  },
+  {
+   "page": "es-patoruzito-02-1945-p06",
+   "rect": [
+    377,
+    553,
+    444,
+    618
+   ],
+   "confidence": 0.737,
+   "coverage": 0.0017
+  },
+  {
+   "page": "es-roberto-alcazar-pedrin-p90",
+   "rect": [
+    470,
+    411,
+    630,
+    555
+   ],
+   "confidence": 0.916,
+   "coverage": 0.0413
+  },
+  {
+   "page": "es-tbo-01-p08",
+   "rect": [
+    611,
+    811,
+    775,
+    910
+   ],
+   "confidence": 0.89,
+   "coverage": 0.0931
+  },
+  {
+   "page": "journey-into-mystery-117-1965-p12",
+   "rect": [
+    173,
+    265,
+    281,
+    315
+   ],
+   "confidence": 0.765,
+   "coverage": 0.0413
+  },
+  {
+   "page": "pc-es-e02-p01",
+   "rect": [
+    245,
+    541,
+    311,
+    596
+   ],
+   "confidence": 0.73,
+   "coverage": 0.0256
+  }
+ ],
+ "M2_summary": {
+  "pages_with_rescue": [
+   "es-gran-pulgarcito-03-p08",
+   "es-patoruzito-02-1945-p06",
+   "es-roberto-alcazar-pedrin-p90",
+   "es-tbo-01-p08",
+   "journey-into-mystery-117-1965-p12",
+   "pc-es-e02-p01"
+  ],
+  "pages_with_changes_outside_zone": [],
+  "pages_without_rescue_but_different": []
+ },
+ "M4_summary": {
+  "A": 16,
+  "B": 17
+ },
+ "rescued_total": 6,
+ "touched_total": 1
+}
