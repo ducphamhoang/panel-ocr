@@ -13,7 +13,7 @@
 //!   ([`pil_resize_bicubic_rgb`]), RGB to BGR, `(x / 255 - 0.5) / 0.5` in `f32`
 //!   ([`rec_normalize`]), NCHW batch 1.
 //!
-//! §16.57 item 5 asks for these tensors to be bit-identical to the reference, so the two resizers
+//! Bit-identity to the reference follows from §16.57 items 1, 5 and 7 read together (item 1: the oracle is the Python reference; item 5: expected values are literals from committed Python producers; item 7: the exhaustive list of allowed differences), so the two resizers
 //! are ports of the libraries' own fixed-point integer arithmetic, not generic resamplers (the
 //! `image` crate's filters do not reproduce either library; it is used here as a container only).
 //! The library versions they are pinned against are those of the oracle environment:
@@ -104,7 +104,7 @@ fn cv_axis(src: u32, dst: u32, clamp_coefficients: bool) -> Vec<CvTap> {
 }
 
 /// `cv2.resize(src, (width, height))`, default `INTER_LINEAR`, on an 8-bit 3-channel image,
-/// byte for byte as opencv-python-headless 5.1.0.95 computes it (§16.57 item 5).
+/// byte for byte as opencv-python-headless 5.1.0.95 computes it (§16.57 items 1, 5 and 7).
 ///
 /// Two passes in integers: horizontally `D = S[s0] * a0 + S[s1] * a1` (an `i32` row buffer scaled
 /// by 2048), then vertically OpenCV's `VResizeLinearVec_32s8u` step
@@ -233,7 +233,7 @@ fn clip8(acc: i32) -> u8 {
 /// The accumulator's start value: half of one unit, so `clip8` rounds rather than truncates.
 const PIL_HALF: i32 = 1 << (PIL_PRECISION_BITS - 1);
 
-/// Pillow `ImagingResampleHorizontal_8bpc`: one horizontal pass, clipped to u8.
+/// Pillow `_ImagingResampleHorizontal_8bpc`: one horizontal pass, clipped to u8.
 fn pil_horizontal(src: &RgbImage, width: u32) -> RgbImage {
     let (sw, sh) = src.dimensions();
     let taps = pil_axis(sw, width);
@@ -253,7 +253,7 @@ fn pil_horizontal(src: &RgbImage, width: u32) -> RgbImage {
     RgbImage::from_raw(width, sh, out).expect("buffer holds width x height x 3 bytes")
 }
 
-/// Pillow `ImagingResampleVertical_8bpc`: one vertical pass, clipped to u8.
+/// Pillow `_ImagingResampleVertical_8bpc`: one vertical pass, clipped to u8.
 fn pil_vertical(src: &RgbImage, height: u32) -> RgbImage {
     let (sw, sh) = src.dimensions();
     let taps = pil_axis(sh, height);
@@ -272,7 +272,7 @@ fn pil_vertical(src: &RgbImage, height: u32) -> RgbImage {
 }
 
 /// `Image.fromarray(src).resize((width, height), Image.BICUBIC)` on an 8-bit RGB image, byte for
-/// byte as Pillow 13.0.0 computes it (§16.57 item 5).
+/// byte as Pillow 13.0.0 computes it (§16.57 items 1, 5 and 7).
 ///
 /// Pillow `ImagingResampleInner`: one pass per axis whose size changes, each clipped to u8
 /// before the next (an unchanged size is a copy). **The ORDER of the two passes depends on the
@@ -280,8 +280,9 @@ fn pil_vertical(src: &RgbImage, height: u32) -> RgbImage {
 /// the width does, `(in_h - h) > 0 && (in_h - h) > 2 * (in_w - w)`, and the horizontal pass runs
 /// first otherwise. The two orders give different bytes, and both occur for line crops. This
 /// rule is new in Pillow 13.0.0 (through 12.3.0 the horizontal pass always ran first); it was
-/// found and is pinned by measurement (`tests/oracle/lo3_check.py --sweep` against Pillow
-/// 13.0.0, and the frozen tests on both sides of the threshold), not by reading Pillow's source.
+/// pinned by measurement (`tests/oracle/lo3_check.py --sweep` against Pillow 13.0.0, and the
+/// frozen tests on both sides of the threshold) and confirmed by reading Pillow 13.0.0's
+/// `src/libImaging/Resample.c` (lines 863-867, `horizontal_first`; absent from 12.3.0).
 ///
 /// A zero source or target size is [`StageError::Inference`].
 pub fn pil_resize_bicubic_rgb(
@@ -323,7 +324,7 @@ pub fn pil_resize_bicubic_rgb(
 const DET_MEAN: [f32; 3] = [0.485, 0.456, 0.406];
 const DET_STD: [f32; 3] = [0.229, 0.224, 0.225];
 
-/// The detector normalisation of one RGB pixel (§16.57 item 5): output in B, G, R order, each
+/// The detector normalisation of one RGB pixel (§16.57 items 1, 5 and 7): output in B, G, R order, each
 /// `(x / 255 - DET_MEAN[i]) / DET_STD[i]` evaluated in `f32` (the reference's `float32` numpy
 /// arithmetic; a multiply by `1 / 255` or `f64` arithmetic gives different bits).
 pub fn det_normalize(rgb: [u8; 3]) -> [f32; 3] {
@@ -331,7 +332,7 @@ pub fn det_normalize(rgb: [u8; 3]) -> [f32; 3] {
     std::array::from_fn(|i| (f32::from(bgr[i]) / 255.0 - DET_MEAN[i]) / DET_STD[i])
 }
 
-/// The recogniser normalisation of one RGB pixel (§16.57 item 5): output in B, G, R order, each
+/// The recogniser normalisation of one RGB pixel (§16.57 items 1, 5 and 7): output in B, G, R order, each
 /// `(x / 255 - 0.5) / 0.5` evaluated in `f32`, as in `rec_text()`.
 pub fn rec_normalize(rgb: [u8; 3]) -> [f32; 3] {
     [rgb[2], rgb[1], rgb[0]].map(|v| (f32::from(v) / 255.0 - 0.5) / 0.5)
@@ -375,7 +376,7 @@ pub struct RecInput {
     pub width: u32,
 }
 
-/// The detector input for a box crop, as `detect()` builds it (§16.57 items 1 and 5): pad every
+/// The detector input for a box crop, as `detect()` builds it (§16.57 items 1, 5 and 7): pad every
 /// side with `p.pad` white pixels, resize with [`cv2_resize_linear_u8`] to [`det_input_size`],
 /// normalise with [`det_normalize`].
 ///
@@ -399,7 +400,7 @@ pub fn det_tensor(crop: &RgbImage, p: &DbParams) -> Result<DetInput, StageError>
     })
 }
 
-/// The recogniser input for a line crop, as `rec_text()` builds it (§16.57 items 1 and 5):
+/// The recogniser input for a line crop, as `rec_text()` builds it (§16.57 items 1, 5 and 7):
 /// resize with [`pil_resize_bicubic_rgb`] to [`rec_input_width`] x [`REC_HEIGHT`], normalise with
 /// [`rec_normalize`].
 ///
