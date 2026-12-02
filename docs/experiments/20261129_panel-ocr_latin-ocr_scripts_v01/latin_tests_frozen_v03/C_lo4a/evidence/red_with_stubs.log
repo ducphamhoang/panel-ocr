@@ -1,0 +1,17 @@
+test a_detector_error_is_returned_and_the_recogniser_is_never_called ... FAILED
+test a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser ... FAILED
+test a_detector_map_one_value_short_or_long_is_an_inference_error ... FAILED
+test a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser ... FAILED
+test a_non_finite_recogniser_score_is_an_inference_error ... FAILED
+test a_recogniser_error_on_the_second_line_fails_the_whole_box ... FAILED
+test a_non_finite_detector_value_is_an_inference_error_even_outside_any_line ... FAILED
+test a_zero_size_crop_is_an_inference_error_and_runs_no_model ... FAILED
+test line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space ... FAILED
+test lines_are_ordered_by_the_centres_of_their_clamped_boxes ... FAILED
+test lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles ... FAILED
+test no_detected_line_returns_empty_text_and_never_calls_the_recogniser ... FAILED
+test recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error ... FAILED
+test recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838 ... FAILED
+test three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops ... FAILED
+test the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input ... FAILED
+test result: FAILED. 0 passed; 16 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s

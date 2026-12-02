@@ -1,0 +1,27 @@
+one crop=120x24 padded=152x56 det=320x128 det_len=122880 det_sha=2adb4dce5e6af567409a570d2f5141b6564ee88b2f0ec1bbb1501fde3c7fedd1
+one box=(26, 3, 93, 20) rect=(22, 0, 75, 24) rec_width=150 rec_len=21600 rec_sha=6891483aed6d7945b4b9e73b2e49c8e985857e41c41e3952bc0cc07463f3e10c
+three crop=64x48 padded=96x80 det=192x160 det_len=92160 det_sha=b5a9709a7b41ddacdf53b815fcaef16a4996f971e4d5c691399581e81e823061
+three box=(31, 0, 64, 8) rect=(27, 0, 37, 12) rec_width=148 rec_len=21312 rec_sha=ca7b06f9ab37d95aa86b00443d5cc490ce9a8931bf4d170d9e783769d4075eee
+three box=(0, 0, 14, 29) rect=(0, 0, 18, 33) rec_width=26 rec_len=3744 rec_sha=b9801f415ea5c80abda53669606cb0ee7032c85c638a8c3cd6a1a91775e24720
+three box=(0, 35, 64, 47) rect=(0, 31, 64, 17) rec_width=181 rec_len=26064 rec_sha=b4677507b149b1e0d8cf3c3a90cf9769af85c3e66150fc78fb399be695b90500
+borders crop=80x40 padded=112x72 det=224x128 det_len=86016 det_sha=0635a3fb04f6ce7aafc47433188a89107a17bc5ede4377b2fde9495e3b74941b
+borders box=(0, 0, 33, 20) rect=(0, 0, 37, 24) rec_width=74 rec_len=10656 rec_sha=34600151b4cbe6eb9efcf3e962c79f62624a751ed8d1872239d9c399fca19cb1
+borders box=(35, 25, 80, 40) rect=(31, 21, 49, 19) rec_width=124 rec_len=17856 rec_sha=1428b7e3ae7db6c25279d623ff92e2f1cbf510e02a5256108f8461c53a477315
+under6 crop=64x32 padded=96x64 det=192x128 det_len=73728 det_sha=033a9fb6ed6e644afcbbd9a161c8878bdc0dc72dc183ef52a9a42fe0c07c0369
+under6 box=(0, 5, -2, 22) dropped (line crop under 6 px)
+under6 box=(8, 8, 64, 27) rect=(4, 4, 60, 27) rec_width=107 rec_len=15408 rec_sha=b372b7bd6f2aca036c7e11c5730c94363de1006862cc24b1f8d8b5ea2c13a7d8
+short crop=40x5 padded=72x37 det=128x64 det_len=24576 det_sha=99a020aa1a5f8f85af35d9cc66a4ec34fd792248c903843b90631d824c94fcf9
+short box=(0, 0, 40, 5) dropped (line crop under 6 px)
+clamped_centre crop=80x40 padded=112x72 det=224x128 det_len=86016 det_sha=0635a3fb04f6ce7aafc47433188a89107a17bc5ede4377b2fde9495e3b74941b
+clamped_centre box=(0, 25, 42, 40) rect=(0, 21, 46, 19) rec_width=116 rec_len=16704 rec_sha=e3702d1ac4d19f3a318a7cd48bc3cec2902664f58fbbcc409d35c64f81f7d72a
+clamped_centre box=(46, 34, 80, 40) rect=(42, 30, 38, 10) rec_width=182 rec_len=26208 rec_sha=9ba85bea05874e6b1f9f85c5b6748d96ecb8f4d0c06c3e0a6479dbd9f5f16afa
+empty crop=120x24 padded=152x56 det=320x128 det_len=122880 det_sha=2adb4dce5e6af567409a570d2f5141b6564ee88b2f0ec1bbb1501fde3c7fedd1
+capped crop=1000x100 padded=1032x132 det=960x128 det_len=368640 det_sha=9c59ec65821586cdafecafa3ef1a830f253d0d0538befa7b231dae3a8d33c375
+three tracer_order=[(0, 35, 64, 47), (31, 0, 64, 8), (0, 0, 14, 29)] raster_order=[(0, 0, 14, 29), (31, 0, 64, 8), (0, 35, 64, 47)] paint_order=[(0, 35, 64, 47), (0, 0, 14, 29), (31, 0, 64, 8)] o1=[(31, 0, 64, 8), (0, 0, 14, 29), (0, 35, 64, 47)]
+clamped_centre unclamped_boxes=[(46, 34, 86, 45), (0, 25, 42, 62)] o1_unclamped_x0=[46, 0]
+text one lines=['Lx'] joined='Lx' plain_join='Lx'
+text three_order lines=['A', 'b', '0'] joined='A b 0' plain_join='A b 0'
+text three_join lines=[' AA ', '  ', 'c d '] joined='AA c d' plain_join=' AA     c d '
+text borders lines=['x', 'y'] joined='x y' plain_join='x y'
+text under6 lines=['c'] joined='c' plain_join='c'
+text clamped_centre lines=['L', '0'] joined='L 0' plain_join='L 0'

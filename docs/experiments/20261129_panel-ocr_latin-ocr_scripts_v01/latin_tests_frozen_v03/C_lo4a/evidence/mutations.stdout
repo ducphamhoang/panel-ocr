@@ -1,0 +1,306 @@
+('lines read in tracer order (no order_o1)', '14 passed, 2 failed', ['a_recogniser_error_on_the_second_line_fails_the_whole_box', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('lines read in reverse O1 order', '11 passed, 5 failed', ['a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('line padding 3 instead of 4', '4 passed, 12 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('line padding 5 instead of 4', '4 passed, 12 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('no near-edge clamp of the line crop (x0, y0)', '3 passed, 13 failed', ['a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser', 'a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('no far-edge clamp of the line crop (x1, y1)', '15 passed, 1 failed', ['a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser'])
+('recogniser input from the whole crop', '4 passed, 12 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('line crop cut from the 16 px padded crop', '4 passed, 12 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('line crop one pixel narrower', '4 passed, 12 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('detector input built with pad 15', '3 passed, 13 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('pad 15 used consistently (input and boxes)', '4 passed, 12 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('detector input built with scale 1.5', '3 passed, 13 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('map read transposed (rows/cols)', '4 passed, 12 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('line_boxes given the map size as the padded size', '4 passed, 12 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('line_boxes far clamp at the padded size', '15 passed, 1 failed', ['lines_are_ordered_by_the_centres_of_their_clamped_boxes'])
+('detector asked for the padded size', '1 passed, 15 failed', ['a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser', 'a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'no_detected_line_returns_empty_text_and_never_calls_the_recogniser', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('detector asked for (height, width)', '3 passed, 13 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('join without trim or drop (reference plain join)', '15 passed, 1 failed', ['line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space'])
+('join with trim but without dropping empty lines', '15 passed, 1 failed', ['line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space'])
+('join without separator', '12 passed, 4 failed', ['line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('last line dropped', '5 passed, 11 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('under-6 px line sent to the recogniser as a 6x6 corner', '14 passed, 2 failed', ['a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser'])
+('6 px rule checks the width only', '15 passed, 1 failed', ['a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser'])
+('6 px rule checks the height only', '15 passed, 1 failed', ['a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser'])
+('empty detection still calls the recogniser on the whole crop', '14 passed, 2 failed', ['no_detected_line_returns_empty_text_and_never_calls_the_recogniser', 'the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input'])
+('non-finite map check dropped (db.rs)', '15 passed, 1 failed', ['a_non_finite_detector_value_is_an_inference_error_even_outside_any_line'])
+('non-finite map values sanitised to 0 before line_boxes', '15 passed, 1 failed', ['a_non_finite_detector_value_is_an_inference_error_even_outside_any_line'])
+('map resized to width*height before line_boxes', '15 passed, 1 failed', ['a_detector_map_one_value_short_or_long_is_an_inference_error'])
+('wrong class count accepted (decode with 838)', '15 passed, 1 failed', ['recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838'])
+('partial score row dropped before decode', '15 passed, 1 failed', ['recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error'])
+('non-finite scores sanitised before decode', '15 passed, 1 failed', ['a_non_finite_recogniser_score_is_an_inference_error'])
+('detector error swallowed into Ok("")', '15 passed, 1 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called'])
+('detector error replaced by another Inference error', '15 passed, 1 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called'])
+('line_boxes error swallowed (no lines)', '14 passed, 2 failed', ['a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line'])
+('recogniser error swallowed per line', '15 passed, 1 failed', ['a_recogniser_error_on_the_second_line_fails_the_whole_box'])
+('recogniser error swallowed into Ok("")', '15 passed, 1 failed', ['a_recogniser_error_on_the_second_line_fails_the_whole_box'])
+('decode error swallowed into an empty line', '13 passed, 3 failed', ['a_non_finite_recogniser_score_is_an_inference_error', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838'])
+('zero-size crop returns Ok("")', '15 passed, 1 failed', ['a_zero_size_crop_is_an_inference_error_and_runs_no_model'])
+('recogniser given the line crop width instead of the input width', '5 passed, 11 failed', ['a_detector_error_is_returned_and_the_recogniser_is_never_called', 'a_detector_map_one_value_short_or_long_is_an_inference_error', 'a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser', 'a_non_finite_detector_value_is_an_inference_error_even_outside_any_line', 'a_non_finite_recogniser_score_is_an_inference_error', 'a_recogniser_error_on_the_second_line_fails_the_whole_box', 'lines_are_ordered_by_the_centres_of_their_clamped_boxes', 'lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles', 'recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error', 'recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838', 'three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops'])
+('CONTROL equivalent: FROZEN_DB_PARAMS used instead of the argument', '16 passed, 0 failed', [])
+
+==== summary
+[RED] lines read in tracer order (no order_o1): 14 passed, 2 failed
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] lines read in reverse O1 order: 11 passed, 5 failed
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] line padding 3 instead of 4: 4 passed, 12 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] line padding 5 instead of 4: 4 passed, 12 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] no near-edge clamp of the line crop (x0, y0): 3 passed, 13 failed
+        a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] no far-edge clamp of the line crop (x1, y1): 15 passed, 1 failed
+        a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser
+[RED] recogniser input from the whole crop: 4 passed, 12 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] line crop cut from the 16 px padded crop: 4 passed, 12 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] line crop one pixel narrower: 4 passed, 12 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] detector input built with pad 15: 3 passed, 13 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] pad 15 used consistently (input and boxes): 4 passed, 12 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] detector input built with scale 1.5: 3 passed, 13 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] map read transposed (rows/cols): 4 passed, 12 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] line_boxes given the map size as the padded size: 4 passed, 12 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] line_boxes far clamp at the padded size: 15 passed, 1 failed
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+[RED] detector asked for the padded size: 1 passed, 15 failed
+        a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        no_detected_line_returns_empty_text_and_never_calls_the_recogniser
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] detector asked for (height, width): 3 passed, 13 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] join without trim or drop (reference plain join): 15 passed, 1 failed
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+[RED] join with trim but without dropping empty lines: 15 passed, 1 failed
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+[RED] join without separator: 12 passed, 4 failed
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] last line dropped: 5 passed, 11 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        line_texts_are_trimmed_blank_lines_dropped_and_the_rest_joined_with_one_space
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[RED] under-6 px line sent to the recogniser as a 6x6 corner: 14 passed, 2 failed
+        a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+[RED] 6 px rule checks the width only: 15 passed, 1 failed
+        a_crop_too_short_for_a_6_px_line_returns_empty_text_without_calling_the_recogniser
+[RED] 6 px rule checks the height only: 15 passed, 1 failed
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+[RED] empty detection still calls the recogniser on the whole crop: 14 passed, 2 failed
+        no_detected_line_returns_empty_text_and_never_calls_the_recogniser
+        the_detector_is_called_once_at_det_input_size_with_the_reference_detector_input
+[RED] non-finite map check dropped (db.rs): 15 passed, 1 failed
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+[RED] non-finite map values sanitised to 0 before line_boxes: 15 passed, 1 failed
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+[RED] map resized to width*height before line_boxes: 15 passed, 1 failed
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+[RED] wrong class count accepted (decode with 838): 15 passed, 1 failed
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+[RED] partial score row dropped before decode: 15 passed, 1 failed
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+[RED] non-finite scores sanitised before decode: 15 passed, 1 failed
+        a_non_finite_recogniser_score_is_an_inference_error
+[RED] detector error swallowed into Ok(""): 15 passed, 1 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+[RED] detector error replaced by another Inference error: 15 passed, 1 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+[RED] line_boxes error swallowed (no lines): 14 passed, 2 failed
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+[RED] recogniser error swallowed per line: 15 passed, 1 failed
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+[RED] recogniser error swallowed into Ok(""): 15 passed, 1 failed
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+[RED] decode error swallowed into an empty line: 13 passed, 3 failed
+        a_non_finite_recogniser_score_is_an_inference_error
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+[RED] zero-size crop returns Ok(""): 15 passed, 1 failed
+        a_zero_size_crop_is_an_inference_error_and_runs_no_model
+[RED] recogniser given the line crop width instead of the input width: 5 passed, 11 failed
+        a_detector_error_is_returned_and_the_recogniser_is_never_called
+        a_detector_map_one_value_short_or_long_is_an_inference_error
+        a_line_whose_crop_is_under_6_px_wide_never_reaches_the_recogniser
+        a_non_finite_detector_value_is_an_inference_error_even_outside_any_line
+        a_non_finite_recogniser_score_is_an_inference_error
+        a_recogniser_error_on_the_second_line_fails_the_whole_box
+        lines_are_ordered_by_the_centres_of_their_clamped_boxes
+        lines_through_the_crop_corners_are_cut_from_the_clamped_rectangles
+        recogniser_scores_that_are_not_whole_838_class_rows_are_an_inference_error
+        recogniser_scores_with_837_classes_are_an_inference_error_even_when_the_length_fits_838
+        three_lines_reach_the_recogniser_once_each_in_o1_order_from_the_reference_line_crops
+[GREEN] CONTROL equivalent: FROZEN_DB_PARAMS used instead of the argument: 16 passed, 0 failed
+
+39 of 40 mutants turned at least one test red

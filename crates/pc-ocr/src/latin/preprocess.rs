@@ -360,8 +360,9 @@ pub struct DetInput {
     pub width: u32,
     /// Input height (a multiple of 32).
     pub height: u32,
-    /// Width of the crop after the white padding, `crop width + 2 * pad`; the detector map is
-    /// resized back to this size before post-processing.
+    /// Width of the crop after the white padding, `crop width + 2 * pad`. The detector map is NOT
+    /// resized back to this size (the reference `detect()` reads the map at its own size
+    /// `width x height` and scales the boxes by `padded_width / width`, spec §16.57 item 6).
     pub padded_width: u32,
     /// Height of the crop after the white padding, `crop height + 2 * pad`.
     pub padded_height: u32,

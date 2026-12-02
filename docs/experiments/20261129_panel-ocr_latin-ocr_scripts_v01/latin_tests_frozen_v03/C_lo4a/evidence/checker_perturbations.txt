@@ -1,0 +1,12 @@
+s/ca7b06f9ab37/ca7b06f9ab38/ -> exit 1 : AssertionError: ('148', '21312', 'THREE_RIGHT')
+s/rec_call(26, 3744, THREE_LEFT)/rec_call(27, 3744, THREE_LEFT)/ -> exit 1 : AssertionError: ('27', '3744', 'THREE_LEFT')
+s/RecReply::Classes(vec!\[LOWER_B\])/RecReply::Classes(vec![LOWER_C])/ -> exit 1 : AssertionError: ('THREE_LEFT', ['c'])
+s/"A b 0"/"A 0 b"/ -> exit 1 : AssertionError: ('A 0 b', 'three', {'AA c d', 'A b 0'})
+s/"A b 0"/"x y"/ -> exit 1 : AssertionError: ('x y', 'three', {'AA c d', 'A b 0'})
+s/assert_eq!(out.unwrap(), "L 0")/assert_eq!(out.unwrap(), "A b 0")/ -> exit 1 : AssertionError: ('A b 0', 'clamped_centre', {'L 0'})
+s/assert_eq!(out.unwrap(), "c");/assert_eq!(out.unwrap(), "");/ -> exit 1 : AssertionError: ('', 'under6', {'c'})
+s/\[0, 50, 20, 70\]/[0, 50, 21, 70]/ -> exit 1 : AssertionError: [(60, 60, 150, 76), (0, 50, 21, 70)]
+s/const LOWER_D: usize = 40;/const LOWER_D: usize = 41;/ -> exit 1 : AssertionError: LOWER_D
+s/pattern(40, 5)/pattern(40, 6)/ -> exit 1 : AssertionError: (40, 5, '[[20, 24, 100, 40]]')
+s/assert_eq!(one_control(), "Lx");/assert_eq!(one_control(), "xL");/ -> exit 1 : AssertionError
+s/assert_eq!(out.unwrap(), "AA c d");/assert_eq!(out.unwrap(), "AA  c d");/ -> exit 1 : AssertionError: ('AA  c d', 'three', {'A b 0', 'AA c d'})
