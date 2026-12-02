@@ -441,7 +441,7 @@ fn validate_values_for_shape(
 }
 
 #[cfg(feature = "onnx")]
-fn build_session(path: &Path, policy: &DevicePolicy) -> Result<Session, StageError> {
+pub(crate) fn build_session(path: &Path, policy: &DevicePolicy) -> Result<Session, StageError> {
     let mut builder = Session::builder().map_err(|error| {
         StageError::Model(format!("failed to configure {}: {error}", path.display()))
     })?;
@@ -466,7 +466,7 @@ fn build_session(path: &Path, policy: &DevicePolicy) -> Result<Session, StageErr
 }
 
 #[cfg(feature = "onnx")]
-fn collect_metas(outlets: &[Outlet]) -> Result<Vec<TensorMeta>, StageError> {
+pub(crate) fn collect_metas(outlets: &[Outlet]) -> Result<Vec<TensorMeta>, StageError> {
     outlets.iter().map(tensor_meta).collect()
 }
 

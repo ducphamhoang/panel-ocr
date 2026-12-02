@@ -15,13 +15,15 @@
 //!   ([`db::line_boxes`]).
 //!
 //! [`compose::recognize_crop`] composes these pieces for one box crop behind two session traits.
-//! Nothing here loads a model or depends on the `onnx` feature; the engine that runs the two ONNX
-//! sessions is a separate task.
+//! Nothing here loads a model or depends on the `onnx` feature except `engine` (feature `onnx`),
+//! which runs the two ONNX sessions behind those traits.
 
 pub mod charset;
 pub mod compose;
 pub mod ctc;
 pub mod db;
+#[cfg(feature = "onnx")]
+pub mod engine;
 pub mod geometry;
 pub mod order;
 pub mod params;
