@@ -606,6 +606,18 @@ a claim, not a verification.** Re-run the suite yourself; read the diff.
   `cargo test -p pc-denoise --test n1_nlm a11_performance_gate` (the gate, alone, must pass), then
   the onnx tier with the same `--skip`, then clippy and fmt, each chained with `&&`. Coverage is
   unchanged (the gate still runs, isolated); say in the commit message that this is how it was run.
+- **The local bar must also include the CI-equivalent build, or CI can be red for months unseen**
+  (found 2026-12-02: `main`'s CI had been red since 2026-08-11). `ci.yml` sets
+  `RUSTFLAGS=-D warnings` for every job and builds `xtask` WITHOUT its own `onnx` feature in both
+  test tiers (`cargo test --workspace --all-targets` and the `pc-cli/onnx` tier, which does not
+  enable `xtask/onnx`), so every item only the `onnx` commands use is dead code there: 29 errors in
+  the binary, 14 in the test target, and the tier fails before any test runs. Local runs missed it
+  because they compile without `-D warnings`, and `clippy --all-features` enables `xtask/onnx`.
+  Add to the bar, in a SEPARATE target directory so the flag change does not rebuild the normal
+  one: `CARGO_TARGET_DIR=target/ci RUSTFLAGS="-D warnings" cargo test --workspace --all-targets
+  --no-run`, then the same with `--features pc-cli/onnx`. (To run the tests as CI does, drop
+  `--no-run`; the `a11` gate then shares its binary with the other `n1_nlm` tests, see above.)
+  macOS and Windows legs cannot be reproduced on this container.
 - **A subagent's transcript output file is NOT a progress signal.** It is not written
   incrementally, so size and mtime stay frozen while the agent works. Judging by it declared a
   live reader dead twice; one of those was producing a 99k-token review that found four
