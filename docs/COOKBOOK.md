@@ -614,10 +614,20 @@ a claim, not a verification.** Re-run the suite yourself; read the diff.
   the binary, 14 in the test target, and the tier fails before any test runs. Local runs missed it
   because they compile without `-D warnings`, and `clippy --all-features` enables `xtask/onnx`.
   Add to the bar, in a SEPARATE target directory so the flag change does not rebuild the normal
-  one: `CARGO_TARGET_DIR=target/ci RUSTFLAGS="-D warnings" cargo test --workspace --all-targets
-  --no-run`, then the same with `--features pc-cli/onnx`. (To run the tests as CI does, drop
-  `--no-run`; the `a11` gate then shares its binary with the other `n1_nlm` tests, see above.)
-  macOS and Windows legs cannot be reproduced on this container.
+  one, **with `cargo check`, not `cargo test --no-run`**:
+  `CARGO_TARGET_DIR=target/ci-check RUSTFLAGS="-D warnings" cargo check --workspace --all-targets`,
+  then the same with `--features pc-cli/onnx`, then `cargo clippy --workspace --all-targets
+  --all-features -- -D warnings`. `dead_code` and the other lints that failed CI are rustc lints,
+  so `check` reproduces them without generating code: measured 2026-12-02, the `check` target
+  directory was 0.46 GB, while each `cargo test --no-run` build under a different `RUSTFLAGS`
+  needed about 25 GB of its own and filled the 252 GB volume twice in one day (every command then
+  failed with "no space left on device" and lost its output).
+  **Delete the extra target directories as soon as they have been used** (`rm -rf target/ci
+  target/ci-check`; spell the paths out, a glob is refused by the sandbox): they are
+  regenerable build output and nothing reads them later. Only run the tests the way CI runs them
+  (no `--no-run`, no `--skip`; the `a11` gate then shares its binary with the other `n1_nlm` tests,
+  see above) when a CI TEST failure has to be reproduced, in its own target directory, and delete
+  that directory afterwards too. macOS and Windows legs cannot be reproduced on this container.
 - **A subagent's transcript output file is NOT a progress signal.** It is not written
   incrementally, so size and mtime stay frozen while the agent works. Judging by it declared a
   live reader dead twice; one of those was producing a 99k-token review that found four
