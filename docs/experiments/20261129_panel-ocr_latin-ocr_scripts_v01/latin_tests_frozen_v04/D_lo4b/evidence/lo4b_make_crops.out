@@ -1,0 +1,4 @@
+real_one_line.png bytes=2044 sha256=6ed76ce5f62cf052085a21d6b2a4ab6a04622f1317a381f357b30886855560f6 lines=['Hello, world!']
+real_two_lines.png bytes=4021 sha256=f0dac1adb9b4ce3c673f115b45d4111a0f3aca17156ba4d89955a9ebf5d1210e lines=['WHERE ARE YOU', 'GOING NOW?']
+real_three_lines.png bytes=4432 sha256=e69caa553c1368653a55961336f648545727a4ba19182dbcdc73aa53950540cf lines=['Ça va très bien,', 'merci beaucoup.', 'Et toi ?']
+real_spanish.png bytes=4082 sha256=3380c8a772809266033e950cf99d6ddd618fdd7aec6182462cd3d3b4dc9dca8f lines=['¿Qué pasó aquí?', 'No lo sé.']

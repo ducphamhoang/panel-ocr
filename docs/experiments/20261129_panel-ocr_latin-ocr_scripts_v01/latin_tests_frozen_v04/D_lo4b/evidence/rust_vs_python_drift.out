@@ -1,0 +1,14 @@
+real_one_line.png line 0: max |rec diff| = 2.3245811e-6
+real_one_line.png: max |map diff| over 61440 values = 1.8537045e-5
+real_two_lines.png line 0: max |rec diff| = 2.3841858e-7
+real_two_lines.png line 1: max |rec diff| = 2.8908253e-6
+real_two_lines.png: max |map diff| over 107520 values = 1.0430813e-5
+real_three_lines.png line 0: max |rec diff| = 2.0295382e-5
+real_three_lines.png line 1: max |rec diff| = 6.198883e-6
+real_three_lines.png line 2: max |rec diff| = 1.3709068e-6
+real_three_lines.png: max |map diff| over 138240 values = 1.66893e-5
+real_spanish.png line 0: max |rec diff| = 4.887581e-6
+real_spanish.png line 1: max |rec diff| = 2.3841858e-7
+real_spanish.png: max |map diff| over 131072 values = 1.3887882e-5
+OVERALL max |map diff| = 1.8537045e-5; max |rec diff| = 2.0295382e-5
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s

@@ -1,0 +1,5 @@
+one_line crop=100x34 det=256x128 kept_boxes=1 boxes=[(2, 0, 73, 34)] lines=['Lati'] text='Lati' map_threshold_margin=0.011258
+two_lines crop=120x76 det=320x224 kept_boxes=2 boxes=[(0, 0, 83, 35), (11, 37, 66, 71)] lines=['Latti', 'iLa'] text='Latti iLa' map_threshold_margin=0.003062
+three_lines crop=150x116 det=352x288 kept_boxes=3 boxes=[(0, 0, 71, 36), (21, 37, 76, 71), (52, 76, 91, 108)] lines=['aLia', 'LLL', 'tt'] text='aLia LLL tt' map_threshold_margin=0.005480
+blank crop=80x40 det=224x128 kept_boxes=0 boxes=[] lines=[] text='' map_threshold_margin=0.299337
+min recogniser top1-top2 margin over all time steps: 0.040621

@@ -1,0 +1,47 @@
+     Running tests/lo4b_latin_compose_model_error.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/lo4b_fix/target/debug/deps/lo4b_latin_compose_model_error-fb314bab1c07e8eb)
+test a_model_error_from_the_detector_run_is_relabelled_as_a_per_box_inference_error ... ok
+test an_invalid_input_error_from_the_detector_run_is_relabelled_as_a_per_box_inference_error ... ok
+test a_model_error_from_the_recogniser_run_is_relabelled_as_a_per_box_inference_error ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/lo4b_latin_engine.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/lo4b_fix/target/debug/deps/lo4b_latin_engine-88cf34c48bb48c6f)
+test a_detector_input_not_named_x_is_run_fatal ... ok
+test a_detector_file_that_is_not_onnx_is_run_fatal_and_names_that_file ... ok
+test a_detector_output_not_named_fetch_name_0_is_run_fatal ... ok
+test a_detector_map_of_the_wrong_size_is_a_per_box_inference_error ... ok
+test a_missing_detector_file_is_run_fatal_and_names_that_file ... ok
+test a_missing_recogniser_file_is_run_fatal_and_names_that_file ... ok
+test a_blank_crop_reads_as_empty_text_not_an_error ... ok
+test a_non_finite_detector_map_is_a_per_box_inference_error ... ok
+test a_detector_run_error_is_a_per_box_inference_error ... ok
+test a_recogniser_input_not_named_x_is_run_fatal ... ok
+test a_non_finite_recogniser_score_is_a_per_box_inference_error ... ok
+test a_recogniser_file_that_is_not_onnx_is_run_fatal_and_names_that_file ... ok
+test a_recogniser_output_not_named_fetch_name_0_is_run_fatal ... ok
+test a_recogniser_with_837_classes_is_run_fatal ... ok
+test a_recogniser_run_error_is_a_per_box_inference_error ... ok
+test device_cuda_is_run_fatal_even_with_two_valid_models ... ok
+test a_recogniser_whose_class_dimension_is_symbolic_is_run_fatal ... ok
+test the_detector_session_takes_nchw_input_and_returns_the_row_major_map ... ok
+test the_engine_and_its_sessions_are_send_and_sync ... ok
+test a_zero_size_crop_is_a_per_box_error_and_the_engine_still_reads_the_next_box ... ok
+test the_engine_reports_the_io_metadata_of_both_toy_models ... ok
+test device_cpu_builds_an_engine_that_reads_the_toy_crop ... ok
+test the_recogniser_session_takes_nchw_input_and_returns_one_838_class_row_per_time_step ... ok
+test the_engine_reads_each_toy_crop_as_the_reference_pipeline_does ... ok
+test eight_threads_sharing_one_engine_all_read_the_reference_texts ... ok
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running tests/lo4b_latin_engine_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/lo4b_fix/target/debug/deps/lo4b_latin_engine_real-836064712896bbf7)
+test the_real_models_report_the_expected_io_metadata ... ok
+test the_real_engine_reads_a_white_crop_as_empty_text ... ok
+test the_real_detector_map_matches_the_reference_at_sampled_pixels ... ok
+test the_real_recogniser_reads_each_reference_line_as_the_reference_does ... ok
+test the_real_engine_reads_each_crop_as_the_reference_does ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+     Running tests/lo4b_latin_factory.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/lo4b_fix/target/debug/deps/lo4b_latin_factory-6154d41285ee41d6)
+test the_latin_factory_routes_every_language_and_the_unknown_one_to_its_engine ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/lo4b_latin_compose_model_error.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/lo4b_fix/target/debug/deps/lo4b_latin_compose_model_error-c65ab83df668422f)
+test a_model_error_from_the_detector_run_is_relabelled_as_a_per_box_inference_error ... ok
+test a_model_error_from_the_recogniser_run_is_relabelled_as_a_per_box_inference_error ... ok
+test an_invalid_input_error_from_the_detector_run_is_relabelled_as_a_per_box_inference_error ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

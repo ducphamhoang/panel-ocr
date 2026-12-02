@@ -1,0 +1,12 @@
+import os, sys, importlib.util, numpy as np
+from PIL import Image
+sys.argv=[sys.argv[0]]
+spec=importlib.util.spec_from_file_location("rc", os.path.join(os.getcwd(),"lo4b_real_cases.py")); rc=importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
+out=os.environ["DRIFT_OUT"]
+for f in rc.CROPS:
+    rgb=np.asarray(Image.open(os.path.join(rc.DATA,f)).convert("RGB"))
+    pm,*_=rc.det_map(rgb); pm.astype("<f4").tofile(os.path.join(out,f+".map"))
+    boxes=rc.ref.o1(rc.ref.axis_boxes(pm,*rc.det_map(rgb)[1:3],rgb.shape[1],rgb.shape[0]))
+    for k,b in enumerate(boxes):
+        x,y,w,h=rc.ref.crop_rect(b,rgb.shape[1],rgb.shape[0]); o,_=rc.rec_out(np.ascontiguousarray(rgb[y:y+h,x:x+w])); o.astype("<f4").tofile(os.path.join(out,f"{f}.rec{k}"))
+print("ok")

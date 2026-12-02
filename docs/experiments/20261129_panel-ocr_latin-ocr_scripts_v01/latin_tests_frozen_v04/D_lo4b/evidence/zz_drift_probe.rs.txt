@@ -1,0 +1,30 @@
+#![cfg(feature = "onnx")]
+use pc_ocr::latin::compose::{LineDetector, LineRecognizer};
+use pc_ocr::latin::engine::LatinOcrEngine;
+use pc_ocr::latin::params::FROZEN_DB_PARAMS;
+use pc_ocr::latin::preprocess::{det_tensor, rec_tensor};
+fn rd(p: &str) -> Vec<f32> { std::fs::read(p).unwrap().chunks(4).map(|c| f32::from_le_bytes([c[0],c[1],c[2],c[3]])).collect() }
+#[test]
+fn drift() {
+    let d = std::env::var("DRIFT_DIR").unwrap();
+    let e = LatinOcrEngine::from_paths(std::env::var("PANEL_OCR_LATIN_DETECTOR").unwrap().as_ref(), std::env::var("PANEL_OCR_LATIN_RECOGNIZER").unwrap().as_ref()).unwrap();
+    let rects: &[(&str, &[(u32,u32,u32,u32)])] = &[("real_one_line.png", &[(7,13,154,29)]), ("real_two_lines.png", &[(9,16,191,24),(9,47,155,25)]), ("real_three_lines.png", &[(6,8,180,31),(5,40,192,33),(6,72,84,29)]), ("real_spanish.png", &[(8,10,206,35),(8,46,112,32)])];
+    let (mut mm, mut mr) = (0f32, 0f32);
+    for (f, rs) in rects {
+        let rgb = image::open(format!("{}/tests/data/lo4b/{f}", env!("CARGO_MANIFEST_DIR"))).unwrap().to_rgb8();
+        let det = det_tensor(&rgb, &FROZEN_DB_PARAMS).unwrap();
+        let m = e.detector().probability_map(&det.data, det.width, det.height).unwrap();
+        let p = rd(&format!("{d}/{f}.map")); assert_eq!(m.len(), p.len());
+        let dm = m.iter().zip(&p).map(|(a,b)| (a-b).abs()).fold(0f32, f32::max); mm = mm.max(dm);
+        for (k, &(x,y,w,h)) in rs.iter().enumerate() {
+            let line = image::imageops::crop_imm(&rgb, x,y,w,h).to_image();
+            let i = rec_tensor(&line).unwrap();
+            let (s, _) = e.recognizer().class_scores(&i.data, i.width).unwrap();
+            let p = rd(&format!("{d}/{f}.rec{k}")); assert_eq!(s.len(), p.len());
+            let dr = s.iter().zip(&p).map(|(a,b)| (a-b).abs()).fold(0f32, f32::max); mr = mr.max(dr);
+            println!("{f} line {k}: max |rec diff| = {dr:e}");
+        }
+        println!("{f}: max |map diff| over {} values = {dm:e}", m.len());
+    }
+    println!("OVERALL max |map diff| = {mm:e}; max |rec diff| = {mr:e}");
+}

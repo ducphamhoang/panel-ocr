@@ -1,0 +1,7 @@
+# Scratch copy, scratch reference + the four LO-4b test files + data + oracle installed (2026-12-02, re-run after the review fixes N1-N8)
+## cargo test --workspace
+passed=1618 failed=0 ignored=4
+## cargo test --workspace --all-targets --features pc-cli/onnx
+passed=1691 failed=0 ignored=31
+## cargo clippy --workspace --all-targets --all-features -- -D warnings: exit 0
+## cargo fmt --all --check: exit 0
