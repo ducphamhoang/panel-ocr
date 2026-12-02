@@ -9,6 +9,14 @@
 //! corresponding parity gate circular and worthless, so a missing tool is always a
 //! reported skip, never a fallback.
 
+// Several items below are used only by the `onnx`-feature commands (the recorders, the benches,
+// the signature checks). CI builds and tests this crate WITHOUT xtask's own `onnx` feature under
+// `RUSTFLAGS=-D warnings` (`cargo test --workspace --all-targets`, and the `pc-cli/onnx` tier,
+// which does not enable `xtask/onnx` either), where those items are legitimately unused. Without
+// this attribute that build fails with dead-code errors (14 in the test target, 29 in the binary).
+// Scoped to the no-`onnx` build so the full build still reports a genuinely dead item.
+#![cfg_attr(not(feature = "onnx"), allow(dead_code))]
+
 mod bench;
 mod calibrate;
 mod device;
