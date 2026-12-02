@@ -1738,3 +1738,9 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 - **Spec/doc fix found by the finalizer:** the `DetInput::padded_width` doc comment said the detector map is resized back to the padded size; the reference never does that (it reads the map at `width x height` and scales boxes). Corrected (comment only).
 - Next: implement LO-4a (one implementer call), review, then LO-4b (the ONNX engine) and the CLI wiring.
 
+
+### 2026-12-02 - LO-4a implemented (pc_ocr::latin::compose), reviewed, committed on the dev branch
+- Frozen v03 tests copied byte-for-byte (sha256 4/4 OK). Implementer: 16/16 green, 29 of 29 compiling own mutants red. Orchestrator re-ran: workspace (a11 skipped), a11 alone, onnx tier, clippy --all-features, fmt: all exit 0.
+- Independent fresh-reader: nothing blocking. Fixed: two wrong/wide spec citations (item 6 -> item 1 reference `detect()`; class-count wording vs item 3's construction-time check), one "box" wording nit. Known limit recorded in the module doc: no test sends a non-Inference error (mutant survived); pin it in LO-4b with a scripted `StageError::Model`. Unpinned by design: later lines after one line's recogniser error.
+- Comment-only edits after review re-verified with the two test tiers, fmt, clippy -p pc-ocr, rustdoc.
+- Next: LO-4b (ONNX engine, two Mutex<Session>, 838-class and I/O-name checks at construction). ocr_engine key stays merge-gated; dev branch NOT merged to main.

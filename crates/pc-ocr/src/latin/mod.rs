@@ -14,10 +14,12 @@
 //! * (d) the box score is the `f64` mean cast to `f32`, dropped when `< 0.6_f32`
 //!   ([`db::line_boxes`]).
 //!
+//! [`compose::recognize_crop`] composes these pieces for one box crop behind two session traits.
 //! Nothing here loads a model or depends on the `onnx` feature; the engine that runs the two ONNX
-//! sessions and composes these pieces is a separate task.
+//! sessions is a separate task.
 
 pub mod charset;
+pub mod compose;
 pub mod ctc;
 pub mod db;
 pub mod geometry;
