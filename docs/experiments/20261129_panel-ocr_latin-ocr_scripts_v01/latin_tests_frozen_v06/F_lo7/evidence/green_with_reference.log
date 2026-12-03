@@ -1,0 +1,287 @@
+### REFERENCE: scratch_impl/reference_impl_SCRATCH_not_for_merge.diff applied to HEAD 77b3a36. Test files = F_lo7/ plus the frozen v05 files at HEAD. Regenerated 2026-12-03T09:05:10Z after the review fixes F1-F7.
+ crates/pc-cli/src/args.rs   | 14 +++++++-------
+ crates/pc-cli/src/models.rs | 21 ++++++++++++---------
+ crates/pc-cli/src/ocr.rs    | 37 +++++++++++++++----------------------
+ crates/pc-models/src/lib.rs | 28 ++++++++++++++++++++++++++++
+ 4 files changed, 62 insertions(+), 38 deletions(-)
+== default tier: pc-models
+   Compiling pc-models v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-models)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1.57s
+     Running tests/d1_resolve.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/d1_resolve-1442606639d9b7c5)
+
+running 26 tests
+test comic_text_detector_spec_matches_the_spec_url_and_digest ... ok
+test download_with_the_flag_selects_every_registry_entry ... ok
+test download_without_the_flag_selects_exactly_the_required_models ... ok
+test every_declared_digest_is_lowercase_hex_of_the_right_length ... ok
+test all_lists_every_model_the_cli_can_manage ... ok
+test an_absent_lama_artifact_now_fails_models_verify_instead_of_being_reported_as_optional ... ok
+test lama_manga_inpainter_spec_matches_the_ratified_artifact_pin ... ok
+test manga_ocr_decoder_spec_matches_the_spec_url_and_digest ... ok
+test manga_ocr_encoder_spec_matches_the_spec_url_and_digest ... ok
+test model_errors_convert_into_stage_errors_without_losing_the_message ... ok
+test resolve_does_not_create_the_models_directory ... ok
+test resolve_rejects_an_override_that_does_not_exist ... ok
+test resolve_honours_an_explicit_override_verbatim ... ok
+test resolve_reports_a_corrupt_cache_entry_as_cached_not_missing ... ok
+test selected_and_skipped_partition_the_whole_registry_at_both_flag_settings ... ok
+test sha256_hex_of_a_missing_file_is_an_io_error ... ok
+test resolve_without_an_override_points_into_the_managed_cache ... ok
+test the_manga_ocr_decoder_registry_entry_matches_the_pc_testkit_pin ... ok
+test the_manga_ocr_encoder_registry_entry_matches_the_pc_testkit_pin ... ok
+test sha256_hex_matches_the_published_test_vectors ... ok
+test the_recorded_model_signature_was_taken_from_the_declared_artifact ... ok
+test the_required_optional_partition_is_pinned_by_name ... ok
+test the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it ... ok
+test resolve_reports_an_existing_cache_entry_as_cached ... ok
+test sha256_hex_returns_lowercase_hex ... ok
+test verify_sha256_is_case_insensitive_and_reports_both_digests ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lo5_latin_registry.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo5_latin_registry-fb78532ede98f67f)
+
+running 3 tests
+test a_plain_models_download_still_selects_exactly_the_four_required_models ... ok
+test latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact ... ok
+test latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lo7_latin_download_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_download_real-6b8aec6d408e9fda)
+
+running 2 tests
+test the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest ... ignored, opt-in: REAL 2.4 MB download; set PANEL_OCR_ALLOW_NETWORK=1
+test the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest ... ignored, opt-in: REAL 8.1 MB download; set PANEL_OCR_ALLOW_NETWORK=1
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== default tier: pc-cli (new + frozen v05)
+   Compiling pc-models v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-models)
+   Compiling pc-cli v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 4.60s
+     Running tests/lo6_latin_cli.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo6_latin_cli-d833d6c2351d3c02)
+
+running 5 tests
+test ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup ... ok
+test clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup ... ok
+test ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models ... ok
+test clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page ... ok
+test ocr_without_the_ocr_engine_key_uses_the_manga_default ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/lo6_latin_dispatch.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo6_latin_dispatch-7b4f50be2adef729)
+
+running 8 tests
+test the_dispatch_sends_manga_ocr_straight_to_build_factory_for_device ... ok
+test the_latin_model_constants_are_the_upload_bundle_names_and_digests ... ok
+test cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files ... ok
+test the_ocr_dispatch_carries_the_deviation_33_marker ... ok
+test cuda_with_the_manga_default_is_not_refused_as_a_latin_request ... ok
+test cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present ... ok
+test without_the_onnx_feature_the_latin_engine_reports_its_own_unavailability ... ok
+test without_the_onnx_feature_the_manga_default_keeps_its_verbatim_message ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lo7_latin_registry_cli.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_registry_cli-1607be470f2a7072)
+
+running 9 tests
+test expected_size_is_the_measured_byte_count_of_each_latin_file ... ok
+test a_plain_models_verify_reports_no_latin_row ... ok
+test a_plain_models_download_names_the_two_latin_files_it_skips ... ok
+test models_download_with_the_flag_skips_nothing ... ok
+test pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs ... ok
+test models_path_lists_both_latin_files_at_their_managed_paths ... ok
+test models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed ... ok
+test the_include_optional_help_no_longer_says_that_no_model_is_optional ... ok
+test models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+== onnx tier: pc-cli (new + frozen v05)
+   Compiling pc-cli v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 4.81s
+     Running tests/lo6_latin_cli.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo6_latin_cli-914213f5b20e9633)
+
+running 5 tests
+test clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup ... ok
+test ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup ... ok
+test ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models ... ok
+test clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page ... ok
+test ocr_without_the_ocr_engine_key_uses_the_manga_default ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/lo6_latin_dispatch.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo6_latin_dispatch-0a62a6ca24b88d69)
+
+running 13 tests
+test both_missing_latin_files_are_named_with_the_include_optional_command ... ok
+test a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present ... ok
+test a_valid_onnx_file_with_an_unexpected_digest_is_refused_on_its_digest ... ok
+test a_latin_file_with_the_expected_digest_that_is_not_onnx_is_refused_at_startup ... ok
+test the_dispatch_sends_manga_ocr_straight_to_build_factory_for_device ... ok
+test cuda_with_the_manga_default_is_not_refused_as_a_latin_request ... ok
+test the_latin_model_constants_are_the_upload_bundle_names_and_digests ... ok
+test cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files ... ok
+test the_ocr_dispatch_carries_the_deviation_33_marker ... ok
+test cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present ... ok
+test the_manga_default_resolves_the_manga_encoder_with_its_unchanged_message ... ok
+test wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest ... ok
+test the_latin_branch_builds_a_factory_that_reads_every_box_with_the_latin_engine ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/lo7_latin_registry_cli.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_registry_cli-cbc9606a9a5e49ed)
+
+running 10 tests
+test expected_size_is_the_measured_byte_count_of_each_latin_file ... ok
+test models_path_lists_both_latin_files_at_their_managed_paths ... ok
+test models_download_with_the_flag_skips_nothing ... ok
+test a_plain_models_verify_reports_no_latin_row ... ok
+test a_plain_models_download_names_the_two_latin_files_it_skips ... ok
+test pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs ... ok
+test the_latin_missing_file_message_no_longer_says_the_command_cannot_fetch_the_files ... ok
+test models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed ... ok
+test the_include_optional_help_no_longer_says_that_no_model_is_optional ... ok
+test models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+== opt-in, variables SET: lo7 real-files verify (default and onnx tier) + v05 lo6 real (onnx)
+   Compiling pc-cli v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.25s
+     Running tests/lo7_latin_registry_cli_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_registry_cli_real-407b9f63b0420349)
+
+running 1 test
+test models_verify_with_the_flag_reports_the_real_latin_files_ok ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Compiling pc-cli v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1.23s
+     Running tests/lo6_latin_cli_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo6_latin_cli_real-372b07c3f368fa78)
+
+running 3 tests
+test a_real_detector_with_a_corrupt_recogniser_is_refused_naming_only_the_recogniser ... ok
+test the_ocr_command_reads_a_latin_page_with_the_real_models ... ok
+test the_production_latin_branch_reads_the_real_crop_from_the_models_directory ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/lo7_latin_registry_cli_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_registry_cli_real-aebb3dd715314d19)
+
+running 1 test
+test models_verify_with_the_flag_reports_the_real_latin_files_ok ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+== opt-in, variables UNSET (red by design)
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.14s
+     Running tests/lo7_latin_registry_cli_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_registry_cli_real-407b9f63b0420349)
+
+running 1 test
+test models_verify_with_the_flag_reports_the_real_latin_files_ok ... FAILED
+
+failures:
+
+---- models_verify_with_the_flag_reports_the_real_latin_files_ok stdout ----
+
+thread 'models_verify_with_the_flag_reports_the_real_latin_files_ok' (14408) panicked at crates/pc-cli/tests/lo7_latin_registry_cli_real.rs:26:9:
+PANEL_OCR_LATIN_DETECTOR is not set: this opt-in test needs the real model file (module comment)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: {closure#0}
+             at ./tests/lo7_latin_registry_cli_real.rs:26:9
+   3: unwrap_or_else<std::ffi::os_str::OsString, lo7_latin_registry_cli_real::env_path::{closure_env#0}>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/option.rs:1067:21
+   4: env_path
+             at ./tests/lo7_latin_registry_cli_real.rs:25:41
+   5: models_verify_with_the_flag_reports_the_real_latin_files_ok
+   6: {closure#0}
+             at ./tests/lo7_latin_registry_cli_real.rs:36:65
+   7: call_once<lo7_latin_registry_cli_real::models_verify_with_the_flag_reports_the_real_latin_files_ok::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    models_verify_with_the_flag_reports_the_real_latin_files_ok
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `-p pc-cli --test lo7_latin_registry_cli_real`
+error: 1 target failed:
+    `-p pc-cli --test lo7_latin_registry_cli_real`
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.10s
+     Running tests/lo7_latin_download_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_download_real-6b8aec6d408e9fda)
+
+running 2 tests
+test the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest ... FAILED
+test the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest ... FAILED
+
+failures:
+
+---- the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest stdout ----
+
+thread 'the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest' (14416) panicked at crates/pc-models/tests/lo7_latin_download_real.rs:30:5:
+PANEL_OCR_ALLOW_NETWORK is not set: this opt-in test performs a real download (module comment)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: require_network
+             at ./tests/lo7_latin_download_real.rs:30:5
+   3: download
+             at ./tests/lo7_latin_download_real.rs:46:5
+   4: the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest
+             at ./tests/lo7_latin_download_real.rs:58:17
+   5: {closure#0}
+             at ./tests/lo7_latin_download_real.rs:57:86
+   6: call_once<lo7_latin_download_real::the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest stdout ----
+
+thread 'the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest' (14417) panicked at crates/pc-models/tests/lo7_latin_download_real.rs:30:5:
+PANEL_OCR_ALLOW_NETWORK is not set: this opt-in test performs a real download (module comment)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: require_network
+             at ./tests/lo7_latin_download_real.rs:30:5
+   3: download
+             at ./tests/lo7_latin_download_real.rs:46:5
+   4: the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest
+             at ./tests/lo7_latin_download_real.rs:69:17
+   5: {closure#0}
+             at ./tests/lo7_latin_download_real.rs:68:88
+   6: call_once<lo7_latin_download_real::the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest
+    the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `-p pc-models --test lo7_latin_download_real`
+error: 1 target failed:
+    `-p pc-models --test lo7_latin_download_real`
+== NOT RUN: lo7_latin_download_real with PANEL_OCR_ALLOW_NETWORK set (the brief assigns the real download to the Orchestrator)

@@ -1,0 +1,40 @@
+# Scratch onnx binary with the reference; cache root <root>=<tmp>/cache (hermetic HOME, RUST_LOG unset). Real output.
+$ panel-ocr models download --cache-dir <root>   (<root>/models is a FILE, so the run stops before any transfer)
+latin-ocr-detector	SKIPPED (optional)	run `panel-ocr models download --include-optional` to fetch it
+latin-ocr-recognizer	SKIPPED (optional)	run `panel-ocr models download --include-optional` to fetch it
+error: failed to install model `comic-text-detector`: I/O error at <tmp>/cache/models: File exists (os error 17): File exists (os error 17)
+exit=1
+$ panel-ocr models path --cache-dir <root>
+<tmp>/cache/models
+comic-text-detector	<tmp>/cache/models/comictextdetector.pt.onnx	missing
+manga-ocr-encoder	<tmp>/cache/models/encoder_model.onnx	missing
+manga-ocr-decoder	<tmp>/cache/models/decoder_model.onnx	missing
+lama-manga-inpainter	<tmp>/cache/models/lama-manga.onnx	missing
+latin-ocr-detector	<tmp>/cache/models/PP-OCRv3_mobile_det.onnx	missing
+latin-ocr-recognizer	<tmp>/cache/models/latin_PP-OCRv5_mobile_rec.onnx	missing
+exit=0
+$ panel-ocr models verify --cache-dir <root>
+comic-text-detector	MISSING	<tmp>/cache/models/comictextdetector.pt.onnx
+manga-ocr-encoder	MISSING	<tmp>/cache/models/encoder_model.onnx
+manga-ocr-decoder	MISSING	<tmp>/cache/models/decoder_model.onnx
+lama-manga-inpainter	MISSING	<tmp>/cache/models/lama-manga.onnx
+exit=1
+$ panel-ocr models verify --include-optional --cache-dir <root>
+comic-text-detector	MISSING	<tmp>/cache/models/comictextdetector.pt.onnx
+manga-ocr-encoder	MISSING	<tmp>/cache/models/encoder_model.onnx
+manga-ocr-decoder	MISSING	<tmp>/cache/models/decoder_model.onnx
+lama-manga-inpainter	MISSING	<tmp>/cache/models/lama-manga.onnx
+latin-ocr-detector	NOT INSTALLED (optional)	<tmp>/cache/models/PP-OCRv3_mobile_det.onnx
+latin-ocr-recognizer	NOT INSTALLED (optional)	<tmp>/cache/models/latin_PP-OCRv5_mobile_rec.onnx
+exit=1
+$ panel-ocr ocr page01.png --detector mock --profile-path latin.toml (ocr_engine = "latin" only) --cache-dir <root> --output report.csv
+error: model error: Latin OCR model file missing: `<tmp>/cache/models/PP-OCRv3_mobile_det.onnx`, `<tmp>/cache/models/latin_PP-OCRv5_mobile_rec.onnx`; run `panel-ocr models download --include-optional --cache-dir '<tmp>/cache'`
+exit=1
+$ panel-ocr models download --help (Options section)
+Options:
+      --include-optional  Also fetch optional models: the two Latin OCR model files (used only with `ocr_engine = "latin"`; spec §16.57 items 4 and 10), which a default run does not need. Spec §13.1 as superseded by §16.38 item 19. Visible on purpose, unlike `--cache-dir`
+  -v, --verbose...        Increase log verbosity (repeatable): -v info, -vv debug, -vvv trace
+$ panel-ocr models verify --help (Options section)
+Options:
+      --include-optional  Also report optional models (the two Latin OCR model files). An absent optional model is reported and is not a failure; a corrupt one still is. Spec §13.1 as superseded by §16.38 item 19
+  -v, --verbose...        Increase log verbosity (repeatable): -v info, -vv debug, -vvv trace

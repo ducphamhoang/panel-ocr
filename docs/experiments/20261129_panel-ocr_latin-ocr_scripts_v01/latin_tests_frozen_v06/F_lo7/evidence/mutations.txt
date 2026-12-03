@@ -1,0 +1,149 @@
+BASELINE (unmutated reference): ran=80 failed=[] compile_error=False
+[as expected] RED: M1 detector entry Required (expected red; ran=80)
+      default:download_without_the_flag_selects_exactly_the_required_models
+      default:the_required_optional_partition_is_pinned_by_name
+      default:the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it
+      default:a_plain_models_download_still_selects_exactly_the_four_required_models
+      default:a_plain_models_verify_reports_no_latin_row
+      default:a_plain_models_download_names_the_two_latin_files_it_skips
+      default:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      onnx:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      onnx:a_plain_models_download_names_the_two_latin_files_it_skips
+      onnx:a_plain_models_verify_reports_no_latin_row
+[as expected] RED: M2 recogniser dropped from ALL (expected red; ran=80)
+      default:download_with_the_flag_selects_every_registry_entry
+      default:the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it
+      default:the_required_optional_partition_is_pinned_by_name
+      default:models_path_lists_both_latin_files_at_their_managed_paths
+      default:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      default:a_plain_models_download_names_the_two_latin_files_it_skips
+      default:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      onnx:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      onnx:a_plain_models_download_names_the_two_latin_files_it_skips
+      onnx:models_path_lists_both_latin_files_at_their_managed_paths
+      onnx:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      default:models_verify_with_the_flag_reports_the_real_latin_files_ok
+[as expected] RED: M3 partition swap: detector Required, LaMa Optional (expected red; ran=80)
+      default:an_absent_lama_artifact_now_fails_models_verify_instead_of_being_reported_as_optional
+      default:download_without_the_flag_selects_exactly_the_required_models
+      default:the_required_optional_partition_is_pinned_by_name
+      default:the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it
+      default:a_plain_models_download_still_selects_exactly_the_four_required_models
+      default:a_plain_models_verify_reports_no_latin_row
+      default:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      default:a_plain_models_download_names_the_two_latin_files_it_skips
+      onnx:a_plain_models_verify_reports_no_latin_row
+      onnx:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      onnx:a_plain_models_download_names_the_two_latin_files_it_skips
+[as expected] RED: M4 is_selected ignores the requirement (expected red; ran=80)
+      default:download_without_the_flag_selects_exactly_the_required_models
+      default:the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it
+      default:a_plain_models_download_still_selects_exactly_the_four_required_models
+      default:a_plain_models_download_names_the_two_latin_files_it_skips
+      default:a_plain_models_verify_reports_no_latin_row
+      onnx:a_plain_models_verify_reports_no_latin_row
+      onnx:a_plain_models_download_names_the_two_latin_files_it_skips
+[as expected] RED: M5 detector URL on a branch, not the commit (expected red; ran=80)
+      default:latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact
+[as expected] RED: M6 recogniser digest typo (last hex digit) (expected red; ran=80)
+      default:latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact
+      default:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      default:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      onnx:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+      onnx:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      default:models_verify_with_the_flag_reports_the_real_latin_files_ok
+[as expected] RED: M7 registry file names swapped between the two entries (expected red; ran=80)
+      default:latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact
+      default:latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact
+      default:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      default:expected_size_is_the_measured_byte_count_of_each_latin_file
+      default:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      default:models_path_lists_both_latin_files_at_their_managed_paths
+      default:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      onnx:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+      onnx:expected_size_is_the_measured_byte_count_of_each_latin_file
+      onnx:models_path_lists_both_latin_files_at_their_managed_paths
+      onnx:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      onnx:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      default:models_verify_with_the_flag_reports_the_real_latin_files_ok
+[as expected] RED: M8 recogniser registry name typo (expected red; ran=80)
+      default:download_with_the_flag_selects_every_registry_entry
+      default:the_required_optional_partition_is_pinned_by_name
+      default:the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it
+      default:latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact
+      default:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      default:a_plain_models_download_names_the_two_latin_files_it_skips
+      default:models_path_lists_both_latin_files_at_their_managed_paths
+      default:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      onnx:models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+      onnx:models_path_lists_both_latin_files_at_their_managed_paths
+      onnx:a_plain_models_download_names_the_two_latin_files_it_skips
+      onnx:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      default:models_verify_with_the_flag_reports_the_real_latin_files_ok
+[as expected] RED: M9 expected_size detector off by one (expected red; ran=80)
+      default:expected_size_is_the_measured_byte_count_of_each_latin_file
+      default:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      onnx:expected_size_is_the_measured_byte_count_of_each_latin_file
+      onnx:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      default:models_verify_with_the_flag_reports_the_real_latin_files_ok
+[as expected] RED: M10 expected_size recogniser arm removed (expected red; ran=80)
+      default:expected_size_is_the_measured_byte_count_of_each_latin_file
+      onnx:expected_size_is_the_measured_byte_count_of_each_latin_file
+[as expected] RED: M11 expected_size counts swapped (expected red; ran=80)
+      default:expected_size_is_the_measured_byte_count_of_each_latin_file
+      default:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      onnx:expected_size_is_the_measured_byte_count_of_each_latin_file
+      onnx:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      default:models_verify_with_the_flag_reports_the_real_latin_files_ok
+[as expected] RED: M12 ocr.rs detector constant keeps the interim literals (expected red; ran=80)
+      default:pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+      onnx:pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+[as expected] RED: M13 interim sentence of the missing-file message kept (expected red; ran=80)
+      onnx:the_latin_missing_file_message_no_longer_says_the_command_cannot_fetch_the_files
+[as expected] RED: M14 models path iterates the default selection, not ALL (expected red; ran=80)
+      default:models_path_lists_both_latin_files_at_their_managed_paths
+      onnx:models_path_lists_both_latin_files_at_their_managed_paths
+[as expected] RED: M15 models verify reports every entry regardless of the flag (expected red; ran=80)
+      default:a_plain_models_verify_reports_no_latin_row
+      onnx:a_plain_models_verify_reports_no_latin_row
+[as expected] RED: M16 download announces the inverted skip set (expected red; ran=80)
+      default:a_plain_models_download_names_the_two_latin_files_it_skips
+      default:models_download_with_the_flag_skips_nothing
+      onnx:models_download_with_the_flag_skips_nothing
+      onnx:a_plain_models_download_names_the_two_latin_files_it_skips
+[as expected] RED: M17 download skips silently (expected red; ran=80)
+      default:a_plain_models_download_names_the_two_latin_files_it_skips
+      onnx:a_plain_models_download_names_the_two_latin_files_it_skips
+[as expected] RED: M18 models verify without expected_size (expected red; ran=80)
+      default:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+      onnx:models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+[as expected] RED: M19 pc-cli detector constant reads the recogniser entry (expected red; ran=80)
+      default:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      onnx:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      onnx:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+      onnx:the_latin_missing_file_message_no_longer_says_the_command_cannot_fetch_the_files
+[as expected] RED: M20 recogniser URL serves the detector file (expected red; ran=80)
+      default:latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact
+[as expected] RED: M21 detector URL names another repository (expected red; ran=80)
+      default:latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact
+[as expected] RED: M22 recogniser digest in pc-cli copied as a literal (models.rs comment) (expected red; ran=80)
+      default:pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+      onnx:pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+[as expected] RED: M23 verify --help keeps the stale 'no row today' sentence (expected red; ran=80)
+      default:the_include_optional_help_no_longer_says_that_no_model_is_optional
+      onnx:the_include_optional_help_no_longer_says_that_no_model_is_optional
+[as expected] RED: N1 the seam moved into a new submodule src/ocr/latin_seam.rs, names and digests as literals (expected red; ran=80)
+      default:pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+      onnx:pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+[as expected] GREEN: E1 Latin entries listed before LaMa in ALL (expected green: EQUIVALENT -- no requirement orders ALL; every assertion is a set, a sorted list or a contains; ran=80)
+[as expected] GREEN: E2 missing-file message reworded, same facts (expected green: EQUIVALENT -- the tests pin the paths and the command, not the wording; ran=80)
+[as expected] GREEN: P1 PROBE interim sentence reworded to avoid the three phrases (expected green: KNOWN SURVIVOR -- the stale-sentence test is a phrase list (PLAN section 7, limit L3); ran=80)
+[as expected] GREEN: N2 PROBE download --include-optional installs selected(false) (expected green: KNOWN SURVIVOR -- no hermetic test observes the install loop's set (PLAN L1, D7); ran=80)
+[as expected] GREEN: N9 PROBE plain download installs ALL (expected green: KNOWN SURVIVOR -- no hermetic test observes the install loop's set (PLAN L1, D7); ran=80)
+[as expected] GREEN: N3 PROBE the seam's literals split with concat! (expected green: KNOWN SURVIVOR -- the source pin is a pin on literal text (PLAN L7); ran=80)
+[as expected] GREEN: N10 PROBE a failing Optional row is left out of verify's exit code (expected green: KNOWN SURVIVOR -- the required models' absence forces exit 1 in every hermetic verify test (PLAN L8); ran=80)
+exit=0

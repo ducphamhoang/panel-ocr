@@ -1,0 +1,16 @@
+# Independent sources of the literals in the LO-7 tests (run 2026-12-03, Linux).
+## the two upload-bundle files (local copy, scratchpad hf_upload/): sizes and sha256
+2467348 PP-OCRv3_mobile_det.onnx
+8069654 latin_PP-OCRv5_mobile_rec.onnx
+803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512  PP-OCRv3_mobile_det.onnx
+81296a50560c324fc698ec3885551124fbaada5bff2f967b4a0993b01a163c5c  latin_PP-OCRv5_mobile_rec.onnx
+## the bundle's own SHA256SUMS
+803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512  PP-OCRv3_mobile_det.onnx
+81296a50560c324fc698ec3885551124fbaada5bff2f967b4a0993b01a163c5c  latin_PP-OCRv5_mobile_rec.onnx
+## spec: sizes recorded in §16.57 item 10, sizes + x-linked-etag at the pinned commit in §16.58 item 5 (HEAD requests by the Orchestrator; not repeated here)
+## sha256 of 8,069,654 zero bytes (RECOGNIZER_SIZE zeros), three tools
+5eb0c232301e49e06b905d6f34efd9c7ea46d00e1bd94bd6a9f1ee8d646f7380  -
+SHA2-256(stdin)= 5eb0c232301e49e06b905d6f34efd9c7ea46d00e1bd94bd6a9f1ee8d646f7380
+5eb0c232301e49e06b905d6f34efd9c7ea46d00e1bd94bd6a9f1ee8d646f7380
+## the 30-byte detector garbage used in the SIZE MISMATCH row: length
+30

@@ -1,0 +1,1028 @@
+### STUBS: scratch_impl/stub_SCRATCH.diff applied to HEAD 77b3a36 (pc-cli at HEAD). Test files = F_lo7/ (sha256 in SHA256SUMS). Regenerated 2026-12-03T09:02:25Z after the review fixes F1-F7.
+ crates/pc-models/src/lib.rs | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+== default tier: pc-models
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.4
+   Compiling stable_deref_trait v1.2.1
+   Compiling pin-project-lite v0.2.17
+   Compiling bytes v1.12.1
+   Compiling itoa v1.0.18
+   Compiling futures-core v0.3.33
+   Compiling find-msvc-tools v0.1.9
+   Compiling shlex v2.0.1
+   Compiling once_cell v1.21.4
+   Compiling syn v2.0.119
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.2
+   Compiling cc v1.4.0
+   Compiling futures-sink v0.3.33
+   Compiling writeable v0.6.3
+   Compiling memchr v2.8.3
+   Compiling smallvec v1.15.2
+   Compiling litemap v0.8.2
+   Compiling ring v0.17.14
+   Compiling tokio v1.53.1
+   Compiling syn v3.0.3
+   Compiling serde_core v1.0.229
+   Compiling synstructure v0.13.2
+   Compiling simd-adler32 v0.3.10
+   Compiling utf8_iter v1.0.4
+   Compiling bitflags v2.13.1
+   Compiling icu_normalizer_data v2.2.0
+   Compiling crc32fast v1.5.0
+   Compiling icu_properties_data v2.2.0
+   Compiling zerofrom-derive v0.1.7
+   Compiling yoke-derive v0.8.2
+   Compiling zerovec-derive v0.11.3
+   Compiling displaydoc v0.2.6
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.3
+   Compiling zerovec v0.11.6
+   Compiling zerotrie v0.2.4
+   Compiling tinystr v0.8.3
+   Compiling potential_utf v0.1.5
+   Compiling icu_locale_core v2.2.0
+   Compiling icu_collections v2.2.0
+   Compiling icu_provider v2.2.0
+   Compiling http v1.4.2
+   Compiling adler2 v2.0.1
+   Compiling zeroize v1.9.0
+   Compiling zerocopy v0.8.55
+   Compiling version_check v0.9.5
+   Compiling percent-encoding v2.3.2
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling generic-array v0.14.7
+   Compiling http-body v1.1.0
+   Compiling rustls-pki-types v1.15.1
+   Compiling miniz_oxide v0.8.9
+   Compiling tracing-attributes v0.1.31
+   Compiling zerocopy-derive v0.8.55
+   Compiling getrandom v0.2.17
+   Compiling tracing-core v0.1.36
+   Compiling futures-io v0.3.33
+   Compiling serde v1.0.229
+   Compiling futures-task v0.3.33
+   Compiling slab v0.4.12
+   Compiling untrusted v0.9.0
+   Compiling httparse v1.10.1
+   Compiling futures-util v0.3.33
+   Compiling tracing v0.1.44
+   Compiling icu_properties v2.2.0
+   Compiling flate2 v1.1.9
+   Compiling icu_normalizer v2.2.0
+   Compiling serde_derive v1.0.229
+   Compiling quick-error v2.0.1
+   Compiling tower-service v0.3.3
+   Compiling zmij v1.0.23
+   Compiling try-lock v0.2.5
+   Compiling zune-core v0.5.1
+   Compiling typenum v1.20.1
+   Compiling rustls v0.23.42
+   Compiling zune-jpeg v0.5.15
+   Compiling want v0.3.1
+   Compiling half v2.7.1
+   Compiling idna_adapter v1.2.2
+   Compiling rustls-webpki v0.103.13
+   Compiling form_urlencoded v1.2.2
+   Compiling fdeflate v0.3.7
+   Compiling futures-channel v0.3.33
+   Compiling weezl v0.1.12
+   Compiling byteorder-lite v0.1.0
+   Compiling serde_json v1.0.151
+   Compiling atomic-waker v1.1.2
+   Compiling pxfm v0.1.30
+   Compiling subtle v2.6.1
+   Compiling fax v0.2.7
+   Compiling thiserror v2.0.19
+   Compiling tiff v0.11.3
+   Compiling moxcms v0.8.1
+   Compiling hyper v1.11.0
+   Compiling image-webp v0.2.4
+   Compiling png v0.18.1
+   Compiling idna v1.1.0
+   Compiling thiserror-impl v2.0.19
+   Compiling sync_wrapper v1.0.2
+   Compiling tower-layer v0.3.3
+   Compiling ipnet v2.12.0
+   Compiling bytemuck v1.25.2
+   Compiling base64 v0.22.1
+   Compiling hyper-util v0.1.20
+   Compiling image v0.25.10
+   Compiling tower v0.5.3
+   Compiling url v2.5.8
+   Compiling tokio-rustls v0.26.4
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling webpki-roots v1.0.9
+   Compiling rustix v1.1.4
+   Compiling ryu v1.0.23
+   Compiling getrandom v0.4.3
+   Compiling serde_urlencoded v0.7.1
+   Compiling hyper-rustls v0.27.9
+   Compiling digest v0.10.7
+   Compiling tower-http v0.6.11
+   Compiling pc-core v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-core)
+   Compiling http-body-util v0.1.4
+   Compiling tokio-util v0.7.19
+   Compiling cpufeatures v0.2.17
+   Compiling log v0.4.33
+   Compiling linux-raw-sys v0.12.1
+   Compiling reqwest v0.12.28
+   Compiling sha2 v0.10.9
+   Compiling fastrand v2.5.0
+   Compiling tempfile v3.27.0
+   Compiling pc-models v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-models)
+   Compiling pc-testkit v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-testkit)
+    Finished `test` profile [optimized + debuginfo] target(s) in 59.57s
+     Running tests/d1_resolve.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/d1_resolve-1442606639d9b7c5)
+
+running 26 tests
+test all_lists_every_model_the_cli_can_manage ... ok
+test comic_text_detector_spec_matches_the_spec_url_and_digest ... ok
+test an_absent_lama_artifact_now_fails_models_verify_instead_of_being_reported_as_optional ... ok
+test every_declared_digest_is_lowercase_hex_of_the_right_length ... ok
+test download_without_the_flag_selects_exactly_the_required_models ... ok
+test lama_manga_inpainter_spec_matches_the_ratified_artifact_pin ... ok
+test manga_ocr_decoder_spec_matches_the_spec_url_and_digest ... ok
+test manga_ocr_encoder_spec_matches_the_spec_url_and_digest ... ok
+test model_errors_convert_into_stage_errors_without_losing_the_message ... ok
+test resolve_does_not_create_the_models_directory ... ok
+test resolve_honours_an_explicit_override_verbatim ... ok
+test resolve_rejects_an_override_that_does_not_exist ... ok
+test resolve_reports_a_corrupt_cache_entry_as_cached_not_missing ... ok
+test selected_and_skipped_partition_the_whole_registry_at_both_flag_settings ... ok
+test resolve_without_an_override_points_into_the_managed_cache ... ok
+test resolve_reports_an_existing_cache_entry_as_cached ... ok
+test sha256_hex_matches_the_published_test_vectors ... ok
+test the_manga_ocr_decoder_registry_entry_matches_the_pc_testkit_pin ... ok
+test sha256_hex_of_a_missing_file_is_an_io_error ... ok
+test sha256_hex_returns_lowercase_hex ... ok
+test the_manga_ocr_encoder_registry_entry_matches_the_pc_testkit_pin ... ok
+test the_recorded_model_signature_was_taken_from_the_declared_artifact ... ok
+test verify_sha256_is_case_insensitive_and_reports_both_digests ... ok
+test download_with_the_flag_selects_every_registry_entry ... FAILED
+test the_required_optional_partition_is_pinned_by_name ... FAILED
+test the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it ... FAILED
+
+failures:
+
+---- download_with_the_flag_selects_every_registry_entry stdout ----
+
+thread 'download_with_the_flag_selects_every_registry_entry' (7760) panicked at crates/pc-models/tests/d1_resolve.rs:193:5:
+assertion `left == right` failed
+  left: {"comic-text-detector", "lama-manga-inpainter", "manga-ocr-decoder", "manga-ocr-encoder"}
+ right: {"comic-text-detector", "lama-manga-inpainter", "latin-ocr-detector", "latin-ocr-recognizer", "manga-ocr-decoder", "manga-ocr-encoder"}
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:439:17
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: download_with_the_flag_selects_every_registry_entry
+             at ./tests/d1_resolve.rs:193:5
+   5: {closure#0}
+             at ./tests/d1_resolve.rs:190:57
+   6: call_once<d1_resolve::download_with_the_flag_selects_every_registry_entry::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_required_optional_partition_is_pinned_by_name stdout ----
+
+thread 'the_required_optional_partition_is_pinned_by_name' (7780) panicked at crates/pc-models/tests/d1_resolve.rs:147:5:
+assertion `left == right` failed: §16.57 items 4 and 10: the two Latin OCR files are the Optional side -- a default run needs neither (§16.38 item 19's optionality argument), so a plain `models download` must not fetch them
+  left: {}
+ right: {"latin-ocr-detector", "latin-ocr-recognizer"}
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: the_required_optional_partition_is_pinned_by_name
+             at ./tests/d1_resolve.rs:147:5
+   5: {closure#0}
+             at ./tests/d1_resolve.rs:129:55
+   6: call_once<d1_resolve::the_required_optional_partition_is_pinned_by_name::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it stdout ----
+
+thread 'the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it' (7781) panicked at crates/pc-models/tests/d1_resolve.rs:214:5:
+assertion `left == right` failed
+  left: {}
+ right: {"latin-ocr-detector", "latin-ocr-recognizer"}
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:439:17
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it
+             at ./tests/d1_resolve.rs:214:5
+   5: {closure#0}
+             at ./tests/d1_resolve.rs:208:80
+   6: call_once<d1_resolve::the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    download_with_the_flag_selects_every_registry_entry
+    the_required_optional_partition_is_pinned_by_name
+    the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it
+
+test result: FAILED. 23 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+error: test failed, to rerun pass `-p pc-models --test d1_resolve`
+     Running tests/lo5_latin_registry.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo5_latin_registry-fb78532ede98f67f)
+
+running 3 tests
+test a_plain_models_download_still_selects_exactly_the_four_required_models ... ok
+test latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact ... FAILED
+test latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact ... FAILED
+
+failures:
+
+---- latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact stdout ----
+
+thread 'latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact' (7786) panicked at crates/pc-models/tests/lo5_latin_registry.rs:53:5:
+assertion `left == right` failed
+  left: ""
+ right: "latin-ocr-recognizer"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:439:17
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact
+             at ./tests/lo5_latin_registry.rs:53:5
+   5: {closure#0}
+             at ./tests/lo5_latin_registry.rs:52:72
+   6: call_once<lo5_latin_registry::latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact stdout ----
+
+thread 'latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact' (7785) panicked at crates/pc-models/tests/lo5_latin_registry.rs:31:5:
+assertion `left == right` failed
+  left: ""
+ right: "latin-ocr-detector"
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:439:17
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact
+             at ./tests/lo5_latin_registry.rs:31:5
+   5: {closure#0}
+             at ./tests/lo5_latin_registry.rs:30:70
+   6: call_once<lo5_latin_registry::latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    latin_ocr_detector_spec_matches_the_pinned_hugging_face_artifact
+    latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+error: test failed, to rerun pass `-p pc-models --test lo5_latin_registry`
+     Running tests/lo7_latin_download_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_download_real-6b8aec6d408e9fda)
+
+running 2 tests
+test the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest ... ignored, opt-in: REAL 2.4 MB download; set PANEL_OCR_ALLOW_NETWORK=1
+test the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest ... ignored, opt-in: REAL 8.1 MB download; set PANEL_OCR_ALLOW_NETWORK=1
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 2 targets failed:
+    `-p pc-models --test d1_resolve`
+    `-p pc-models --test lo5_latin_registry`
+== default tier: pc-cli
+   Compiling libm v0.2.16
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.3
+   Compiling tracing-core v0.1.36
+   Compiling getrandom v0.2.17
+   Compiling tracing v0.1.44
+   Compiling aho-corasick v1.1.4
+   Compiling moxcms v0.8.1
+   Compiling regex-syntax v0.8.11
+   Compiling serde_derive v1.0.229
+   Compiling serde v1.0.229
+   Compiling image v0.25.10
+   Compiling thiserror-impl v2.0.19
+   Compiling thiserror v2.0.19
+   Compiling regex-automata v0.4.16
+   Compiling pc-core v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-core)
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.2
+   Compiling indexmap v2.14.0
+   Compiling serde_spanned v0.6.9
+   Compiling toml_datetime v0.6.11
+   Compiling num-integer v0.1.46
+   Compiling toml_write v0.1.2
+   Compiling winnow v0.7.15
+   Compiling toml_edit v0.22.27
+   Compiling regex v1.13.1
+   Compiling crossbeam-utils v0.8.22
+   Compiling paste v1.0.15
+   Compiling num-bigint v0.4.8
+   Compiling pc-config v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-config)
+   Compiling num-complex v0.4.6
+   Compiling rand_core v0.6.4
+   Compiling safe_arch v0.7.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling matrixmultiply v0.3.11
+   Compiling crossbeam-epoch v0.9.20
+   Compiling either v1.17.0
+   Compiling ring v0.17.14
+   Compiling rand_chacha v0.3.1
+   Compiling wide v0.7.33
+   Compiling num-rational v0.4.2
+   Compiling pc-imageops v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-imageops)
+   Compiling approx v0.5.1
+   Compiling crossbeam-deque v0.8.7
+   Compiling rawpointer v0.2.1
+   Compiling ttf-parser v0.25.1
+   Compiling simba v0.8.1
+   Compiling owned_ttf_parser v0.25.1
+   Compiling rand v0.8.8
+   Compiling rustls-webpki v0.103.13
+   Compiling num-iter v0.1.46
+   Compiling pc-ort v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-ort)
+   Compiling ab_glyph_rasterizer v0.1.10
+   Compiling rayon-core v1.13.0
+   Compiling rustls v0.23.42
+   Compiling nalgebra v0.32.6
+   Compiling ab_glyph v0.2.32
+   Compiling num v0.4.3
+   Compiling rand_distr v0.4.3
+   Compiling itertools v0.12.1
+   Compiling log v0.4.33
+   Compiling utf8parse v0.2.2
+   Compiling hyper-util v0.1.20
+   Compiling anstyle-parse v1.0.0
+   Compiling imageproc v0.25.1
+   Compiling tokio-rustls v0.26.4
+   Compiling portable-atomic v1.14.0
+   Compiling anstyle v1.0.14
+   Compiling colorchoice v1.0.5
+   Compiling anstyle-query v1.1.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstream v1.0.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling pc-ocr v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-ocr)
+   Compiling hyper-rustls v0.27.9
+   Compiling rayon v1.12.0
+   Compiling clap_lex v1.1.0
+   Compiling lazy_static v1.5.0
+   Compiling anyhow v1.0.104
+   Compiling strsim v0.11.1
+   Compiling unicode-width v0.2.2
+   Compiling heck v0.5.0
+   Compiling console v0.15.11
+   Compiling clap_derive v4.6.4
+   Compiling clap_builder v4.6.2
+   Compiling sharded-slab v0.1.7
+   Compiling reqwest v0.12.28
+   Compiling pc-denoise v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-denoise)
+   Compiling pc-preprocess v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-preprocess)
+   Compiling uuid v1.24.0
+   Compiling tracing-log v0.2.0
+   Compiling pc-detect v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-detect)
+   Compiling pc-inpaint v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-inpaint)
+   Compiling pc-mask v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-mask)
+   Compiling pc-export v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-export)
+   Compiling matchers v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling number_prefix v0.4.0
+   Compiling indicatif v0.17.11
+   Compiling tracing-subscriber v0.3.23
+   Compiling pc-pipeline v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-pipeline)
+   Compiling clap v4.6.4
+   Compiling pc-models v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-models)
+   Compiling pc-testkit v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-testkit)
+   Compiling pc-cli v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 19s
+     Running tests/lo7_latin_registry_cli.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_registry_cli-1607be470f2a7072)
+
+running 9 tests
+test a_plain_models_verify_reports_no_latin_row ... ok
+test models_download_with_the_flag_skips_nothing ... ok
+test expected_size_is_the_measured_byte_count_of_each_latin_file ... FAILED
+test a_plain_models_download_names_the_two_latin_files_it_skips ... FAILED
+test models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest ... FAILED
+test models_path_lists_both_latin_files_at_their_managed_paths ... FAILED
+test models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed ... FAILED
+test pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs ... FAILED
+test the_include_optional_help_no_longer_says_that_no_model_is_optional ... FAILED
+
+failures:
+
+---- expected_size_is_the_measured_byte_count_of_each_latin_file stdout ----
+
+thread 'expected_size_is_the_measured_byte_count_of_each_latin_file' (11449) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:121:5:
+assertion `left == right` failed
+  left: None
+ right: Some(2467348)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:439:17
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: expected_size_is_the_measured_byte_count_of_each_latin_file
+   5: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:120:65
+   6: call_once<lo7_latin_registry_cli::expected_size_is_the_measured_byte_count_of_each_latin_file::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_plain_models_download_names_the_two_latin_files_it_skips stdout ----
+
+thread 'a_plain_models_download_names_the_two_latin_files_it_skips' (11447) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:308:5:
+assertion `left == right` failed
+  left: []
+ right: ["latin-ocr-detector\tSKIPPED (optional)\trun `panel-ocr models download --include-optional` to fetch it", "latin-ocr-recognizer\tSKIPPED (optional)\trun `panel-ocr models download --include-optional` to fetch it"]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:439:17
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: a_plain_models_download_names_the_two_latin_files_it_skips
+             at ./tests/lo7_latin_registry_cli.rs:308:5
+   5: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:294:64
+   6: call_once<lo7_latin_registry_cli::a_plain_models_download_names_the_two_latin_files_it_skips::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest stdout ----
+
+thread 'models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest' (11458) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:252:5:
+"latin-ocr-detector\tSIZE MISMATCH\t/tmp/.tmpOWLryC/cache/models/PP-OCRv3_mobile_det.onnx\tactual=30\texpected=2467348" in [
+    "comic-text-detector\tMISSING\t/tmp/.tmpOWLryC/cache/models/comictextdetector.pt.onnx",
+    "manga-ocr-encoder\tMISSING\t/tmp/.tmpOWLryC/cache/models/encoder_model.onnx",
+    "manga-ocr-decoder\tMISSING\t/tmp/.tmpOWLryC/cache/models/decoder_model.onnx",
+    "lama-manga-inpainter\tMISSING\t/tmp/.tmpOWLryC/cache/models/lama-manga.onnx",
+]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:228:83
+   4: call_once<lo7_latin_registry_cli::models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- models_path_lists_both_latin_files_at_their_managed_paths stdout ----
+
+thread 'models_path_lists_both_latin_files_at_their_managed_paths' (11456) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:153:5:
+assertion `left == right` failed: [
+    "/tmp/.tmpvoGsfG/cache/models",
+    "comic-text-detector\t/tmp/.tmpvoGsfG/cache/models/comictextdetector.pt.onnx\tmissing",
+    "manga-ocr-encoder\t/tmp/.tmpvoGsfG/cache/models/encoder_model.onnx\tmissing",
+    "manga-ocr-decoder\t/tmp/.tmpvoGsfG/cache/models/decoder_model.onnx\tmissing",
+    "lama-manga-inpainter\t/tmp/.tmpvoGsfG/cache/models/lama-manga.onnx\tmissing",
+]
+  left: {"comic-text-detector", "lama-manga-inpainter", "manga-ocr-decoder", "manga-ocr-encoder"}
+ right: {"comic-text-detector", "lama-manga-inpainter", "latin-ocr-detector", "latin-ocr-recognizer", "manga-ocr-decoder", "manga-ocr-encoder"}
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: models_path_lists_both_latin_files_at_their_managed_paths
+             at ./tests/lo7_latin_registry_cli.rs:153:5
+   5: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:140:63
+   6: call_once<lo7_latin_registry_cli::models_path_lists_both_latin_files_at_their_managed_paths::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed stdout ----
+
+thread 'models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed' (11460) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:205:9:
+"latin-ocr-detector\tNOT INSTALLED (optional)\t/tmp/.tmpyWfJfm/cache/models/PP-OCRv3_mobile_det.onnx" in [
+    "comic-text-detector\tMISSING\t/tmp/.tmpyWfJfm/cache/models/comictextdetector.pt.onnx",
+    "manga-ocr-encoder\tMISSING\t/tmp/.tmpyWfJfm/cache/models/encoder_model.onnx",
+    "manga-ocr-decoder\tMISSING\t/tmp/.tmpyWfJfm/cache/models/decoder_model.onnx",
+    "lama-manga-inpainter\tMISSING\t/tmp/.tmpyWfJfm/cache/models/lama-manga.onnx",
+]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+             at ./tests/lo7_latin_registry_cli.rs:205:9
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:192:82
+   4: call_once<lo7_latin_registry_cli::models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs stdout ----
+
+thread 'pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs' (11462) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:398:13:
+src/ocr.rs holds 803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+             at ./tests/lo7_latin_registry_cli.rs:398:13
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:387:86
+   4: call_once<lo7_latin_registry_cli::pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_include_optional_help_no_longer_says_that_no_model_is_optional stdout ----
+
+thread 'the_include_optional_help_no_longer_says_that_no_model_is_optional' (11463) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:352:13:
+download: "No model is currently optional" in Download the required detector/OCR/inpainting models into the managed cache, repairing entries with mismatched digests. Requires network access; 763,086,911 bytes in total (~763 MB) across all four required models — detector 95 MB, OCR encoder 343 MB, OCR decoder 117 MB, LaMa inpainter 207 MB. No `onnx` feature or ONNX Runtime is required
+
+Usage: panel-ocr models download [OPTIONS]
+
+Options:
+      --include-optional  Also fetch optional models. No model is currently optional -- the LaMa inpainting weights became required with §16.46 item 11(b) -- so this fetches nothing extra today. Spec §13.1 as superseded by §16.38 item 19 and §16.46 item 11(c). Visible on purpose, unlike `--cache-dir`
+  -v, --verbose...        Increase log verbosity (repeatable): -v info, -vv debug, -vvv trace
+  -q, --quiet             Log errors only
+  -h, --help              Print help
+  -V, --version           Print version
+
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: the_include_optional_help_no_longer_says_that_no_model_is_optional
+             at ./tests/lo7_latin_registry_cli.rs:352:13
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:337:72
+   4: call_once<lo7_latin_registry_cli::the_include_optional_help_no_longer_says_that_no_model_is_optional::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    a_plain_models_download_names_the_two_latin_files_it_skips
+    expected_size_is_the_measured_byte_count_of_each_latin_file
+    models_path_lists_both_latin_files_at_their_managed_paths
+    models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+    models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+    pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+    the_include_optional_help_no_longer_says_that_no_model_is_optional
+
+test result: FAILED. 2 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+error: test failed, to rerun pass `-p pc-cli --test lo7_latin_registry_cli`
+error: 1 target failed:
+    `-p pc-cli --test lo7_latin_registry_cli`
+== onnx tier: pc-cli
+   Compiling libc v0.2.189
+   Compiling ring v0.17.14
+   Compiling zeroize v1.9.0
+   Compiling cfg-if v1.0.4
+   Compiling untrusted v0.9.0
+   Compiling rustls-pki-types v1.15.1
+   Compiling httparse v1.10.1
+   Compiling rustls v0.23.42
+   Compiling itoa v1.0.18
+   Compiling bytes v1.12.1
+   Compiling log v0.4.33
+   Compiling matrixmultiply v0.3.11
+   Compiling getrandom v0.2.17
+   Compiling subtle v2.6.1
+   Compiling http v1.4.2
+   Compiling byteorder v1.5.0
+   Compiling base64 v0.22.1
+   Compiling once_cell v1.21.4
+   Compiling socks v0.3.4
+   Compiling webpki-roots v1.0.9
+   Compiling percent-encoding v2.3.2
+   Compiling utf8-zero v0.8.1
+   Compiling hmac-sha256 v1.1.14
+   Compiling ureq-proto v0.6.0
+   Compiling lzma-rust2 v0.15.8
+   Compiling ndarray v0.17.2
+   Compiling nalgebra v0.32.6
+   Compiling rustls-webpki v0.103.13
+   Compiling ureq v3.3.0
+   Compiling imageproc v0.25.1
+   Compiling ort-sys v2.0.0-rc.12
+   Compiling ort v2.0.0-rc.12
+   Compiling pc-ort v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-ort)
+   Compiling pc-ocr v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-ocr)
+   Compiling pc-inpaint v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-inpaint)
+   Compiling pc-detect v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-detect)
+   Compiling pc-preprocess v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-preprocess)
+   Compiling pc-pipeline v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-pipeline)
+   Compiling pc-cli v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 24.69s
+     Running tests/lo7_latin_registry_cli.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_registry_cli-cbc9606a9a5e49ed)
+
+running 10 tests
+test a_plain_models_verify_reports_no_latin_row ... ok
+test models_download_with_the_flag_skips_nothing ... ok
+test expected_size_is_the_measured_byte_count_of_each_latin_file ... FAILED
+test a_plain_models_download_names_the_two_latin_files_it_skips ... FAILED
+test models_path_lists_both_latin_files_at_their_managed_paths ... FAILED
+test pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs ... FAILED
+test the_latin_missing_file_message_no_longer_says_the_command_cannot_fetch_the_files ... FAILED
+test models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest ... FAILED
+test models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed ... FAILED
+test the_include_optional_help_no_longer_says_that_no_model_is_optional ... FAILED
+
+failures:
+
+---- expected_size_is_the_measured_byte_count_of_each_latin_file stdout ----
+
+thread 'expected_size_is_the_measured_byte_count_of_each_latin_file' (13178) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:121:5:
+assertion `left == right` failed
+  left: None
+ right: Some(2467348)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:439:17
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: expected_size_is_the_measured_byte_count_of_each_latin_file
+   5: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:120:65
+   6: call_once<lo7_latin_registry_cli::expected_size_is_the_measured_byte_count_of_each_latin_file::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- a_plain_models_download_names_the_two_latin_files_it_skips stdout ----
+
+thread 'a_plain_models_download_names_the_two_latin_files_it_skips' (13176) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:308:5:
+assertion `left == right` failed
+  left: []
+ right: ["latin-ocr-detector\tSKIPPED (optional)\trun `panel-ocr models download --include-optional` to fetch it", "latin-ocr-recognizer\tSKIPPED (optional)\trun `panel-ocr models download --include-optional` to fetch it"]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:439:17
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: a_plain_models_download_names_the_two_latin_files_it_skips
+             at ./tests/lo7_latin_registry_cli.rs:308:5
+   5: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:294:64
+   6: call_once<lo7_latin_registry_cli::a_plain_models_download_names_the_two_latin_files_it_skips::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- models_path_lists_both_latin_files_at_their_managed_paths stdout ----
+
+thread 'models_path_lists_both_latin_files_at_their_managed_paths' (13185) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:153:5:
+assertion `left == right` failed: [
+    "/tmp/.tmpiczQjl/cache/models",
+    "comic-text-detector\t/tmp/.tmpiczQjl/cache/models/comictextdetector.pt.onnx\tmissing",
+    "manga-ocr-encoder\t/tmp/.tmpiczQjl/cache/models/encoder_model.onnx\tmissing",
+    "manga-ocr-decoder\t/tmp/.tmpiczQjl/cache/models/decoder_model.onnx\tmissing",
+    "lama-manga-inpainter\t/tmp/.tmpiczQjl/cache/models/lama-manga.onnx\tmissing",
+]
+  left: {"comic-text-detector", "lama-manga-inpainter", "manga-ocr-decoder", "manga-ocr-encoder"}
+ right: {"comic-text-detector", "lama-manga-inpainter", "latin-ocr-detector", "latin-ocr-recognizer", "manga-ocr-decoder", "manga-ocr-encoder"}
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:434:23
+   3: core::panicking::assert_failed
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:394:5
+   4: models_path_lists_both_latin_files_at_their_managed_paths
+             at ./tests/lo7_latin_registry_cli.rs:153:5
+   5: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:140:63
+   6: call_once<lo7_latin_registry_cli::models_path_lists_both_latin_files_at_their_managed_paths::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs stdout ----
+
+thread 'pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs' (13191) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:398:13:
+src/ocr.rs holds 803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+             at ./tests/lo7_latin_registry_cli.rs:398:13
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:387:86
+   4: call_once<lo7_latin_registry_cli::pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_latin_missing_file_message_no_longer_says_the_command_cannot_fetch_the_files stdout ----
+
+thread 'the_latin_missing_file_message_no_longer_says_the_command_cannot_fetch_the_files' (13194) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:444:9:
+"not in the download registry" in Latin OCR model file missing: `/tmp/.tmpYmmLJ5/models/PP-OCRv3_mobile_det.onnx`, `/tmp/.tmpYmmLJ5/models/latin_PP-OCRv5_mobile_rec.onnx`; run `panel-ocr models download --include-optional --cache-dir '/tmp/.tmpYmmLJ5'`. The Latin models are not in the download registry yet, so that command does not fetch them: place `PP-OCRv3_mobile_det.onnx` and `latin_PP-OCRv5_mobile_rec.onnx` in `/tmp/.tmpYmmLJ5/models` by hand
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: the_latin_missing_file_message_no_longer_says_the_command_cannot_fetch_the_files
+             at ./tests/lo7_latin_registry_cli.rs:444:9
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:425:86
+   4: call_once<lo7_latin_registry_cli::the_latin_missing_file_message_no_longer_says_the_command_cannot_fetch_the_files::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest stdout ----
+
+thread 'models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest' (13187) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:252:5:
+"latin-ocr-detector\tSIZE MISMATCH\t/tmp/.tmpOFv9Gm/cache/models/PP-OCRv3_mobile_det.onnx\tactual=30\texpected=2467348" in [
+    "comic-text-detector\tMISSING\t/tmp/.tmpOFv9Gm/cache/models/comictextdetector.pt.onnx",
+    "manga-ocr-encoder\tMISSING\t/tmp/.tmpOFv9Gm/cache/models/encoder_model.onnx",
+    "manga-ocr-decoder\tMISSING\t/tmp/.tmpOFv9Gm/cache/models/decoder_model.onnx",
+    "lama-manga-inpainter\tMISSING\t/tmp/.tmpOFv9Gm/cache/models/lama-manga.onnx",
+]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:228:83
+   4: call_once<lo7_latin_registry_cli::models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed stdout ----
+
+thread 'models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed' (13189) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:205:9:
+"latin-ocr-detector\tNOT INSTALLED (optional)\t/tmp/.tmpI5OjBa/cache/models/PP-OCRv3_mobile_det.onnx" in [
+    "comic-text-detector\tMISSING\t/tmp/.tmpI5OjBa/cache/models/comictextdetector.pt.onnx",
+    "manga-ocr-encoder\tMISSING\t/tmp/.tmpI5OjBa/cache/models/encoder_model.onnx",
+    "manga-ocr-decoder\tMISSING\t/tmp/.tmpI5OjBa/cache/models/decoder_model.onnx",
+    "lama-manga-inpainter\tMISSING\t/tmp/.tmpI5OjBa/cache/models/lama-manga.onnx",
+]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+             at ./tests/lo7_latin_registry_cli.rs:205:9
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:192:82
+   4: call_once<lo7_latin_registry_cli::models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_include_optional_help_no_longer_says_that_no_model_is_optional stdout ----
+
+thread 'the_include_optional_help_no_longer_says_that_no_model_is_optional' (13192) panicked at crates/pc-cli/tests/lo7_latin_registry_cli.rs:352:13:
+download: "No model is currently optional" in Download the required detector/OCR/inpainting models into the managed cache, repairing entries with mismatched digests. Requires network access; 763,086,911 bytes in total (~763 MB) across all four required models — detector 95 MB, OCR encoder 343 MB, OCR decoder 117 MB, LaMa inpainter 207 MB. No `onnx` feature or ONNX Runtime is required
+
+Usage: panel-ocr models download [OPTIONS]
+
+Options:
+      --include-optional  Also fetch optional models. No model is currently optional -- the LaMa inpainting weights became required with §16.46 item 11(b) -- so this fetches nothing extra today. Spec §13.1 as superseded by §16.38 item 19 and §16.46 item 11(c). Visible on purpose, unlike `--cache-dir`
+  -v, --verbose...        Increase log verbosity (repeatable): -v info, -vv debug, -vvv trace
+  -q, --quiet             Log errors only
+  -h, --help              Print help
+  -V, --version           Print version
+
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: the_include_optional_help_no_longer_says_that_no_model_is_optional
+             at ./tests/lo7_latin_registry_cli.rs:352:13
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli.rs:337:72
+   4: call_once<lo7_latin_registry_cli::the_include_optional_help_no_longer_says_that_no_model_is_optional::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    a_plain_models_download_names_the_two_latin_files_it_skips
+    expected_size_is_the_measured_byte_count_of_each_latin_file
+    models_path_lists_both_latin_files_at_their_managed_paths
+    models_verify_with_the_flag_checks_hand_placed_latin_files_by_size_and_digest
+    models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed
+    pc_cli_src_holds_no_latin_digest_and_no_quoted_latin_file_name_outside_models_rs
+    the_include_optional_help_no_longer_says_that_no_model_is_optional
+    the_latin_missing_file_message_no_longer_says_the_command_cannot_fetch_the_files
+
+test result: FAILED. 2 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+error: test failed, to rerun pass `-p pc-cli --test lo7_latin_registry_cli`
+error: 1 target failed:
+    `-p pc-cli --test lo7_latin_registry_cli`
+== opt-in real-files verify, variables SET
+   Compiling pc-cli v1.6.0 (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/repo/crates/pc-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.51s
+     Running tests/lo7_latin_registry_cli_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_registry_cli_real-407b9f63b0420349)
+
+running 1 test
+test models_verify_with_the_flag_reports_the_real_latin_files_ok ... FAILED
+
+failures:
+
+---- models_verify_with_the_flag_reports_the_real_latin_files_ok stdout ----
+
+thread 'models_verify_with_the_flag_reports_the_real_latin_files_ok' (13253) panicked at crates/pc-cli/tests/lo7_latin_registry_cli_real.rs:71:9:
+"latin-ocr-detector\tOK\t/tmp/.tmpVmyx1V/cache/models/PP-OCRv3_mobile_det.onnx" in [
+    "comic-text-detector\tMISSING\t/tmp/.tmpVmyx1V/cache/models/comictextdetector.pt.onnx",
+    "manga-ocr-encoder\tMISSING\t/tmp/.tmpVmyx1V/cache/models/encoder_model.onnx",
+    "manga-ocr-decoder\tMISSING\t/tmp/.tmpVmyx1V/cache/models/decoder_model.onnx",
+    "lama-manga-inpainter\tMISSING\t/tmp/.tmpVmyx1V/cache/models/lama-manga.onnx",
+]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: models_verify_with_the_flag_reports_the_real_latin_files_ok
+             at ./tests/lo7_latin_registry_cli_real.rs:71:9
+   3: {closure#0}
+             at ./tests/lo7_latin_registry_cli_real.rs:36:65
+   4: call_once<lo7_latin_registry_cli_real::models_verify_with_the_flag_reports_the_real_latin_files_ok::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    models_verify_with_the_flag_reports_the_real_latin_files_ok
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `-p pc-cli --test lo7_latin_registry_cli_real`
+error: 1 target failed:
+    `-p pc-cli --test lo7_latin_registry_cli_real`
+== opt-in network, variable SET (stub URL is empty: fails before any connection)
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.11s
+     Running tests/lo7_latin_download_real.rs (/tmp/claude-0/-home-user-panel-ocr/98ceae0c-a98c-561e-89d2-1d5a63456c1b/scratchpad/fixreg/target/debug/deps/lo7_latin_download_real-6b8aec6d408e9fda)
+
+running 2 tests
+test the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest ... FAILED
+test the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest ... FAILED
+
+failures:
+
+---- the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest stdout ----
+
+thread 'the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest' (13262) panicked at crates/pc-models/tests/lo7_latin_download_real.rs:50:33:
+ downloads and verifies: model  is unavailable: could not obtain  at /tmp/.tmplJXcMu/models/: failed to fetch model from : builder error; run `panel-ocr models download` or provide `--model-path FILE`
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: {closure#0}
+             at ./tests/lo7_latin_download_real.rs:50:33
+   3: unwrap_or_else<std::path::PathBuf, pc_models::ModelError, lo7_latin_download_real::download::{closure_env#0}>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/result.rs:1622:23
+   4: download
+             at ./tests/lo7_latin_download_real.rs:50:10
+   5: the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest
+             at ./tests/lo7_latin_download_real.rs:58:17
+   6: {closure#0}
+             at ./tests/lo7_latin_download_real.rs:57:86
+   7: call_once<lo7_latin_download_real::the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest stdout ----
+
+thread 'the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest' (13263) panicked at crates/pc-models/tests/lo7_latin_download_real.rs:50:33:
+ downloads and verifies: model  is unavailable: could not obtain  at /tmp/.tmp57UvuG/models/: failed to fetch model from : builder error; run `panel-ocr models download` or provide `--model-path FILE`
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/panicking.rs:80:14
+   2: {closure#0}
+             at ./tests/lo7_latin_download_real.rs:50:33
+   3: unwrap_or_else<std::path::PathBuf, pc_models::ModelError, lo7_latin_download_real::download::{closure_env#0}>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/result.rs:1622:23
+   4: download
+             at ./tests/lo7_latin_download_real.rs:50:10
+   5: the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest
+             at ./tests/lo7_latin_download_real.rs:69:17
+   6: {closure#0}
+             at ./tests/lo7_latin_download_real.rs:68:88
+   7: call_once<lo7_latin_download_real::the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest::{closure_env#0}, ()>
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+   8: core::ops::function::FnOnce::call_once
+             at /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    the_latin_ocr_detector_downloads_from_the_pinned_commit_with_its_size_and_digest
+    the_latin_ocr_recognizer_downloads_from_the_pinned_commit_with_its_size_and_digest
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+error: test failed, to rerun pass `-p pc-models --test lo7_latin_download_real`
+error: 1 target failed:
+    `-p pc-models --test lo7_latin_download_real`

@@ -1,0 +1,109 @@
+diff --git a/crates/pc-models/tests/d1_resolve.rs b/home/user/panel-ocr/docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/latin_tests_frozen_v06/F_lo7/d1_resolve.rs
+index 74eff83..0c55ec1 100644
+--- a/crates/pc-models/tests/d1_resolve.rs
++++ b/home/user/panel-ocr/docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/latin_tests_frozen_v06/F_lo7/d1_resolve.rs
+@@ -2,6 +2,16 @@
+ //! §13.1 (`--model-path FILE`), §8.5's D1 row. FROZEN per CLAUDE.md.
+ //!
+ //! No test in this file touches the network or the user's real cache directory.
++//!
++//! **Edited under spec §16.57 item 10 (joint ruling, cookbook rule 8 exit 2), task LO-7:** the
++//! two Latin OCR entries are `Requirement::Optional` registry members, so three tests change
++//! value exactly as that item states — `the_required_optional_partition_is_pinned_by_name`
++//! (Optional set = the two names, `ALL.len() == 6`, a per-constant `Optional` pin),
++//! `download_with_the_flag_selects_every_registry_entry` (the literal six-name set,
++//! `selected(true).len() == 6`) and the renamed
++//! `the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it` (its old name,
++//! "..._now_that_nothing_is_optional", became false; its "COVERAGE LOSS" comment is deleted
++//! because the non-empty skip branch is exercised again). No other test in this file changed.
+ 
+ mod common;
+ 
+@@ -9,7 +19,8 @@ use common::{FAKE_SPEC, PAYLOAD, PAYLOAD_SHA256};
+ use pc_core::StageError;
+ use pc_models::{
+     resolve, sha256_hex, verify_sha256, ModelError, Requirement, Resolution, VerifyStatus,
+-    COMIC_TEXT_DETECTOR, LAMA_MANGA_INPAINTER, MANGA_OCR_DECODER, MANGA_OCR_ENCODER,
++    COMIC_TEXT_DETECTOR, LAMA_MANGA_INPAINTER, LATIN_OCR_DETECTOR, LATIN_OCR_RECOGNIZER,
++    MANGA_OCR_DECODER, MANGA_OCR_ENCODER,
+ };
+ use std::collections::BTreeSet;
+ use std::path::PathBuf;
+@@ -135,20 +146,22 @@ fn the_required_optional_partition_is_pinned_by_name() {
+     );
+     assert_eq!(
+         names_at(Requirement::Optional),
+-        BTreeSet::new(),
+-        "§16.46 item 11(c): the Optional side is now EMPTY -- the partition machinery and the `--include-optional` flag stay in place, per that item, with no member"
++        BTreeSet::from(["latin-ocr-detector", "latin-ocr-recognizer"]),
++        "§16.57 items 4 and 10: the two Latin OCR files are the Optional side -- a default run needs neither (§16.38 item 19's optionality argument), so a plain `models download` must not fetch them"
+     );
+ 
+     // Anti-vacuity: a hard-coded total that cannot be computed from the registry, so the
+     // two set assertions above cannot both pass over an empty or truncated `ALL`.
+-    assert_eq!(pc_models::ALL.len(), 4);
++    assert_eq!(pc_models::ALL.len(), 6);
+ 
+-    // And the field is stated per entry, not inferred: assert the two constants directly,
++    // And the field is stated per entry, not inferred: assert the constants directly,
+     // so this test still fails if `ALL` stops containing one of them.
+     assert_eq!(COMIC_TEXT_DETECTOR.requirement, Requirement::Required);
+     assert_eq!(MANGA_OCR_ENCODER.requirement, Requirement::Required);
+     assert_eq!(MANGA_OCR_DECODER.requirement, Requirement::Required);
+     assert_eq!(LAMA_MANGA_INPAINTER.requirement, Requirement::Required);
++    assert_eq!(LATIN_OCR_DETECTOR.requirement, Requirement::Optional);
++    assert_eq!(LATIN_OCR_RECOGNIZER.requirement, Requirement::Optional);
+ }
+ 
+ #[test]
+@@ -175,7 +188,8 @@ fn download_without_the_flag_selects_exactly_the_required_models() {
+ 
+ #[test]
+ fn download_with_the_flag_selects_every_registry_entry() {
+-    // §16.38 item 19(b): with `--include-optional`, `Required` + `Optional`.
++    // §16.38 item 19(b): with `--include-optional`, `Required` + `Optional`. §16.57 item 10:
++    // the literal six-name set, never read back from `ALL`.
+     assert_eq!(
+         names_of(&pc_models::selected(true)),
+         BTreeSet::from([
+@@ -183,27 +197,24 @@ fn download_with_the_flag_selects_every_registry_entry() {
+             "manga-ocr-encoder",
+             "manga-ocr-decoder",
+             "lama-manga-inpainter",
++            "latin-ocr-detector",
++            "latin-ocr-recognizer",
+         ])
+     );
+-    assert_eq!(pc_models::selected(true).len(), 4);
++    assert_eq!(pc_models::selected(true).len(), 6);
+ }
+ 
+ #[test]
+-fn the_skipped_set_is_empty_at_both_flag_settings_now_that_nothing_is_optional() {
+-    // §16.38 item 19(c) requires `models download` to NAME what it left out. §16.46 item
+-    // 11(c) empties the Optional side, so it now leaves out nothing at either setting.
+-    //
+-    // A COVERAGE LOSS, recorded rather than hidden: with no Optional entry in the real
+-    // registry, `skipped`'s non-empty branch and `models download`'s "SKIPPED (optional)"
+-    // line are no longer exercised by anything that goes through `ALL`, and
+-    // `--include-optional` is a no-op for every current entry. The machinery is kept
+-    // deliberately (§16.46 item 11(c)) against a future optional model; it is simply
+-    // unexercised until there is one. `selected_and_skipped_partition_the_whole_registry_at_both_flag_settings`
+-    // still holds and is now the only thing binding the two functions together over `ALL`.
+-    // The Optional SEMANTICS are not lost with it: `l3_verify.rs` drives `VerifyStatus::absent`
+-    // and the whole verify path through SYNTHETIC `Required`/`Optional` specs, so the
+-    // non-failing-absence branch stays covered by tests that never read `ALL`.
+-    assert_eq!(names_of(&pc_models::skipped(false)), BTreeSet::new());
++fn the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it() {
++    // §16.38 item 19(c) requires `models download` to NAME what it left out. §16.57 items 4
++    // and 10 make the two Latin OCR files the Optional side, so without the flag exactly
++    // those two are left out, and with the flag nothing is. Literal names, never read back
++    // from `ALL`. (That `models download` prints a notice for each is pinned through the
++    // binary in `pc-cli`'s `lo7_latin_registry_cli.rs`, not here.)
++    assert_eq!(
++        names_of(&pc_models::skipped(false)),
++        BTreeSet::from(["latin-ocr-detector", "latin-ocr-recognizer"])
++    );
+     assert_eq!(names_of(&pc_models::skipped(true)), BTreeSet::new());
+ }
+ 

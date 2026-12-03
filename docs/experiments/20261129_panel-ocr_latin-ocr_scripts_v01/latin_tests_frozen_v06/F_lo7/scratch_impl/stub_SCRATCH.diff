@@ -1,0 +1,28 @@
+diff --git a/crates/pc-models/src/lib.rs b/crates/pc-models/src/lib.rs
+index 371a370..80aba7b 100644
+--- a/crates/pc-models/src/lib.rs
++++ b/crates/pc-models/src/lib.rs
+@@ -109,6 +109,23 @@ pub const LAMA_MANGA_INPAINTER: ModelSpec = ModelSpec {
+     requirement: Requirement::Required,
+ };
+ 
++/// STUB (red evidence only): compiles, wrong values, not in `ALL`.
++pub const LATIN_OCR_DETECTOR: ModelSpec = ModelSpec {
++    name: "",
++    file_name: "",
++    url: "",
++    sha256: "",
++    requirement: Requirement::Optional,
++};
++/// STUB (red evidence only).
++pub const LATIN_OCR_RECOGNIZER: ModelSpec = ModelSpec {
++    name: "",
++    file_name: "",
++    url: "",
++    sha256: "",
++    requirement: Requirement::Optional,
++};
++
+ /// The registry exposed to model-management callers.
+ ///
+ /// §16.38 item 19(a): this stays the **complete** registry — it is not shrunk to a

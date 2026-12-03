@@ -1,0 +1,38 @@
+# Scratch copy (tar of HEAD 77b3a36 without target/, plus .git), scratch reference (F_lo7/scratch_impl/) + the five F_lo7 test files installed (after review fixes F1-F7), 2026-12-03T09:09:08Z. Own CARGO_TARGET_DIR.
+# Counts by: grep '^test result' | awk '{p+=$4; f+=$6; i+=$8}' (cookbook rule 6). a11 gate skipped in the tiers and run alone (cookbook 11).
+ crates/pc-cli/src/args.rs            | 14 ++++-----
+ crates/pc-cli/src/models.rs          | 21 ++++++++------
+ crates/pc-cli/src/ocr.rs             | 37 ++++++++++--------------
+ crates/pc-models/src/lib.rs          | 28 ++++++++++++++++++
+ crates/pc-models/tests/d1_resolve.rs | 55 +++++++++++++++++++++---------------
+ 5 files changed, 95 insertions(+), 60 deletions(-)
+ M crates/pc-cli/src/args.rs
+ M crates/pc-cli/src/models.rs
+ M crates/pc-cli/src/ocr.rs
+ M crates/pc-models/src/lib.rs
+ M crates/pc-models/tests/d1_resolve.rs
+?? crates/pc-cli/tests/lo7_latin_registry_cli.rs
+?? crates/pc-cli/tests/lo7_latin_registry_cli_real.rs
+?? crates/pc-models/tests/lo5_latin_registry.rs
+?? crates/pc-models/tests/lo7_latin_download_real.rs
+?? docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/latin_tests_frozen_v06/
+## cargo fmt --all --check (free before: 41G)
+passed= failed= ignored=
+exit=0 (free after: 41G)
+## cargo test --workspace -- --skip a11_performance_gate (free before: 41G)
+passed=1642 failed=0 ignored=7
+exit=0 (free after: 35G)
+## cargo test -p pc-denoise --test n1_nlm a11_performance_gate (alone) (free before: 35G)
+passed=1 failed=0 ignored=0
+exit=0 (free after: 35G)
+## cargo test --workspace --all-targets --features pc-cli/onnx -- --skip a11_performance_gate (free before: 35G)
+passed=1721 failed=0 ignored=37
+exit=0 (free after: 27G)
+## cargo clippy --workspace --all-targets --all-features -- -D warnings (free before: 27G)
+passed= failed= ignored=
+exit=0 (free after: 26G)
+## CI-equivalent: RUSTFLAGS=-D warnings cargo check --workspace --all-targets
+exit=0
+## same with --features pc-cli/onnx
+exit=0
+BAR_DONE
