@@ -217,7 +217,7 @@ impl OnnxInpainterProvider {
             // Naming `--include-optional` here would send the user to a flag they do not
             // need -- and `models_download_optional_command`'s own doc gives the mirror of
             // that reason for keeping the two commands separate: "a required model's refusal
-            // must never suggest a flag that fetches 207 MB the user did not ask for."
+            // must never suggest a flag that fetches models (the two Latin files, about 10.5 MB; once the 207 MB LaMa weights) the user did not ask for."
             pc_models::Resolution::Missing(path) => Err(format!(
                 "the LaMa inpainting model is missing at `{}`; run `{}`",
                 path.display(),

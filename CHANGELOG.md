@@ -23,8 +23,8 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
   The default behaviour is unchanged.
 - **Optional Latin OCR engine for the `ocr` command** (`[preprocessor] ocr_engine = "latin"`,
   CPU only), tested on English and Spanish lettering (other Latin-alphabet languages are
-  untested). The two model files must be placed by hand in the models directory for now (README,
-  "Optional: Latin OCR engine"); `clean` refuses this setting while OCR is on. The default
+  untested). The two model files (about 10.5 MB, hosted on Hugging Face) are fetched by
+  `panel-ocr models download --include-optional` (README, "Optional: Latin OCR engine"); `clean` refuses this setting while OCR is on. The default
   (`"manga_ocr"`) is unchanged.
 
 ### Changed

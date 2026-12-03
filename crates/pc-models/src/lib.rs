@@ -109,6 +109,32 @@ pub const LAMA_MANGA_INPAINTER: ModelSpec = ModelSpec {
     requirement: Requirement::Required,
 };
 
+/// The PP-OCRv3 mobile line detector of the opt-in Latin OCR engine (spec §16.57 items 1 and 4),
+/// converted by this project from `PaddlePaddle/PP-OCRv3_mobile_det` and hosted on Hugging Face,
+/// pinned by commit (§16.58 item 5).
+///
+/// **`Requirement::Optional`** (§16.57 items 4 and 10): only `ocr_engine = "latin"` reads it, so a
+/// default run does not need it and a plain `models download` names it as skipped instead of
+/// fetching it (§16.38 item 19(c)).
+pub const LATIN_OCR_DETECTOR: ModelSpec = ModelSpec {
+    name: "latin-ocr-detector",
+    file_name: "PP-OCRv3_mobile_det.onnx",
+    url: "https://huggingface.co/ducphamhoang/panel-ocr-latin-ocr-onnx/resolve/82e9c99be7284ba7842613f96f5dce9ea411b561/PP-OCRv3_mobile_det.onnx",
+    sha256: "803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512",
+    requirement: Requirement::Optional,
+};
+
+/// The PP-OCRv5 Latin recogniser of the opt-in Latin OCR engine (spec §16.57 items 1 and 4),
+/// converted from `PaddlePaddle/latin_PP-OCRv5_mobile_rec`; same host and commit as
+/// [`LATIN_OCR_DETECTOR`], and `Optional` for the same reason.
+pub const LATIN_OCR_RECOGNIZER: ModelSpec = ModelSpec {
+    name: "latin-ocr-recognizer",
+    file_name: "latin_PP-OCRv5_mobile_rec.onnx",
+    url: "https://huggingface.co/ducphamhoang/panel-ocr-latin-ocr-onnx/resolve/82e9c99be7284ba7842613f96f5dce9ea411b561/latin_PP-OCRv5_mobile_rec.onnx",
+    sha256: "81296a50560c324fc698ec3885551124fbaada5bff2f967b4a0993b01a163c5c",
+    requirement: Requirement::Optional,
+};
+
 /// The registry exposed to model-management callers.
 ///
 /// §16.38 item 19(a): this stays the **complete** registry — it is not shrunk to a
@@ -119,6 +145,8 @@ pub const ALL: &[&ModelSpec] = &[
     &MANGA_OCR_ENCODER,
     &MANGA_OCR_DECODER,
     &LAMA_MANGA_INPAINTER,
+    &LATIN_OCR_DETECTOR,
+    &LATIN_OCR_RECOGNIZER,
 ];
 
 /// Is `spec` in scope for `models download` / `models verify` at this flag setting?

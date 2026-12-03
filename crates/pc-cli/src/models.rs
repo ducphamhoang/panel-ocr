@@ -16,6 +16,10 @@ pub fn expected_size(spec: &pc_models::ModelSpec) -> Option<u64> {
         // spec §16.38 item 1(a), re-verified for that entry against Hugging Face's
         // `X-Linked-Size` header on the pinned revision URL.
         "lama-manga.onnx" => Some(207_482_644),
+        // spec §16.57 item 10: measured on the two Latin OCR files; §16.58 item 5 records the
+        // same sizes from Hugging Face's response headers at the pinned commit.
+        "PP-OCRv3_mobile_det.onnx" => Some(2_467_348),
+        "latin_PP-OCRv5_mobile_rec.onnx" => Some(8_069_654),
         _ => None,
     }
 }
@@ -191,20 +195,20 @@ pub fn models_download_command(resolved_cache_root: Option<&Path>) -> String {
 #[doc(hidden)]
 /// Build the recovery command for an **optional** managed model.
 ///
-/// **No registry entry is `Optional` today; its one production caller is the Latin OCR
-/// branch, `crate::ocr::build_latin_factory` (`onnx` builds only), whose missing-file
-/// refusal names it as §16.57 item 4 requires; its sha256-mismatch refusal names it too (LO-6 PLAN D5, a plan choice, not item 4)** — for two
-/// files that are not registry entries yet, so until the registry task the command does not
-/// fetch them (the missing-file message says so). §16.38 item 19(g) landed it for the LaMa
-/// weights, and §16.46 item 11(b) promoted those to `Requirement::Required` — the inpainter
-/// refusal now names the plain `models download` instead. It is kept, alongside the
-/// partition machinery §16.46 item 11(c) also keeps, for the Latin models' future
-/// `Optional` entries; `x1_args.rs` still pins its output.
+/// **Its one production caller is the Latin OCR branch, `crate::ocr::build_latin_factory`
+/// (`onnx` builds only), whose missing-file refusal names it as §16.57 item 4 requires; its
+/// sha256-mismatch refusal names it too (LO-6 PLAN D5, a plan choice, not item 4).** The two
+/// Latin files are the registry's `Optional` entries (`pc_models::LATIN_OCR_DETECTOR`,
+/// `pc_models::LATIN_OCR_RECOGNIZER`, §16.57 items 4 and 10), so this command fetches them.
+/// §16.38 item 19(g) landed it for the LaMa weights, and §16.46 item 11(b) promoted those to
+/// `Requirement::Required` — the inpainter refusal names the plain `models download` instead.
+/// `x1_args.rs` pins its output.
 ///
 /// A separate function rather than a parameter on [`models_download_command`], because
 /// that one's exact output is pinned by frozen tests and by `ModelError::Unavailable`'s
 /// message, and because a required model's refusal must never suggest a flag that fetches
-/// 207 MB the user did not ask for.
+/// models (the two Latin files, about 10.5 MB; once the 207 MB LaMa weights) the user did not
+/// ask for.
 ///
 /// Deliberately **not** `#[cfg(feature = "onnx")]`, unlike its sibling, although its one
 /// caller (the Latin branch) exists only in `onnx` builds: gating it would put its tests in

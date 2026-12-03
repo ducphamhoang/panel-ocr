@@ -64,8 +64,8 @@ panel-ocr models download            # every required model: detector, OCR encod
 ```
 
 All of them are required models, the LaMa inpainter included, because inpainting is on by
-default. There is nothing optional left to add: `--include-optional` still exists and
-currently selects no extra artifact. `panel-ocr models verify` checks what's already cached
+default. `--include-optional` adds the two optional Latin OCR model files (see "Optional: Latin OCR
+engine" below). `panel-ocr models verify` checks what's already cached
 without downloading anything; `panel-ocr models path` prints where the cache lives.
 
 Clean a folder of pages, writing output next to each input under `cleaned/`:
@@ -501,10 +501,11 @@ device = "cpu"          # the Latin engine runs on the CPU only; "cuda" is refus
 ocr_engine = "latin"    # default: "manga_ocr"
 ```
 
-**You have to place the two model files by hand for now.** They are not in the download list yet, so
-`panel-ocr models download --include-optional` does not fetch them, and `models verify` / `models path`
-do not list or check them. Put these two files in the models directory (the first line printed by
-`panel-ocr models path`):
+**Fetch the two model files with `panel-ocr models download --include-optional`** (it also fetches the
+required models, ~763 MB, if they are not cached yet). A plain `panel-ocr models download` skips them and
+says so. `panel-ocr models verify --include-optional` checks them and `panel-ocr models path` lists them.
+They land in the models directory (the first line printed by `panel-ocr models path`) with these sha256
+values:
 
 | File | sha256 |
 |---|---|
@@ -513,8 +514,8 @@ do not list or check them. Put these two files in the models directory (the firs
 
 The files are published on Hugging Face, in the repository
 [`ducphamhoang/panel-ocr-latin-ocr-onnx`](https://huggingface.co/ducphamhoang/panel-ocr-latin-ocr-onnx/tree/82e9c99be7284ba7842613f96f5dce9ea411b561)
-at commit `82e9c99be7284ba7842613f96f5dce9ea411b561`; download them from there and place them by hand,
-as above, until they are added to the download list.
+at commit `82e9c99be7284ba7842613f96f5dce9ea411b561`, which is where the download command gets them;
+you can also fetch them from there yourself and place them in the models directory.
 `panel-ocr ocr` checks both files when it starts: a missing file or a wrong sha256 stops the run before
 any page, naming the file.
 

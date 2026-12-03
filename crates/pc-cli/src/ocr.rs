@@ -44,27 +44,27 @@ manga-ocr instead. The profile sets `[preprocessor] ocr_engine = \"latin\"` with
 (the `ocr` command does use the Latin engine).";
 
 /// One Latin model file, resolved BY NAME in the models directory and checked against its sha256
-/// (spec §16.57 items 3 and 4). Deliberately not a `pc_models::ModelSpec`: the two files are not
-/// registry entries yet, and a `ModelSpec` outside `pc_models::ALL` is what §16.57 item 10 /
-/// §16.38 item 19(a) reject (PLAN D1; the interim window is accepted in spec §16.58 item 4).
+/// (spec §16.57 items 3 and 4): the two fields of a registry entry the Latin branch reads. Kept as
+/// its own type, filled from the `pc_models` entries, because [`build_latin_factory`] takes it to
+/// inject toy files in tests (PLAN D2).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LatinModelFile {
     pub file_name: &'static str,
     pub sha256: &'static str,
 }
 
-// The ONE place pc-cli holds the two Latin model names and digests (PLAN D1). The registry task
-// replaces these two initialisers with the `pc_models` entries' fields and deletes the interim
-// sentence of the missing-file message in `build_latin_factory`.
-/// The PP-OCRv3 mobile line detector (spec §16.57 item 4; the upload bundle's `SHA256SUMS`).
+// The OCR seam holds no copy of the two Latin names or digests: both constants read the registry
+// entries `models download --include-optional` fetches (spec §16.57 items 4 and 10). The two file
+// names appear once more, as `expected_size` keys in `models.rs` (PLAN D4 exempts that file).
+/// The PP-OCRv3 mobile line detector: [`pc_models::LATIN_OCR_DETECTOR`]'s file name and digest.
 pub const LATIN_DETECTOR_MODEL: LatinModelFile = LatinModelFile {
-    file_name: "PP-OCRv3_mobile_det.onnx",
-    sha256: "803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512",
+    file_name: pc_models::LATIN_OCR_DETECTOR.file_name,
+    sha256: pc_models::LATIN_OCR_DETECTOR.sha256,
 };
-/// The PP-OCRv5 Latin recogniser (spec §16.57 item 4; the upload bundle's `SHA256SUMS`).
+/// The PP-OCRv5 Latin recogniser: [`pc_models::LATIN_OCR_RECOGNIZER`]'s file name and digest.
 pub const LATIN_RECOGNIZER_MODEL: LatinModelFile = LatinModelFile {
-    file_name: "latin_PP-OCRv5_mobile_rec.onnx",
-    sha256: "81296a50560c324fc698ec3885551124fbaada5bff2f967b4a0993b01a163c5c",
+    file_name: pc_models::LATIN_OCR_RECOGNIZER.file_name,
+    sha256: pc_models::LATIN_OCR_RECOGNIZER.sha256,
 };
 
 /// `clean` with the Latin engine and OCR on is refused at startup, before any model lookup and
@@ -137,17 +137,11 @@ pub fn build_latin_factory(
             .map(|path| format!("`{}`", path.display()))
             .collect();
         if !missing.is_empty() {
-            // The interim sentence states the code base's own state: until the registry task,
-            // `--include-optional` (which §16.57 item 4 requires the message to name) does not
-            // fetch these two files.
+            // §16.57 item 4: the message names `models download --include-optional`, which
+            // fetches both registry entries.
             return Err(StageError::Model(format!(
-                "Latin OCR model file missing: {}; run `{command}`. The Latin models are not in \
-                 the download registry yet, so that command does not fetch them: place `{}` and \
-                 `{}` in `{}` by hand",
-                missing.join(", "),
-                detector.file_name,
-                recognizer.file_name,
-                models_dir.display()
+                "Latin OCR model file missing: {}; run `{command}`",
+                missing.join(", ")
             )));
         }
 
