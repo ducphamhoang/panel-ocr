@@ -191,20 +191,24 @@ pub fn models_download_command(resolved_cache_root: Option<&Path>) -> String {
 #[doc(hidden)]
 /// Build the recovery command for an **optional** managed model.
 ///
-/// **No registry entry is `Optional` today, so this has no production caller.** §16.38 item
-/// 19(g) landed it for the LaMa weights, and §16.46 item 11(b) promoted those to
-/// `Requirement::Required` — the inpainter refusal now names the plain `models download`
-/// instead. It is kept, alongside the partition machinery §16.46 item 11(c) also keeps, for
-/// the next genuinely optional model; `x1_args.rs` still pins its output.
+/// **No registry entry is `Optional` today; its one production caller is the Latin OCR
+/// branch, `crate::ocr::build_latin_factory` (`onnx` builds only), whose missing-file
+/// refusal names it as §16.57 item 4 requires; its sha256-mismatch refusal names it too (LO-6 PLAN D5, a plan choice, not item 4)** — for two
+/// files that are not registry entries yet, so until the registry task the command does not
+/// fetch them (the missing-file message says so). §16.38 item 19(g) landed it for the LaMa
+/// weights, and §16.46 item 11(b) promoted those to `Requirement::Required` — the inpainter
+/// refusal now names the plain `models download` instead. It is kept, alongside the
+/// partition machinery §16.46 item 11(c) also keeps, for the Latin models' future
+/// `Optional` entries; `x1_args.rs` still pins its output.
 ///
 /// A separate function rather than a parameter on [`models_download_command`], because
 /// that one's exact output is pinned by frozen tests and by `ModelError::Unavailable`'s
 /// message, and because a required model's refusal must never suggest a flag that fetches
 /// 207 MB the user did not ask for.
 ///
-/// Deliberately **not** `#[cfg(feature = "onnx")]`, unlike its sibling: it has no caller
-/// until L5 wires the inpainter, and gating it would put its only tests in the tier
-/// cookbook rule 6 records as the one that is easy to leave unexecuted.
+/// Deliberately **not** `#[cfg(feature = "onnx")]`, unlike its sibling, although its one
+/// caller (the Latin branch) exists only in `onnx` builds: gating it would put its tests in
+/// the tier cookbook rule 6 records as the one that is easy to leave unexecuted.
 pub fn models_download_optional_command(resolved_cache_root: Option<&Path>) -> String {
     format!(
         "panel-ocr models download --include-optional{}",

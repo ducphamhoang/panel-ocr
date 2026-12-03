@@ -7,17 +7,19 @@
 //!
 //! **Scope, so an absence is not read as an oversight.** Task L5 lands the provider and its
 //! latch. It does **not** wire anything into `pc-pipeline`: `Step::Inpaint`, the cache
-//! suffixes, `ExportSources` and `--skip-inpaint` are all L6 (§16.38 item 16(e)), so nothing
-//! here has a caller yet — the same "added now, unwired" shape item 19(g) used for
+//! suffixes, `ExportSources` and `--skip-inpaint` are all L6 (§16.38 item 16(e)); `run_clean`
+//! calls [`build_provider`] but nothing here is wired into `pc-pipeline` — the same
+//! "added now, unwired" shape item 19(g) used for
 //! [`crate::models::models_download_optional_command`].
 //!
 //! **That last cross-reference is historical: this module is no longer a caller of it.**
 //! §16.46 item 11(b) promoted the LaMa weights to `Requirement::Required`, so both refusal
 //! paths below name the plain `models_download_command` instead — pointing a user at
 //! `--include-optional` for a required artifact would send them to a flag they do not need.
-//! `models::models_download_optional_command` now has no production caller at all, which its
-//! own doc records; the two statements are kept consistent deliberately, because an earlier
-//! version of this paragraph contradicted it.
+//! `models::models_download_optional_command` has no caller in this module; its one production
+//! caller is now the Latin OCR branch (`crate::ocr::build_latin_factory`, spec §16.57 item 4),
+//! which its own doc records; the two statements are kept consistent deliberately, because an
+//! earlier version of this paragraph contradicted it.
 
 use pc_core::device::Device;
 use pc_core::StageError;

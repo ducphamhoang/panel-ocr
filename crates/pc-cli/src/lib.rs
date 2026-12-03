@@ -91,6 +91,7 @@ pub fn run_clean(args: CleanArgs) -> Result<i32> {
         args.profile_path.as_deref(),
         &config,
     )?;
+    ocr::check_clean_ocr_engine(&profile).map_err(|message| anyhow!(message))?;
     let device = profile.general.device;
     let cache_root = paths::resolve_cache_root(args.cache_dir.as_deref(), &config);
     let provider = detector::build_provider(
@@ -102,7 +103,11 @@ pub fn run_clean(args: CleanArgs) -> Result<i32> {
         device,
     )?;
     let ocr_factory = if profile.preprocessor.ocr_enabled {
-        Some(ocr::build_factory_for_device(&cache_root, device)?)
+        Some(ocr::build_factory_for_engine(
+            &cache_root,
+            device,
+            profile.preprocessor.ocr_engine,
+        )?)
     } else {
         None
     };
@@ -140,7 +145,8 @@ pub fn run_ocr(args: OcrArgs) -> Result<i32> {
     ocr::apply_report_overrides(&mut profile);
     let device = profile.general.device;
     let cache_root = paths::resolve_cache_root(args.cache_dir.as_deref(), &config);
-    let ocr_factory = ocr::build_factory_for_device(&cache_root, device)?;
+    let ocr_factory =
+        ocr::build_factory_for_engine(&cache_root, device, profile.preprocessor.ocr_engine)?;
     let provider = detector::build_provider(
         &args.detector,
         None,
