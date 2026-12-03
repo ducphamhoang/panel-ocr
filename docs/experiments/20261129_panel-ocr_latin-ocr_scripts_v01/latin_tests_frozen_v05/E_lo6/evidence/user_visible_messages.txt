@@ -1,0 +1,13 @@
+# stderr of the scratch onnx binary (reference implementation), 2026-12-03T04:43:41Z. <root> = <W>/cache; hermetic env (XDG_*/HOME/APPDATA/LOCALAPPDATA -> <W>/home, RUST_LOG unset)
+## ocr, latin, empty cache
+error: model error: Latin OCR model file missing: `<W>/cache/models/PP-OCRv3_mobile_det.onnx`, `<W>/cache/models/latin_PP-OCRv5_mobile_rec.onnx`; run `panel-ocr models download --include-optional --cache-dir '<W>/cache'`. The Latin models are not in the download registry yet, so that command does not fetch them: place `PP-OCRv3_mobile_det.onnx` and `latin_PP-OCRv5_mobile_rec.onnx` in `<W>/cache/models` by hand
+exit=1
+## ocr, latin, device = cuda
+error: model error: the Latin OCR engine (`[preprocessor] ocr_engine = "latin"`) runs on the CPU only: `device = "cuda"` is not supported with it and is not silently replaced by the CPU (spec §16.57 item 3). Set `device = "cpu"` under `[general]` in the profile, or `ocr_engine = "manga_ocr"`.
+exit=1
+## ocr, latin, both files present with the wrong bytes (detector: the 30-byte garbage, recogniser: the 35-byte garbage)
+error: model error: Latin OCR model sha256 mismatch for `<W>/cache/models/PP-OCRv3_mobile_det.onnx`: expected 803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512, actual 9849e96c3560b6703011971ecc915f10a91ba2caae0cfca4fcfb514d8ef21864; `<W>/cache/models/latin_PP-OCRv5_mobile_rec.onnx`: expected 81296a50560c324fc698ec3885551124fbaada5bff2f967b4a0993b01a163c5c, actual 1b9a900c8fdd56ddd352781af7ada4cf038098133a149a2db409c3a19923e6f4; run `panel-ocr models download --include-optional --cache-dir '<W>/cache'`
+exit=1
+## clean, latin, ocr_enabled = true (D6 option B)
+error: `clean` does not use the Latin OCR engine: whether it should is not decided yet (spec §16.57 item 9), and it does not silently read the boxes with manga-ocr instead. The profile sets `[preprocessor] ocr_engine = "latin"` with `ocr_enabled = true`; for `clean`, set `ocr_engine = "manga_ocr"` or `ocr_enabled = false` (the `ocr` command does use the Latin engine).
+exit=1

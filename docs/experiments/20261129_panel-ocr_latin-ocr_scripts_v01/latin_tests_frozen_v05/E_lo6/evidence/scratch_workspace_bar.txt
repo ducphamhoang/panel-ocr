@@ -1,0 +1,24 @@
+# Scratch copy (tar of HEAD a224845 without target/), scratch reference (scratch_impl/) + the three REVISED lo6 test files installed, 2026-12-03T04:55:10Z. Own CARGO_TARGET_DIR; CARGO_INCREMENTAL=0.
+# Counts by: grep '^test result' | awk '{p+=$4; f+=$6; i+=$8}' (cookbook rule 6). a11 gate skipped in the tiers and run alone (cookbook 11).
+## cargo fmt --all --check (free before: 13G)
+passed= failed= ignored=
+exit=0 (free after: 13G)
+## cargo test --workspace -- --skip a11_performance_gate (free before: 13G)
+passed=1630 failed=0 ignored=4
+exit=0 (free after: 8G)
+## cargo test -p pc-denoise --test n1_nlm a11_performance_gate (alone) (free before: 8G)
+passed=1 failed=0 ignored=0
+exit=0 (free after: 8G)
+(test executables deleted to save disk: free 17G)
+## cargo test --workspace --all-targets --features pc-cli/onnx -- --skip a11_performance_gate (free before: 17G)
+passed=1708 failed=0 ignored=34
+exit=0 (free after: 7G)
+(test executables deleted to save disk: free 17G)
+## cargo clippy --workspace --all-targets --all-features -- -D warnings (free before: 17G)
+passed= failed= ignored=
+exit=0 (free after: 16G)
+## CI-equivalent (cookbook 11): RUSTFLAGS=-D warnings cargo check --workspace --all-targets
+exit=0
+## same with --features pc-cli/onnx
+exit=0
+BAR_DONE

@@ -1,0 +1,163 @@
+BASELINE (unmutated reference): ran=34 failed=[] compile_error=False
+[as expected] RED: run_ocr keeps the manga-only factory (expected red; ran=34)
+      default:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      default:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      onnx:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      onnx:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      onnx:the_ocr_command_reads_a_latin_page_with_the_real_models
+[as expected] GREEN: run_clean keeps the manga-only factory (behind the D6 refusal) (expected green; ran=34)
+[as expected] RED: clean refusal call removed (expected red; ran=34)
+      default:clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup
+      onnx:clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup
+[as expected] RED: clean refusal ignores ocr_enabled (expected red; ran=34)
+      default:clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page
+      onnx:clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page
+[as expected] RED: clean refusal message without the ocr_enabled remedy (expected red; ran=34)
+      default:clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup
+      onnx:clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup
+[as expected] RED: dispatch arms swapped (expected red; ran=34)
+      default:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      default:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      default:ocr_without_the_ocr_engine_key_uses_the_manga_default
+      default:the_dispatch_sends_manga_ocr_straight_to_build_factory_for_device
+      default:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+      default:cuda_with_the_manga_default_is_not_refused_as_a_latin_request
+      default:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      default:without_the_onnx_feature_the_latin_engine_reports_its_own_unavailability
+      default:without_the_onnx_feature_the_manga_default_keeps_its_verbatim_message
+      onnx:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      onnx:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      onnx:ocr_without_the_ocr_engine_key_uses_the_manga_default
+      onnx:the_production_latin_branch_reads_the_real_crop_from_the_models_directory
+      onnx:the_ocr_command_reads_a_latin_page_with_the_real_models
+      onnx:a_real_detector_with_a_corrupt_recogniser_is_refused_naming_only_the_recogniser
+      onnx:a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+      onnx:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+      onnx:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      onnx:the_dispatch_sends_manga_ocr_straight_to_build_factory_for_device
+      onnx:cuda_with_the_manga_default_is_not_refused_as_a_latin_request
+      onnx:the_manga_default_resolves_the_manga_encoder_with_its_unchanged_message
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: Latin selection builds the manga factory (expected red; ran=34)
+      default:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      default:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      default:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      default:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+      default:without_the_onnx_feature_the_latin_engine_reports_its_own_unavailability
+      onnx:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      onnx:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      onnx:the_production_latin_branch_reads_the_real_crop_from_the_models_directory
+      onnx:a_real_detector_with_a_corrupt_recogniser_is_refused_naming_only_the_recogniser
+      onnx:the_ocr_command_reads_a_latin_page_with_the_real_models
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+      onnx:a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present
+      onnx:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      onnx:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: Latin device check removed (cuda falls through to the CPU path) (expected red; ran=34)
+      default:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      default:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      default:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+      onnx:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      onnx:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      onnx:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+[as expected] RED: Latin device check moved after the digest check (expected red; ran=34)
+      default:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      default:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      default:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+      onnx:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      onnx:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      onnx:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+[as expected] RED: Latin branch resolves the device generically first (NotCompiledIn refusal) (expected red; ran=34)
+      default:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      default:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      default:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+      onnx:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      onnx:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      onnx:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+[as expected] RED: cuda refusal does not name the Latin engine (expected red; ran=34)
+      default:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      default:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      default:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+      onnx:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      onnx:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      onnx:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+[as expected] RED: cuda refusal without the device = cpu remedy (expected red; ran=34)
+      default:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      default:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      default:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+      onnx:ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup
+      onnx:cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files
+      onnx:cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present
+[as expected] RED: only the first missing file is reported (expected red; ran=34)
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+[as expected] RED: presence check covers only the detector (expected red; ran=34)
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+      onnx:a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present
+[as expected] RED: missing message names the plain models download (expected red; ran=34)
+      onnx:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+      onnx:a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: presence check removed (digest of a missing file -> Io error) (expected red; ran=34)
+      onnx:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+      onnx:a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present
+[as expected] RED: models directory created before the checks (expected red; ran=34)
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+[as expected] RED: digest check removed (expected red; ran=34)
+      onnx:a_real_detector_with_a_corrupt_recogniser_is_refused_naming_only_the_recogniser
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+      onnx:a_valid_onnx_file_with_an_unexpected_digest_is_refused_on_its_digest
+[as expected] RED: digest check stops at the first mismatch (expected red; ran=34)
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: mismatch message without the actual digest (expected red; ran=34)
+      onnx:a_valid_onnx_file_with_an_unexpected_digest_is_refused_on_its_digest
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: digest constants swapped (expected red; ran=34)
+      default:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      onnx:the_production_latin_branch_reads_the_real_crop_from_the_models_directory
+      onnx:the_ocr_command_reads_a_latin_page_with_the_real_models
+      onnx:a_real_detector_with_a_corrupt_recogniser_is_refused_naming_only_the_recogniser
+      onnx:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: detector file name typo (lower case) (expected red; ran=34)
+      default:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      onnx:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      onnx:the_production_latin_branch_reads_the_real_crop_from_the_models_directory
+      onnx:a_real_detector_with_a_corrupt_recogniser_is_refused_naming_only_the_recogniser
+      onnx:the_ocr_command_reads_a_latin_page_with_the_real_models
+      onnx:the_latin_model_constants_are_the_upload_bundle_names_and_digests
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: detector and recogniser paths swapped into the engine (expected red; ran=34)
+      onnx:the_production_latin_branch_reads_the_real_crop_from_the_models_directory
+      onnx:the_ocr_command_reads_a_latin_page_with_the_real_models
+      onnx:a_latin_file_with_the_expected_digest_that_is_not_onnx_is_refused_at_startup
+      onnx:the_latin_branch_builds_a_factory_that_reads_every_box_with_the_latin_engine
+[as expected] RED: engine construction error relabelled as Inference (expected red; ran=34)
+      onnx:a_latin_file_with_the_expected_digest_that_is_not_onnx_is_refused_at_startup
+[as expected] RED: DEVIATION(33) marker removed (expected red; ran=34)
+      default:the_ocr_dispatch_carries_the_deviation_33_marker
+      onnx:the_ocr_dispatch_carries_the_deviation_33_marker
+[as expected] RED: no-onnx Latin message replaced by manga's (expected red; ran=34)
+      default:ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models
+      default:without_the_onnx_feature_the_latin_engine_reports_its_own_unavailability
+[as expected] RED: A mismatch labels expected/actual swapped (expected red; ran=34)
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: B Latin remedy drops --cache-dir (None) (expected red; ran=34)
+      onnx:both_missing_latin_files_are_named_with_the_include_optional_command
+      onnx:a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: C manga arm re-implemented without the sha256 verification (expected red; ran=34)
+      default:the_dispatch_sends_manga_ocr_straight_to_build_factory_for_device
+      onnx:the_dispatch_sends_manga_ocr_straight_to_build_factory_for_device
+[as expected] RED: D actual digest omitted for the recogniser only (expected red; ran=34)
+      onnx:wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest
+[as expected] RED: PROBE E interim sentence names the two full paths (expected probe-red; ran=34)
+      onnx:a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present
+[as expected] RED: PROBE F interim sentence mentions sha256 (expected probe-red; ran=34)
+      onnx:a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present
+SUMMARY: 29 of 29 real mutants red; 2 of 2 interim-sentence probes red; real-weights tests included: True
+files restored byte for byte

@@ -1,0 +1,78 @@
+# LO-6 tests vs todo!() stubs (scratch_impl/ocr_STUB.rs + the reference lib.rs wiring), 2026-12-03T04:40:16Z
+## default tier
+test clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page ... FAILED
+test ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup ... FAILED
+test clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup ... FAILED
+test ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models ... FAILED
+test ocr_without_the_ocr_engine_key_uses_the_manga_default ... FAILED
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+error: test failed, to rerun pass `-p pc-cli --test lo6_latin_cli`
+test the_dispatch_sends_manga_ocr_straight_to_build_factory_for_device ... FAILED
+test cuda_with_the_manga_default_is_not_refused_as_a_latin_request ... FAILED
+test the_latin_model_constants_are_the_upload_bundle_names_and_digests ... FAILED
+test cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present ... FAILED
+test cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files ... FAILED
+test the_ocr_dispatch_carries_the_deviation_33_marker ... FAILED
+test without_the_onnx_feature_the_latin_engine_reports_its_own_unavailability ... FAILED
+test without_the_onnx_feature_the_manga_default_keeps_its_verbatim_message ... FAILED
+test result: FAILED. 0 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+error: test failed, to rerun pass `-p pc-cli --test lo6_latin_dispatch`
+error: 2 targets failed:
+## onnx tier
+test ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models ... FAILED
+test ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup ... FAILED
+test clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page ... FAILED
+test clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup ... FAILED
+test ocr_without_the_ocr_engine_key_uses_the_manga_default ... FAILED
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+error: test failed, to rerun pass `-p pc-cli --test lo6_latin_cli`
+test both_missing_latin_files_are_named_with_the_include_optional_command ... FAILED
+test a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present ... FAILED
+test a_latin_file_with_the_expected_digest_that_is_not_onnx_is_refused_at_startup ... FAILED
+test cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present ... FAILED
+test cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files ... FAILED
+test the_dispatch_sends_manga_ocr_straight_to_build_factory_for_device ... FAILED
+test cuda_with_the_manga_default_is_not_refused_as_a_latin_request ... FAILED
+test a_valid_onnx_file_with_an_unexpected_digest_is_refused_on_its_digest ... FAILED
+test the_latin_model_constants_are_the_upload_bundle_names_and_digests ... FAILED
+test the_ocr_dispatch_carries_the_deviation_33_marker ... FAILED
+test the_latin_branch_builds_a_factory_that_reads_every_box_with_the_latin_engine ... FAILED
+test wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest ... FAILED
+test the_manga_default_resolves_the_manga_encoder_with_its_unchanged_message ... FAILED
+test result: FAILED. 0 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+error: test failed, to rerun pass `-p pc-cli --test lo6_latin_dispatch`
+error: 2 targets failed:
+## opt-in, model variables SET
+test the_production_latin_branch_reads_the_real_crop_from_the_models_directory ... FAILED
+test a_real_detector_with_a_corrupt_recogniser_is_refused_naming_only_the_recogniser ... FAILED
+test the_ocr_command_reads_a_latin_page_with_the_real_models ... FAILED
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+error: test failed, to rerun pass `-p pc-cli --test lo6_latin_cli_real`
+error: 1 target failed:
+## sample panic lines (onnx tier, stubs), counted
+      1   left: ("", "")
+      5   left: Some(101)
+      1  right: ("PP-OCRv3_mobile_det.onnx", "803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512")
+      1  right: Some(0)
+      4  right: Some(1)
+     15 not yet implemented
+      1 thread 'a_latin_file_with_the_expected_digest_that_is_not_onnx_is_refused_at_startup'  panicked at crates/pc-cli/src/ocr.rs:57:5:
+      1 thread 'a_missing_latin_recogniser_is_named_even_when_the_detector_file_is_present'  panicked at crates/pc-cli/src/ocr.rs:47:5:
+      1 thread 'a_valid_onnx_file_with_an_unexpected_digest_is_refused_on_its_digest'  panicked at crates/pc-cli/src/ocr.rs:57:5:
+      1 thread 'both_missing_latin_files_are_named_with_the_include_optional_command'  panicked at crates/pc-cli/src/ocr.rs:47:5:
+      1 thread 'clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page'  panicked at crates/pc-cli/tests/lo6_latin_cli.rs:253:5:
+      1 thread 'clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup'  panicked at crates/pc-cli/tests/lo6_latin_cli.rs:227:5:
+      1 thread 'cuda_with_the_latin_engine_is_refused_even_when_both_files_are_present'  panicked at crates/pc-cli/src/ocr.rs:47:5:
+      1 thread 'cuda_with_the_latin_engine_is_refused_in_preference_to_the_missing_files'  panicked at crates/pc-cli/src/ocr.rs:47:5:
+      1 thread 'cuda_with_the_manga_default_is_not_refused_as_a_latin_request'  panicked at crates/pc-cli/src/ocr.rs:47:5:
+      2 thread 'main'  panicked at crates/pc-cli/src/ocr.rs:39:5:
+      3 thread 'main'  panicked at crates/pc-cli/src/ocr.rs:47:5:
+      1 thread 'ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup'  panicked at crates/pc-cli/tests/lo6_latin_cli.rs:138:5:
+      1 thread 'ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models'  panicked at crates/pc-cli/tests/lo6_latin_cli.rs:138:5:
+      1 thread 'ocr_without_the_ocr_engine_key_uses_the_manga_default'  panicked at crates/pc-cli/tests/lo6_latin_cli.rs:138:5:
+      1 thread 'the_dispatch_sends_manga_ocr_straight_to_build_factory_for_device'  panicked at crates/pc-cli/tests/lo6_latin_dispatch.rs:567:5:
+      1 thread 'the_latin_branch_builds_a_factory_that_reads_every_box_with_the_latin_engine'  panicked at crates/pc-cli/src/ocr.rs:57:5:
+      1 thread 'the_latin_model_constants_are_the_upload_bundle_names_and_digests'  panicked at crates/pc-cli/tests/lo6_latin_dispatch.rs:107:5:
+      1 thread 'the_manga_default_resolves_the_manga_encoder_with_its_unchanged_message'  panicked at crates/pc-cli/src/ocr.rs:47:5:
+      1 thread 'the_ocr_dispatch_carries_the_deviation_33_marker'  panicked at crates/pc-cli/tests/lo6_latin_dispatch.rs:533:5:
+      1 thread 'wrong_latin_bytes_are_refused_naming_each_file_with_its_own_expected_and_actual_digest'  panicked at crates/pc-cli/src/ocr.rs:47:5:

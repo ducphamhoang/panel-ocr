@@ -1,0 +1,13 @@
+# opt-in real-weights run, scratch reference, revised test files (fix call), 2026-12-03T04:54:54Z; model files = the hf_upload bundle
+803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512  PP-OCRv3_mobile_det.onnx
+81296a50560c324fc698ec3885551124fbaada5bff2f967b4a0993b01a163c5c  latin_PP-OCRv5_mobile_rec.onnx
+## cargo test -p pc-cli --features onnx --test lo6_latin_cli_real -- --ignored
+test a_real_detector_with_a_corrupt_recogniser_is_refused_naming_only_the_recogniser ... ok
+test the_ocr_command_reads_a_latin_page_with_the_real_models ... ok
+test the_production_latin_branch_reads_the_real_crop_from_the_models_directory ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+## FIRST DRAFT (2026-12-03T04:05Z, not re-run) drafting observation (first draft of the end-to-end test, replay mask = GrayImage::new(167, 49), all zero), output of that run:
+test the_ocr_command_reads_a_latin_page_with_the_real_models ... FAILED
+  left: ""   right: "page01.png: \nHello, world!\n"
+  binary stdout: 0 completed, 1 skipped, 0 failed / SKIPPED .../page01.png: no text detected
+  fix: mask filled 255 (as x1_ocr_report_rows.rs's with_block_fill(255)); then 1 completed and the test passed.

@@ -1,0 +1,15 @@
+# lo6_latin_cli.rs against the UNMODIFIED HEAD a224845 sources (no LO-6 API; this file uses only the binary), 2026-12-03T04:54:17Z
+## cargo test -p pc-cli  --test lo6_latin_cli
+test clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page ... ok
+test ocr_without_the_ocr_engine_key_uses_the_manga_default ... ok
+test ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup ... FAILED
+test ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models ... FAILED
+test clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup ... FAILED
+test result: FAILED. 2 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+## cargo test -p pc-cli --features onnx --test lo6_latin_cli
+test clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page ... ok
+test ocr_without_the_ocr_engine_key_uses_the_manga_default ... ok
+test ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup ... FAILED
+test clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup ... FAILED
+test ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models ... FAILED
+test result: FAILED. 2 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s

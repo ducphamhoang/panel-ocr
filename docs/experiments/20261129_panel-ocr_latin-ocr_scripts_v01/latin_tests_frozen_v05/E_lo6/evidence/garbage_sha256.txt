@@ -1,0 +1,6 @@
+# printf 'this is not a Latin OCR model\n' | sha256sum ; wc -c   (GARBAGE, the detector's garbage)
+9849e96c3560b6703011971ecc915f10a91ba2caae0cfca4fcfb514d8ef21864  -
+30
+# printf 'this is not a Latin OCR recogniser\n' | sha256sum ; wc -c   (GARBAGE_REC, the recogniser's garbage in the both-files mismatch test)
+1b9a900c8fdd56ddd352781af7ada4cf038098133a149a2db409c3a19923e6f4  -
+35

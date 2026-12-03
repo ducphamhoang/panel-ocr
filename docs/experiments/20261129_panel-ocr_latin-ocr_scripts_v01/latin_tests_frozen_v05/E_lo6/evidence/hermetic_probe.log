@@ -1,0 +1,17 @@
+# F6 hermeticity probe, 2026-12-03T04:43:50Z: an INVALID app config ('this is = = not toml [[[') at $XDG_CONFIG_HOME/panel-ocr/config.toml and at $HOME/.config/panel-ocr/config.toml, plus RUST_LOG=trace, in the environment of cargo test.
+## hermetic lo6_latin_cli.rs (as frozen here), default tier
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+## same, onnx tier
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+## opt-in lo6_latin_cli_real.rs (variables set), same hostile environment
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+## control: the pre-F6 helper (env lines removed from run(), nothing else), default tier, same environment (without RUST_LOG)
+      1 assertion `left == right` failed: error: failed to load app config `<scratch>/badcfg/panel-ocr/config.toml`: failed to parse config: TOML parse error at line 1, column 6
+      4 error: failed to load app config `<scratch>/badcfg/panel-ocr/config.toml`: failed to parse config: TOML parse error at line 1, column 6
+      1 test clean_with_the_latin_engine_and_ocr_off_runs_and_exports_the_page ... FAILED
+      1 test clean_with_the_latin_engine_and_ocr_on_is_refused_at_startup ... FAILED
+      1 test ocr_with_a_latin_profile_and_device_cuda_is_refused_at_startup ... FAILED
+      1 test ocr_with_a_latin_profile_stops_at_startup_on_the_latin_models ... FAILED
+      1 test ocr_without_the_ocr_engine_key_uses_the_manga_default ... FAILED
+      1 test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+(file restored byte for byte after the control)
