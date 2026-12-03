@@ -270,7 +270,7 @@ pub struct PreprocessorConfig {
     /// Which OCR engine reads the boxes (§16.57 item 2): strict values, default manga-ocr.
     /// Selects the engine of the `ocr` command (`pc_cli::ocr::build_factory_for_engine`);
     /// `clean` refuses `latin` while `ocr_enabled` is on (§16.57 item 9 leaves `clean` open;
-    /// LO-6 PLAN D6 (B), provisional). `ocr_language` does not choose the engine.
+    /// the refusal is ruled in §16.58 item 3). `ocr_language` does not choose the engine.
     pub ocr_engine: OcrEngine,
     pub reading_order: ReadingOrder,
     pub ocr_max_size: i64,

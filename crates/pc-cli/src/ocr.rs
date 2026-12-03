@@ -24,8 +24,8 @@ silently replaced by the CPU (spec §16.57 item 3). Set `device = \"cpu\"` under
 the profile, or `ocr_engine = \"manga_ocr\"`.";
 
 /// The Latin engine's own no-`onnx` message (PLAN D7; every "PLAN Dn" below is
-/// `docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/latin_tests_frozen_v05/PLAN.md`, until the
-/// spec records D6 and D12): [`ONNX_UNAVAILABLE`] names manga-ocr,
+/// `docs/experiments/20261129_panel-ocr_latin-ocr_scripts_v01/latin_tests_frozen_v05/PLAN.md`; D6 and
+/// D12 are ruled in spec §16.58 items 3 and 4): [`ONNX_UNAVAILABLE`] names manga-ocr,
 /// which is not what a Latin profile selected.
 #[cfg(not(feature = "onnx"))]
 pub const LATIN_ONNX_UNAVAILABLE: &str = "the Latin OCR engine (`[preprocessor] ocr_engine = \
@@ -35,8 +35,8 @@ ONNX Runtime is not linked in). Rebuild with `--features onnx`, or disable OCR \
 
 /// `clean`'s refusal of the Latin engine while OCR is on. §16.57 item 9 leaves open whether
 /// `clean` uses the Latin engine, and §14 item 7 forbids an opt-in setting silently behaving
-/// differently, so `clean` neither uses it nor silently substitutes manga-ocr. PLAN D6 option
-/// (B): a PROVISIONAL ruling, pending the maintainer.
+/// differently, so `clean` neither uses it nor silently substitutes manga-ocr. Ruled by the
+/// maintainer in spec §16.58 item 3 (the v05 plan's D6, option (B)); item 9 stays open.
 pub const CLEAN_LATIN_REFUSAL: &str = "`clean` does not use the Latin OCR engine: whether it \
 should is not decided yet (spec §16.57 item 9), and it does not silently read the boxes with \
 manga-ocr instead. The profile sets `[preprocessor] ocr_engine = \"latin\"` with \
@@ -46,7 +46,7 @@ manga-ocr instead. The profile sets `[preprocessor] ocr_engine = \"latin\"` with
 /// One Latin model file, resolved BY NAME in the models directory and checked against its sha256
 /// (spec §16.57 items 3 and 4). Deliberately not a `pc_models::ModelSpec`: the two files are not
 /// registry entries yet, and a `ModelSpec` outside `pc_models::ALL` is what §16.57 item 10 /
-/// §16.38 item 19(a) reject (PLAN D1; the interim window is PLAN D12, a provisional ruling).
+/// §16.38 item 19(a) reject (PLAN D1; the interim window is accepted in spec §16.58 item 4).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LatinModelFile {
     pub file_name: &'static str,
@@ -68,7 +68,7 @@ pub const LATIN_RECOGNIZER_MODEL: LatinModelFile = LatinModelFile {
 };
 
 /// `clean` with the Latin engine and OCR on is refused at startup, before any model lookup and
-/// any page ([`CLEAN_LATIN_REFUSAL`]; PLAN D6 (B), provisional). With OCR off no engine is built,
+/// any page ([`CLEAN_LATIN_REFUSAL`]; spec §16.58 item 3). With OCR off no engine is built,
 /// so the key changes nothing and `clean` runs.
 pub fn check_clean_ocr_engine(profile: &Profile) -> Result<(), String> {
     if profile.preprocessor.ocr_enabled && profile.preprocessor.ocr_engine == OcrEngine::Latin {

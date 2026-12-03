@@ -53,7 +53,14 @@ const MARKER: &str = "**SUPERSEDES:";
 // §16.21 item 6's unconditional "CLOSED" framing and §16.32 item 2(b)'s worker-thread
 // invariant, both narrowed to the condition the process-wide once-flag steal actually
 // depends on -- neither section's substantive conclusions are reversed).
-const EXPECTED_PARSED_CLAIMS: usize = 84;
+// §16.58 raises it from 84 to 91 (2026-12-03, re-measured: the gate reported 91 found and
+// exactly the seven §16.58 rows below as extra before this edit): seven new markers, one per
+// spec site that LO-6 and the five maintainer rulings of 2026-12-03 made out of date.
+// §16.58's fresh-reader fixes raise it from 91 to 93 (2026-12-03, re-measured: with the constant
+// still at 91 the gate reported 93 found, and exactly `("16.58", "16.57 item 4")` and
+// `("16.58", "16.57 item 10")` as extra): the maintainer's later message naming the repository
+// made §16.57 items 4 and 10 out of date, two more markers.
+const EXPECTED_PARSED_CLAIMS: usize = 93;
 
 /// Claims whose declared sub-item identity must scope the target-side back-pointer independently.
 /// Most historical lettered claims retain §16.26 item 3(a)'s parent-item span. These two are pinned
@@ -475,6 +482,33 @@ const RATIFIED_SUPERSESSIONS: &[(&str, &str)] = &[
     // that reuses an upstream key name with a different value set; the back-pointer is a note line in §6
     // (the key's TOML line was added with it). Raises EXPECTED_PARSED_CLAIMS from 83 to 84.
     ("16.57", "6"),
+    // §16.58's seven markers (2026-12-03; LO-6 wires the Latin engine into `ocr`, plus the
+    // maintainer's rulings B1, D6, D12, hosting and merge gate). Each target keeps its text and
+    // carries a `**QUALIFIED by §16.58` line inside its own span: §6's "no effect on behaviour
+    // until the engine lands"; §7.2's "CI must not run models" (B1 scope); §14 item 33's "which
+    // will carry it when written"; §15 item 4's "manga-ocr-only"; §16.23 item 1's
+    // "Tesseract/non-Japanese OCR" deferral; §16.38 item 19(a)'s complete-registry statement (D12
+    // interim window); §16.57 item 9's "lands with the engine task". `("16.58", "6")` is a
+    // bare-section target, as `("16.57", "6")` is. Raises EXPECTED_PARSED_CLAIMS from 84 to 91.
+    ("16.58", "6"),
+    ("16.58", "7.2"),
+    ("16.58", "14 item 33"),
+    ("16.58", "15 item 4"),
+    ("16.58", "16.23 item 1"),
+    // The letter is row identity only (§16.26 item 3(a)): this identity is NOT in
+    // SUB_ITEM_SCOPED_BACKPOINTERS, so the gate checks that §16.38 item 19 AS A WHOLE cites §16.58,
+    // not that the pointer sits under (a). Item 19's span carries exactly one §16.58 line today, so
+    // deleting it turns the gate red; a pointer moved under (b) would still pass. Placement under
+    // (a) is a convention this row does not enforce (§16.58 item 7 says so).
+    ("16.58", "16.38 item 19(a)"),
+    ("16.58", "16.57 item 9"),
+    // Two more §16.58 markers (2026-12-03, the maintainer's later message naming the Hugging Face
+    // repository and commit): §16.57 item 4's "once the maintainer reports the repository" and
+    // item 10's "The entries cannot land before the maintainer reports the repository". Each keeps
+    // its text and carries a `**QUALIFIED by §16.58 item 5` line inside its own item span. Raises
+    // EXPECTED_PARSED_CLAIMS from 91 to 93.
+    ("16.58", "16.57 item 4"),
+    ("16.58", "16.57 item 10"),
 ];
 
 /// Every PROSE-form claim in the file today, measured at `87c74c6`. Layer B's pinned set.

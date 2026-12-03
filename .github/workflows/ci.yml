@@ -78,9 +78,12 @@ jobs:
             ~/.cache/ort.pyke.io
             ~/Library/Caches/ort.pyke.io
       # The onnx feature's tests were previously type-checked by all-features clippy but
-      # never executed. §7.2 line 551 forbids running models; this tier honours that because
-      # its tests are model-free, while the only weights-dependent smoke test self-skips
-      # unless PANEL_OCR_ONNX_MODEL and a loadable ONNX Runtime are both present.
+      # never executed. §7.2 forbids running models; §16.58 item 2 records the maintainer's
+      # ruling (2026-12-03) that the toy hand-written ONNX graphs under
+      # crates/pc-ocr/tests/data/lo4b/ (the Latin engine tests) may run in this tier. No trained
+      # model runs here: this workflow downloads no weights and sets no PANEL_OCR_* model
+      # variable, so the tests that need trained weights self-skip (e.g. without
+      # PANEL_OCR_ONNX_MODEL) or are #[ignore] (the Latin real-weights tests, opt-in).
       - name: cargo test (onnx feature)
         run: cargo test --workspace --all-targets --features pc-cli/onnx
 

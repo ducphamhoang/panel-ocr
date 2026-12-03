@@ -485,3 +485,39 @@ profile for manga.
 The older small-text profile (`profiles/20261126_...small-text-and-punct-bubbles_v01.toml`) is deprecated: the
 recommended profile already contains it. The built-in defaults are unchanged. Detailed evidence for all of this is in
 `docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md` (sections 24 and 26); you do not need it to choose a profile.
+
+## Optional: Latin OCR engine for English and Spanish text (`ocr_engine = "latin"`)
+
+By default `panel-ocr ocr` reads every text box with manga-ocr, which is made for Japanese. For comics
+lettered in the Latin alphabet you can switch the `ocr` command to a second engine (PP-OCRv3 line
+detector + PP-OCRv5 Latin recogniser) in your profile. It was tested on English and Spanish comics;
+other Latin-alphabet languages are untested.
+
+```toml
+[general]
+device = "cpu"          # the Latin engine runs on the CPU only; "cuda" is refused
+
+[preprocessor]
+ocr_engine = "latin"    # default: "manga_ocr"
+```
+
+**You have to place the two model files by hand for now.** They are not in the download list yet, so
+`panel-ocr models download --include-optional` does not fetch them, and `models verify` / `models path`
+do not list or check them. Put these two files in the models directory (the first line printed by
+`panel-ocr models path`):
+
+| File | sha256 |
+|---|---|
+| `PP-OCRv3_mobile_det.onnx` | `803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512` |
+| `latin_PP-OCRv5_mobile_rec.onnx` | `81296a50560c324fc698ec3885551124fbaada5bff2f967b4a0993b01a163c5c` |
+
+The files are published on Hugging Face, in the repository
+[`ducphamhoang/panel-ocr-latin-ocr-onnx`](https://huggingface.co/ducphamhoang/panel-ocr-latin-ocr-onnx/tree/82e9c99be7284ba7842613f96f5dce9ea411b561)
+at commit `82e9c99be7284ba7842613f96f5dce9ea411b561`; download them from there and place them by hand,
+as above, until they are added to the download list.
+`panel-ocr ocr` checks both files when it starts: a missing file or a wrong sha256 stops the run before
+any page, naming the file.
+
+**`clean` does not use the Latin engine yet.** With `ocr_engine = "latin"` and `ocr_enabled = true`,
+`panel-ocr clean` stops at startup and tells you to set `ocr_engine = "manga_ocr"` or `ocr_enabled = false`
+for cleaning; keep a separate profile for `ocr` if you need both.
