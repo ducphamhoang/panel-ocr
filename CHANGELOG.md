@@ -11,6 +11,8 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
 
 ## [Unreleased]
 
+## [1.7.0] — 2026-12-04
+
 ### Added
 - **Optional confidence rescue for the text-box filter** (`[text_detector]
   confidence_rescue_threshold`, `0.0` = off, range 0–1). By default a detected text box
@@ -78,4 +80,5 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
   run-to-run noise and hardware topology at the depth this pass measured. No code
   changed as a result; see `docs/PERFORMANCE_BACKLOG.md` if picking this back up.
 
+[1.7.0]: https://github.com/ducphamhoang/panel-ocr/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/ducphamhoang/panel-ocr/compare/v1.5.0...v1.6.0
