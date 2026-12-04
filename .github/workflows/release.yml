@@ -25,10 +25,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # Pinned to ubuntu-24.04 (glibc 2.39), not ubuntu-latest: v1.7.0 was built on a newer
+          # image and its Linux onnx binary required GLIBC_2.43 (`asinf`, `acosf`, `remainderf`),
+          # so it did not start on Ubuntu 24.04. The Linux binaries must run where this one does.
+          - os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
             feature-set: default
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
             feature-set: onnx
           - os: macos-latest

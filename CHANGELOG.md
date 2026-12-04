@@ -11,6 +11,13 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
 
 ## [Unreleased]
 
+## [1.7.1] — 2026-12-04
+
+### Fixed
+- **The Linux `onnx` release binary of 1.7.0 did not start on Ubuntu 24.04** (it required
+  glibc 2.43; `GLIBC_2.43 not found`). The Linux release binaries are now built on Ubuntu 24.04
+  and need glibc 2.39. No code change; the other platforms' binaries are unaffected.
+
 ## [1.7.0] — 2026-12-04
 
 ### Added
@@ -80,5 +87,6 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
   run-to-run noise and hardware topology at the depth this pass measured. No code
   changed as a result; see `docs/PERFORMANCE_BACKLOG.md` if picking this back up.
 
+[1.7.1]: https://github.com/ducphamhoang/panel-ocr/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/ducphamhoang/panel-ocr/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/ducphamhoang/panel-ocr/compare/v1.5.0...v1.6.0
