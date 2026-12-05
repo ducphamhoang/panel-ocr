@@ -14,8 +14,13 @@ use crate::checkpoint;
 use crate::ctx::PipelineCtx;
 use crate::options::{Checkpointing, PipelineOptions};
 use crate::outcome::{ImageAnalytics, ImageOutcome, PipelineError, SkipReason};
-use pc_core::{ImageHandle, OcrAnalytic, Output, Stage, StageError, Step};
+use pc_config::BalloonRouterMode;
+use pc_core::{
+    ImageHandle, OcrAnalytic, Output, PageDataRaw, RouterAnalytic, SkippedNotBalloon, Stage,
+    StageError, Step,
+};
 use pc_denoise::{DenoiseDests, DenoiseInput, DenoiseOutput, DenoiseStage};
+use pc_detect::router::BalloonRouter;
 use pc_detect::{DetectInput, DetectStage};
 use pc_export::{ExportInput, ExportSources, ExportStage};
 use pc_inpaint::{inpaint_page, PageInput};
@@ -271,6 +276,16 @@ pub struct ChainOutputs {
 ///   3. Denoising is skipped entirely when `options.denoising_enabled()` is false
 ///      (§16.12 item 5).
 ///   4. No `catch_unwind` here — that is [`crate::batch`]'s boundary (§5.2).
+///   5. §16.59 (pending ratification), the balloon router: with `[text_detector]
+///      balloon_router = "lenient"` on a `clean` run (`!performing_ocr`) that runs
+///      preprocessing (not resumed at mask or later), the detect stage's blocks are routed at
+///      the head of the NON-resumed preprocess arm -- after `#raw.json` and the raw mask are
+///      written (they keep every detected block), before `PreprocessStage` -- so
+///      `#clean.json` is the first checkpoint that reflects routing, and a
+///      `--skip-text-detection` resume routes the cached blocks again. The router gets the
+///      BASE image, so its boxes are in block coordinates. `lenient` with no router in `ctx`
+///      is `RunFatal` at `Step::Preprocess`, checked before any page-dependent work; a router
+///      error is a per-image `Failed` at `Step::Preprocess`. `off` never touches `ctx.router`.
 pub fn run_stages(
     original: &Path,
     cache: Option<&CachePaths>,
@@ -281,6 +296,10 @@ pub fn run_stages(
     let flags = options.skips.normalized();
     let source = ImageHandle::from_path(original);
     let mut analytics = ImageAnalytics::default();
+
+    // §16.59 (pending ratification): resolved before any page-dependent work, so the
+    // "lenient but no router injected" refusal cannot depend on the page's content.
+    let router = balloon_router_for(options, flags.preprocess, ctx)?;
 
     let raw = if flags.text_detection {
         let Some(cache) = cache else {
@@ -341,6 +360,12 @@ pub fn run_stages(
         checkpoint::read_page(&cache.for_output(Output::CleanJson))
             .map_err(|error| (Step::Preprocess, PipelineError::Stage(error)))?
     } else {
+        let mut raw = raw;
+        if let Some(router) = router {
+            let report = route_page(original, &mut raw, router)
+                .map_err(|error| (Step::Preprocess, PipelineError::Stage(error)))?;
+            analytics.router = Some(report);
+        }
         let output = PreprocessStage::run(
             PreprocessInput {
                 schema_version: pc_core::SCHEMA_VERSION,
@@ -454,6 +479,88 @@ pub fn run_stages(
         analytics,
         no_text,
     })
+}
+
+/// §16.59 (pending ratification) — the balloon router this `run_stages` call must apply, if
+/// any. `None` when the key is `off` (`ctx.router` is then never read), on an `ocr` run (the
+/// key is a cleaning policy), and on a run resumed at mask or later (`preprocess_resumed`:
+/// routing's effect is already in the cached `#clean.json`). Otherwise the injected router,
+/// or `RunFatal` at `Step::Preprocess` when none was injected: no image could satisfy the key,
+/// and routing nothing would be the opt-in silently doing nothing.
+fn balloon_router_for<'a>(
+    options: &PipelineOptions,
+    preprocess_resumed: bool,
+    ctx: &PipelineCtx<'a>,
+) -> Result<Option<&'a dyn BalloonRouter>, (Step, PipelineError)> {
+    let routes = options.profile.text_detector.balloon_router == BalloonRouterMode::Lenient
+        && !options.performing_ocr
+        && !preprocess_resumed;
+    if !routes {
+        return Ok(None);
+    }
+    ctx.router.map(Some).ok_or_else(|| {
+        (
+            Step::Preprocess,
+            PipelineError::RunFatal(StageError::Model(
+                "text_detector.balloon_router is \"lenient\" but no balloon router was \
+                 provided to the pipeline"
+                    .into(),
+            )),
+        )
+    })
+}
+
+/// §16.59 (pending ratification) — apply the lenient rule to `raw.blocks` in place and report
+/// what was taken out. No inference on a page with no block. The router is given the page's
+/// BASE image (the frame `raw.blocks` live in); reported rects are scaled back to ORIGINAL
+/// image coordinates like `RemovedBox` (§2.7, §9.3 step 7). Any error (base image unreadable,
+/// router inference) depends on this image, so the caller fails only this image.
+fn route_page(
+    original: &Path,
+    raw: &mut PageDataRaw,
+    router: &dyn BalloonRouter,
+) -> Result<RouterAnalytic, StageError> {
+    let blocks_in = raw.blocks.len();
+    let mut report = RouterAnalytic {
+        path: original.to_path_buf(),
+        blocks_in,
+        skipped_not_balloon: Vec::new(),
+    };
+    if blocks_in == 0 {
+        return Ok(report);
+    }
+    let base = raw.base_image.load()?.to_rgb8();
+    let detections = router.detect_balloons(&base)?;
+    let routed = pc_detect::router::route_blocks(std::mem::take(&mut raw.blocks), &detections);
+    raw.blocks = routed.kept;
+    report.skipped_not_balloon = routed
+        .skipped_not_balloon
+        .into_iter()
+        .map(|skipped| SkippedNotBalloon {
+            rect: pc_preprocess::scale_to_original(skipped.block.rect, raw.scale),
+            tb: skipped.tb,
+            tf: skipped.tf,
+        })
+        .collect();
+    Ok(report)
+}
+
+/// §16.59 (pending ratification), Fable ruling §6(c): a page whose every detected block was
+/// routed out becomes the ordinary `Skipped { NoTextDetected }` (the closed `SkipReason` set
+/// is not extended), and a skipped page's analytics are never printed — so this WARN is the
+/// only place that page's dropped blocks are reported.
+fn warn_if_every_block_was_routed_out(original: &Path, analytics: &ImageAnalytics) {
+    if let Some(router) = &analytics.router {
+        let skipped = router.skipped_not_balloon.len();
+        if router.blocks_in > 0 && skipped == router.blocks_in {
+            tracing::warn!(
+                "balloon router: all {skipped} detected blocks on `{}` were routed out as \
+                 non-balloon text; the page is exported untouched and reported as \
+                 \"no text detected\"",
+                original.display()
+            );
+        }
+    }
 }
 
 /// spec §4.3 — run all five stages for one image, exporting that image's own outputs.
@@ -725,6 +832,7 @@ fn outcome_for(
     analytics: ImageAnalytics,
 ) -> ImageOutcome {
     if no_text {
+        warn_if_every_block_was_routed_out(&original, &analytics);
         ImageOutcome::Skipped {
             original,
             reason: SkipReason::NoTextDetected,
@@ -779,6 +887,17 @@ fn merge_analytics(into: &mut ImageAnalytics, segment: ImageAnalytics, original:
         });
         total.std_deviations.extend(denoise.std_deviations);
         total.boxes_denoised += denoise.boxes_denoised;
+    }
+    // §16.59 (pending ratification): counts add, skipped lists concatenate in segment order;
+    // the skipped rects stay segment-local, as `OcrAnalytic.removed` already does.
+    if let Some(router) = segment.router {
+        let total = into.router.get_or_insert(RouterAnalytic {
+            path: original.to_path_buf(),
+            blocks_in: 0,
+            skipped_not_balloon: Vec::new(),
+        });
+        total.blocks_in += router.blocks_in;
+        total.skipped_not_balloon.extend(router.skipped_not_balloon);
     }
 }
 

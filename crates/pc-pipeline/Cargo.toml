@@ -34,6 +34,9 @@ uuid       = { workspace = true }
 [dev-dependencies]
 pc-testkit = { path = "../pc-testkit" }
 tempfile   = { workspace = true }
+# Task T4 (§16.59, pending ratification): `tests/br3_router_all_routed_warn.rs` captures the
+# all-routed-out WARN (the `pc-config` `colored_images_warn.rs` pattern).
+tracing-subscriber = { workspace = true }
 # Feature-enabled re-declarations so the integration tests see the testkit-gated mocks
 # (the same self/peer dev-dependency trick `pc-detect` and `pc-preprocess` use).
 pc-detect  = { path = "../pc-detect", features = ["testkit"] }

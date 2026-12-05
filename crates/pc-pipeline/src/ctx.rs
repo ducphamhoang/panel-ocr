@@ -2,6 +2,7 @@
 //! provider indirection §16.12 item 3 pins.
 
 use pc_core::StageError;
+use pc_detect::router::BalloonRouter;
 use pc_detect::TextDetector;
 use pc_inpaint::Inpainter;
 use pc_ocr::OcrEngineFactory;
@@ -49,12 +50,16 @@ pub trait InpainterProvider: Send + Sync {
 }
 
 /// The resources a run injects into the stages. `ocr` and `inpainter` remain optional so
-/// callers may choose not to construct either engine.
+/// callers may choose not to construct either engine. `router` (§16.59, pending
+/// ratification) is the balloon router; it is consulted only when the profile's
+/// `[text_detector] balloon_router` is `lenient`, and a `lenient` run that reaches
+/// preprocessing without one is run-fatal (`single::run_stages`).
 #[derive(Clone, Copy)]
 pub struct PipelineCtx<'a> {
     pub detectors: &'a dyn DetectorProvider,
     pub ocr: Option<&'a dyn OcrEngineFactory>,
     pub inpainter: Option<&'a dyn InpainterProvider>,
+    pub router: Option<&'a dyn BalloonRouter>,
 }
 
 impl<'a> PipelineCtx<'a> {
@@ -63,6 +68,7 @@ impl<'a> PipelineCtx<'a> {
             detectors,
             ocr: None,
             inpainter: None,
+            router: None,
         }
     }
 
@@ -73,6 +79,11 @@ impl<'a> PipelineCtx<'a> {
 
     pub fn with_inpainter(mut self, inpainter: &'a dyn InpainterProvider) -> Self {
         self.inpainter = Some(inpainter);
+        self
+    }
+
+    pub fn with_router(mut self, router: &'a dyn BalloonRouter) -> Self {
+        self.router = Some(router);
         self
     }
 }

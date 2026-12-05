@@ -26,7 +26,8 @@ pub mod page;
 pub mod stage;
 
 pub use analytics::{
-    DenoiseAnalytic, DetectAnalytic, MaskFittingAnalytic, OcrAnalytic, RemovedBox,
+    DenoiseAnalytic, DetectAnalytic, MaskFittingAnalytic, OcrAnalytic, RemovedBox, RouterAnalytic,
+    SkippedNotBalloon,
 };
 pub use error::StageError;
 pub use geometry::Rect;

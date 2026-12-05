@@ -45,3 +45,29 @@ pub struct DetectAnalytic {
     pub blocks_detected: usize,
     pub blocks_kept: usize,
 }
+
+/// §16.59 (pending ratification) -- what the opt-in balloon router did to one page (or, for a
+/// split strip, to all its segments merged, §16.14 item 2). Present only when the router ran
+/// (`[text_detector] balloon_router = "lenient"` on a `clean` run that reached preprocessing);
+/// `None` in `ImageAnalytics` otherwise. Additive: no existing analytic type changes shape.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RouterAnalytic {
+    pub path: PathBuf,
+    /// Blocks handed to the router (the detect stage's surviving blocks).
+    pub blocks_in: usize,
+    /// The blocks taken out of cleaning, in detection order.
+    pub skipped_not_balloon: Vec<SkippedNotBalloon>,
+}
+
+/// One block the balloon router took out of cleaning, with the two coverages that decided it
+/// (kept so a narrow margin stays diagnosable).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct SkippedNotBalloon {
+    /// Box in ORIGINAL image coordinates, like [`RemovedBox::rect`] (§2.7; `rect.scale(1.0 /
+    /// page.scale)`, §9.3 step 7). For a split strip: segment-local, as `OcrAnalytic.removed`.
+    pub rect: Rect,
+    /// Max `text_bubble` coverage.
+    pub tb: f64,
+    /// Max `text_free` coverage.
+    pub tf: f64,
+}

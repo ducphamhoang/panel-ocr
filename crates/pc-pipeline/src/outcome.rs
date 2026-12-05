@@ -3,7 +3,8 @@
 //! Fully pinned (§5.1, §5.5, §16.12 items 12 and 18); implemented, not stubbed.
 
 use pc_core::{
-    DenoiseAnalytic, DetectAnalytic, MaskFittingAnalytic, OcrAnalytic, StageError, Step,
+    DenoiseAnalytic, DetectAnalytic, MaskFittingAnalytic, OcrAnalytic, RouterAnalytic, StageError,
+    Step,
 };
 use std::path::PathBuf;
 
@@ -55,6 +56,8 @@ pub struct ImageAnalytics {
     pub ocr: Option<OcrAnalytic>,
     pub mask_fitting: Vec<MaskFittingAnalytic>,
     pub denoise: Option<DenoiseAnalytic>,
+    /// §16.59 (pending ratification): `Some` iff the balloon router ran for this page.
+    pub router: Option<RouterAnalytic>,
 }
 
 /// spec §5.1.
