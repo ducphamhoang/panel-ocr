@@ -60,7 +60,10 @@ const MARKER: &str = "**SUPERSEDES:";
 // still at 91 the gate reported 93 found, and exactly `("16.58", "16.57 item 4")` and
 // `("16.58", "16.57 item 10")` as extra): the maintainer's later message naming the repository
 // made §16.57 items 4 and 10 out of date, two more markers.
-const EXPECTED_PARSED_CLAIMS: usize = 93;
+// §16.59 raises it from 93 to 101 (2026-12-05, re-measured: with the constant still at 93 the gate
+// reported 101 found and exactly the eight §16.59 rows below as extra): one marker naming eight
+// targets, the spec sites the opt-in balloon router makes out of date.
+const EXPECTED_PARSED_CLAIMS: usize = 101;
 
 /// Claims whose declared sub-item identity must scope the target-side back-pointer independently.
 /// Most historical lettered claims retain §16.26 item 3(a)'s parent-item span. These two are pinned
@@ -509,6 +512,24 @@ const RATIFIED_SUPERSESSIONS: &[(&str, &str)] = &[
     // EXPECTED_PARSED_CLAIMS from 91 to 93.
     ("16.58", "16.57 item 4"),
     ("16.58", "16.57 item 10"),
+    // §16.59's eight markers (2026-12-05; the opt-in balloon router). Each target keeps its text and
+    // carries a `**QUALIFIED by §16.59` line inside its own span: §2.7's analytics list (a new
+    // `RouterAnalytic` record); §4.3's chain and its `PreprocessInput.page` row (the routed subset);
+    // §5 item 6's "zero boxes on a page" (also an all-routed page); §6's "exactly upstream's values"
+    // (a third key); §7.2's pointer line "The ruling names those graphs only" (the router's toy
+    // graphs, a second named permission); §16.57 item 4's "two" skipped lines (three); §16.57 item
+    // 10's six-name set (seven); §16.58 item 2's B1 scope sentence (extended by name). `("16.59",
+    // "2.7")`, `("16.59", "4.3")`, `("16.59", "6")` and `("16.59", "7.2")` are bare-section
+    // targets, as `("16.58", "6")` and `("16.58", "7.2")` are. Raises EXPECTED_PARSED_CLAIMS from
+    // 93 to 101.
+    ("16.59", "2.7"),
+    ("16.59", "4.3"),
+    ("16.59", "5 item 6"),
+    ("16.59", "6"),
+    ("16.59", "7.2"),
+    ("16.59", "16.57 item 4"),
+    ("16.59", "16.57 item 10"),
+    ("16.59", "16.58 item 2"),
 ];
 
 /// Every PROSE-form claim in the file today, measured at `87c74c6`. Layer B's pinned set.
