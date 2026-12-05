@@ -65,8 +65,9 @@ fn the_rescue_key_is_registered_and_ships_as_float_0_0_in_the_default_document()
         keys.contains(&KEY),
         "`{KEY}` must be a known [text_detector] key: {keys:?}"
     );
-    // Anti-vacuity literal: five pre-existing keys plus this one, nothing else.
-    assert_eq!(keys.len(), 6, "[text_detector] registry: {keys:?}");
+    // Anti-vacuity literal: five pre-existing keys plus this one, and `balloon_router`
+    // (§16.59), nothing else. 6 -> 7 amended per §16.59 (pending ratification).
+    assert_eq!(keys.len(), 7, "[text_detector] registry: {keys:?}");
 
     let doc = ProfileDocument::parse(DEFAULT_PROFILE_TOML).unwrap();
     assert_eq!(

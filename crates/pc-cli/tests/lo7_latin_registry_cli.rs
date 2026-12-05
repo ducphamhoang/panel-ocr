@@ -19,6 +19,15 @@
 //! code under test.
 //!
 //! FROZEN once committed (CLAUDE.md step 2).
+//!
+//! **Amended per §16.59 (pending ratification; cookbook rule 8 exit 2), task T1:** the
+//! `balloon-text-router` entry is a third `Requirement::Optional` registry member, so three tests
+//! change value: `models_path_lists_both_latin_files_at_their_managed_paths` and
+//! `models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed` keep their names
+//! (still true) and their expected name sets gain `ROUTER_NAME`;
+//! `a_plain_models_download_names_the_two_latin_files_it_skips` is renamed
+//! `a_plain_models_download_names_the_three_optional_files_it_skips` (its old name became false)
+//! and expects three notices. No other test in this file changed.
 
 use std::collections::BTreeSet;
 use std::ffi::OsStr;
@@ -27,6 +36,8 @@ use std::process::{Command, Output};
 
 const DETECTOR_NAME: &str = "latin-ocr-detector";
 const RECOGNIZER_NAME: &str = "latin-ocr-recognizer";
+/// Amended per §16.59 (pending ratification): the third Optional registry entry.
+const ROUTER_NAME: &str = "balloon-text-router";
 const DETECTOR_FILE: &str = "PP-OCRv3_mobile_det.onnx";
 const RECOGNIZER_FILE: &str = "latin_PP-OCRv5_mobile_rec.onnx";
 const DETECTOR_SHA256: &str = "803077781e618a57491d288d7c19454aeb2025b04f4f51dfa78a8811d6b33512";
@@ -149,7 +160,8 @@ fn models_path_lists_both_latin_files_at_their_managed_paths() {
     assert_eq!(output.status.code(), Some(0), "{}", stderr(&output));
     let lines = stdout_lines(&output);
     let mut expected = set(&REQUIRED_NAMES);
-    expected.extend(set(&[DETECTOR_NAME, RECOGNIZER_NAME]));
+    // amended per §16.59 (pending ratification): + ROUTER_NAME.
+    expected.extend(set(&[DETECTOR_NAME, RECOGNIZER_NAME, ROUTER_NAME]));
     assert_eq!(row_names(&lines), expected, "{lines:#?}");
     let detector_row = format!(
         "{DETECTOR_NAME}\t{}\tmissing",
@@ -205,7 +217,8 @@ fn models_verify_with_the_flag_reports_both_absent_latin_files_as_not_installed(
         assert!(lines.contains(&row), "{row:?} in {lines:#?}");
     }
     let mut expected = set(&REQUIRED_NAMES);
-    expected.extend(set(&[DETECTOR_NAME, RECOGNIZER_NAME]));
+    // amended per §16.59 (pending ratification): + ROUTER_NAME.
+    expected.extend(set(&[DETECTOR_NAME, RECOGNIZER_NAME, ROUTER_NAME]));
     assert_eq!(row_names(&lines), expected, "{lines:#?}");
 }
 
@@ -290,8 +303,11 @@ fn assert_failed_installing_a_model_not_on_a_transport_error(err: &str) {
 /// stdout (compared as a sorted list, so a duplicated notice is caught). Red if either Latin
 /// entry is `Required` (no notice), if a required model is announced as skipped, or if a skip is
 /// silent.
+// Amended per §16.59 (pending ratification): renamed from
+// `a_plain_models_download_names_the_two_latin_files_it_skips`, whose name became false; the
+// sorted lines gain the router's notice (three Optional entries, three notices).
 #[test]
-fn a_plain_models_download_names_the_two_latin_files_it_skips() {
+fn a_plain_models_download_names_the_three_optional_files_it_skips() {
     let dir = tempfile::tempdir().unwrap();
     cache_that_cannot_hold_models(dir.path());
     let output = models(dir.path(), &["download"]);
@@ -305,7 +321,14 @@ fn a_plain_models_download_names_the_two_latin_files_it_skips() {
             "{name}\tSKIPPED (optional)\trun `panel-ocr models download --include-optional` to fetch it"
         )
     };
-    assert_eq!(lines, vec![notice(DETECTOR_NAME), notice(RECOGNIZER_NAME)]);
+    assert_eq!(
+        lines,
+        vec![
+            notice(ROUTER_NAME),
+            notice(DETECTOR_NAME),
+            notice(RECOGNIZER_NAME)
+        ]
+    );
 }
 
 /// §16.38 item 19(b): with `--include-optional` the Latin entries are selected, so nothing is

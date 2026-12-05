@@ -19,6 +19,7 @@ intra_threads                = 0         # 0 = let ONNX Runtime choose
 inter_threads                = 0         # 0 = let ONNX Runtime choose
 mask_refine_mode             = "annotation"  # simple | annotation (Annotation is the shipped default; `simple` is the opt-out)
 confidence_rescue_threshold  = 0.0       # 0.0 = off; else also keep a block below the 0.1 mask coverage if its confidence >= this (0..1; 0 < t <= 0.4 keeps every block)
+balloon_router               = "off"     # off | lenient (opt-in; needs the optional `balloon-text-router` model: `panel-ocr models download --include-optional`)
 
 [preprocessor]
 box_min_size                 = 400       # 20*20

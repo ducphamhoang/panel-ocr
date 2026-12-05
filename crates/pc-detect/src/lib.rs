@@ -216,3 +216,9 @@ pub fn build_analytic(path: &Path, blocks_detected: usize, blocks_kept: usize) -
         blocks_kept,
     }
 }
+
+/// §16.59 (pending ratification) -- the opt-in balloon router's pure parts: the lenient rule,
+/// the model's input tensor, output decoding, and the [`router::BalloonRouter`] seam. Declared
+/// here, at the end of the file, rather than with the other modules above, so the A4-d claim
+/// sites pinned by line in this file (`crates/pc-testkit/tests/a4d_claim_sites.rs`) do not move.
+pub mod router;

@@ -135,6 +135,28 @@ pub const LATIN_OCR_RECOGNIZER: ModelSpec = ModelSpec {
     requirement: Requirement::Optional,
 };
 
+/// The opt-in balloon router's detector (spec §16.59, pending ratification):
+/// `ogkalu/comic-text-and-bubble-detector`'s `detector.onnx`, 168,481,531 bytes, pinned by
+/// upstream commit and NOT mirrored (maintainer decision 1). Read only when
+/// `[text_detector] balloon_router = "lenient"`.
+///
+/// **`Requirement::Optional`**: the key defaults to `"off"`, so a default run never reads it and
+/// a plain `models download` names it as skipped instead of fetching it (§16.38 item 19(c)).
+///
+/// `file_name` is a project-chosen LOCAL name, not upstream's generic `detector.onnx`: the managed
+/// cache is one flat directory keyed by `file_name`. The URL keeps upstream's file.
+///
+/// **Last in [`ALL`], on purpose:** `models download --include-optional` stops at the first
+/// failed install in `ALL` order, and this file lives in a third-party repository that may delete
+/// it; placed last, an upstream 404 cannot stop the Latin files from being fetched first.
+pub const BALLOON_TEXT_ROUTER: ModelSpec = ModelSpec {
+    name: "balloon-text-router",
+    file_name: "comic-text-and-bubble-detector.onnx",
+    url: "https://huggingface.co/ogkalu/comic-text-and-bubble-detector/resolve/16e8a622f91fabc6b5b65c96d32d1183f8843546/detector.onnx",
+    sha256: "065744e91c0594ad8663aa8b870ce3fb27222942eded5a3cc388ce23421bd195",
+    requirement: Requirement::Optional,
+};
+
 /// The registry exposed to model-management callers.
 ///
 /// §16.38 item 19(a): this stays the **complete** registry — it is not shrunk to a
@@ -147,6 +169,7 @@ pub const ALL: &[&ModelSpec] = &[
     &LAMA_MANGA_INPAINTER,
     &LATIN_OCR_DETECTOR,
     &LATIN_OCR_RECOGNIZER,
+    &BALLOON_TEXT_ROUTER,
 ];
 
 /// Is `spec` in scope for `models download` / `models verify` at this flag setting?

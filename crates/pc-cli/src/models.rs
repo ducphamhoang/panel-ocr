@@ -20,6 +20,9 @@ pub fn expected_size(spec: &pc_models::ModelSpec) -> Option<u64> {
         // same sizes from Hugging Face's response headers at the pinned commit.
         "PP-OCRv3_mobile_det.onnx" => Some(2_467_348),
         "latin_PP-OCRv5_mobile_rec.onnx" => Some(8_069_654),
+        // spec §16.59 (pending ratification), maintainer decision 1: the balloon router's
+        // `detector.onnx` at the pinned upstream commit (Hugging Face `x-linked-size`).
+        "comic-text-and-bubble-detector.onnx" => Some(168_481_531),
         _ => None,
     }
 }

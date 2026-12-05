@@ -53,6 +53,7 @@ impl Profile {
                 "inter_threads",
                 "mask_refine_mode",
                 "confidence_rescue_threshold",
+                "balloon_router",
             ],
         ),
         (
@@ -200,6 +201,9 @@ pub struct TextDetectorConfig {
     /// detector already discards scores `<= 0.4` (`pc-detect` `yolo.rs`), so each block it
     /// reports has confidence `>= 0.4` after rounding.
     pub confidence_rescue_threshold: f64,
+    /// §16.59 (pending ratification): the opt-in balloon router, `"off"` (default) or
+    /// `"lenient"`. See [`BalloonRouterMode`].
+    pub balloon_router: BalloonRouterMode,
 }
 
 impl Default for TextDetectorConfig {
@@ -211,6 +215,7 @@ impl Default for TextDetectorConfig {
             inter_threads: 0,
             mask_refine_mode: MaskRefineMode::default(),
             confidence_rescue_threshold: 0.0,
+            balloon_router: BalloonRouterMode::Off,
         }
     }
 }
@@ -492,4 +497,22 @@ impl Default for InpainterConfig {
             inpainting_fade_radius: 4,
         }
     }
+}
+
+/// §16.59 (pending ratification): the opt-in balloon router of `[text_detector]`.
+///
+/// `Off` (the shipped default) keeps every detected block, exactly as before the key existed.
+/// `Lenient` runs a second detector (`balloon-text-router`, an optional model) and drops a block
+/// iff its `text_free` coverage is `>= 0.5` and strictly greater than its `text_bubble` coverage;
+/// a block no detection covers is kept. Exactly two values, `"off"` and `"lenient"`; every other
+/// value (including `"strict"`, which is deliberately not offered) fails the load naming
+/// `text_detector.balloon_router`. Same known enum limitation as [`OcrEngine`]: a TOML table
+/// such as `{ lenient = {} }` is also read as the unit variant. (The `DEVIATION(34)` marker and
+/// its upstream comparison are written with the §16.59 transcription, not here.)
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum BalloonRouterMode {
+    #[default]
+    Off,
+    Lenient,
 }

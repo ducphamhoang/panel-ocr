@@ -179,6 +179,14 @@ struct Site {
 // line in place) moved the one spec row below them. Re-derived by mapping its own pinned line to the identical line in the
 // edited file (a line-level diff against the previous uncommitted working tree, not a delta), asserting byte-identical content.
 // Distinct old -> new: 10212->10217.
+// 2026-12-05, Senior Rust Engineer (implementer of the `balloon_router` key, §16.59 task T1), amended per §16.59
+// (pending ratification). MECHANICAL RE-PIN ONLY — no row added, removed or re-worded, and neither count changes. Adding
+// `balloon_router` to `Profile::TABLES` (one line) and to `TextDetectorConfig` (two doc-comment lines, the field, the
+// `Default` line) moved the four `crates/pc-config/src/profile.rs` rows. The two PRESENT rows were re-derived by SEARCHING
+// FOR THEIR OWN TEXT (exactly one hit each); the two ABSENT-only rows, whose text occurs nowhere in the file, by an exact
+// whole-line match of `git show HEAD:crates/pc-config/src/profile.rs` line 217 (HEAD = 8196421, the commit before this
+// edit) in the new file (exactly one hit). Old -> new: 217->222 (three rows), 226->231; the quotation named in the ABSENT
+// row's comment below moved `:227` -> `:232` (searched: exactly one hit). No spec row moved.
 const EXPECTED_ABSENT: usize = 35;
 const EXPECTED_PRESENT: usize = 34;
 
@@ -219,17 +227,17 @@ const ABSENT: &[Site] = &[
     },
     Site {
         path: "crates/pc-config/src/profile.rs",
-        line: 217,
+        line: 222,
         text: "Only `Simple` is implemented",
     },
     Site {
         // Added 2026-08-10 (D4), from D2's independent review finding LOW-4: the PRESENT row at
         // this same line is citation-only, so nothing asserted the ORIGINAL claim had left. The
         // wording is deliberately not "the shipped default is `Simple`" — that phrase occurs
-        // legitimately at `:227` as the verbatim quote of what `DEVIATION(12)`'s retirement is
+        // legitimately at `:232` as the verbatim quote of what `DEVIATION(12)`'s retirement is
         // retiring, and an ABSENT row must not forbid a correctly-scoped quotation.
         path: "crates/pc-config/src/profile.rs",
-        line: 217,
+        line: 222,
         text: "Simple remains the shipped default",
     },
     Site {
@@ -537,7 +545,7 @@ const PRESENT: &[Site] = &[
         // Every OTHER D4 row (README, DETECTOR_ORACLE.md, the spec prose, the code comments
         // elsewhere) is deliberately untouched here.
         path: "crates/pc-config/src/profile.rs",
-        line: 217,
+        line: 222,
         text: "as superseded by §16.46 items 1(a), 2 and 4",
     },
     Site {
@@ -815,7 +823,7 @@ const PRESENT: &[Site] = &[
         // Every OTHER D4 row (README, DETECTOR_ORACLE.md, the spec prose, the code comments
         // elsewhere) is deliberately untouched here.
         path: "crates/pc-config/src/profile.rs",
-        line: 226,
+        line: 231,
         text: "`DEVIATION(12)` is RETIRED here (§16.46 item 2)",
     },
     Site {

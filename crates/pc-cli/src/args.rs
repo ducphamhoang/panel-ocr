@@ -339,9 +339,10 @@ pub enum ModelsCommand {
         #[arg(long, value_name = "DIR", hide = true)]
         cache_dir: Option<PathBuf>,
         /// Also fetch optional models: the two Latin OCR model files (used only with
-        /// `ocr_engine = "latin"`; spec §16.57 items 4 and 10), which a default run does not
-        /// need. Spec §13.1 as superseded by §16.38 item 19. Visible on purpose, unlike
-        /// `--cache-dir`.
+        /// `ocr_engine = "latin"`; spec §16.57 items 4 and 10) and the balloon router model
+        /// (168 MB, used only with `balloon_router = "lenient"`; spec §16.59), which a default
+        /// run does not need. Spec §13.1 as superseded by §16.38 item 19. Visible on purpose,
+        /// unlike `--cache-dir`.
         #[arg(long)]
         include_optional: bool,
     },
@@ -350,7 +351,8 @@ pub enum ModelsCommand {
         /// Cache directory override (spec §16.12 item 21).
         #[arg(long, value_name = "DIR", hide = true)]
         cache_dir: Option<PathBuf>,
-        /// Also report optional models (the two Latin OCR model files). An absent optional
+        /// Also report optional models (the two Latin OCR model files and the balloon router
+        /// model, used only with `balloon_router = "lenient"`). An absent optional
         /// model is reported and is not a failure; a corrupt one still is. Spec §13.1 as
         /// superseded by §16.38 item 19.
         #[arg(long)]

@@ -12,6 +12,14 @@
 //! `the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it` (its old name,
 //! "..._now_that_nothing_is_optional", became false; its "COVERAGE LOSS" comment is deleted
 //! because the non-empty skip branch is exercised again). No other test in this file changed.
+//!
+//! **Amended per §16.59 (pending ratification; cookbook rule 8 exit 2), task T1:** the
+//! `balloon-text-router` entry is a third `Requirement::Optional` registry member, so the same
+//! three tests change value the same way — Optional set = three names, `ALL.len() == 7`, a
+//! per-constant `Optional` pin for the router; the literal seven-name set with
+//! `selected(true).len() == 7`; and `the_skipped_set_is_the_two_latin_models_...` renamed
+//! `the_skipped_set_is_the_optional_models_without_the_flag_and_empty_with_it` (its old name
+//! became false), its literal set gaining the router. No other test in this file changed.
 
 mod common;
 
@@ -19,8 +27,8 @@ use common::{FAKE_SPEC, PAYLOAD, PAYLOAD_SHA256};
 use pc_core::StageError;
 use pc_models::{
     resolve, sha256_hex, verify_sha256, ModelError, Requirement, Resolution, VerifyStatus,
-    COMIC_TEXT_DETECTOR, LAMA_MANGA_INPAINTER, LATIN_OCR_DETECTOR, LATIN_OCR_RECOGNIZER,
-    MANGA_OCR_DECODER, MANGA_OCR_ENCODER,
+    BALLOON_TEXT_ROUTER, COMIC_TEXT_DETECTOR, LAMA_MANGA_INPAINTER, LATIN_OCR_DETECTOR,
+    LATIN_OCR_RECOGNIZER, MANGA_OCR_DECODER, MANGA_OCR_ENCODER,
 };
 use std::collections::BTreeSet;
 use std::path::PathBuf;
@@ -146,13 +154,19 @@ fn the_required_optional_partition_is_pinned_by_name() {
     );
     assert_eq!(
         names_at(Requirement::Optional),
-        BTreeSet::from(["latin-ocr-detector", "latin-ocr-recognizer"]),
-        "§16.57 items 4 and 10: the two Latin OCR files are the Optional side -- a default run needs neither (§16.38 item 19's optionality argument), so a plain `models download` must not fetch them"
+        // amended per §16.59 (pending ratification): + "balloon-text-router".
+        BTreeSet::from([
+            "latin-ocr-detector",
+            "latin-ocr-recognizer",
+            "balloon-text-router",
+        ]),
+        "§16.57 items 4 and 10: the two Latin OCR files are the Optional side -- a default run needs neither (§16.38 item 19's optionality argument), so a plain `models download` must not fetch them; §16.59: so is the balloon router's model, read only with `balloon_router = \"lenient\"`"
     );
 
     // Anti-vacuity: a hard-coded total that cannot be computed from the registry, so the
     // two set assertions above cannot both pass over an empty or truncated `ALL`.
-    assert_eq!(pc_models::ALL.len(), 6);
+    // amended per §16.59 (pending ratification): 6 -> 7.
+    assert_eq!(pc_models::ALL.len(), 7);
 
     // And the field is stated per entry, not inferred: assert the constants directly,
     // so this test still fails if `ALL` stops containing one of them.
@@ -162,6 +176,8 @@ fn the_required_optional_partition_is_pinned_by_name() {
     assert_eq!(LAMA_MANGA_INPAINTER.requirement, Requirement::Required);
     assert_eq!(LATIN_OCR_DETECTOR.requirement, Requirement::Optional);
     assert_eq!(LATIN_OCR_RECOGNIZER.requirement, Requirement::Optional);
+    // amended per §16.59 (pending ratification).
+    assert_eq!(BALLOON_TEXT_ROUTER.requirement, Requirement::Optional);
 }
 
 #[test]
@@ -189,7 +205,8 @@ fn download_without_the_flag_selects_exactly_the_required_models() {
 #[test]
 fn download_with_the_flag_selects_every_registry_entry() {
     // §16.38 item 19(b): with `--include-optional`, `Required` + `Optional`. §16.57 item 10:
-    // the literal six-name set, never read back from `ALL`.
+    // the literal six-name set, never read back from `ALL`. Amended per §16.59 (pending
+    // ratification): seven names, + "balloon-text-router".
     assert_eq!(
         names_of(&pc_models::selected(true)),
         BTreeSet::from([
@@ -199,21 +216,30 @@ fn download_with_the_flag_selects_every_registry_entry() {
             "lama-manga-inpainter",
             "latin-ocr-detector",
             "latin-ocr-recognizer",
+            "balloon-text-router",
         ])
     );
-    assert_eq!(pc_models::selected(true).len(), 6);
+    assert_eq!(pc_models::selected(true).len(), 7);
 }
 
 #[test]
-fn the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it() {
+// Amended per §16.59 (pending ratification): renamed from
+// `the_skipped_set_is_the_two_latin_models_without_the_flag_and_empty_with_it`, whose name
+// became false; the literal set gains "balloon-text-router".
+fn the_skipped_set_is_the_optional_models_without_the_flag_and_empty_with_it() {
     // §16.38 item 19(c) requires `models download` to NAME what it left out. §16.57 items 4
-    // and 10 make the two Latin OCR files the Optional side, so without the flag exactly
-    // those two are left out, and with the flag nothing is. Literal names, never read back
+    // and 10 make the two Latin OCR files the Optional side, and §16.59 the balloon router's
+    // model, so without the flag exactly those three are left out, and with the flag nothing
+    // is. Literal names, never read back
     // from `ALL`. (That `models download` prints a notice for each is pinned through the
     // binary in `pc-cli`'s `lo7_latin_registry_cli.rs`, not here.)
     assert_eq!(
         names_of(&pc_models::skipped(false)),
-        BTreeSet::from(["latin-ocr-detector", "latin-ocr-recognizer"])
+        BTreeSet::from([
+            "latin-ocr-detector",
+            "latin-ocr-recognizer",
+            "balloon-text-router",
+        ])
     );
     assert_eq!(names_of(&pc_models::skipped(true)), BTreeSet::new());
 }

@@ -108,5 +108,12 @@ pub fn profile_non_default(config: &TextDetectorConfig) -> BTreeMap<String, Valu
             Value::from(config.confidence_rescue_threshold),
         );
     }
+    if config.balloon_router != shipped.balloon_router {
+        out.insert(
+            "text_detector.balloon_router".into(),
+            serde_json::to_value(config.balloon_router)
+                .expect("BalloonRouterMode serialises to a string"),
+        );
+    }
     out
 }
