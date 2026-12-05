@@ -1,0 +1,129 @@
+# Recommended profile (v02, 2026-12-05): the v01 recommended profile
+# (20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml) byte-for-byte, plus ONE key:
+#
+#   [text_detector] balloon_router "off" -> "lenient"   clean only text the detector finds inside speech balloons;
+#                                                       leave free-floating text (sound effects, signs, titles) untouched
+#
+# Router evidence (docs/WORKSTATE.md entries (12) and (13), 2026-12-05): 49 English Pepper&Carrot pages (one artist,
+# one tool version), 235 detected blocks, 43 routed out; 200 changed regions graded blind. Balloon regions (161):
+# major damage 4 -> 1, left untouched 3 (1.9 %), readable text left 2 -> 4. Non-balloon regions (39): major damage
+# 15 -> 3, but 30 of 39 (76.9 %) are left UN-CLEANED on purpose. These are decision aids, not proofs. Measured by
+# emulating the router out of tree; this build's router made the same 43 drops on those 235 blocks (entry (15)).
+# NEEDS the optional 168 MB model: panel-ocr models download --include-optional (a run with this file and no model
+# stops before any page). Routing applies to `panel-ocr clean` only; `ocr` ignores the key (one WARN).
+# NOT measured with the router: manga (Japanese/Vietnamese) -- keep using the v01 file for manga --, printed or aged
+# books, other artists, the CUDA path. `panel-ocr residual-check` without `--mask` reports the text left on purpose.
+#
+# Everything below this line up to the [general] table is the v01 header, verbatim:
+#
+# Recommended profile (v01, 2026-11-27; confidence rescue added 2026-11-30): the shipped default plus nine changed keys.
+#
+#   [text_detector] confidence_rescue_threshold 0.0 -> 0.7  also keep a box below the 0.1 mask coverage if its confidence >= 0.7
+#   [preprocessor]  box_min_size 400 -> 100              also clean very small text boxes (e.g. a lone character)
+#   [preprocessor]  ocr_blacklist_pattern -> ""           also clean bubbles whose only content is "!", "..." or "?"
+#   [preprocessor]  ocr_enabled true -> false             skip the manga-ocr pass: nothing in `clean` uses its text while the blacklist is empty
+#   [inpainter]     min_inpainting_radius        7 -> 3   )
+#   [inpainter]     max_inpainting_radius       20 -> 6   )  a much smaller LaMa fill area around the text,
+#   [inpainter]     inpainting_radius_multiplier 0.2 -> 0.05 )  so the fill reaches less into line art
+#   [inpainter]     inpainting_isolation_radius  5 -> 3   )  and screentone next to it
+#   [inpainter]     inpainting_fade_radius       4 -> 2   )
+#
+# Why: on 15 manga pages from two series, run with the shipped binary and this exact file, destroyed dark line-art
+# pixels inside the fill region fell by about 90% (2178 -> 199 on 10 pages, 3051 -> 318 on 5 pages, against the opt-in
+# small-text profile) with no loss visible in a side-by-side check, and LaMa stopped inventing gray strokes/hatching
+# inside some bubbles. Those measurements were taken BEFORE the confidence rescue was added, with the fixed 0.1
+# mask-coverage filter alone: residual text blocks were 11 -> 11 and 2 -> 3 (the extra one is three leader dots).
+# The rescue (added 2026-11-30) DOES change which text is detected: a box the 0.1 mask-coverage filter would drop is
+# kept when the detector's confidence is >= 0.7. Measured detection-only on 115 pages (96 English/Spanish, 10 Japanese
+# manga, 4 Little Nemo, 5 Vietnamese): it added 23 boxes, none labelled not-text by two blind model graders; on English/Spanish
+# it mostly added sound effects and titles (experiment log sections 30-36 of
+# docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md). The rescue together with these fill radii was measured end
+# to end only with an out-of-tree experimental build (10 + 5 manga pages: residual text 11 -> 3 on the first series, no
+# change on the second), not with this file and the shipped binary. Known costs: some burst stripes get thinner, and leader dots ("...") can be left behind.
+# NOT measured: outlined sound effects, text lying on screentone, scripts beyond Latin and Japanese, the CUDA path,
+# any ground truth, or upstream PanelCleaner's output.
+#
+# NOT the built-in default: the shipped values are upstream's and are pinned by the spec (§14 item 30, §16.38 item 13(a))
+# and by frozen tests. Use with:  panel-ocr clean --profile-path <this file> <paths>
+# or make it your own default: README, "Make a profile your own default".
+
+[general]
+preferred_file_type          = ""        # empty = keep original suffix
+preferred_mask_file_type     = ".png"
+input_height_lower_target    = 1000
+input_height_upper_target    = 4000
+split_long_strips            = true
+preferred_split_height       = 2000
+split_tolerance_margin       = 500
+long_strip_aspect_ratio      = 0.33
+merge_after_split            = true
+max_threads                  = 0         # 0 = all cores
+always_cache_masks           = false
+device                       = "cpu"     # cpu | cuda (needs a build with the `cuda` feature: §16.22, §16.36)
+
+[text_detector]
+model_path                   = ""        # empty = use managed cache
+concurrent_models            = 1
+intra_threads                = 0         # 0 = let ONNX Runtime choose
+inter_threads                = 0         # 0 = let ONNX Runtime choose
+mask_refine_mode             = "annotation"  # simple | annotation (Annotation is the shipped default; `simple` is the opt-out)
+confidence_rescue_threshold  = 0.7       # 0.0 = off; else also keep a block below the 0.1 mask coverage if its confidence >= this (0..1; 0 < t <= 0.4 keeps every block)
+balloon_router               = "lenient" # off | lenient; lenient = skip blocks the router model sees as non-balloon text (needs `models download --include-optional`; clean only)
+
+[preprocessor]
+box_min_size                 = 100       # 20*20
+suspicious_box_min_size      = 40000     # 200*200
+box_overlap_threshold        = 20.0
+ocr_enabled                  = false     # needs to be true again if you set ocr_blacklist_pattern (the blacklist matches OCR text)
+ocr_language                 = "detect_box"   # detect_box | detect_page | jpn | eng
+reading_order                = "auto"         # auto | manga | comic
+ocr_max_size                 = 3000      # 30*100
+ocr_blacklist_pattern        = ""
+ocr_strict_language          = false
+box_padding_initial          = 2
+box_right_padding_initial    = 3
+box_padding_extended         = 5
+box_right_padding_extended   = 5
+box_reference_padding        = 20
+
+[masker]
+mask_growth_step_pixels      = 2
+mask_growth_steps            = 11
+min_mask_thickness           = 4
+allow_colored_masks          = true
+off_white_max_threshold      = 240
+mask_max_standard_deviation  = 15.0
+mask_improvement_threshold   = 0.1
+mask_selection_fast          = false
+mask_fallback_to_lowest_deviation = true  # §10.3 step 10 / §16.35; DEVIATION(21)
+debug_mask_color             = [108, 30, 240, 127]
+
+[denoiser]
+denoising_enabled            = true
+noise_min_standard_deviation = 0.25
+noise_outline_size           = 5
+noise_fade_radius            = 1
+colored_images                = false
+filter_strength               = 10
+color_filter_strength         = 10
+template_window_size          = 7
+search_window_size            = 21
+
+[inpainter]                               # v1.5, ratified by §16.38 item 13. Values are
+                                          # `config.py:817-824`'s dataclass defaults, which
+                                          # §16.38 item 7(b) established are upstream's runtime
+                                          # authority -- NOT `media/default.conf`'s, which
+                                          # disagrees on two keys and is read by no upstream code.
+inpainting_enabled            = true
+inpainting_min_std_dev        = 15.0
+inpainting_max_mask_radius    = 6         # INERT, in this port and upstream: the gate its own
+                                          # comment describes is `inpainting.py:89`'s
+                                          # `thickness <= min_inpainting_radius`. Parsed and
+                                          # validated, never read by the eligibility filter;
+                                          # setting it away from this default emits a one-time
+                                          # WARN, which is DEVIATION(26). §16.38 item 7.
+min_inpainting_radius         = 3
+max_inpainting_radius         = 6
+inpainting_radius_multiplier  = 0.05
+inpainting_isolation_radius   = 3
+inpainting_fade_radius        = 2

@@ -15,6 +15,7 @@ pub mod models;
 pub mod ocr;
 pub mod paths;
 pub mod residual_check;
+pub mod router;
 pub mod setup;
 pub mod standalone_inpaint;
 
@@ -81,6 +82,10 @@ pub fn run(cli: Cli) -> i32 {
 ///   6. delete the cache dir afterwards unless `--keep-cache` (and never in Memory
 ///      mode, where there is none);
 ///   7. return `summary.exit_code()`.
+///
+/// §16.59 (pending ratification): with `[text_detector] balloon_router = "lenient"` the balloon
+/// router is built once at startup ([`router::build_balloon_router`]; every refusal exit 1
+/// before any page) and injected into the pipeline; its rows join the analytics.
 pub fn run_clean(args: CleanArgs) -> Result<i32> {
     let images = pc_pipeline::expand_inputs(&args.paths)?;
     ensure_inputs(&images)?;
@@ -111,6 +116,16 @@ pub fn run_clean(args: CleanArgs) -> Result<i32> {
     } else {
         None
     };
+    // §16.59 (pending ratification), Fable ruling 4: the balloon router is built once, eagerly,
+    // before any page, iff the key is `lenient` and the run reaches the routing step (the
+    // NORMALISED skip flags do not skip preprocessing); shared by every page of the batch.
+    let router = router::build_balloon_router(
+        profile.text_detector.balloon_router,
+        args.skip_flags().normalized().preprocess,
+        &cache_root,
+        device,
+        &router::BALLOON_ROUTER_MODEL,
+    )?;
     let inpainting_enabled = setup::effective_inpainting_enabled(&args, &profile);
     let inpainter = inpainter::build_provider(inpainting_enabled, None, &cache_root, device);
     let mut profile = profile;
@@ -122,6 +137,7 @@ pub fn run_clean(args: CleanArgs) -> Result<i32> {
         provider.as_ref(),
         ocr_factory.as_deref(),
         inpainter.as_deref(),
+        router.as_deref(),
         !args.hide_analytics,
     )
 }
@@ -143,6 +159,11 @@ pub fn run_ocr(args: OcrArgs) -> Result<i32> {
         &config,
     )?;
     ocr::apply_report_overrides(&mut profile);
+    // §16.59 (pending ratification), Fable ruling 6 / 9: routing is a cleaning policy; `ocr`
+    // never builds the router and never reads its model, and says so once.
+    if profile.text_detector.balloon_router == pc_config::BalloonRouterMode::Lenient {
+        tracing::warn!("{}", router::OCR_IGNORES_ROUTER_WARNING);
+    }
     let device = profile.general.device;
     let cache_root = paths::resolve_cache_root(args.cache_dir.as_deref(), &config);
     let ocr_factory =
@@ -349,6 +370,7 @@ fn run_pipeline(
     provider: &dyn pc_pipeline::DetectorProvider,
     ocr: Option<&dyn pc_ocr::OcrEngineFactory>,
     inpainter: Option<&dyn pc_pipeline::InpainterProvider>,
+    router: Option<&dyn pc_detect::router::BalloonRouter>,
     show_analytics: bool,
 ) -> Result<i32> {
     if options.checkpointing == Checkpointing::Disk {
@@ -370,6 +392,9 @@ fn run_pipeline(
     }
     if let Some(inpainter) = inpainter {
         ctx = ctx.with_inpainter(inpainter);
+    }
+    if let Some(router) = router {
+        ctx = ctx.with_router(router);
     }
     let summary = pc_pipeline::run_batch(images, &options, &ctx);
     if let Some(bar) = progress {
@@ -405,37 +430,74 @@ fn cleanup_cache(options: &PipelineOptions) -> Result<()> {
 }
 
 fn render_analytics(summary: &pc_pipeline::BatchSummary) {
+    for line in analytics_lines(summary) {
+        println!("{line}");
+    }
+}
+
+/// The analytics rows `clean` prints unless `--hide-analytics` (§5.4), one string per row, in
+/// output order. Pure, so the row shapes are assertable without running the binary. Only
+/// `Completed` pages have analytics.
+///
+/// §16.59 (pending ratification), Fable ruling 7.1: when the balloon router ran on a page, a
+/// `router\t{path}\t{blocks_in}\t{skipped}` row follows its `detect` row, then one
+/// `skipped_not_balloon\t{path}\t{x1}\t{y1}\t{x2}\t{y2}\t{tb:.3}\t{tf:.3}` row per block taken
+/// out of cleaning (ORIGINAL-image coordinates; segment-local for a split strip). No router row
+/// when the router did not run, so the output is unchanged with the key off.
+pub fn analytics_lines(summary: &pc_pipeline::BatchSummary) -> Vec<String> {
+    let mut lines = Vec::new();
     for outcome in &summary.outcomes {
         let ImageOutcome::Completed { analytics, .. } = outcome else {
             continue;
         };
         if let Some(detect) = &analytics.detect {
-            println!(
+            lines.push(format!(
                 "detect\t{}\t{}\t{}",
                 detect.path.display(),
                 detect.blocks_detected,
                 detect.blocks_kept
-            );
+            ));
+        }
+        if let Some(router) = &analytics.router {
+            lines.push(format!(
+                "router\t{}\t{}\t{}",
+                router.path.display(),
+                router.blocks_in,
+                router.skipped_not_balloon.len()
+            ));
+            for skipped in &router.skipped_not_balloon {
+                lines.push(format!(
+                    "skipped_not_balloon\t{}\t{}\t{}\t{}\t{}\t{:.3}\t{:.3}",
+                    router.path.display(),
+                    skipped.rect.x1,
+                    skipped.rect.y1,
+                    skipped.rect.x2,
+                    skipped.rect.y2,
+                    skipped.tb,
+                    skipped.tf
+                ));
+            }
         }
         if let Some(ocr) = &analytics.ocr {
-            println!("ocr\t{}\t{}", ocr.path.display(), ocr.num_boxes);
+            lines.push(format!("ocr\t{}\t{}", ocr.path.display(), ocr.num_boxes));
         }
         for mask in &analytics.mask_fitting {
-            println!(
+            lines.push(format!(
                 "mask\t{}\t{}\t{}",
                 mask.path.display(),
                 mask.fit_found,
                 mask.std_deviation
-            );
+            ));
         }
         if let Some(denoise) = &analytics.denoise {
-            println!(
+            lines.push(format!(
                 "denoise\t{}\t{}",
                 denoise.path.display(),
                 denoise.boxes_denoised
-            );
+            ));
         }
     }
+    lines
 }
 
 pub fn ocr_report(summary: &pc_pipeline::BatchSummary, format: pc_export::ReportFormat) -> String {

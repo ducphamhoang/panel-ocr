@@ -64,8 +64,8 @@ panel-ocr models download            # every required model: detector, OCR encod
 ```
 
 All of them are required models, the LaMa inpainter included, because inpainting is on by
-default. `--include-optional` adds the two optional Latin OCR model files (see "Optional: Latin OCR
-engine" below). `panel-ocr models verify` checks what's already cached
+default. `--include-optional` adds the optional model files: two for the Latin OCR engine and one
+for the balloon router (see the "Optional" sections below). `panel-ocr models verify` checks what's already cached
 without downloading anything; `panel-ocr models path` prints where the cache lives.
 
 Clean a folder of pages, writing output next to each input under `cleaned/`:
@@ -415,7 +415,9 @@ Delete the `default_profile` line to go back to the built-in defaults.
 ## Recommended profile
 
 [`profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml`](profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml)
-is the profile we recommend. It is the shipped default plus nine keys:
+is the profile we recommend for manga and for anything the table in "Which profile should I use?" does not list.
+For modern digital Western comics we recommend its `_v02` successor, which adds the balloon router (next section).
+It is the shipped default plus nine keys:
 
 | Key | Default | Recommended | Effect |
 |---|---|---|---|
@@ -454,6 +456,22 @@ effects, text lying on screentone, other scripts, the CUDA path, any ground trut
 frozen tests, so changing the defaults is a ratified deviation that has not been made. The recommendation above rests
 on 15 pages of two series; treat it as a strong default for your own use, and tell us if it harms your material.
 
+## Recommended profile for digital Western comics: `_v02` (balloon router on)
+
+[`profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml`](profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml)
+is the `_v01` recommended profile above with one more key, `[text_detector] balloon_router = "lenient"`
+(see "Optional: balloon router" below). It cleans the text inside speech balloons and leaves free-floating
+text (sound effects, signs, titles) as it is. It needs the optional router model:
+
+```
+panel-ocr models download --include-optional
+panel-ocr clean --profile-path profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml <paths>
+```
+
+**Not for manga yet.** The router was measured only on English Pepper&Carrot pages (one artist); in manga much
+narration and dialogue sits outside drawn balloons and would be left un-cleaned, so manga stays on `_v01` until it
+is measured there (maintainer decision, 2026-12-05). `_v01` itself is unchanged.
+
 ## Profile for printed and aged English/Spanish comics
 
 [`profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml`](profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml)
@@ -478,13 +496,62 @@ profile for manga.
 
 | Your material | Profile | Why |
 |---|---|---|
-| Manga (Japanese or Vietnamese) and anything not listed below | [`profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml`](profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml) | Measured on manga: much less damage around removed text than the built-in defaults, small text and `!`/`...` bubbles cleaned too |
+| Manga (Japanese or Vietnamese) and anything not listed below | [`profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml`](profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml) | Measured on manga: much less damage around removed text than the built-in defaults, small text and `!`/`...` bubbles cleaned too. Stays on `_v01` because the balloon router was never measured on manga or on anything else not listed |
 | English or Spanish comics printed on aged or yellowed paper, halftone or textured colour | [`profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml`](profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml) | Measured on 45 EN/ES pages: much less damage where the mask fit fails. **Worse on manga: do not use it there** |
-| Modern digital comics (clean lettering, flat colour) | either; the recommended profile is the simpler choice | On the modern test pages the two gave the same result |
+| Modern digital Western comics (clean lettering, flat colour) | [`profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml`](profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml) (needs `panel-ocr models download --include-optional`) | Measured on 49 English Pepper&Carrot pages: balloon text cleaned as before, sound effects and other free text left alone instead of damaged. If you do not want the extra model: `_v01` and the aged-print profile gave the same result on the modern test pages |
 
 The older small-text profile (`profiles/20261126_...small-text-and-punct-bubbles_v01.toml`) is deprecated: the
 recommended profile already contains it. The built-in defaults are unchanged. Detailed evidence for all of this is in
 `docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md` (sections 24 and 26); you do not need it to choose a profile.
+
+## Optional: balloon router (`balloon_router = "lenient"`)
+
+The text detector finds all text, including sound effects, signs and titles drawn into the art. Cleaning those
+often damages the art more than it helps. With the balloon router on, a second, optional model
+([`ogkalu/comic-text-and-bubble-detector`](https://huggingface.co/ogkalu/comic-text-and-bubble-detector), Apache-2.0
+according to its model page) looks at each page, and a detected text block is **left untouched** (not masked,
+denoised or inpainted) when that model sees it as free-standing text rather than text in a balloon. A block is
+left out only when at least half of it is covered by such a detection and no balloon-text detection covers as much
+of it; when the model sees nothing there, the block is cleaned as before.
+
+```toml
+[text_detector]
+balloon_router = "lenient"   # default: "off"
+```
+
+**Fetch the model with `panel-ocr models download --include-optional`.** It is one 168,481,531-byte file
+(`comic-text-and-bubble-detector.onnx` in the models directory, sha256
+`065744e91c0594ad8663aa8b870ce3fb27222942eded5a3cc388ce23421bd195`), downloaded from the upstream Hugging Face
+repository pinned at commit `16e8a622f91fabc6b5b65c96d32d1183f8843546` (it is not mirrored by this project, so if the
+upstream author removes it the download fails). With the key on, `panel-ocr clean` checks the file when it starts:
+a missing file or a wrong sha256 stops the run before any page, naming the file and the download command. With the
+key off the file is never read.
+
+What to expect, measured on 49 English Pepper&Carrot pages (one artist; 200 changed regions graded blind; see
+`docs/WORKSTATE.md`, entries (12) and (13)):
+
+- Text outside balloons is mostly **left as it is**: 30 of 39 such regions (76.9 %) stay un-cleaned, on purpose.
+  In exchange, major art damage in those regions fell from 15 to 3.
+- Balloons are cleaned as before: 3 of 161 balloon regions (1.9 %) were left untouched, and readable text left in
+  balloons went from 2 to 4 regions.
+- Not measured: manga, printed or aged books, other artists, the CUDA path (on CUDA a borderline decision may
+  differ between identical runs).
+
+Details worth knowing:
+
+- Routing applies to `panel-ocr clean` only. `panel-ocr ocr` reads every block as before and prints one warning
+  that the key is ignored.
+- The analytics lines (shown unless `--hide-analytics`) gain a `router` line per page (blocks checked, blocks left
+  out) and one `skipped_not_balloon` line per block left out, with its box in the input image's coordinates (per segment for a split long strip)
+  and the two coverages that decided it. A page whose every block is left out is reported as "no text detected" and
+  exported unchanged; a warning names it.
+- `--skip-text-detection` re-runs the router on the cached detection, so it needs the model too;
+  `--skip-preprocess` and `--skip-mask` resume after the routing step and do not.
+- `panel-ocr residual-check` on a cleaned page reports the text the router left on purpose as residual text unless
+  you pass the run's mask: `--mask <page>_mask.png` (measured on one page: 4 residual blocks without the mask, all
+  four of them left on purpose; 0 with it).
+- `--include-optional` now also downloads this 168 MB file, even if you only want the Latin OCR files, and a plain
+  `panel-ocr models download` prints one more "SKIPPED (optional)" line for it.
 
 ## Optional: Latin OCR engine for English and Spanish text (`ocr_engine = "latin"`)
 

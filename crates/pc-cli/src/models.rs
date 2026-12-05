@@ -198,9 +198,11 @@ pub fn models_download_command(resolved_cache_root: Option<&Path>) -> String {
 #[doc(hidden)]
 /// Build the recovery command for an **optional** managed model.
 ///
-/// **Its one production caller is the Latin OCR branch, `crate::ocr::build_latin_factory`
+/// **Its production callers are the Latin OCR branch, `crate::ocr::build_latin_factory`
 /// (`onnx` builds only), whose missing-file refusal names it as §16.57 item 4 requires; its
-/// sha256-mismatch refusal names it too (LO-6 PLAN D5, a plan choice, not item 4).** The two
+/// sha256-mismatch refusal names it too (LO-6 PLAN D5, a plan choice, not item 4); and the
+/// balloon router's startup seam, `crate::router::build_balloon_router` (every build; §16.59,
+/// pending ratification).** The two
 /// Latin files are the registry's `Optional` entries (`pc_models::LATIN_OCR_DETECTOR`,
 /// `pc_models::LATIN_OCR_RECOGNIZER`, §16.57 items 4 and 10), so this command fetches them.
 /// §16.38 item 19(g) landed it for the LaMa weights, and §16.46 item 11(b) promoted those to
