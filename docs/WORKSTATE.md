@@ -1959,3 +1959,18 @@ Maintainer: "we may also need to translate English and Spanish comics" — so La
 - **Grading (frozen):** each region becomes ONE image: original | three results in random order (B, M1, M2; the same random order is never used twice in a row); 3 blind graders per image (median), 2 halves of 51 regions; per result: damage none/minor/major (the frozen digital rubric) and `text_left` none/faint/readable. Partial removal is not scored differently from other damage (it shows as `readable`/`faint` text left or as damage).
 - **Decision rule (fixed before measuring):** a variant "improves" iff all hold on the 102 regions: major count <= baseline's minus 5; `readable` text-left count <= baseline's; and, paired per region, regions where the variant is worse (damage order none < minor < major) <= half the regions where it is better. Otherwise "no improvement". Wilson 95 % intervals reported but the rule uses counts. A pass would only justify a Stream B mask-refinement spec entry and a larger test, not shipping.
 - **Limits stated now:** one artist (Pepper&Carrot), English, v1.7.1; the 18 `c2d` regions are the idea-forming set; the pool is regions the baseline CHANGED (text no detector found is not in it); n = 102 so 5 regions is the smallest effect the rule can call.
+
+### 2026-12-05 (20) - Stream B mask hypothesis RESULT (rule from entry (19) applied unchanged): NO IMPROVEMENT for either variant
+- **Measured (out of tree; scorer `scratchpad/sb/score.py`, order map `sb/order.json`; 102 regions, 3 blind graders each, median per arm):**
+
+  | arm | major | minor | readable text left | faint |
+  |---|---|---|---|---|
+  | B baseline | 10 | 38 | 21 | 17 |
+  | M1 (growth 3 px x 14 steps) | 12 | 33 | 20 | 17 |
+  | M2 (`mask_refine_mode = "simple"`) | 23 | 21 | 12 | 20 |
+
+  Paired damage vs baseline: M1 better 4 / worse 3; M2 better 15 / worse 18.
+- **Rule outcome:** M1 needs major <= 5 (has 12) -> no. M2 needs major <= 5 (has 23) -> no. Neither improves by the pre-registered rule. M2 does remove more lettering (readable 21 -> 12) but pays for it with 13 more major damages, i.e. it trades art damage for cleaning, which the rule treats as not improving. M1 is indistinguishable from baseline at n = 102.
+- **Process disclosures:** all six graders wrote their result files with Python in Bash instead of the Write tool; the scripts they left in `/tmp` were removed. Graders flagged low-confidence items (e.g. 040, 059, 060) and small crops; the median of three was used as frozen. The baseline here has 10 majors, not the 12 of the earlier v01 count, because the region set and rubric differ (this round grades each region as a crop against the frozen digital rubric).
+- **Limits (unchanged from (19)):** one artist, English, v1.7.1; 18 `c2d` regions are the idea-forming set; the pool is regions the baseline changed; whole-page variants, not routed-only.
+- **Consequence:** the mask-growth/refine hypothesis does not by itself fix free text. No spec entry, no code change. Remaining Stream B step (off-the-shelf comic inpainter, note step 3) and any fine-tune stay the maintainer's call.
