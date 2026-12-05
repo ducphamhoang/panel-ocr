@@ -222,3 +222,8 @@ pub fn build_analytic(path: &Path, blocks_detected: usize, blocks_kept: usize) -
 /// here, at the end of the file, rather than with the other modules above, so the A4-d claim
 /// sites pinned by line in this file (`crates/pc-testkit/tests/a4d_claim_sites.rs`) do not move.
 pub mod router;
+
+/// §16.59 (pending ratification) -- the balloon router's ONNX Runtime session (task T3).
+/// Declared at the end of the file for the same A4-d line-pinning reason as [`router`].
+#[cfg(feature = "onnx")]
+pub mod router_onnx;
