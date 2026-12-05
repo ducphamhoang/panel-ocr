@@ -1,0 +1,54 @@
+//! Task BR-4 -- the router's registry entry (spec §16.59 DRAFT item R16; maintainer decision 1:
+//! "Point the registry URL straight at that upstream Hugging Face commit; do NOT mirror it").
+//! Literals are the maintainer's: commit 16e8a622f91fabc6b5b65c96d32d1183f8843546,
+//! sha256 065744e9...bd195. The partition of `ALL` itself lives in the amended `d1_resolve.rs`.
+//!
+//! FROZEN once committed. No network.
+
+use pc_models::{Requirement, BALLOON_TEXT_ROUTER};
+use std::collections::BTreeSet;
+
+#[test]
+// Decision 1: the URL is the upstream repository at the pinned commit -- not `main`, not a
+// project mirror. Red if it points at a mirror, at a branch, or at another file.
+fn the_router_entry_points_at_the_upstream_commit_not_a_mirror() {
+    assert_eq!(
+        BALLOON_TEXT_ROUTER.url,
+        "https://huggingface.co/ogkalu/comic-text-and-bubble-detector/resolve/16e8a622f91fabc6b5b65c96d32d1183f8843546/detector.onnx"
+    );
+}
+
+#[test]
+// Decision 1 digest, the registry name, and the LOCAL cache file name. The local name is not
+// the upstream `detector.onnx`: the managed cache is one flat directory keyed by `file_name`,
+// and a generic `detector.onnx` is a collision waiting for the next detector. Red on a
+// transcription error in any of the three.
+fn the_router_entry_pins_the_digest_the_name_and_a_distinct_cache_file() {
+    assert_eq!(
+        BALLOON_TEXT_ROUTER.sha256,
+        "065744e91c0594ad8663aa8b870ce3fb27222942eded5a3cc388ce23421bd195"
+    );
+    assert_eq!(BALLOON_TEXT_ROUTER.name, "balloon-text-router");
+    assert_eq!(BALLOON_TEXT_ROUTER.file_name, "comic-text-and-bubble-detector.onnx");
+}
+
+#[test]
+// §16.38 item 19 applied to the router: `Optional`, so a plain `models download` is unchanged
+// (the same four required names) and names the router among the skipped. Red if the entry is
+// `Required` (it would join every user's 168 MB download) or missing from `ALL`.
+fn the_router_is_optional_and_a_plain_download_set_is_unchanged() {
+    assert_eq!(BALLOON_TEXT_ROUTER.requirement, Requirement::Optional);
+    let selected: BTreeSet<&str> = pc_models::selected(false).iter().map(|s| s.name).collect();
+    assert_eq!(
+        selected,
+        BTreeSet::from([
+            "comic-text-detector",
+            "manga-ocr-encoder",
+            "manga-ocr-decoder",
+            "lama-manga-inpainter",
+        ])
+    );
+    assert!(pc_models::skipped(false)
+        .iter()
+        .any(|spec| spec.name == "balloon-text-router"));
+}
