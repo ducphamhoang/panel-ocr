@@ -5,14 +5,17 @@
 #                                                       leave free-floating text (sound effects, signs, titles) untouched
 #
 # Router evidence (docs/WORKSTATE.md entries (12) and (13), 2026-12-05): 49 English Pepper&Carrot pages (one artist,
-# one tool version), 235 detected blocks, 43 routed out; 200 changed regions graded blind. Balloon regions (161):
-# major damage 4 -> 1, left untouched 3 (1.9 %), readable text left 2 -> 4. Non-balloon regions (39): major damage
-# 15 -> 3, but 30 of 39 (76.9 %) are left UN-CLEANED on purpose. These are decision aids, not proofs. Measured by
-# emulating the router out of tree; this build's router made the same 43 drops on those 235 blocks (entry (15)).
+# one tool version), 235 detected blocks, 43 routed out; 200 changed regions graded blind. Balloon and caption-box
+# regions (161): major damage 4 -> 1, left untouched 3 (1.9 %), readable text left 2 -> 4, faint text left 6 -> 7.
+# Regions of text that is neither in a balloon nor in a caption/narration box (39): major damage 15 -> 3 (3 still
+# major), and 30 of 39 (76.9 %) are left UN-CLEANED on purpose. These are decision aids, not proofs. Measured with an
+# out-of-tree emulation of the router (cached `#raw.json` blocks edited), not with this build; this build's router
+# reproduced the emulation's decisions on 235 of 235 blocks, the same 43 drops (38 pages, entry (15)).
 # NEEDS the optional 168 MB model: panel-ocr models download --include-optional (a run with this file and no model
 # stops before any page). Routing applies to `panel-ocr clean` only; `ocr` ignores the key (one WARN).
 # NOT measured with the router: manga (Japanese/Vietnamese) -- keep using the v01 file for manga --, printed or aged
-# books, other artists, the CUDA path. `panel-ocr residual-check` without `--mask` reports the text left on purpose.
+# books, other artists, page scales other than 1.0, split long strips, the CUDA path. `panel-ocr residual-check`
+# without `--mask` reports the text left on purpose.
 #
 # Everything below this line up to the [general] table is the v01 header, verbatim:
 #

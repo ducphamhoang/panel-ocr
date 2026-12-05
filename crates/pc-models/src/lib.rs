@@ -273,19 +273,22 @@ pub struct ReqwestFetcher {
 impl ReqwestFetcher {
     /// Construct a client with a connection timeout and a generous whole-request timeout.
     ///
-    /// The finite 1800-second request timeout accommodates a ~90 MB download while
-    /// guaranteeing termination if the connection stalls.
+    /// The finite 1800-second request timeout accommodates a ~170 MB download (the
+    /// optional balloon router) while guaranteeing termination if the connection stalls.
     pub fn new() -> Self {
         // reqwest blocking's own default is `Timeout(Some(Duration::from_secs(30)))`
         // (see reqwest-0.12.28/src/blocking/client.rs:1498-1503), which covers
         // "connect, read and write" per its doc comment. 30s is far too short for
-        // this use case: the model file is 94,669,756 bytes, so a 30s budget
-        // demands >3 MB/s sustained throughput.
+        // this use case: the optional balloon router file is 168,481,531 bytes, so a
+        // 30s budget would demand >5.6 MB/s sustained throughput.
         //
-        // 1800s over 94,669,756 bytes implies a sustained-throughput floor of
-        // about 52 KB/s. Any realistic connection clears that easily, so this
-        // will not cause spurious failures, but it guarantees the fetcher
-        // terminates instead of hanging indefinitely.
+        // The timeout applies per request (one file). 1800s over 168,481,531 bytes
+        // implies a sustained-throughput floor of about 94 KB/s (about 53 KB/s for
+        // the 94,669,756-byte text detector; the 343,454,249-byte manga-ocr encoder,
+        // the largest file `pc_cli::models::expected_size` pins, needs about 191 KB/s).
+        // Any realistic connection clears that, so this will not cause spurious
+        // failures, but it guarantees the fetcher terminates instead of hanging
+        // indefinitely.
         const WHOLE_REQUEST_TIMEOUT_SECS: u64 = 1800;
 
         let client = Client::builder()

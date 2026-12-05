@@ -49,6 +49,13 @@ in the profile to run without it.";
 pub const OCR_IGNORES_ROUTER_WARNING: &str = "`[text_detector] balloon_router = \"lenient\"` is \
 ignored by `ocr`: the balloon router applies to `clean` only, so every detected block is read";
 
+/// The one WARN `clean` logs when the key is `lenient` but the run skips preprocessing
+/// (`--skip-preprocess`, or `--skip-mask` which implies it): [`build_balloon_router`] builds
+/// nothing there, so the cached blocks are used unrouted (T6 fix round, review F7b, Orchestrator
+/// ruling "WARN only"; §16.59 pending ratification). No behaviour change, only the notice.
+pub const PREPROCESS_SKIPPED_ROUTER_WARNING: &str = "balloon_router is lenient but this run skips \
+preprocess; blocks in the cache are used as they are (routing is not applied)";
+
 /// Build the router a `clean` run needs, or `None` when it cannot route.
 ///
 /// Order (Fable ruling 4; every refusal run-fatal `StageError::Model`, before any page):

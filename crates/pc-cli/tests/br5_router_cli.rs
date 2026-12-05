@@ -248,6 +248,17 @@ fn resume_with_lenient_and_no_router_file(flag: &str) {
         "premise: no router file anywhere"
     );
 
+    // Added in the T6 fix round (review F7b): control -- the same resume with the key off
+    // (`--keep-cache`, so the lenient resume below still finds the cache) prints no such WARN. Red
+    // if the WARN is printed whenever preprocessing is skipped, regardless of the key.
+    let (resumed_off, _) = clean(dir.path(), "off", "out3", &[flag, "--keep-cache"]);
+    let err_off = stderr(&resumed_off);
+    assert_eq!(resumed_off.status.code(), Some(0), "{flag}: {err_off}");
+    assert!(
+        !err_off.contains("balloon_router is lenient"),
+        "{flag}: {err_off}"
+    );
+
     let (resumed, out) = clean(dir.path(), "lenient", "out2", &[flag]);
     let err = stderr(&resumed);
     assert_eq!(
@@ -260,7 +271,20 @@ fn resume_with_lenient_and_no_router_file(flag: &str) {
         out.join("page01_clean.png").exists(),
         "{flag}: the resumed run still exports"
     );
+    // Added in the T6 fix round (review F7b, Orchestrator ruling "WARN only"; §16.59 pending
+    // ratification): the opt-in must not be silently inert on such a resume -- exactly ONE WARN
+    // naming the key. Hard-coded text (BRIEF_fix item 2), not read back from the crate. Red if the
+    // WARN is missing or printed more than once.
+    assert_eq!(
+        err.matches(PREPROCESS_SKIPPED_WARNING).count(),
+        1,
+        "{flag}: {err}"
+    );
 }
+
+/// The F7b WARN, verbatim from BRIEF_fix item 2 (T6 fix round).
+const PREPROCESS_SKIPPED_WARNING: &str = "balloon_router is lenient but this run skips \
+preprocess; blocks in the cache are used as they are (routing is not applied)";
 
 #[test]
 // Fable ruling 4 (skip condition `!skips.normalized().preprocess`; §16.19 item 1's ground "must
@@ -477,6 +501,51 @@ fn a_correct_injected_router_file_builds_the_session_or_names_the_missing_onnx_f
             Ok(_) => panic!("a build without `onnx` cannot construct the session"),
         }
     }
+}
+
+#[cfg(feature = "onnx")]
+#[test]
+// Added in the T6 fix round (review MC3; §16.59 pending ratification): the router `run_clean`
+// builds must actually be INJECTED into the pipeline. A full lenient `clean` (replay detector,
+// toy graph `router_ok.onnx` under its producer-pinned digest through the hidden
+// `run_clean_with_router_file` seam) completes with exit 0 and exports the page: `router_ok`
+// answers tb = tf = 1.0, a tie, so the block is kept and the page is cleaned. Red if the built
+// router is not handed to the pipeline (`ctx.with_router` removed): with the key on, the pipeline
+// refuses run-fatally at preprocess for want of a router, so `run_clean_with_router_file` errs and
+// nothing is exported. In process (not the binary), so the user's real app config is read if one
+// exists; the profile and cache root are passed explicitly and decide everything routed here.
+fn a_lenient_clean_with_an_injected_toy_router_file_completes_and_exports_the_page() {
+    use clap::Parser;
+    let dir = tempfile::tempdir().unwrap();
+    let cache = cache_with_toy_graph(dir.path(), TOY_FILE.file_name);
+    let (page, replay) = write_page_and_replay(dir.path());
+    let profile = write_profile(dir.path(), "lenient");
+    let out = dir.path().join("out");
+    let detector = format!("replay:{}", replay.display());
+    let cli = pc_cli::args::Cli::try_parse_from([
+        OsStr::new("panel-ocr"),
+        OsStr::new("clean"),
+        page.as_os_str(),
+        OsStr::new("--detector"),
+        OsStr::new(&detector),
+        OsStr::new("--profile-path"),
+        profile.as_os_str(),
+        OsStr::new("--cache-dir"),
+        cache.as_os_str(),
+        OsStr::new("--output-dir"),
+        out.as_os_str(),
+    ])
+    .expect("valid clean arguments");
+    let pc_cli::args::Command::Clean(args) = cli.command else {
+        panic!("parsed a `clean` command line into another subcommand");
+    };
+    let code = pc_cli::run_clean_with_router_file(args, &TOY_FILE)
+        .expect("a lenient clean with a valid injected router file runs");
+    assert_eq!(code, 0);
+    assert!(
+        out.join("page01_clean.png").exists(),
+        "the routed page is exported"
+    );
 }
 
 #[test]

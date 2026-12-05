@@ -498,7 +498,7 @@ profile for manga.
 |---|---|---|
 | Manga (Japanese or Vietnamese) and anything not listed below | [`profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml`](profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml) | Measured on manga: much less damage around removed text than the built-in defaults, small text and `!`/`...` bubbles cleaned too. Stays on `_v01` because the balloon router was never measured on manga or on anything else not listed |
 | English or Spanish comics printed on aged or yellowed paper, halftone or textured colour | [`profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml`](profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml) | Measured on 45 EN/ES pages: much less damage where the mask fit fails. **Worse on manga: do not use it there** |
-| Modern digital Western comics (clean lettering, flat colour) | [`profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml`](profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml) (needs `panel-ocr models download --include-optional`) | Measured on 49 English Pepper&Carrot pages: balloon text cleaned as before, sound effects and other free text left alone instead of damaged. If you do not want the extra model: `_v01` and the aged-print profile gave the same result on the modern test pages |
+| Modern digital Western comics (clean lettering, flat colour) | [`profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml`](profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml) (needs `panel-ocr models download --include-optional`) | Measured on 49 English Pepper&Carrot pages (with an out-of-tree emulation of the router): balloon text cleaned about as before (readable text left in balloons 2 → 4 of 161 regions), sound effects and other free text mostly left alone (major damage there 15 → 3 of 39 regions, so 3 still major). If you do not want the extra model: `_v01` and the aged-print profile gave the same result on the modern test pages |
 
 The older small-text profile (`profiles/20261126_...small-text-and-punct-bubbles_v01.toml`) is deprecated: the
 recommended profile already contains it. The built-in defaults are unchanged. Detailed evidence for all of this is in
@@ -528,14 +528,19 @@ a missing file or a wrong sha256 stops the run before any page, naming the file 
 key off the file is never read.
 
 What to expect, measured on 49 English Pepper&Carrot pages (one artist; 200 changed regions graded blind; see
-`docs/WORKSTATE.md`, entries (12) and (13)):
+`docs/WORKSTATE.md`, entries (12) and (13)). These pages were run with an out-of-tree emulation of the router (the
+router model run separately and the cached `#raw.json` blocks edited before re-running), not with the Rust
+implementation; the Rust implementation later reproduced the emulation's decisions on 235 of 235 blocks (38 pages,
+entry (15)).
 
-- Text outside balloons is mostly **left as it is**: 30 of 39 such regions (76.9 %) stay un-cleaned, on purpose.
-  In exchange, major art damage in those regions fell from 15 to 3.
-- Balloons are cleaned as before: 3 of 161 balloon regions (1.9 %) were left untouched, and readable text left in
-  balloons went from 2 to 4 regions.
-- Not measured: manga, printed or aged books, other artists, the CUDA path (on CUDA a borderline decision may
-  differ between identical runs).
+- Text that is neither in a balloon nor in a caption/narration box is mostly **left as it is**: 30 of 39 such
+  regions (76.9 %) stay un-cleaned, on purpose. Major art damage in those regions fell from 15 to 3 (so 3 of the 39
+  are still graded major).
+- Balloons (and caption boxes) are cleaned almost as before: 3 of 161 such regions (1.9 %) were left untouched;
+  readable text left in them went from 2 to 4 regions and faint text from 6 to 7.
+- Not measured: manga, printed or aged books, other artists, page scales other than 1.0 and split long strips (all
+  validation pages ran at scale 1.0, unsplit), the CUDA path (on CUDA a borderline decision may differ between
+  identical runs).
 
 Details worth knowing:
 
@@ -548,8 +553,9 @@ Details worth knowing:
 - `--skip-text-detection` re-runs the router on the cached detection, so it needs the model too;
   `--skip-preprocess` and `--skip-mask` resume after the routing step and do not.
 - `panel-ocr residual-check` on a cleaned page reports the text the router left on purpose as residual text unless
-  you pass the run's mask: `--mask <page>_mask.png` (measured on one page: 4 residual blocks without the mask, all
-  four of them left on purpose; 0 with it).
+  you pass the run's mask: `--mask <page>_mask.png` (observed on one page, pc_e35_p06; reported by the T5
+  implementer, recorded in `docs/WORKSTATE.md` (16): 4 residual blocks without `--mask`, all four of them left on
+  purpose; 0 with it).
 - `--include-optional` now also downloads this 168 MB file, even if you only want the Latin OCR files, and a plain
   `panel-ocr models download` prints one more "SKIPPED (optional)" line for it.
 

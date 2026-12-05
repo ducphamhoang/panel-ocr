@@ -87,6 +87,19 @@ pub fn run(cli: Cli) -> i32 {
 /// router is built once at startup ([`router::build_balloon_router`]; every refusal exit 1
 /// before any page) and injected into the pipeline; its rows join the analytics.
 pub fn run_clean(args: CleanArgs) -> Result<i32> {
+    run_clean_with_router_file(args, &router::BALLOON_ROUTER_MODEL)
+}
+
+/// [`run_clean`] with the router model file injected (T6 fix round, review MC3; §16.59 pending
+/// ratification). Not a second production path: `run_clean` is exactly this with
+/// [`router::BALLOON_ROUTER_MODEL`]. It exists so the onnx tier can drive a full lenient `clean`
+/// with a toy graph under its own digest and prove the built router is injected into the pipeline
+/// (the production digest pins the real 168 MB file, which CI does not have).
+#[doc(hidden)]
+pub fn run_clean_with_router_file(
+    args: CleanArgs,
+    router_file: &router::RouterModelFile,
+) -> Result<i32> {
     let images = pc_pipeline::expand_inputs(&args.paths)?;
     ensure_inputs(&images)?;
 
@@ -119,12 +132,18 @@ pub fn run_clean(args: CleanArgs) -> Result<i32> {
     // §16.59 (pending ratification), Fable ruling 4: the balloon router is built once, eagerly,
     // before any page, iff the key is `lenient` and the run reaches the routing step (the
     // NORMALISED skip flags do not skip preprocessing); shared by every page of the batch.
+    let preprocess_skipped = args.skip_flags().normalized().preprocess;
+    if profile.text_detector.balloon_router == pc_config::BalloonRouterMode::Lenient
+        && preprocess_skipped
+    {
+        tracing::warn!("{}", router::PREPROCESS_SKIPPED_ROUTER_WARNING);
+    }
     let router = router::build_balloon_router(
         profile.text_detector.balloon_router,
-        args.skip_flags().normalized().preprocess,
+        preprocess_skipped,
         &cache_root,
         device,
-        &router::BALLOON_ROUTER_MODEL,
+        router_file,
     )?;
     let inpainting_enabled = setup::effective_inpainting_enabled(&args, &profile);
     let inpainter = inpainter::build_provider(inpainting_enabled, None, &cache_root, device);
