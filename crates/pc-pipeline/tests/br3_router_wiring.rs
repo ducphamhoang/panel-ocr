@@ -229,9 +229,43 @@ fn exported(run: &Run) -> Vec<(String, Vec<u8>)> {
 fn normalised_checkpoint(run: &Run, output: Output) -> String {
     let entry = entry(run);
     let text = std::fs::read_to_string(entry.for_output(output)).unwrap();
-    // JSON escapes nothing in a temp path on Linux; replace the longest token first.
-    text.replace(&run.root.display().to_string(), "<ROOT>")
-        .replace(&entry.uuid().to_string(), "<UUID>")
+    normalise_text(
+        &text,
+        &run.root.display().to_string(),
+        &entry.uuid().to_string(),
+    )
+}
+
+/// The pure half of [`normalised_checkpoint`]: `root` and `uuid` replaced by fixed tokens.
+///
+/// A path inside a JSON string has every `\` written as `\\`. On Linux and macOS a temp path
+/// has no backslash, so `root` appears verbatim; on Windows it does not, and replacing only
+/// the plain form left the temp directory's name in the text (CI run 48510424260, Windows leg:
+/// two runs differed only in `.tmpYvx58z` vs `.tmp6IAsFE`). The JSON-escaped form is replaced
+/// first because it is the longer token and, on Windows, the only one that actually occurs.
+fn normalise_text(text: &str, root: &str, uuid: &str) -> String {
+    let root_json_escaped = root.replace('\\', "\\\\");
+    text.replace(&root_json_escaped, "<ROOT>")
+        .replace(root, "<ROOT>")
+        .replace(uuid, "<UUID>")
+}
+
+#[test]
+// Additive (a new test, no existing assertion changed): the normaliser must erase a root that
+// appears JSON-escaped, which is the only form a Windows temp path takes inside a checkpoint.
+// Red against the previous plain-`replace` body, which left the escaped root in the text.
+fn the_normaliser_erases_a_windows_root_in_its_json_escaped_form() {
+    let root = r"C:\Users\RUNNER~1\AppData\Local\Temp\.tmpYvx58z";
+    let text = r#"{"original_path": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\.tmpYvx58z\\in\\page01.png", "id": "abc-123"}"#;
+    assert_eq!(
+        normalise_text(text, root, "abc-123"),
+        r#"{"original_path": "<ROOT>\\in\\page01.png", "id": "<UUID>"}"#
+    );
+    // A POSIX root (no backslash) is still replaced, exactly as before.
+    assert_eq!(
+        normalise_text("/tmp/.tmpA/in/p.png abc-123", "/tmp/.tmpA", "abc-123"),
+        "<ROOT>/in/p.png <UUID>"
+    );
 }
 
 // ------------------------------------------------------------------ key off
