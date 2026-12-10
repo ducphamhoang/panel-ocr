@@ -56,6 +56,20 @@ jobs:
             target: x86_64-pc-windows-msvc
             feature-set: onnx
             allow-failure: true
+          # GPU (NVIDIA CUDA) builds, published as separate `-cuda` assets next to the CPU
+          # ones — the CPU assets are unchanged. Only Linux and Windows x86_64: ort ships no
+          # CUDA distribution for macOS. A CUDA *build* needs neither a GPU nor the CUDA
+          # toolkit (it just fetches ort's prebuilt provider libraries — measured 2026-12-10 on
+          # a machine with no nvcc), so hosted runners can build it; they just cannot RUN it, so
+          # these legs are build-and-package only. Windows+cuda is allow-failure for the same
+          # reason as Windows+onnx (§16.33 item 10): unverified on Windows.
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            feature-set: cuda
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            feature-set: cuda
+            allow-failure: true
     steps:
       - uses: actions/checkout@v4
 
@@ -81,6 +95,10 @@ jobs:
         if: matrix.feature-set == 'onnx'
         run: cargo build --release --locked --target ${{ matrix.target }} -p pc-cli --features pc-cli/onnx
 
+      - name: Build (cuda feature set)
+        if: matrix.feature-set == 'cuda'
+        run: cargo build --release --locked --target ${{ matrix.target }} -p pc-cli --features pc-cli/cuda
+
       - name: Stage archive (Linux/macOS)
         if: runner.os != 'Windows'
         shell: bash
@@ -90,6 +108,18 @@ jobs:
           mkdir -p "$stage"
           cp "target/${{ matrix.target }}/release/panel-ocr" "$stage/"
           cp README.md LICENSE "$stage/"
+          if [ "${{ matrix.feature-set }}" = "cuda" ]; then
+            # The CUDA provider libraries are linked next to the binary as SYMLINKS into
+            # ort's download cache, so `cp -L` (dereference) is required or the archive would
+            # hold dangling links. A missing file here means ort-sys silently fell back to its
+            # CPU-only distribution (§16.22 item 5(d)) — fail the leg, never ship a "GPU"
+            # archive that cannot use the GPU. The two TensorRT providers are deliberately not
+            # shipped: nothing here selects them and they need TensorRT installed.
+            for lib in libonnxruntime_providers_cuda.so libonnxruntime_providers_shared.so; do
+              cp -L "target/${{ matrix.target }}/release/$lib" "$stage/"
+            done
+            cp scripts/cuda/README-GPU.txt "$stage/"
+          fi
           tar czf "${stage}.tar.gz" "$stage"
           echo "ASSET_PATH=${stage}.tar.gz" >> "$GITHUB_ENV"
 
@@ -102,6 +132,13 @@ jobs:
           Copy-Item "target/${{ matrix.target }}/release/panel-ocr.exe" "$stage/"
           Copy-Item README.md, LICENSE "$stage/"
           Copy-Item scripts/windows/setup.bat "$stage/"
+          if ("${{ matrix.feature-set }}" -eq "cuda") {
+            # Fails the leg (allowed to fail) if a provider DLL is absent; see the Linux step.
+            foreach ($dll in "onnxruntime_providers_cuda.dll", "onnxruntime_providers_shared.dll") {
+              Copy-Item -ErrorAction Stop "target/${{ matrix.target }}/release/$dll" "$stage/"
+            }
+            Copy-Item scripts/cuda/README-GPU.txt "$stage/"
+          }
           echo "STAGE_DIR=$stage" >> $env:GITHUB_ENV
 
       - name: Smoke-test setup.bat (Windows, default leg only)
@@ -182,6 +219,12 @@ jobs:
           tag_name: ${{ github.ref_name }}
           files: dist/*
           generate_release_notes: true
+          # Prepended to the generated notes so the asset naming is unmistakable at the top.
+          body: |
+            **Which file do I download?**
+            - `…-default` — pipeline-only build, no real models (testing/mocks).
+            - `…-onnx` — **the normal CPU build.** Runs everywhere, needs no GPU.
+            - `…-cuda` — **NVIDIA GPU build** (Linux and Windows x86_64 only). Also runs on CPU, but you must install CUDA 12 runtime libraries and cuDNN 9 yourself and set `device = "cuda"`; see `README-GPU.txt` inside the archive. Faster on batches, not on single pages. macOS has no GPU build.
           # The Windows+onnx leg is allowed to fail (see the build job); if it did, its
           # archive is simply absent from `dist/` and every other platform's asset still
           # publishes. Nothing here masks that absence — check the workflow run itself for

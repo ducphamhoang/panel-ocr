@@ -15,7 +15,8 @@ Licensed **GPL-3.0-only**, same as PanelCleaner.
 - **Extracts text** as an isolated layer and/or runs OCR over it, producing a CSV/TXT report.
 - Batches over folders of images, resumes/caches between stages, and isolates per-image
   failures so one bad page doesn't kill a run.
-- Runs on **CPU by default**, or on an **NVIDIA GPU** (CUDA) if you build it that way — see
+- Runs on **CPU by default**, or on an **NVIDIA GPU** (CUDA) using the separate **`-cuda`
+  prebuilt download** (Linux and Windows x86_64) or a build you make yourself — see
   [GPU acceleration](#gpu-acceleration) below.
 
 ## Installing
@@ -25,9 +26,17 @@ Licensed **GPL-3.0-only**, same as PanelCleaner.
 (Intel + Apple Silicon), and Windows archives are built and published for every tagged
 release, each bundling the `panel-ocr` binary alongside this README and the license.
 Unpack the archive and run the binary directly; no installer or runtime dependencies needed.
-**The prebuilt binaries are CPU-only** — GPU support requires building from source
-yourself (see [GPU acceleration](#gpu-acceleration)); there is no technical reason it
-couldn't be added to the release matrix later, it just isn't there yet.
+**Which archive?** Each release has several, told apart by the suffix in the file name:
+
+| Suffix | What it is |
+|---|---|
+| `…-onnx` | **The normal build — CPU only**, real models, runs anywhere, nothing else to install. Pick this if unsure. |
+| `…-cuda` | **GPU build (NVIDIA CUDA)**, Linux and Windows x86_64 only. Also runs on CPU, but you must install the CUDA 12 runtime libraries and cuDNN 9 yourself and set `device = "cuda"` — see [GPU acceleration](#gpu-acceleration). Larger (about 74 MB compressed on Linux vs about 13 MB for the CPU one, because it carries the CUDA provider library). **macOS has no GPU build.** |
+| `…-default` | Pipeline-only build with no real models (mock/replay backends, for testing). Not what you want for cleaning pages. |
+
+The Windows `-cuda` archive is built on a best-effort basis and has not been verified on a
+real Windows GPU machine (same status as the Windows `onnx` build, §16.33 item 10); if it is
+missing from a release, that leg failed to build.
 
 **Or build from source (CPU):**
 
@@ -45,10 +54,13 @@ Windows, the `onnx` feature's build is not yet verified in CI (§16.33) — the 
 
 - **CPU (default):** nothing beyond the Rust toolchain to build, and nothing at all to run
   a downloaded binary. No GPU, no CUDA, no extra runtime libraries.
-- **GPU (optional, build-from-source only):** an NVIDIA GPU, the **CUDA 12.x** toolkit, and
-  **cuDNN 9** — both need to be installed and discoverable on `PATH` (Windows) or the
-  dynamic linker's search path (Linux) at build time *and* run time. See
-  [GPU acceleration](#gpu-acceleration) for exact commands and what happens if either is
+- **GPU (optional — the `-cuda` download, or a build from source):** an NVIDIA GPU with a
+  current driver, the **CUDA 12.x runtime libraries** (cudart, cuBLAS, cuRAND, cuFFT) and
+  **cuDNN 9**, discoverable on `PATH` (Windows) or `LD_LIBRARY_PATH` / the linker's search
+  path (Linux) **at run time**. NVIDIA's libraries are not bundled in any download. Building
+  the GPU binary yourself does *not* need the CUDA toolkit or a GPU (measured: the build
+  succeeds on a machine with neither); only *running* it does. See
+  [GPU acceleration](#gpu-acceleration) for exact steps and what happens if a library is
   missing (a loud, non-zero-exit error — never a silent fallback to CPU).
 - **Either way:** the model files (~763 MB total) are downloaded once into a per-user cache
   directory the first time you run `panel-ocr models download` — see
@@ -141,22 +153,32 @@ tunable option and its default value.
 ## GPU acceleration
 
 Every stage that touches an ONNX model — the text detector, OCR, and LaMa inpainting — has
-a real, measured CUDA execution path. It is **opt-in and not in the prebuilt binaries**:
-you build it yourself.
+a real, measured CUDA execution path. It is **opt-in**: it needs the GPU build (the
+`-cuda` release archive, or one you build yourself) **and** `device = "cuda"` in your
+profile. The normal `-onnx` download never touches the GPU.
 
-**1. Install the prerequisites** (see [Prerequisites](#prerequisites)): an NVIDIA GPU, the
-CUDA 12.x toolkit, and cuDNN 9. Make sure cuDNN's `bin`/`lib` directory is on `PATH` (Windows)
-or your linker's search path (Linux) — the CUDA toolkit installer normally puts itself on
-`PATH` already, but cuDNN is usually a separate download you place and path yourself.
+**1. Install the prerequisites** (see [Prerequisites](#prerequisites)): an NVIDIA GPU with a
+current driver, the CUDA 12.x runtime libraries, and cuDNN 9. Make sure their `bin`/`lib`
+directories are on `PATH` (Windows) or `LD_LIBRARY_PATH` / your linker's search path (Linux)
+— cuDNN is usually a separate download you place and path yourself.
 
-**2. Build with the `cuda` feature:**
+**2. Get the GPU binary — either:**
 
-```
-cargo build --release --features cuda -p pc-cli
-```
+- **Download the `-cuda` archive** from the
+  [Releases page](https://github.com/ducphamhoang/panel-ocr/releases) (Linux or Windows
+  x86_64). Unpack it and **keep the `libonnxruntime_providers_*.so` files (Windows:
+  `onnxruntime_providers_*.dll`) in the same folder as the `panel-ocr` executable** — it
+  loads them from there. It runs on CPU too. `README-GPU.txt` in the archive repeats these
+  requirements.
+- **Or build it yourself** (any platform `ort` ships a CUDA distribution for):
 
-This pulls a prebuilt CUDA execution-provider distribution (~82 MB) at build time — no
-GPU needed to *build*, only to *run*.
+  ```
+  cargo build --release --features cuda -p pc-cli
+  ```
+
+  This pulls a prebuilt CUDA execution-provider distribution (~82 MB) at build time. No GPU
+  and no CUDA toolkit are needed to *build*, only to *run*. The provider libraries land
+  next to the binary in `target/release/`; keep them together if you copy it elsewhere.
 
 **3. Set `device = "cuda"` in your profile:**
 
@@ -168,8 +190,10 @@ device = "cuda"
 then run `panel-ocr clean --profile-path your-profile.toml ...` as usual. Everything else
 about the command line is identical to the CPU case.
 
-**What happens if CUDA can't actually register** (missing cuDNN, no GPU, driver too old):
-a loud, non-zero-exit error naming the problem — **never** a silent fallback to CPU. This
+**What happens if CUDA can't actually register** (missing cuDNN or another CUDA library, no
+GPU, driver too old, provider files not next to the executable): a loud, non-zero-exit error
+naming the problem — e.g. `Failed to load library …/libonnxruntime_providers_cuda.so with
+error: libcublasLt.so.12: cannot open shared object file` — **never** a silent fallback to CPU. This
 project treats a silent GPU→CPU downgrade as a defect, not a convenience.
 
 **What to actually expect, measured on real pages, not estimated:**
@@ -234,19 +258,23 @@ cargo test --workspace
 Supported platforms: Linux, macOS and Windows for the default feature tier. The optional
 `onnx` tier (real detection/OCR/inpainting) is verified in CI on Linux and macOS; on
 Windows it builds but is not yet CI-verified (§16.33 item 10). The `cuda` feature builds on
-any platform `ort` ships a CUDA distribution for (see [GPU acceleration](#gpu-acceleration))
-but is not part of CI or the release matrix.
+any platform `ort` ships a CUDA distribution for (see [GPU acceleration](#gpu-acceleration));
+the release workflow publishes it as the separate `-cuda` archive for Linux and Windows
+x86_64. CI never *runs* it (hosted runners have no GPU), so GPU execution is verified by
+hand on a real NVIDIA machine, not by CI.
 
 ## FAQ
 
-**Do I need a GPU?** No. CPU is the default, fully supported, and what every prebuilt
-binary runs. GPU is an optional, build-it-yourself speedup for batches — see
-[GPU acceleration](#gpu-acceleration).
+**Do I need a GPU?** No. CPU is the default and fully supported, and it is all the `-onnx`
+download ever uses. GPU is an optional speedup for batches, shipped as a separate `-cuda`
+download — see [GPU acceleration](#gpu-acceleration).
 
-**Why isn't GPU support in the downloaded binary?** It needs a CUDA toolkit and cuDNN
-installed on the machine that *builds* it, and GitHub's hosted CI runners don't have
-either preinstalled or a GPU to verify against. Nothing prevents adding it later; it just
-isn't there today. Build it yourself with `--features cuda` if you want it.
+**Why is GPU a separate download instead of one binary that does both?** The GPU build
+carries the roughly 109 MB CUDA provider library and needs NVIDIA's CUDA libraries installed
+to start a GPU run, so folding it into the main download would make everyone pay for it.
+The `-cuda` build still runs on CPU, so it is a safe pick if you are unsure whether your
+machine's CUDA setup is complete — but it is several times larger. There is also no macOS GPU
+build, since `ort` ships no CUDA distribution for macOS.
 
 **How much faster is GPU, really?** On a single page, often *not* faster — see the timing
 caveats in [GPU acceleration](#gpu-acceleration). On a real 10-page batch we measured, GPU
@@ -282,8 +310,8 @@ environment wouldn't help.
 
 **What platforms are supported?** Linux, macOS (Intel + Apple Silicon), and Windows for the
 default feature tier. The `onnx` tier (real models) is CI-verified on Linux and macOS;
-on Windows it builds but isn't yet CI-verified. GPU is Linux/Windows-with-an-NVIDIA-card,
-build-from-source only, on any platform `ort` ships a CUDA distribution for.
+on Windows it builds but isn't yet CI-verified. GPU needs an NVIDIA card on Linux or Windows
+x86_64, via the separate `-cuda` download (Windows build unverified) or a build from source.
 
 ## Roadmap
 

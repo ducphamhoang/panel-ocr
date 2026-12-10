@@ -781,8 +781,11 @@ const PRESENT: &[Site] = &[
         //   → 357 (2026-08-17, v1.6.0 release: added a "### v1.6 — done" roadmap section
         //     above this point, +12 net lines; re-derived by content, single occurrence
         //     confirmed).
+        //   → 385 (2026-12-10, GPU (`-cuda`) release archives documented: Installing,
+        //     Prerequisites, GPU acceleration and FAQ grew by +28 net lines above this point;
+        //     the v2 heading is unchanged content. Re-derived by content: exactly one hit.)
         path: "README.md",
-        line: 357,
+        line: 385,
         text: "### v2",
     },
     Site {
@@ -796,8 +799,11 @@ const PRESENT: &[Site] = &[
         //   → 112 (2026-08-11, fix round (brief BRIEF_INPAINT_STANDALONE_FIXES.md): M5/M6/
         //     L10 added six net lines to the `inpaint` paragraph above this point; re-derived
         //     by content, single occurrence confirmed).
+        //   → 124 (2026-12-10, GPU (`-cuda`) release archives documented: the Installing and
+        //     Prerequisites sections grew by +12 net lines above this point. Re-derived by
+        //     content: exactly one hit.)
         path: "README.md",
-        line: 112,
+        line: 124,
         text: "### Opting out of the default refinement and inpainting",
     },
     Site {

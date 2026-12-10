@@ -11,6 +11,19 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
 
 ## [Unreleased]
 
+### Added
+- **GPU (NVIDIA CUDA) release archives.** Tagged releases now also publish a separate
+  `…-cuda` archive for Linux and Windows x86_64 next to the existing CPU ones, which are
+  unchanged. It bundles the CUDA provider libraries (they must stay next to the executable)
+  and a `README-GPU.txt`; you still install the CUDA 12 runtime libraries and cuDNN 9
+  yourself and set `device = "cuda"`. Without a working CUDA setup it stops with an error
+  rather than falling back to CPU. No macOS GPU build exists (`ort` ships none). The Windows
+  `-cuda` archive is best-effort and unverified on real Windows GPU hardware.
+
+### Fixed
+- README wrongly said building the GPU binary needs the CUDA toolkit; it needs neither the
+  toolkit nor a GPU to build (only to run).
+
 ## [1.7.1] — 2026-12-04
 
 ### Fixed
