@@ -11,6 +11,8 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
 
 ## [Unreleased]
 
+## [1.8.0] — 2026-12-10
+
 ### Added
 - **GPU (NVIDIA CUDA) release archives.** Tagged releases now also publish a separate
   `…-cuda` archive for Linux and Windows x86_64 next to the existing CPU ones, which are
