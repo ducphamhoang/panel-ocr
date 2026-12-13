@@ -27,7 +27,7 @@
 
 use crate::onnx::{resize_bilinear_rgb, to_nchw};
 use image::RgbImage;
-use pc_core::{DetectedBlock, Rect, StageError};
+use pc_core::{BlockClassification, BlockKind, DetectedBlock, Rect, StageError};
 
 /// The model's square input side. The page is stretched to it (no letterbox).
 pub const ROUTER_INPUT_SIZE: u32 = 640;
@@ -85,6 +85,17 @@ impl RouteScores {
     /// The lenient rule: drop iff `tf >= 0.5` and `tf > tb`.
     pub fn drops_lenient(self) -> bool {
         self.tf >= DROP_MIN_OVERLAP && self.tf > self.tb
+    }
+
+    /// The block's kind (detect-kind, maintainer decision 2026-12-13): `FreeText` exactly when
+    /// [`Self::drops_lenient`] holds, `Balloon` otherwise -- including a block no detection
+    /// covers, which is cleaned as a balloon today.
+    pub fn kind(self) -> BlockKind {
+        if self.drops_lenient() {
+            BlockKind::FreeText
+        } else {
+            BlockKind::Balloon
+        }
     }
 }
 
@@ -174,6 +185,47 @@ pub fn route_blocks(blocks: Vec<DetectedBlock>, detections: &[BalloonDetection])
         }
     }
     routed
+}
+
+/// Classify every block of one page against the router's detections, in place: each block gets
+/// `Some(BlockClassification)` with its [`RouteScores::kind`] and both coverages. Order, rects
+/// and every other field are untouched.
+pub fn classify_blocks(blocks: &mut [DetectedBlock], detections: &[BalloonDetection]) {
+    for block in blocks {
+        let scores = route_scores(block.rect, detections);
+        block.classification = Some(BlockClassification {
+            kind: scores.kind(),
+            tb: scores.tb,
+            tf: scores.tf,
+        });
+    }
+}
+
+/// The lenient policy over already-classified blocks: reads the recorded `kind` (never
+/// re-derives it from the stored `tb`/`tf`). `FreeText` goes to `skipped_not_balloon` with the
+/// stored scores, everything else is kept; both lists keep the input order.
+///
+/// A block without a classification reaching here is a pipeline bug: refused with
+/// [`StageError::InvalidInput`], never silently kept or dropped.
+pub fn route_classified(blocks: Vec<DetectedBlock>) -> Result<RoutedBlocks, StageError> {
+    let mut routed = RoutedBlocks::default();
+    for block in blocks {
+        let Some(classification) = block.classification else {
+            return Err(StageError::InvalidInput(format!(
+                "block {:?} reached the balloon router policy without a classification",
+                block.rect
+            )));
+        };
+        match classification.kind {
+            BlockKind::FreeText => routed.skipped_not_balloon.push(SkippedBlock {
+                block,
+                tb: classification.tb,
+                tf: classification.tf,
+            }),
+            BlockKind::Balloon => routed.kept.push(block),
+        }
+    }
+    Ok(routed)
 }
 
 /// The model's inputs for `image`: stretched to 640x640 with the repo's pinned

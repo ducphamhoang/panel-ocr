@@ -30,6 +30,43 @@ pub struct DetectedBlock {
     pub confidence: f32,
     /// `mean(raw_mask within rect) / 255` — analytics/debug only.
     pub mask_coverage: f32,
+    /// Balloon/free-text kind decided once by the balloon router (detect-kind, ratification
+    /// pending). `None` on every run that does not classify; skipped when `None`, so such a
+    /// run's `#raw.json` is byte-identical to one written before the field existed, and an
+    /// older `#raw.json` (no key) still loads.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub classification: Option<BlockClassification>,
+}
+
+/// What a detected block is, for cleaning: exactly two values (maintainer decision,
+/// 2026-12-13). `FreeText` exactly when the lenient router rule would drop the block
+/// (`tf >= 0.5 && tf > tb`); everything else, including a block no router detection covers,
+/// is `Balloon` (it is cleaned as one today). Serialised `balloon` / `free_text`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum BlockKind {
+    Balloon,
+    FreeText,
+}
+
+impl BlockKind {
+    /// The one spelling used in `#raw.json` and in the report CSV.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Balloon => "balloon",
+            Self::FreeText => "free_text",
+        }
+    }
+}
+
+/// A block's kind plus the two router coverages that decided it (kept for diagnostics).
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct BlockClassification {
+    pub kind: BlockKind,
+    /// Max `text_bubble` coverage of the block.
+    pub tb: f64,
+    /// Max `text_free` coverage of the block.
+    pub tf: f64,
 }
 
 impl PageDataRaw {

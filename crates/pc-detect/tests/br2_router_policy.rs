@@ -32,6 +32,7 @@ fn block(x1: i32, y1: i32, x2: i32, y2: i32) -> DetectedBlock {
         language: None,
         confidence: 0.9,
         mask_coverage: 0.5,
+        classification: None,
     }
 }
 

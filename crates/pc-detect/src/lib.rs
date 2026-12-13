@@ -153,6 +153,7 @@ pub fn run(input: DetectInput, detector: &dyn TextDetector) -> Result<DetectOutp
                 language: yolo::class_to_language(block.class_index),
                 confidence: block.confidence,
                 mask_coverage: coverage,
+                classification: None,
             })
         })
         .collect::<Vec<_>>();

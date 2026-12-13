@@ -25,6 +25,7 @@ fn page_on_disk(dir: &Path) -> PageDataRaw {
             language: Some(Language::Japanese),
             confidence: 0.875,
             mask_coverage: 0.5,
+            classification: None,
         }],
     }
 }

@@ -26,8 +26,8 @@ pub mod page;
 pub mod stage;
 
 pub use analytics::{
-    DenoiseAnalytic, DetectAnalytic, MaskFittingAnalytic, OcrAnalytic, RemovedBox, RouterAnalytic,
-    SkippedNotBalloon,
+    DenoiseAnalytic, DetectAnalytic, MaskFittingAnalytic, OcrAnalytic, PageReport, RemovedBox,
+    ReportRow, RouterAnalytic, SkippedNotBalloon,
 };
 pub use error::StageError;
 pub use geometry::Rect;
@@ -35,7 +35,9 @@ pub use image_handle::ImageHandle;
 pub use language::{Language, RTL_BOX_ORDER_LANGUAGES};
 pub use mask_data::{MaskData, MaskRegionStats};
 pub use output::{Output, Step};
-pub use page::{DetectedBlock, MaskingRegion, PageData, PageDataRaw, TextBox};
+pub use page::{
+    BlockClassification, BlockKind, DetectedBlock, MaskingRegion, PageData, PageDataRaw, TextBox,
+};
 pub use stage::Stage;
 
 /// spec §2: every top-level persisted struct carries `schema_version` as its first

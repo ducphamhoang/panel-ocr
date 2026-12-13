@@ -35,6 +35,7 @@ pub fn block(rect: Rect, language: Option<Language>) -> DetectedBlock {
         // formatting when a page is serialized.
         confidence: 0.875,
         mask_coverage: 0.5,
+        classification: None,
     }
 }
 

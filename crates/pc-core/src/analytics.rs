@@ -1,7 +1,7 @@
 //! spec §2.7. These are reporting records, never control flow: a dropped box or an
 //! unfitted mask is recorded here, not raised as a `StageError` (§2.9, §5.6).
 
-use crate::geometry::Rect;
+use crate::{geometry::Rect, page::BlockKind};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
@@ -70,4 +70,22 @@ pub struct SkippedNotBalloon {
     pub tb: f64,
     /// Max `text_free` coverage.
     pub tf: f64,
+}
+
+/// detect-kind (ratification pending) -- one row of the `clean --report` CSV: a reported box in
+/// ORIGINAL image coordinates of the user's input, its OCR text (empty when the report's read
+/// failed), and its kind.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ReportRow {
+    pub rect: Rect,
+    pub text: String,
+    pub kind: BlockKind,
+}
+
+/// detect-kind (ratification pending) -- every report row of one input page, in row order.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PageReport {
+    /// The user's input file; the CSV writes its file name only.
+    pub original: PathBuf,
+    pub rows: Vec<ReportRow>,
 }
