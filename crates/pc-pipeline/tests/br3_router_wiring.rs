@@ -544,12 +544,15 @@ fn a_page_whose_every_block_is_routed_out_is_a_no_text_skip_exported_untouched()
 // ------------------------------------------------------------------ failure classes
 
 #[test]
-// Brief T4 / Fable §6(a) ("router inference error = per-image `Failed` at `Step::Preprocess`";
-// cookbook rule 4): in a two-page batch where the router errs on one page (64x96) only, that
-// page is `Failed { step: Preprocess }`, the other (64x64) completes, and the batch exits 2.
-// Red if mapped to RunFatal (the batch would exit 1), to `Step::Detect`, or swallowed (both
+// Brief T4 / Fable §6(a) (router inference error = per-image `Failed`; cookbook rule 4), with
+// the step AMENDED by Fable's detect-kind ruling 1(c) (2026-12-13, §16.60 pending ratification;
+// frozen-test exit 2, joint decision = that ruling): classification is now part of producing
+// the detect result, so the label is `Step::Detect` (was `Step::Preprocess`, §16.59 item 6).
+// In a two-page batch where the router errs on one page (64x96) only, that page is
+// `Failed { step: Detect }`, the other (64x64) completes, and the batch exits 2.
+// Red if mapped to RunFatal (the batch would exit 1), to `Step::Preprocess`, or swallowed (both
 // pages would complete).
-fn a_router_inference_error_fails_only_that_page_at_the_preprocess_step() {
+fn a_router_inference_error_fails_only_that_page_at_the_detect_step() {
     let dir = tempfile::tempdir().unwrap();
     let inputs = dir.path().join("in");
     std::fs::create_dir_all(&inputs).unwrap();
@@ -566,8 +569,8 @@ fn a_router_inference_error_fails_only_that_page_at_the_preprocess_step() {
     for outcome in &summary.outcomes {
         if outcome.original() == &bad {
             match outcome {
-                ImageOutcome::Failed { step, .. } => assert_eq!(*step, Step::Preprocess),
-                other => panic!("expected Failed at Preprocess, got {other:?}"),
+                ImageOutcome::Failed { step, .. } => assert_eq!(*step, Step::Detect),
+                other => panic!("expected Failed at Detect, got {other:?}"),
             }
         } else {
             assert_eq!(outcome.original(), &good);
@@ -606,11 +609,14 @@ fn lenient_without_an_injected_router_is_run_fatal_at_preprocess_whatever_the_pa
 // ------------------------------------------------------------------ resume
 
 #[test]
-// Fable §1 ("a `--skip-text-detection` resume re-runs the router"; plan RT5-10 first half):
-// a lenient run, then a lenient `--skip-text-detection` resume with a fresh router: the
-// resumed run calls the router once, on the cached unfiltered blocks, and its `#clean.json`
-// still lacks A. Red if resuming skips routing (A would come back).
-fn skip_text_detection_reruns_the_router_on_the_cached_blocks() {
+// Fable §1 (a `--skip-text-detection` resume routes the cached blocks again; plan RT5-10 first
+// half), with the router-call count AMENDED by Fable's detect-kind ruling 1(b) (2026-12-13,
+// §16.60 pending ratification; frozen-test exit 2, joint decision = that ruling): the lenient
+// first run records every block's kind in `#raw.json`, and a resume TRUSTS a fully classified
+// cache, so the resumed run applies the policy to the cached unfiltered blocks with 0 router
+// calls (was 1, §16.59 item 4), and its `#clean.json` still lacks A. Red if resuming skips the
+// policy (A would come back) or re-runs the router on a fully classified cache.
+fn skip_text_detection_reapplies_the_policy_to_the_cached_kinds_without_a_router_call() {
     let dir = tempfile::tempdir().unwrap();
     let first_router = a_free_b_bubble();
     let first = run(
@@ -632,7 +638,7 @@ fn skip_text_detection_reruns_the_router_on_the_cached_blocks() {
         |options| options.skips.text_detection = true,
     );
     assert!(second.outcome.is_completed(), "{:?}", second.outcome);
-    assert_eq!(second_router.calls(), 1);
+    assert_eq!(second_router.calls(), 0);
     assert_eq!(raw_rects(&second), vec![A, B]);
     let clean = clean_rects(&second);
     assert!(clean.iter().all(|r| !overlaps(r, &A)), "{clean:?}");

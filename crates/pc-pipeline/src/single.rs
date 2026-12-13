@@ -11,13 +11,13 @@
 
 use crate::cache::CachePaths;
 use crate::checkpoint;
-use crate::ctx::PipelineCtx;
+use crate::ctx::{PipelineCtx, ReportSink};
 use crate::options::{Checkpointing, PipelineOptions};
 use crate::outcome::{ImageAnalytics, ImageOutcome, PipelineError, SkipReason};
 use pc_config::BalloonRouterMode;
 use pc_core::{
-    ImageHandle, OcrAnalytic, Output, PageDataRaw, RouterAnalytic, SkippedNotBalloon, Stage,
-    StageError, Step,
+    DetectedBlock, ImageHandle, OcrAnalytic, Output, PageData, PageDataRaw, PageReport, ReportRow,
+    RouterAnalytic, SkippedNotBalloon, Stage, StageError, Step, TextBox,
 };
 use pc_denoise::{DenoiseDests, DenoiseInput, DenoiseOutput, DenoiseStage};
 use pc_detect::router::BalloonRouter;
@@ -256,6 +256,11 @@ pub struct ChainOutputs {
     pub analytics: ImageAnalytics,
     /// The per-path §5 item 6 `no_text_for` decision for this image or strip segment.
     pub no_text: bool,
+    /// detect-kind (DK-4, ratification pending): the report rows of this image or strip
+    /// segment, in ORIGINAL coordinates of the image `run_stages` was given (segment-local for
+    /// a strip segment; the split path shifts them). `Some` iff `ctx.report` is set on a
+    /// `clean` run; never recorded by `run_stages` itself.
+    pub report: Option<Vec<ReportRow>>,
 }
 
 /// spec §4.3 — stages 1–4 for one image, with **no** export.
@@ -281,11 +286,26 @@ pub struct ChainOutputs {
 ///      preprocessing (not resumed at mask or later), the detect stage's blocks are routed at
 ///      the head of the NON-resumed preprocess arm -- after `#raw.json` and the raw mask are
 ///      written (they keep every detected block), before `PreprocessStage` -- so
-///      `#clean.json` is the first checkpoint that reflects routing, and a
-///      `--skip-text-detection` resume routes the cached blocks again. The router gets the
-///      BASE image, so its boxes are in block coordinates. `lenient` with no router in `ctx`
-///      is `RunFatal` at `Step::Preprocess`, checked before any page-dependent work; a router
-///      error is a per-image `Failed` at `Step::Preprocess`. `off` never touches `ctx.router`.
+///      `#clean.json` is the first checkpoint that reflects routing. The policy reads each
+///      block's stored kind (`route_classified`); no inference happens at routing. `lenient`
+///      with no router in `ctx` is `RunFatal` at `Step::Preprocess`, checked before any
+///      page-dependent work. `off` without a report never touches `ctx.router`.
+///   6. detect-kind (DK-4, ratification pending; Fable detect-kind ruling 1(a)-(c) and the
+///      shared-detect ruling's predicate): when `needs_kind = !preprocess_resumed &&
+///      (ctx.report.is_some() || (!performing_ocr && lenient))`, every block's kind is
+///      classified ONCE per page, between `DetectStage::run` and the `#raw.json` write (so the
+///      detect checkpoint carries it): one `detect_balloons` on the BASE image, none on a page
+///      with no block. On a `--skip-text-detection` resume a cache whose every block carries a
+///      kind is TRUSTED (no inference); otherwise all blocks are classified in memory with one
+///      inference and the cache is not rewritten. A classification failure is a per-image
+///      `Failed` at `Step::Detect` on both paths. `needs_kind` with no router, a report with no
+///      OCR factory, and a report on a run resumed at mask or later are `RunFatal` at
+///      `Step::Preprocess`, before any page-dependent work. Runs that do not need kind are
+///      byte-identical to before (no router call, no `classification` key).
+///   7. detect-kind (DK-4): with `ctx.report` on a `clean` run, [`ChainOutputs::report`]
+///      holds the page's rows (see `report_rows_for_page`). Building them never changes
+///      `#clean.json`, the masks or the exported pixels. On an `ocr` run the rows are task
+///      SD-3's and are not built here.
 pub fn run_stages(
     original: &Path,
     cache: Option<&CachePaths>,
@@ -297,9 +317,13 @@ pub fn run_stages(
     let source = ImageHandle::from_path(original);
     let mut analytics = ImageAnalytics::default();
 
-    // §16.59 (pending ratification): resolved before any page-dependent work, so the
-    // "lenient but no router injected" refusal cannot depend on the page's content.
-    let router = balloon_router_for(options, flags.preprocess, ctx)?;
+    // §16.59 (pending ratification) + detect-kind (DK-4): resolved before any page-dependent
+    // work, so none of the refusals can depend on the page's content. Order: the lenient
+    // refusal first (its message is unchanged), then the report's own needs, then the router
+    // that classification needs.
+    let routes = balloon_policy_applies(options, flags.preprocess, ctx)?;
+    let report_sink = report_sink_for(flags.preprocess, ctx)?;
+    let classifier = classifier_for(options, flags.preprocess, report_sink, ctx)?;
 
     let raw = if flags.text_detection {
         let Some(cache) = cache else {
@@ -310,8 +334,21 @@ pub fn run_stages(
                 )),
             ));
         };
-        checkpoint::read_page_raw(&cache.for_output(Output::RawJson))
-            .map_err(|error| (Step::Detect, PipelineError::Stage(error)))?
+        let mut raw = checkpoint::read_page_raw(&cache.for_output(Output::RawJson))
+            .map_err(|error| (Step::Detect, PipelineError::Stage(error)))?;
+        // Fable detect-kind ruling 1(b): a fully classified cache is trusted; otherwise every
+        // block is classified in memory (one inference) and the cache is NOT rewritten.
+        if let Some(router) = classifier {
+            if raw
+                .blocks
+                .iter()
+                .any(|block| block.classification.is_none())
+            {
+                classify_page(&mut raw, router)
+                    .map_err(|error| (Step::Detect, PipelineError::Stage(error)))?;
+            }
+        }
+        raw
     } else {
         let detector = ctx.detectors.detector_for(original).map_err(|error| {
             // Fatality is declared by the provider, never inferred from the `StageError`
@@ -340,13 +377,22 @@ pub fn run_stages(
             detector.as_ref(),
         )
         .map_err(|error| (Step::Detect, PipelineError::Stage(error)))?;
-        if let Some(cache) = cache {
-            checkpoint::write_page_raw(&output.page, &cache.for_output(Output::RawJson))
+        let mut page = output.page;
+        // Fable detect-kind ruling 1(a)/(c): classified once, before the detect checkpoint is
+        // written, so `#raw.json` carries every block's kind; a failure is part of producing
+        // the detect result (`Step::Detect`) and leaves no `#raw.json` for this page.
+        if let Some(router) = classifier {
+            classify_page(&mut page, router)
                 .map_err(|error| (Step::Detect, PipelineError::Stage(error)))?;
         }
-        analytics.detect = Some(output.analytics.clone());
-        output.page
+        if let Some(cache) = cache {
+            checkpoint::write_page_raw(&page, &cache.for_output(Output::RawJson))
+                .map_err(|error| (Step::Detect, PipelineError::Stage(error)))?;
+        }
+        analytics.detect = Some(output.analytics);
+        page
     };
+    let mut report = None;
 
     let page = if flags.preprocess {
         let Some(cache) = cache else {
@@ -361,10 +407,15 @@ pub fn run_stages(
             .map_err(|error| (Step::Preprocess, PipelineError::Stage(error)))?
     } else {
         let mut raw = raw;
-        if let Some(router) = router {
-            let report = route_page(original, &mut raw, router)
+        // The report joins kinds over EVERY classified block, so keep them before routing
+        // moves the free-text ones out.
+        let classified_blocks = report_sink.is_some().then(|| raw.blocks.clone());
+        let mut routed_out = Vec::new();
+        if routes {
+            let (router_report, skipped) = route_page(original, &mut raw)
                 .map_err(|error| (Step::Preprocess, PipelineError::Stage(error)))?;
-            analytics.router = Some(report);
+            analytics.router = Some(router_report);
+            routed_out = skipped;
         }
         let output = PreprocessStage::run(
             PreprocessInput {
@@ -381,6 +432,15 @@ pub fn run_stages(
                 .map_err(|error| (Step::Preprocess, PipelineError::Stage(error)))?;
         }
         analytics.ocr = output.ocr_analytic.clone();
+        if let (Some(blocks), false) = (classified_blocks, options.performing_ocr) {
+            let factory = ctx
+                .ocr
+                .expect("report_sink_for refuses a report without an OCR factory");
+            report = Some(
+                report_rows_for_page(&output.page, &blocks, routed_out, options, factory)
+                    .map_err(|error| (Step::Preprocess, PipelineError::Stage(error)))?,
+            );
+        }
         output.page
     };
     let no_text = no_text_for(
@@ -402,6 +462,7 @@ pub fn run_stages(
             sources: ExportSources::default(),
             analytics,
             no_text,
+            report: None,
         });
     }
 
@@ -478,31 +539,90 @@ pub fn run_stages(
         sources: export_sources(Some(&mask), denoise.as_ref(), inpaint.as_ref()),
         analytics,
         no_text,
+        report,
     })
 }
 
-/// §16.59 (pending ratification) — the balloon router this `run_stages` call must apply, if
-/// any. `None` when the key is `off` (`ctx.router` is then never read), on an `ocr` run (the
-/// key is a cleaning policy), and on a run resumed at mask or later (`preprocess_resumed`:
-/// routing's effect is already in the cached `#clean.json`). Otherwise the injected router,
-/// or `RunFatal` at `Step::Preprocess` when none was injected: no image could satisfy the key,
-/// and routing nothing would be the opt-in silently doing nothing.
-fn balloon_router_for<'a>(
+/// §16.59 (pending ratification) — whether this `run_stages` call applies the lenient policy.
+/// `false` when the key is `off`, on an `ocr` run (the key is a cleaning policy), and on a run
+/// resumed at mask or later (`preprocess_resumed`: routing's effect is already in the cached
+/// `#clean.json`). Otherwise `true`, or `RunFatal` at `Step::Preprocess` when no router was
+/// injected: no image could satisfy the key, and routing nothing would be the opt-in silently
+/// doing nothing. (Since DK-4 the policy itself reads stored kinds; the router is what
+/// classification needs, and this refusal keeps its message and step.)
+fn balloon_policy_applies(
     options: &PipelineOptions,
     preprocess_resumed: bool,
-    ctx: &PipelineCtx<'a>,
-) -> Result<Option<&'a dyn BalloonRouter>, (Step, PipelineError)> {
+    ctx: &PipelineCtx<'_>,
+) -> Result<bool, (Step, PipelineError)> {
     let routes = options.profile.text_detector.balloon_router == BalloonRouterMode::Lenient
         && !options.performing_ocr
         && !preprocess_resumed;
-    if !routes {
+    if routes && ctx.router.is_none() {
+        return Err((
+            Step::Preprocess,
+            PipelineError::RunFatal(StageError::Model(
+                "text_detector.balloon_router is \"lenient\" but no balloon router was \
+                 provided to the pipeline"
+                    .into(),
+            )),
+        ));
+    }
+    Ok(routes)
+}
+
+/// detect-kind (DK-4, ratification pending) — the report sink, if the caller injected one,
+/// after the two content-independent refusals a report needs (both `RunFatal` at
+/// `Step::Preprocess`, Fable detect-kind ruling 1(c)): a run resumed at mask or later (its
+/// boxes would come from a cached `#clean.json` with no kind and no text), and no OCR factory
+/// (a report row's text is read even when the profile's `ocr_enabled` is false).
+fn report_sink_for<'a>(
+    preprocess_resumed: bool,
+    ctx: &PipelineCtx<'a>,
+) -> Result<Option<&'a dyn ReportSink>, (Step, PipelineError)> {
+    let Some(sink) = ctx.report else {
+        return Ok(None);
+    };
+    let refuse = |message: &str| {
+        Err((
+            Step::Preprocess,
+            PipelineError::RunFatal(StageError::Model(message.into())),
+        ))
+    };
+    if preprocess_resumed {
+        return refuse(
+            "a report needs this run's own preprocessing; it cannot be built from a run \
+             resumed at the mask step or later",
+        );
+    }
+    if ctx.ocr.is_none() {
+        return refuse("a report needs an OCR engine, but none was provided to the pipeline");
+    }
+    Ok(Some(sink))
+}
+
+/// detect-kind (DK-4, ratification pending) — the router that classifies this run's blocks,
+/// iff `needs_kind = !preprocess_resumed && (report || (!performing_ocr && lenient))`
+/// (shared-detect ruling, DK-4 predicate). `needs_kind` with no router injected is `RunFatal`
+/// at `Step::Preprocess`, content-independent (Fable detect-kind ruling 1(b): required even if
+/// every page turns out to be trusted from its cache).
+fn classifier_for<'a>(
+    options: &PipelineOptions,
+    preprocess_resumed: bool,
+    report_sink: Option<&dyn ReportSink>,
+    ctx: &PipelineCtx<'a>,
+) -> Result<Option<&'a dyn BalloonRouter>, (Step, PipelineError)> {
+    let lenient = options.profile.text_detector.balloon_router == BalloonRouterMode::Lenient;
+    let needs_kind =
+        !preprocess_resumed && (report_sink.is_some() || (!options.performing_ocr && lenient));
+    if !needs_kind {
         return Ok(None);
     }
     ctx.router.map(Some).ok_or_else(|| {
         (
             Step::Preprocess,
             PipelineError::RunFatal(StageError::Model(
-                "text_detector.balloon_router is \"lenient\" but no balloon router was \
+                "a report needs each block's balloon/free-text kind, but no balloon router was \
                  provided to the pipeline"
                     .into(),
             )),
@@ -510,16 +630,28 @@ fn balloon_router_for<'a>(
     })
 }
 
+/// detect-kind (DK-4) — classify every block of `raw` in place with ONE router inference on
+/// the page's BASE image (the frame `raw.blocks` live in). No inference on a page with no
+/// block. Any error depends on this image, so the caller fails only this image.
+fn classify_page(raw: &mut PageDataRaw, router: &dyn BalloonRouter) -> Result<(), StageError> {
+    if raw.blocks.is_empty() {
+        return Ok(());
+    }
+    let base = raw.base_image.load()?.to_rgb8();
+    let detections = router.detect_balloons(&base)?;
+    pc_detect::router::classify_blocks(&mut raw.blocks, &detections);
+    Ok(())
+}
+
 /// §16.59 (pending ratification) — apply the lenient rule to `raw.blocks` in place and report
-/// what was taken out. No inference on a page with no block. The router is given the page's
-/// BASE image (the frame `raw.blocks` live in); reported rects are scaled back to ORIGINAL
-/// image coordinates like `RemovedBox` (§2.7, §9.3 step 7). Any error (base image unreadable,
-/// router inference) depends on this image, so the caller fails only this image.
+/// what was taken out. Since DK-4 the rule reads each block's STORED kind
+/// (`route_classified`, Fable detect-kind ruling 1(b)): no inference here. Reported rects are
+/// scaled back to ORIGINAL image coordinates like `RemovedBox` (§2.7, §9.3 step 7). Also
+/// returns the routed-out blocks themselves (base space), for the report.
 fn route_page(
     original: &Path,
     raw: &mut PageDataRaw,
-    router: &dyn BalloonRouter,
-) -> Result<RouterAnalytic, StageError> {
+) -> Result<(RouterAnalytic, Vec<DetectedBlock>), StageError> {
     let blocks_in = raw.blocks.len();
     let mut report = RouterAnalytic {
         path: original.to_path_buf(),
@@ -527,22 +659,114 @@ fn route_page(
         skipped_not_balloon: Vec::new(),
     };
     if blocks_in == 0 {
-        return Ok(report);
+        return Ok((report, Vec::new()));
     }
-    let base = raw.base_image.load()?.to_rgb8();
-    let detections = router.detect_balloons(&base)?;
-    let routed = pc_detect::router::route_blocks(std::mem::take(&mut raw.blocks), &detections);
+    let routed = pc_detect::router::route_classified(std::mem::take(&mut raw.blocks))?;
     raw.blocks = routed.kept;
+    let mut routed_out = Vec::with_capacity(routed.skipped_not_balloon.len());
     report.skipped_not_balloon = routed
         .skipped_not_balloon
         .into_iter()
-        .map(|skipped| SkippedNotBalloon {
-            rect: pc_preprocess::scale_to_original(skipped.block.rect, raw.scale),
-            tb: skipped.tb,
-            tf: skipped.tf,
+        .map(|skipped| {
+            let rect = pc_preprocess::scale_to_original(skipped.block.rect, raw.scale);
+            routed_out.push(skipped.block);
+            SkippedNotBalloon {
+                rect,
+                tb: skipped.tb,
+                tf: skipped.tf,
+            }
         })
         .collect();
-    Ok(report)
+    Ok((report, routed_out))
+}
+
+/// detect-kind (DK-4, ratification pending; Fable detect-kind ruling 2) — the report rows of
+/// one page (or strip segment), in reading order, rects in ORIGINAL coordinates of that image:
+///   * cleaned rows = this run's own final text boxes (`page.text_boxes`, what `#clean.json`
+///     holds and what is masked), kind joined over EVERY classified block of the page;
+///   * under lenient, routed-out rows = `PreprocessStage::run` over the routed-out blocks
+///     ALONE (same config and OCR factory, so size filter, merge, padding and blacklist treat
+///     them as if they had been cleaned), kind joined over those blocks only, so always
+///     `free_text`; nothing of that run is cached or reaches `#clean.json`.
+///
+/// Accepted limitation (maintainer, 2026-12-13, quoted in Fable's ruling addendum): because the
+/// two lists are preprocessed separately, under lenient this box list can differ from the
+/// `off`/`ocr` box list where a free-text block and a kept block contain each other's centres;
+/// clean's masks are unaffected. No machinery forces the lists equal.
+///
+/// Order: one reading-order sort over both lists (§9.3 step 6's key and direction, the page
+/// language taken from the cleaned page, or from the routed-out page when nothing is cleaned);
+/// stable, so equal keys keep cleaned rows first. Text: one [`crate::report::read_box_text`]
+/// per row, read from the BASE image.
+fn report_rows_for_page(
+    page: &PageData,
+    classified_blocks: &[DetectedBlock],
+    routed_out: Vec<DetectedBlock>,
+    options: &PipelineOptions,
+    factory: &dyn pc_ocr::OcrEngineFactory,
+) -> Result<Vec<ReportRow>, StageError> {
+    let config = &options.profile.preprocessor;
+    let mut page_language = page.page_language;
+    let mut entries: Vec<(TextBox, &[DetectedBlock])> = page
+        .text_boxes
+        .iter()
+        .map(|text_box| (text_box.clone(), classified_blocks))
+        .collect();
+    if !routed_out.is_empty() {
+        let routed_page = PreprocessStage::run(
+            PreprocessInput {
+                schema_version: pc_core::SCHEMA_VERSION,
+                page: PageDataRaw {
+                    schema_version: page.schema_version,
+                    original_path: page.original_path.clone(),
+                    base_image: page.base_image.clone(),
+                    raw_mask: page.raw_mask.clone(),
+                    scale: page.scale,
+                    image_size: page.image_size,
+                    blocks: routed_out.clone(),
+                },
+                config: config.clone(),
+                performing_ocr: options.performing_ocr,
+            },
+            Some(factory),
+        )?
+        .page;
+        if page.text_boxes.is_empty() {
+            page_language = routed_page.page_language;
+        }
+        entries.extend(
+            routed_page
+                .text_boxes
+                .iter()
+                .map(|text_box| (text_box.clone(), routed_out.as_slice())),
+        );
+    }
+    if entries.is_empty() {
+        return Ok(Vec::new());
+    }
+    let right_to_left = pc_preprocess::is_right_to_left(config.reading_order, page_language);
+    entries.sort_by(|(a, _), (b, _)| {
+        pc_preprocess::sort_key(a.rect, right_to_left)
+            .total_cmp(&pc_preprocess::sort_key(b.rect, right_to_left))
+    });
+
+    // One base-image load for every read of this page.
+    let read_page = PageDataRaw {
+        schema_version: page.schema_version,
+        original_path: page.original_path.clone(),
+        base_image: ImageHandle::from_memory(page.base_image.load()?.as_ref().clone()),
+        raw_mask: page.raw_mask.clone(),
+        scale: page.scale,
+        image_size: page.image_size,
+        blocks: Vec::new(),
+    };
+    entries
+        .iter()
+        .map(|(text_box, blocks)| {
+            let text = crate::report::read_box_text(text_box, &read_page, config, factory)?;
+            crate::report::report_row(text_box, blocks, page.scale, text)
+        })
+        .collect()
 }
 
 /// §16.59 (pending ratification), Fable ruling §6(c): a page whose every detected block was
@@ -622,7 +846,21 @@ pub fn process_image(
         Err((step, error)) => return failed(original_buf, step, error),
     };
 
+    // detect-kind (DK-4): recorded only once the page exported, whatever `outcome_for` makes of
+    // it -- a `Skipped { NoTextDetected }` page (e.g. every block routed out) still lists its
+    // rows, because a skipped outcome carries no analytics.
+    record_report(ctx, &original_buf, chain.report);
     outcome_for(original_buf, chain.no_text, files_written, chain.analytics)
+}
+
+/// detect-kind (DK-4) — hand one exported page's rows to the report sink, if both exist.
+fn record_report(ctx: &PipelineCtx<'_>, original: &Path, rows: Option<Vec<ReportRow>>) {
+    if let (Some(sink), Some(rows)) = (ctx.report, rows) {
+        sink.record(PageReport {
+            original: original.to_path_buf(),
+            rows,
+        });
+    }
 }
 
 /// spec §4.3's `[split?]` box + §13 row 26 — the **entry point a batch uses**.
@@ -703,7 +941,14 @@ pub fn process_image_with_splitting(
     let mut analytics = ImageAnalytics::default();
     let mut no_text = true;
     let mut any_eligible = false;
-    for segment in &manifest.segments {
+    // detect-kind (DK-4): the strip's report rows, in STRIP coordinates (each segment's rows
+    // shifted down by the row the segment starts at), recorded once after the merged export.
+    let mut strip_rows: Option<Vec<ReportRow>> = None;
+    for (index, segment) in manifest.segments.iter().enumerate() {
+        let segment_top = match index {
+            0 => 0,
+            _ => manifest.split_rows[index - 1],
+        };
         let segment_cache = CachePaths::discover(&options.cache_dir, segment)
             .ok()
             .flatten()
@@ -712,6 +957,11 @@ pub fn process_image_with_splitting(
             Ok(chain) => {
                 no_text &= chain.no_text;
                 merge_analytics(&mut analytics, chain.analytics, &original_buf);
+                if let Some(rows) = chain.report {
+                    strip_rows
+                        .get_or_insert_with(Vec::new)
+                        .extend(rows.into_iter().map(|row| shift_row_down(row, segment_top)));
+                }
                 let mut sources = chain.sources;
                 if sources.inpainted.is_some() {
                     any_eligible = true;
@@ -765,9 +1015,23 @@ pub fn process_image_with_splitting(
         options
     };
     match crate::strip::merged_strip_export(&manifest, &segment_sources, &export_options) {
-        Ok(output) => outcome_for(original_buf, no_text, output.files_written, analytics),
+        Ok(output) => {
+            record_report(ctx, &original_buf, strip_rows);
+            outcome_for(original_buf, no_text, output.files_written, analytics)
+        }
         Err(error) => failed(original_buf, Step::Export, error),
     }
+}
+
+/// detect-kind (DK-4) — a segment's report row moved into the strip's coordinates: a segment
+/// starting at strip row `top` is cut out of the original strip at that row, so its original
+/// coordinates shift by exactly `top` in y. Unlike `OcrAnalytic.removed`, which stays
+/// segment-local (§16.59 item 5).
+fn shift_row_down(mut row: ReportRow, top: u32) -> ReportRow {
+    let top = i32::try_from(top).unwrap_or(i32::MAX);
+    row.rect.y1 = row.rect.y1.saturating_add(top);
+    row.rect.y2 = row.rect.y2.saturating_add(top);
+    row
 }
 
 /// §16.12 item 6's `WARN`, hoisted so both entry points emit it exactly once.

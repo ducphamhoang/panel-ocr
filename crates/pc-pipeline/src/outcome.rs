@@ -56,7 +56,12 @@ pub struct ImageAnalytics {
     pub ocr: Option<OcrAnalytic>,
     pub mask_fitting: Vec<MaskFittingAnalytic>,
     pub denoise: Option<DenoiseAnalytic>,
-    /// §16.59 (pending ratification): `Some` iff the balloon router ran for this page.
+    /// §16.59 (pending ratification): `Some` iff the lenient balloon-router POLICY was applied
+    /// to this page (`balloon_router = "lenient"` on a `clean` run that ran preprocessing).
+    /// Since detect-kind (DK-4) this says nothing about router inference: the policy reads each
+    /// block's stored kind, so a `--skip-text-detection` resume of a fully classified cache has
+    /// `Some` with no router call, and a run with the key `off` that classifies only for a
+    /// report calls the router but leaves this `None`.
     pub router: Option<RouterAnalytic>,
 }
 

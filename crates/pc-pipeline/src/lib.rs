@@ -10,6 +10,7 @@
 //!   * `checkpoint` — typed JSON checkpoint read/write with the two validations
 //!   * `options`    — `Checkpointing`, `SkipFlags`, requested outputs, thread budget
 //!   * `outcome`    — `ImageOutcome`, `BatchSummary`, exit codes (§5.1, §5.5)
+//!   * `report`     — the report CSV's row function (detect-kind, ratification pending)
 //!   * `discovery`  — `<PATHS>...` → a deterministic image list
 //!   * `ctx`        — `DetectorProvider` (§16.12 item 3) and the injected OCR factory
 //!   * `single`     — the five-stage chain for one image, plus §4.3's `[split?]` branch
@@ -31,12 +32,16 @@ pub mod ctx;
 pub mod discovery;
 pub mod options;
 pub mod outcome;
+pub mod report;
 pub mod single;
 pub mod strip;
 
 pub use batch::{process_image_isolated, run_batch};
 pub use cache::{CachePaths, SEGMENT_INFIX, SPLITS_SUFFIX};
-pub use ctx::{DetectorProvider, InpainterProvider, PipelineCtx, SharedDetector};
+pub use ctx::{
+    CollectingReportSink, DetectorProvider, InpainterProvider, PipelineCtx, ReportSink,
+    SharedDetector,
+};
 pub use discovery::{expand_inputs, input_suffix, is_supported_input, SUPPORTED_INPUT_SUFFIXES};
 pub use options::{
     requested_outputs, resolve_threads, select_checkpointing, Checkpointing, PipelineOptions,
