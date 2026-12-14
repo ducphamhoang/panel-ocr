@@ -63,7 +63,11 @@ const MARKER: &str = "**SUPERSEDES:";
 // §16.59 raises it from 93 to 101 (2026-12-05, re-measured: with the constant still at 93 the gate
 // reported 101 found and exactly the eight §16.59 rows below as extra): one marker naming eight
 // targets, the spec sites the opt-in balloon router makes out of date.
-const EXPECTED_PARSED_CLAIMS: usize = 101;
+// §16.60 raises it from 101 to 106 (2026-12-14): one marker naming five targets, the spec sites the
+// 7-column `ocr --format csv`, the detect result's `kind` and the shared detect store make out of date.
+// The step-1a fresh reader's findings raise it from 106 to 111 (five more targets, listed at the end of
+// RATIFIED_SUPERSESSIONS).
+const EXPECTED_PARSED_CLAIMS: usize = 111;
 
 /// Claims whose declared sub-item identity must scope the target-side back-pointer independently.
 /// Most historical lettered claims retain §16.26 item 3(a)'s parent-item span. These two are pinned
@@ -530,6 +534,31 @@ const RATIFIED_SUPERSESSIONS: &[(&str, &str)] = &[
     ("16.59", "16.57 item 4"),
     ("16.59", "16.57 item 10"),
     ("16.59", "16.58 item 2"),
+    // §16.60's five markers (2026-12-14; detect once, the block `kind`, the detect store, the
+    // 7-column `ocr --format csv`, `ocr` on long strips). Each target keeps its text and carries a
+    // `**QUALIFIED by §16.60` line inside its own span: §2.4's `DetectedBlock` (one optional field,
+    // `classification`); §12.3 step 7's CSV header and §16.11 item 12's CSV bullet (`write_csv` is
+    // unchanged but no longer what `ocr --format csv` prints); §16.34 item 5's "skip an
+    // `OcrAnalytic` whose `removed` is empty" (a failed-read box is now a row of the new report);
+    // §16.59 item 4's placement, resume and "`ocr` never builds it" sentences. `("16.60", "2.4")`
+    // and `("16.60", "12.3")` are bare-section targets, as `("16.59", "2.7")` is. Raises
+    // EXPECTED_PARSED_CLAIMS from 101 to 106.
+    ("16.60", "2.4"),
+    ("16.60", "12.3"),
+    ("16.60", "16.11 item 12"),
+    ("16.60", "16.34 item 5"),
+    ("16.60", "16.59 item 4"),
+    // Five more §16.60 markers added by the step-1a fresh reader's findings (2026-12-14): the
+    // sites §16.60 makes out of date beyond the first five. §2.7 and §16.59 item 5 ("present only
+    // on a page the router ran on"), §16.11 item 11 ("The OCR report reads `OcrAnalytic.removed`"),
+    // §16.59 item 1 ("with `\"off\"` the router model is never resolved or read") and §16.59 item 6
+    // (the failure step and the run-fatal condition). `("16.60", "2.7")` is a bare-section target,
+    // as `("16.59", "2.7")` is. Raises EXPECTED_PARSED_CLAIMS from 106 to 111.
+    ("16.60", "2.7"),
+    ("16.60", "16.11 item 11"),
+    ("16.60", "16.59 item 1"),
+    ("16.60", "16.59 item 5"),
+    ("16.60", "16.59 item 6"),
 ];
 
 /// Every PROSE-form claim in the file today, measured at `87c74c6`. Layer B's pinned set.
