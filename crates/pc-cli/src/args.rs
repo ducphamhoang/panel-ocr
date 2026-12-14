@@ -319,10 +319,13 @@ pub enum CacheCommand {
         #[arg(long, value_name = "DIR", hide = true)]
         cache_dir: Option<PathBuf>,
     },
-    /// Delete cached files.
+    /// Delete cached files: with no flag, the per-image artifacts, the downloaded models and the
+    /// detect store.
     Clear {
+        /// Delete only the downloaded models (keeps the per-image artifacts and the detect store).
         #[arg(long)]
         models: bool,
+        /// Delete only the per-image artifacts and the detect store (keeps the downloaded models).
         #[arg(long)]
         images: bool,
         /// Cache directory override (spec §16.12 item 21).

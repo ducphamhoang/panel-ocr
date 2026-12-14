@@ -8,6 +8,7 @@
 //! X1); their signatures are frozen with the tests.
 
 pub mod args;
+pub mod detect_store;
 pub mod detector;
 pub mod inpainter;
 pub mod logging;
@@ -79,8 +80,9 @@ pub fn run(cli: Cli) -> i32 {
 ///      `pc_pipeline::run_batch`;
 ///   5. always print `BatchSummary::render()`; print the analytics tables unless
 ///      `--hide-analytics`; show an `indicatif` progress bar when stderr is a terminal;
-///   6. delete the cache dir afterwards unless `--keep-cache` (and never in Memory
-///      mode, where there is none);
+///   6. delete the per-run images dir (`{cache_root}/images`) afterwards unless `--keep-cache`
+///      (and never in Memory mode, where there is none). The detect store
+///      (`{cache_root}/detect-store`, task SD-2) is not part of it and outlives the run;
 ///   7. return `summary.exit_code()`.
 ///
 /// §16.59 (pending ratification): with `[text_detector] balloon_router = "lenient"` the balloon
@@ -150,13 +152,47 @@ pub fn run_clean_with_router_file(
     let mut profile = profile;
     profile.inpainter.inpainting_enabled = inpainting_enabled;
     let options = setup::build_clean_options(&args, profile, images.len(), &cache_root);
+    // Shared detect (task SD-2): wrapped AFTER the factory, provider and router are built, so
+    // every startup refusal keeps its order; the key config and device come from the FINAL
+    // profile, the one `options` carries.
+    let model_override = args
+        .model_path
+        .as_deref()
+        .or(options.profile.text_detector.model_path());
+    let stored_provider = detect_store::wrap_detector(
+        provider.as_ref(),
+        detect_store::store_for(
+            &args.detector,
+            model_override,
+            options.checkpointing,
+            args.no_cache,
+        ),
+        &cache_root,
+        &options.profile,
+    );
+    let provider: &dyn pc_pipeline::DetectorProvider = match &stored_provider {
+        Some(stored) => stored,
+        None => provider.as_ref(),
+    };
+    let stored_router = detect_store::wrap_router(
+        router.as_deref(),
+        options.checkpointing,
+        args.no_cache,
+        &cache_root,
+        router_file,
+        options.profile.general.device,
+    );
+    let router: Option<&dyn pc_detect::router::BalloonRouter> = match &stored_router {
+        Some(stored) => Some(stored),
+        None => router.as_deref(),
+    };
     run_pipeline(
         &images,
         options,
-        provider.as_ref(),
+        provider,
         ocr_factory.as_deref(),
         inpainter.as_deref(),
-        router.as_deref(),
+        router,
         !args.hide_analytics,
     )
 }
@@ -166,8 +202,27 @@ pub fn run_clean_with_router_file(
 ///
 /// `performing_ocr` stops the chain after preprocessing (see
 /// `pc_pipeline::process_image`), so the report — stdout or `--output FILE` — is the run's
-/// *only* product: `ocr` has no `--output-dir` and must never write cleaning artifacts.
+/// only user-facing product: `ocr` has no `--output-dir` and must never write cleaning
+/// artifacts. It does persist, like `clean`, the detector's model output in the shared detect
+/// store under `{cache_root}/detect-store` (task SD-2), so a later `clean` or `ocr` of the same
+/// page does not detect again; `cache clear` / `cache clear --images` remove it.
 pub fn run_ocr(args: OcrArgs) -> Result<i32> {
+    run_ocr_with_factory(args, &ocr::build_factory_for_engine)
+}
+
+/// The OCR factory builder `run_ocr` calls (always [`ocr::build_factory_for_engine`]).
+type OcrFactoryBuilder = dyn Fn(
+    &Path,
+    pc_core::device::Device,
+    pc_config::OcrEngine,
+) -> Result<Box<dyn pc_ocr::OcrEngineFactory>, pc_core::StageError>;
+
+/// [`run_ocr`] with the OCR factory builder injected (task SD-2). Not a second production path:
+/// `run_ocr` is exactly this with [`ocr::build_factory_for_engine`], called at the same point of
+/// the startup order. It exists so a test can drive a whole `ocr` run with a mock OCR engine
+/// (every real engine needs model files) and observe its use of the detect store.
+#[doc(hidden)]
+pub fn run_ocr_with_factory(args: OcrArgs, build_factory: &OcrFactoryBuilder) -> Result<i32> {
     let images = pc_pipeline::expand_inputs(&args.paths)?;
     ensure_inputs(&images)?;
 
@@ -185,8 +240,7 @@ pub fn run_ocr(args: OcrArgs) -> Result<i32> {
     }
     let device = profile.general.device;
     let cache_root = paths::resolve_cache_root(args.cache_dir.as_deref(), &config);
-    let ocr_factory =
-        ocr::build_factory_for_engine(&cache_root, device, profile.preprocessor.ocr_engine)?;
+    let ocr_factory = build_factory(&cache_root, device, profile.preprocessor.ocr_engine)?;
     let provider = detector::build_provider(
         &args.detector,
         None,
@@ -203,7 +257,25 @@ pub fn run_ocr(args: OcrArgs) -> Result<i32> {
         performing_ocr: true,
         ..PipelineOptions::default()
     };
-    let ctx = PipelineCtx::new(provider.as_ref()).with_ocr(ocr_factory.as_ref());
+    // Shared detect (task SD-2): `ocr` publishes into and reuses the same store as `clean`, keyed
+    // by the FINAL profile (after `apply_report_overrides`). `ocr` builds no router (SD-3).
+    let stored_provider = detect_store::wrap_detector(
+        provider.as_ref(),
+        detect_store::store_for(
+            &args.detector,
+            options.profile.text_detector.model_path(),
+            options.checkpointing,
+            // `ocr` has no `--no-cache` flag.
+            false,
+        ),
+        &cache_root,
+        &options.profile,
+    );
+    let provider: &dyn pc_pipeline::DetectorProvider = match &stored_provider {
+        Some(stored) => stored,
+        None => provider.as_ref(),
+    };
+    let ctx = PipelineCtx::new(provider).with_ocr(ocr_factory.as_ref());
     let summary = pc_pipeline::run_batch(&images, &options, &ctx);
     if let Some(message) = summary.fatal_model_message() {
         cleanup_cache(&options)?;
@@ -300,6 +372,10 @@ pub fn run_cache(command: CacheCommand) -> Result<i32> {
             // take the per-image artifacts.
             if clear_all || images {
                 remove_dir_contents(&paths::image_cache_dir(&cache_dir))?;
+                // Shared detect (task SD-2): the store goes with the per-image artifacts (it is
+                // what the stale-entry error's `cache clear --images` remedy must reach), never
+                // with `--models`.
+                remove_dir_contents(&paths::detect_store_dir(&cache_dir))?;
             }
             if clear_all || models {
                 remove_dir_contents(&paths::models_dir(&cache_dir))?;

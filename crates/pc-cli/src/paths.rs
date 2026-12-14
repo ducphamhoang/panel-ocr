@@ -160,6 +160,18 @@ pub const IMAGES_SUBDIR: &str = "images";
 /// prints this, and only `cache clear [--models]` may remove it.
 pub const MODELS_SUBDIR: &str = "models";
 
+/// The cross-invocation detect store (shared detect, task SD-2; Fable ruling D1-D4, ratification
+/// pending), relative to the cache root. A sibling of [`IMAGES_SUBDIR`], never inside it: a
+/// `clean` run deletes its per-run images directory, and the store must outlive the run so the
+/// next `ocr` or `clean` reuses it. `cache clear` and `cache clear --images` remove it;
+/// `cache clear --models` does not.
+pub const DETECT_STORE_SUBDIR: &str = "detect-store";
+
+/// The detect store root for a run rooted at `cache_root`.
+pub fn detect_store_dir(cache_root: &std::path::Path) -> PathBuf {
+    cache_root.join(DETECT_STORE_SUBDIR)
+}
+
 /// The pipeline's `PipelineOptions::cache_dir` for a run rooted at `cache_root`.
 pub fn image_cache_dir(cache_root: &std::path::Path) -> PathBuf {
     cache_root.join(IMAGES_SUBDIR)
