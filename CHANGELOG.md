@@ -11,6 +11,26 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
 
 ## [Unreleased]
 
+### Added
+- **`ocr --format csv` now has a `kind` column** (`balloon` | `free_text`), so a translation
+  tool can choose which detected boxes to typeset onto the cleaned page. The CSV lists every
+  box that survives preprocessing (not only balloons) in input order with columns
+  `filename,startx,starty,endx,endy,text,kind`.
+- **`ocr` and `clean` share one detector pass per page.** The detector (and balloon router)
+  output is kept in a store under the cache directory, so `ocr` then `clean` (or the reverse)
+  does not run detection twice; `panel-ocr cache clear --images` removes it, and
+  `clean --no-cache` turns it off for that run (`ocr` always uses it).
+
+### Changed
+- **`ocr --format csv` now needs the optional balloon router model** (to label each box).
+  Run `panel-ocr models download --include-optional` first (csv is the default format).
+  `ocr --format txt` needs no router. A box whose OCR read fails is kept as a row with empty
+  text and a warning instead of being dropped from the CSV.
+- **`ocr` (csv and txt) now splits long strips the way `clean` does.** Both commands detect
+  each segment and reuse the same detector entries, so a strip is detected once. The boxes
+  and texts `ocr` reports for a long strip can differ from 1.8.0 (detection now happens at
+  segment resolution instead of on a downscaled whole strip); ordinary pages are unchanged.
+
 ## [1.8.0] — 2026-12-10
 
 ### Added

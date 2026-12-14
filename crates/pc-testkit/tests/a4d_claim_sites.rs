@@ -784,8 +784,12 @@ const PRESENT: &[Site] = &[
         //   → 385 (2026-12-10, GPU (`-cuda`) release archives documented: Installing,
         //     Prerequisites, GPU acceleration and FAQ grew by +28 net lines above this point;
         //     the v2 heading is unchanged content. Re-derived by content: exactly one hit.)
+        //   → 395 (2026-12-14, `ocr --format csv` `kind` column documented: Quick start gained
+        //     +2 lines (router needed by csv) and the csv example +8 lines, +10 net lines above
+        //     this point; the v2 heading is unchanged content. Re-derived by content: exactly
+        //     one hit.)
         path: "README.md",
-        line: 385,
+        line: 395,
         text: "### v2",
     },
     Site {
@@ -802,8 +806,10 @@ const PRESENT: &[Site] = &[
         //   → 124 (2026-12-10, GPU (`-cuda`) release archives documented: the Installing and
         //     Prerequisites sections grew by +12 net lines above this point. Re-derived by
         //     content: exactly one hit.)
+        //   → 134 (2026-12-14, `ocr --format csv` `kind` column documented: +10 net lines above
+        //     this point. Re-derived by content: exactly one hit.)
         path: "README.md",
-        line: 124,
+        line: 134,
         text: "### Opting out of the default refinement and inpainting",
     },
     Site {

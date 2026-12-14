@@ -77,7 +77,9 @@ panel-ocr models download            # every required model: detector, OCR encod
 
 All of them are required models, the LaMa inpainter included, because inpainting is on by
 default. `--include-optional` adds the optional model files: two for the Latin OCR engine and one
-for the balloon router (see the "Optional" sections below). `panel-ocr models verify` checks what's already cached
+for the balloon router (see the "Optional" sections below). Note that `panel-ocr ocr --format csv` (the default format) also needs the balloon
+router, to label each box `balloon` or `free_text`, so run `models download --include-optional` before using it
+(`--format txt` needs no router). `panel-ocr models verify` checks what's already cached
 without downloading anything; `panel-ocr models path` prints where the cache lives.
 
 Clean a folder of pages, writing output next to each input under `cleaned/`:
@@ -103,6 +105,14 @@ Run OCR and write a report:
 ```
 panel-ocr ocr my-manga-folder/ --format csv --output report.csv
 ```
+
+The CSV has one row per text box that survives preprocessing, in input order, with the columns
+`filename,startx,starty,endx,endy,text,kind`. Coordinates are in the input image. `kind` is `balloon` or
+`free_text`: `free_text` marks a box that `clean` skips when `balloon_router = "lenient"`, so a
+translation tool can choose which boxes to typeset onto the cleaned page. `ocr` and `clean` share one detector
+pass per page (the detect store; both split long strips the same way), so running one after the other does not run
+the detector twice; `panel-ocr cache clear --images` removes the store. `--format csv` needs the optional balloon router model (see Quick start);
+`--format txt` does not.
 
 Inpaint a brush mask over a single image directly — no detection, masking, or denoising
 re-run, no cache:
@@ -572,8 +582,9 @@ entry (15)).
 
 Details worth knowing:
 
-- Routing applies to `panel-ocr clean` only. `panel-ocr ocr` reads every block as before and prints one warning
-  that the key is ignored.
+- Routing decides what `panel-ocr clean` erases. `panel-ocr ocr` never filters: `--format csv` lists every box that survives
+  preprocessing and uses the router only to fill the `kind` column (one notice says so when the key is `lenient`); `--format txt`
+  does not use the router and prints one warning that the key is ignored.
 - The analytics lines (shown unless `--hide-analytics`) gain a `router` line per page (blocks checked, blocks left
   out) and one `skipped_not_balloon` line per block left out, with its box in the input image's coordinates (per segment for a split long strip)
   and the two coverages that decided it. A page whose every block is left out is reported as "no text detected" and
