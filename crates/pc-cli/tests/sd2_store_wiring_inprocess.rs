@@ -196,7 +196,16 @@ fn ocr_in_process(
 }
 
 /// `ocr <page> --detector <detector> --profile-path <profile> --cache-dir <cache> --output
-/// <report>` in process with the mock OCR engine; a fatal error comes back as its text.
+/// <report> --format txt` in process with the mock OCR engine; a fatal error comes back as its
+/// text.
+///
+/// `--format txt` since task SD-3 (Orchestrator decision under the maintainer's standing
+/// permission for assertions forced by a new requirement): E-R makes the default `--format csv`
+/// require the balloon router, which no default-tier build can construct. These tests are about
+/// the DETECT store, which `txt` still wraps exactly as `csv` does; the csv + detect/router store
+/// interaction is covered in the onnx tier by `sd3_ocr_kind_cli.rs`
+/// (`ocr_then_clean_the_clean_hits_the_detect_and_router_stores`,
+/// `clean_then_ocr_the_ocr_hits_both_stores_and_writes_what_a_fresh_ocr_writes`).
 fn ocr_run(
     page: &Path,
     detector: &str,
@@ -217,6 +226,8 @@ fn ocr_run(
         cache.as_os_str(),
         OsStr::new("--output"),
         report.as_os_str(),
+        OsStr::new("--format"),
+        OsStr::new("txt"),
     ])
     .expect("valid ocr arguments");
     let pc_cli::args::Command::Ocr(args) = cli.command else {
@@ -249,7 +260,7 @@ fn ocr_then_clean_the_clean_hits_and_exports_what_a_store_less_clean_exports() {
     let (page, replay) = write_page_and_replay(dir.path());
     let cache = dir.path().join("cache");
 
-    let (code, report) = ocr_in_process(dir.path(), &page, &replay, &cache, "report.csv");
+    let (code, report) = ocr_in_process(dir.path(), &page, &replay, &cache, "report.txt");
     assert_eq!(code, 0);
     assert!(
         String::from_utf8_lossy(&report).contains("SD2"),
@@ -306,7 +317,7 @@ fn clean_then_ocr_the_ocr_hits_and_reports_what_a_detecting_ocr_reports() {
         stderr(&first)
     );
 
-    let (code, report) = ocr_in_process(dir.path(), &page, &replay, &cache, "hit.csv");
+    let (code, report) = ocr_in_process(dir.path(), &page, &replay, &cache, "hit.txt");
     assert_eq!(code, 0);
     let hit_lines = lines_about(dir.path());
     assert_eq!(
@@ -315,7 +326,7 @@ fn clean_then_ocr_the_ocr_hits_and_reports_what_a_detecting_ocr_reports() {
         "{hit_lines:#?}"
     );
 
-    let (code, reference) = ocr_in_process(dir.path(), &page, &replay, &fresh_cache, "ref.csv");
+    let (code, reference) = ocr_in_process(dir.path(), &page, &replay, &fresh_cache, "ref.txt");
     assert_eq!(code, 0);
     let all_lines = lines_about(dir.path());
     assert_eq!(
@@ -465,7 +476,7 @@ fn a_profile_model_path_is_the_ocr_identity() {
     // The seeding above logs its own miss into the same process-wide log; count after it.
     let seeded = lines_about(dir.path()).len();
 
-    let code = ocr_run(&page, "onnx", &profile, &cache, &dir.path().join("hit.csv"));
+    let code = ocr_run(&page, "onnx", &profile, &cache, &dir.path().join("hit.txt"));
     assert_eq!(code, Ok(0));
     let lines = lines_about(dir.path())[seeded..].to_vec();
     assert_eq!(
@@ -480,7 +491,7 @@ fn a_profile_model_path_is_the_ocr_identity() {
         "onnx",
         &profile,
         &empty,
-        &dir.path().join("miss.csv"),
+        &dir.path().join("miss.txt"),
     );
     assert!(
         miss.is_err(),

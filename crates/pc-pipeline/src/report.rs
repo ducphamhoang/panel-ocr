@@ -1,5 +1,5 @@
 //! detect-kind (DK-4, ratification pending) -- the row function of the report CSV, shared by
-//! `clean --report` (here) and, later, `ocr --format csv` (task SD-3; shared-detect ruling
+//! the `clean` report path (DK-4) and `ocr --format csv` (task SD-3; shared-detect ruling
 //! addendum (a): "One row function ... takes BASE-space text boxes").
 //!
 //! A row is built from a base-space text box:

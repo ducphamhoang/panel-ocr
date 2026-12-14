@@ -310,7 +310,7 @@ fn clean_with_the_router_on_and_skip_mask_needs_no_router_file() {
 // models; no `onnx` in the default tier) -- what is asserted is the WARN and that the failure is
 // not the router's. Red if `ocr` builds or verifies the router, or if the WARN is missing or
 // printed more than once.
-fn ocr_with_the_router_on_warns_once_and_never_reads_the_router_file() {
+fn ocr_txt_with_the_router_on_warns_once_and_never_reads_the_router_file() {
     let dir = tempfile::tempdir().unwrap();
     write_corrupt_router_file(dir.path());
     let (page, _) = write_page_and_replay(dir.path());
@@ -327,6 +327,8 @@ fn ocr_with_the_router_on_warns_once_and_never_reads_the_router_file() {
             profile.as_os_str(),
             OsStr::new("--cache-dir"),
             cache.as_os_str(),
+            OsStr::new("--format"),
+            OsStr::new("txt"),
         ],
     );
     let err = stderr(&output);

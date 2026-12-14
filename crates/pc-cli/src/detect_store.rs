@@ -6,8 +6,9 @@
 //! * When ([`store_for`], pure): the detector is wrapped for managed onnx, a model-file override
 //!   and `replay:DIR`; never for `mock` (it has no model output worth keeping), never with
 //!   `clean --no-cache` ("never touch the cache", whatever the page count) and never in
-//!   [`Checkpointing::Memory`]. The router is wrapped whenever `clean` built one, under the same
-//!   two conditions ([`router_store_enabled`]).
+//!   [`Checkpointing::Memory`]. The router is wrapped whenever a run built one -- a lenient
+//!   `clean`, or (task SD-3) every `ocr --format csv` -- under the same two conditions
+//!   ([`router_store_enabled`]); `ocr` has no `--no-cache` flag and passes `false`.
 //! * Identity (G2, [`detector_identity`]): managed onnx = the pinned
 //!   `pc_models::COMIC_TEXT_DETECTOR.sha256`, with NO file read (a hit runs with the model file
 //!   absent); override = the sha256 of that file, read once per run; `replay:DIR` = the sha256
@@ -15,7 +16,8 @@
 //!   input's file stem folded in per input, because replay output depends on the stem while the
 //!   key hashes only the input bytes (two same-bytes inputs with different stems would otherwise
 //!   share an entry). `device` = the run's `[general] device`. The router identity is the pinned
-//!   digest of the router file `clean` verified ([`router_identity`]).
+//!   digest of the router file the run verified ([`router_identity`]); `clean` and `ocr` verify
+//!   the same file, so they share router entries.
 //! * Key config: [`DetectKeyConfig::from_profile`] over the run's FINAL profile, the same
 //!   `Profile` its `PipelineOptions` carry ([`wrap_detector`] takes that profile).
 //! * An identity that cannot be computed (override file or replay directory unreadable) runs the
@@ -72,8 +74,9 @@ pub fn store_for(
     }
 }
 
-/// Whether `clean`'s router (when it built one) is wrapped: not with `--no-cache`, not in Memory
-/// mode (the same rule as the detector, [`store_for`]).
+/// Whether a run's router (when it built one: lenient `clean`, or `ocr --format csv` since task
+/// SD-3) is wrapped: not with `clean --no-cache`, not in Memory mode (the same rule as the
+/// detector, [`store_for`]).
 pub fn router_store_enabled(checkpointing: Checkpointing, no_cache: bool) -> bool {
     !no_cache && checkpointing != Checkpointing::Memory
 }
@@ -158,7 +161,8 @@ pub fn replay_dir_sha256(dir: &Path) -> std::io::Result<String> {
     Ok(hex(&hasher.finalize()))
 }
 
-/// The router identity: the digest of the router file `clean` verified, and the device.
+/// The router identity: the digest of the router file the run verified (`clean` or
+/// `ocr --format csv`), and the device.
 pub fn router_identity(file: &RouterModelFile, device: Device) -> ModelIdentity {
     ModelIdentity {
         model_sha256: file.sha256.to_string(),
@@ -223,7 +227,8 @@ pub fn wrap_detector<'a>(
     })
 }
 
-/// Wrap `clean`'s router in the store, when it built one and the run may touch the cache.
+/// Wrap the run's router in the store, when it built one (lenient `clean`; `ocr --format csv`
+/// since task SD-3) and the run may touch the cache.
 pub fn wrap_router<'a>(
     inner: Option<&'a dyn BalloonRouter>,
     checkpointing: Checkpointing,

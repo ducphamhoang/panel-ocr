@@ -197,15 +197,29 @@ pub fn run_clean_with_router_file(
     )
 }
 
-/// spec §13.1's `ocr` (task X1). Runs stages 1–2 with `performing_ocr = true` and
-/// renders `pc_export::render_ocr_report` using one eagerly constructed OCR factory.
+/// spec §13.1's `ocr` (task X1). Runs stages 1–2 with `performing_ocr = true` and writes the
+/// report — stdout or `--output FILE` — using one eagerly constructed OCR factory.
 ///
 /// `performing_ocr` stops the chain after preprocessing (see
-/// `pc_pipeline::process_image`), so the report — stdout or `--output FILE` — is the run's
-/// only user-facing product: `ocr` has no `--output-dir` and must never write cleaning
-/// artifacts. It does persist, like `clean`, the detector's model output in the shared detect
-/// store under `{cache_root}/detect-store` (task SD-2), so a later `clean` or `ocr` of the same
-/// page does not detect again; `cache clear` / `cache clear --images` remove it.
+/// `pc_pipeline::process_image`), so the report is the run's only user-facing product: `ocr` has
+/// no `--output-dir` and must never write cleaning artifacts. It does persist, like `clean`, the
+/// detector's (and, for csv, the router's) model output in the shared detect store under
+/// `{cache_root}/detect-store` (tasks SD-2 / SD-3), so a later `clean` or `ocr` of the same page
+/// does not detect or classify again; `cache clear` / `cache clear --images` remove it.
+///
+/// The two formats (task SD-3, shared-detect ruling addendum; ratification pending):
+///   * `--format csv` (the default): the 7-column `filename,startx,starty,endx,endy,text,kind`
+///     CSV, one row per detected box ([`ocr_csv_report`]). It REQUIRES the balloon router (E-R),
+///     built by [`router::build_report_router`] after the OCR factory and the detector provider
+///     and before any page; the router only classifies (`ocr` routes nothing). A report sink
+///     makes the pipeline skip its preprocess OCR pass and read each box once; a failed read is
+///     a row with empty text (E-F).
+///   * `--format txt`: unchanged — no router, no sink; rendered from `OcrAnalytic.removed`.
+///
+/// Long strips are NOT shared yet (E-S1, task SD-5): `ocr` detects a long strip as one whole
+/// page, while `clean` splits it and detects each segment, so the store holds two different
+/// detector entries for one strip (whole page for `ocr`, per segment for `clean`) and neither
+/// command reuses the other's detection there.
 pub fn run_ocr(args: OcrArgs) -> Result<i32> {
     run_ocr_with_factory(args, &ocr::build_factory_for_engine)
 }
@@ -223,8 +237,22 @@ type OcrFactoryBuilder = dyn Fn(
 /// (every real engine needs model files) and observe its use of the detect store.
 #[doc(hidden)]
 pub fn run_ocr_with_factory(args: OcrArgs, build_factory: &OcrFactoryBuilder) -> Result<i32> {
+    run_ocr_with_factory_and_router_file(args, build_factory, &router::BALLOON_ROUTER_MODEL)
+}
+
+/// [`run_ocr_with_factory`] with the router model file injected as well (task SD-3, the
+/// [`run_clean_with_router_file`] pattern). Not a second production path: `run_ocr_with_factory`
+/// is exactly this with [`router::BALLOON_ROUTER_MODEL`]. It exists so the onnx tier can drive a
+/// whole `ocr --format csv` with the toy router graph under its own digest.
+#[doc(hidden)]
+pub fn run_ocr_with_factory_and_router_file(
+    args: OcrArgs,
+    build_factory: &OcrFactoryBuilder,
+    router_file: &router::RouterModelFile,
+) -> Result<i32> {
     let images = pc_pipeline::expand_inputs(&args.paths)?;
     ensure_inputs(&images)?;
+    let csv = args.format == ReportFormatArg::Csv;
 
     let config = setup::load_app_config()?;
     let mut profile = setup::load_profile(
@@ -233,10 +261,15 @@ pub fn run_ocr_with_factory(args: OcrArgs, build_factory: &OcrFactoryBuilder) ->
         &config,
     )?;
     ocr::apply_report_overrides(&mut profile);
-    // §16.59 (pending ratification), Fable ruling 6 / 9: routing is a cleaning policy; `ocr`
-    // never builds the router and never reads its model, and says so once.
+    // §16.59 (pending ratification), Fable ruling 6 / 9: routing is a cleaning policy, `ocr`
+    // routes nothing, and says so once. Task SD-3: the wording depends on the format, because a
+    // csv run does use the router (for `kind` only) and a txt run never does.
     if profile.text_detector.balloon_router == pc_config::BalloonRouterMode::Lenient {
-        tracing::warn!("{}", router::OCR_IGNORES_ROUTER_WARNING);
+        if csv {
+            tracing::warn!("{}", router::OCR_CSV_ROUTER_NOTICE);
+        } else {
+            tracing::warn!("{}", router::OCR_IGNORES_ROUTER_WARNING);
+        }
     }
     let device = profile.general.device;
     let cache_root = paths::resolve_cache_root(args.cache_dir.as_deref(), &config);
@@ -249,6 +282,17 @@ pub fn run_ocr_with_factory(args: OcrArgs, build_factory: &OcrFactoryBuilder) ->
         &profile.text_detector,
         device,
     )?;
+    // Task SD-3 (E-R): csv needs the router for `kind`; built after the factory and the provider
+    // (their refusals keep their order) and before any page. txt never builds or reads it.
+    let router = if csv {
+        Some(router::build_report_router(
+            &cache_root,
+            device,
+            router_file,
+        )?)
+    } else {
+        None
+    };
     let cache_dir = paths::image_cache_dir(&cache_root);
     let options = PipelineOptions {
         threads: pc_pipeline::resolve_threads(profile.general.max_threads, images.len()),
@@ -258,7 +302,7 @@ pub fn run_ocr_with_factory(args: OcrArgs, build_factory: &OcrFactoryBuilder) ->
         ..PipelineOptions::default()
     };
     // Shared detect (task SD-2): `ocr` publishes into and reuses the same store as `clean`, keyed
-    // by the FINAL profile (after `apply_report_overrides`). `ocr` builds no router (SD-3).
+    // by the FINAL profile (after `apply_report_overrides`).
     let stored_provider = detect_store::wrap_detector(
         provider.as_ref(),
         detect_store::store_for(
@@ -275,13 +319,38 @@ pub fn run_ocr_with_factory(args: OcrArgs, build_factory: &OcrFactoryBuilder) ->
         Some(stored) => stored,
         None => provider.as_ref(),
     };
-    let ctx = PipelineCtx::new(provider).with_ocr(ocr_factory.as_ref());
+    // Task SD-3: the router `ocr` built is wrapped in the same router store as `clean`'s (same
+    // identity: the verified router file and the device), so either command reuses the other's
+    // classification inference.
+    let stored_router = detect_store::wrap_router(
+        router.as_deref(),
+        options.checkpointing,
+        // `ocr` has no `--no-cache` flag.
+        false,
+        &cache_root,
+        router_file,
+        options.profile.general.device,
+    );
+    let router: Option<&dyn pc_detect::router::BalloonRouter> = match &stored_router {
+        Some(stored) => Some(stored),
+        None => router.as_deref(),
+    };
+    let sink = pc_pipeline::CollectingReportSink::new();
+    let mut ctx = PipelineCtx::new(provider).with_ocr(ocr_factory.as_ref());
+    if let Some(router) = router {
+        // Only a csv run has a router, and a csv run always has one: the sink goes with it.
+        ctx = ctx.with_router(router).with_report_sink(&sink);
+    }
     let summary = pc_pipeline::run_batch(&images, &options, &ctx);
     if let Some(message) = summary.fatal_model_message() {
         cleanup_cache(&options)?;
         return Err(anyhow!(message));
     }
-    let report = ocr_report(&summary, args.format.into());
+    let report = if csv {
+        ocr_csv_report(&images, sink.pages())
+    } else {
+        ocr_report(&summary, pc_export::ReportFormat::Txt)
+    };
     match args.output {
         Some(path) => std::fs::write(&path, report)
             .with_context(|| format!("failed to write OCR report `{}`", path.display()))?,
@@ -290,6 +359,23 @@ pub fn run_ocr_with_factory(args: OcrArgs, build_factory: &OcrFactoryBuilder) ->
     print!("{}", summary.render());
     cleanup_cache(&options)?;
     Ok(summary.exit_code())
+}
+
+/// The `ocr --format csv` report (task SD-3; ratification pending): `pages` (as a report sink
+/// recorded them, in any order) written by `pc_export::ocr_report::write_report_csv` in the
+/// order of `inputs` (the run's expanded input list; the sink's order is the worker threads'),
+/// rows within a page as recorded (reading order). A run with no row anywhere — no page recorded,
+/// or only pages with no row — is the header line alone (E-H), never an empty file.
+pub fn ocr_csv_report(inputs: &[PathBuf], mut pages: Vec<pc_core::PageReport>) -> String {
+    let mut order = std::collections::HashMap::with_capacity(inputs.len());
+    for (index, input) in inputs.iter().enumerate() {
+        order.entry(input).or_insert(index);
+    }
+    pages.sort_by_key(|page| order.get(&page.original).copied().unwrap_or(usize::MAX));
+    if pages.iter().all(|page| page.rows.is_empty()) {
+        return format!("{}\n", pc_export::ocr_report::REPORT_CSV_HEADER);
+    }
+    pc_export::ocr_report::write_report_csv(&pages)
 }
 
 /// spec §13.1's `profile new|show|list|validate|edit` — thin wrappers over `pc-config`.

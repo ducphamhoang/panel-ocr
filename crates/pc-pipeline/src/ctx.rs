@@ -51,7 +51,8 @@ pub trait InpainterProvider: Send + Sync {
 
 /// detect-kind (DK-4, ratification pending) -- where a run delivers its report rows: one
 /// [`PageReport`] per ORIGINAL input page that exported (`Completed` or `Skipped`), recorded
-/// once, after that page's export. A failed page records nothing. Rows travel here rather than
+/// once, after that page's export; on an `ocr` run, which exports nothing (task SD-3), once
+/// per page that finished preprocessing. A failed page records nothing. Rows travel here rather than
 /// in `ImageAnalytics` because a `Skipped` outcome carries no analytics, and an all-routed-out
 /// page must still be listed. Called from rayon workers, hence `Send + Sync`.
 pub trait ReportSink: Send + Sync {

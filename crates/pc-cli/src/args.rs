@@ -33,7 +33,10 @@ pub struct Cli {
 pub enum Command {
     /// Clean pages: detect → preprocess → mask → denoise → export.
     Clean(CleanArgs),
-    /// Run OCR over the detected boxes and write a CSV/TXT report.
+    /// Run OCR over the detected boxes and write a CSV/TXT report. The CSV (the default) lists
+    /// every detected box with a `kind` column (`balloon` / `free_text`) and needs the optional
+    /// balloon router model (`panel-ocr models download --include-optional`); `--format txt`
+    /// does not.
     Ocr(OcrArgs),
     /// Inpaint a user-supplied mask over an image directly — no cache/uuid state (spec-adjacent,
     /// not part of the `clean` pipeline's five stages).
@@ -175,6 +178,9 @@ pub struct OcrArgs {
     #[arg(required = true, value_name = "PATHS")]
     pub paths: Vec<PathBuf>,
 
+    /// `csv`: `filename,startx,starty,endx,endy,text,kind`, one row per detected box; needs the
+    /// optional balloon router model (`panel-ocr models download --include-optional`) for
+    /// `kind`. `txt`: the recognised text per file; needs no router.
     #[arg(long, value_enum, default_value_t = ReportFormatArg::Csv)]
     pub format: ReportFormatArg,
 

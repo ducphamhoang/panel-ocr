@@ -258,8 +258,9 @@ pub struct ChainOutputs {
     pub no_text: bool,
     /// detect-kind (DK-4, ratification pending): the report rows of this image or strip
     /// segment, in ORIGINAL coordinates of the image `run_stages` was given (segment-local for
-    /// a strip segment; the split path shifts them). `Some` iff `ctx.report` is set on a
-    /// `clean` run; never recorded by `run_stages` itself.
+    /// a strip segment; the split path shifts them). `Some` iff `ctx.report` is set and the run
+    /// preprocessed (a `clean` run, or, since task SD-3, an `ocr` run); never recorded by
+    /// `run_stages` itself.
     pub report: Option<Vec<ReportRow>>,
 }
 
@@ -304,8 +305,12 @@ pub struct ChainOutputs {
 ///      byte-identical to before (no router call, no `classification` key).
 ///   7. detect-kind (DK-4): with `ctx.report` on a `clean` run, [`ChainOutputs::report`]
 ///      holds the page's rows (see `report_rows_for_page`). Building them never changes
-///      `#clean.json`, the masks or the exported pixels. On an `ocr` run the rows are task
-///      SD-3's and are not built here.
+///      `#clean.json`, the masks or the exported pixels.
+///   8. Task SD-3 (shared-detect ruling, addendum (b); ratification pending): with `ctx.report`
+///      on an `ocr` run (`performing_ocr`) the preprocess OCR pass is SKIPPED (`ocr: None`), so
+///      `text_boxes` keeps every box and `analytics.ocr` stays `None`; the same row function
+///      then reads each box once, and [`ChainOutputs::report`] holds one row per box (a failed
+///      read is a row with empty text). Without a sink an `ocr` run is unchanged.
 pub fn run_stages(
     original: &Path,
     cache: Option<&CachePaths>,
@@ -417,6 +422,15 @@ pub fn run_stages(
             analytics.router = Some(router_report);
             routed_out = skipped;
         }
+        // Task SD-3 (shared-detect ruling, addendum (b)): an `ocr` run with a report sink SKIPS
+        // the preprocess OCR pass, so `text_boxes` keeps every box and the row function below
+        // reads each box exactly once. Without a sink (`ocr --format txt`, every `clean`) the
+        // pass runs exactly as before.
+        let preprocess_ocr = if options.performing_ocr && report_sink.is_some() {
+            None
+        } else {
+            ctx.ocr
+        };
         let output = PreprocessStage::run(
             PreprocessInput {
                 schema_version: pc_core::SCHEMA_VERSION,
@@ -424,7 +438,7 @@ pub fn run_stages(
                 config: options.profile.preprocessor.clone(),
                 performing_ocr: options.performing_ocr,
             },
-            ctx.ocr,
+            preprocess_ocr,
         )
         .map_err(|error| (Step::Preprocess, PipelineError::Stage(error)))?;
         if let Some(cache) = cache {
@@ -432,7 +446,10 @@ pub fn run_stages(
                 .map_err(|error| (Step::Preprocess, PipelineError::Stage(error)))?;
         }
         analytics.ocr = output.ocr_analytic.clone();
-        if let (Some(blocks), false) = (classified_blocks, options.performing_ocr) {
+        // One row function for both commands. On an `ocr` run nothing is routed
+        // (`balloon_policy_applies` is false), so `routed_out` is empty and the rows are exactly
+        // the page's `text_boxes`, one per box.
+        if let Some(blocks) = classified_blocks {
             let factory = ctx
                 .ocr
                 .expect("report_sink_for refuses a report without an OCR factory");
@@ -462,7 +479,7 @@ pub fn run_stages(
             sources: ExportSources::default(),
             analytics,
             no_text,
-            report: None,
+            report,
         });
     }
 
@@ -808,7 +825,8 @@ fn warn_if_every_block_was_routed_out(original: &Path, analytics: &ImageAnalytic
 ///      boundary `crate::discovery::expand_inputs` defers to for explicitly named files.
 ///   7. With `options.performing_ocr` (`panel-ocr ocr`, §13.1) the chain stops after
 ///      preprocessing and **nothing is exported**: the run's only product is the report
-///      `pc-cli` renders from `ImageAnalytics::ocr`.
+///      `pc-cli` renders -- from `ImageAnalytics::ocr` without a sink (`--format txt`), or from
+///      the rows recorded into `ctx.report` (task SD-3, `--format csv`).
 pub fn process_image(
     original: &Path,
     options: &PipelineOptions,
@@ -838,6 +856,9 @@ pub fn process_image(
     };
 
     if options.performing_ocr {
+        // Task SD-3: an `ocr` run exports nothing, so its rows are recorded here, whatever
+        // `outcome_for` makes of the page (a page with no box records an empty row list).
+        record_report(ctx, &original_buf, chain.report);
         return outcome_for(original_buf, chain.no_text, Vec::new(), chain.analytics);
     }
 
