@@ -85,22 +85,52 @@ pub fn run(cli: Cli) -> i32 {
 ///      (`{cache_root}/detect-store`, task SD-2) is not part of it and outlives the run;
 ///   7. return `summary.exit_code()`.
 ///
+/// Startup model check (maintainer decision 2026-12-14: "mỗi lần mở app, app kiểm tra model, nếu
+/// chưa có thì tải"): before step 3, an ONNX run ([`models::startup_check_applies`]) checks the
+/// device policy, then a detector override's path (if any), then verifies every `Required` model
+/// -- the managed detector excepted when overridden -- and fetches the missing ones
+/// ([`models::ensure_required_models_at_startup`]); a failure is fatal (exit 1).
+///
 /// §16.59 (pending ratification): with `[text_detector] balloon_router = "lenient"` the balloon
 /// router is built once at startup ([`router::build_balloon_router`]; every refusal exit 1
 /// before any page) and injected into the pipeline; its rows join the analytics.
 pub fn run_clean(args: CleanArgs) -> Result<i32> {
-    run_clean_with_router_file(args, &router::BALLOON_ROUTER_MODEL)
+    run_clean_inner(
+        args,
+        &router::BALLOON_ROUTER_MODEL,
+        StartupCheck::Production,
+    )
+}
+
+/// Whether a `clean` / `ocr` entry point runs the startup model check. Only the production entry
+/// points ([`run_clean`], [`run_ocr`]) do: the hidden seams below inject non-registry models (a
+/// toy router graph, a mock OCR factory), for which a check of the registry's `Required` files
+/// would demand ~932 MB the injected run never reads -- and in-process tests must never reach the
+/// network.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum StartupCheck {
+    Production,
+    Skipped,
 }
 
 /// [`run_clean`] with the router model file injected (T6 fix round, review MC3; §16.59 pending
 /// ratification). Not a second production path: `run_clean` is exactly this with
-/// [`router::BALLOON_ROUTER_MODEL`]. It exists so the onnx tier can drive a full lenient `clean`
+/// [`router::BALLOON_ROUTER_MODEL`] PLUS the startup model check (2026-12-14), which this seam
+/// does not run ([`StartupCheck`]). It exists so the onnx tier can drive a full lenient `clean`
 /// with a toy graph under its own digest and prove the built router is injected into the pipeline
 /// (the production digest pins the real 168 MB file, which CI does not have).
 #[doc(hidden)]
 pub fn run_clean_with_router_file(
     args: CleanArgs,
     router_file: &router::RouterModelFile,
+) -> Result<i32> {
+    run_clean_inner(args, router_file, StartupCheck::Skipped)
+}
+
+fn run_clean_inner(
+    args: CleanArgs,
+    router_file: &router::RouterModelFile,
+    startup_check: StartupCheck,
 ) -> Result<i32> {
     let images = pc_pipeline::expand_inputs(&args.paths)?;
     ensure_inputs(&images)?;
@@ -114,6 +144,17 @@ pub fn run_clean_with_router_file(
     ocr::check_clean_ocr_engine(&profile).map_err(|message| anyhow!(message))?;
     let device = profile.general.device;
     let cache_root = paths::resolve_cache_root(args.cache_dir.as_deref(), &config);
+    // Startup model check (maintainer 2026-12-14: "mỗi lần mở app, app kiểm tra model, nếu chưa
+    // có thì tải"): on the ONNX path, verify every `Required` model and fetch the missing ones
+    // before anything is built; a failure is run-fatal (exit 1) naming `models download`.
+    if startup_check == StartupCheck::Production && models::startup_check_applies(&args.detector) {
+        models::ensure_required_models_at_startup(
+            &cache_root,
+            device,
+            args.model_path.as_deref(),
+            profile.text_detector.model_path(),
+        )?;
+    }
     let provider = detector::build_provider(
         &args.detector,
         args.model_path.as_deref(),
@@ -222,7 +263,12 @@ pub fn run_clean_with_router_file(
 /// nothing is stitched or exported. Where `clean` would not split (the key off, the aspect gate,
 /// a one-segment plan), `ocr` detects the strip as one page too.
 pub fn run_ocr(args: OcrArgs) -> Result<i32> {
-    run_ocr_with_factory(args, &ocr::build_factory_for_engine)
+    run_ocr_inner(
+        args,
+        &ocr::build_factory_for_engine,
+        &router::BALLOON_ROUTER_MODEL,
+        StartupCheck::Production,
+    )
 }
 
 /// The OCR factory builder `run_ocr` calls (always [`ocr::build_factory_for_engine`]).
@@ -234,7 +280,8 @@ type OcrFactoryBuilder = dyn Fn(
 
 /// [`run_ocr`] with the OCR factory builder injected (task SD-2). Not a second production path:
 /// `run_ocr` is exactly this with [`ocr::build_factory_for_engine`], called at the same point of
-/// the startup order. It exists so a test can drive a whole `ocr` run with a mock OCR engine
+/// the startup order, PLUS the startup model check (2026-12-14), which this seam does not run
+/// (`StartupCheck`). It exists so a test can drive a whole `ocr` run with a mock OCR engine
 /// (every real engine needs model files) and observe its use of the detect store.
 #[doc(hidden)]
 pub fn run_ocr_with_factory(args: OcrArgs, build_factory: &OcrFactoryBuilder) -> Result<i32> {
@@ -244,12 +291,22 @@ pub fn run_ocr_with_factory(args: OcrArgs, build_factory: &OcrFactoryBuilder) ->
 /// [`run_ocr_with_factory`] with the router model file injected as well (task SD-3, the
 /// [`run_clean_with_router_file`] pattern). Not a second production path: `run_ocr_with_factory`
 /// is exactly this with [`router::BALLOON_ROUTER_MODEL`]. It exists so the onnx tier can drive a
-/// whole `ocr --format csv` with the toy router graph under its own digest.
+/// whole `ocr --format csv` with the toy router graph under its own digest. Like its sibling, it
+/// does not run the startup model check.
 #[doc(hidden)]
 pub fn run_ocr_with_factory_and_router_file(
     args: OcrArgs,
     build_factory: &OcrFactoryBuilder,
     router_file: &router::RouterModelFile,
+) -> Result<i32> {
+    run_ocr_inner(args, build_factory, router_file, StartupCheck::Skipped)
+}
+
+fn run_ocr_inner(
+    args: OcrArgs,
+    build_factory: &OcrFactoryBuilder,
+    router_file: &router::RouterModelFile,
+    startup_check: StartupCheck,
 ) -> Result<i32> {
     let images = pc_pipeline::expand_inputs(&args.paths)?;
     ensure_inputs(&images)?;
@@ -274,6 +331,16 @@ pub fn run_ocr_with_factory_and_router_file(
     }
     let device = profile.general.device;
     let cache_root = paths::resolve_cache_root(args.cache_dir.as_deref(), &config);
+    // The startup model check, as in `run_clean_inner`: before the factory, the provider and the
+    // router are built.
+    if startup_check == StartupCheck::Production && models::startup_check_applies(&args.detector) {
+        models::ensure_required_models_at_startup(
+            &cache_root,
+            device,
+            None,
+            profile.text_detector.model_path(),
+        )?;
+    }
     let ocr_factory = build_factory(&cache_root, device, profile.preprocessor.ocr_engine)?;
     let provider = detector::build_provider(
         &args.detector,

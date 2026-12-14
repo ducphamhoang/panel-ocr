@@ -794,8 +794,15 @@ const PRESENT: &[Site] = &[
         //     +2 lines (router needed by csv) and the csv example +8 lines, +10 net lines above
         //     this point; the v2 heading is unchanged content. Re-derived by content: exactly
         //     one hit.)
+        //   → 408 (2026-12-14, router required + startup model check documented: Quick start
+        //     (+12, the offline note) and the FAQ's model-size answer (+1), +13 net lines above
+        //     this point; the v2 heading is unchanged content. Re-derived by content: exactly one
+        //     hit.)
+        //   → 412 (2026-12-14, fix round 1: the offline note's skip-value rule (+1) and the
+        //     detector-override sentence (+3), +4 net lines above this point. Re-derived by
+        //     content: exactly one hit.)
         path: "README.md",
-        line: 395,
+        line: 412,
         text: "### v2",
     },
     Site {
@@ -814,8 +821,14 @@ const PRESENT: &[Site] = &[
         //     content: exactly one hit.)
         //   → 134 (2026-12-14, `ocr --format csv` `kind` column documented: +10 net lines above
         //     this point. Re-derived by content: exactly one hit.)
+        //   → 146 (2026-12-14, router required + startup model check documented: Quick start
+        //     gained the offline note, +12 net lines above this point. Re-derived by content:
+        //     exactly one hit.)
+        //   → 150 (2026-12-14, fix round 1: the offline note's skip-value rule (+1) and the
+        //     detector-override sentence (+3), +4 net lines above this point. Re-derived by
+        //     content: exactly one hit.)
         path: "README.md",
-        line: 134,
+        line: 150,
         text: "### Opting out of the default refinement and inpainting",
     },
     Site {

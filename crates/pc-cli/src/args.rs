@@ -29,14 +29,25 @@ pub struct Cli {
     pub quiet: bool,
 }
 
+/// The `after_help` of `clean` and `ocr` (fix round 1, review F2): the startup model check
+/// (`crate::models::ensure_required_models_at_startup`) and its skip switch
+/// (`crate::models::SKIP_MODEL_CHECK_ENV`).
+const STARTUP_MODEL_CHECK_HELP: &str = "Models: a run with the default `--detector onnx` first \
+checks the five required models (detector, OCR encoder and decoder, LaMa inpainter, balloon \
+router) and downloads any that are missing or broken, about 932 MB in total on the first run; \
+`panel-ocr models download` does the same ahead of time. Set PANEL_OCR_SKIP_MODEL_CHECK=1 to skip \
+the check (a missing model then stops the run only when it is read).";
+
 #[derive(Debug, Subcommand)]
 pub enum Command {
     /// Clean pages: detect → preprocess → mask → denoise → export.
+    #[command(after_help = STARTUP_MODEL_CHECK_HELP)]
     Clean(CleanArgs),
     /// Run OCR over the detected boxes and write a CSV/TXT report. The CSV (the default) lists
-    /// every detected box with a `kind` column (`balloon` / `free_text`) and needs the optional
-    /// balloon router model (`panel-ocr models download --include-optional`); `--format txt`
-    /// does not.
+    /// every detected box with a `kind` column (`balloon` / `free_text`) and needs the balloon
+    /// router model (a required model, fetched by `panel-ocr models download` or by the startup
+    /// check); `--format txt` does not.
+    #[command(after_help = STARTUP_MODEL_CHECK_HELP)]
     Ocr(OcrArgs),
     /// Inpaint a user-supplied mask over an image directly — no cache/uuid state (spec-adjacent,
     /// not part of the `clean` pipeline's five stages).
@@ -179,8 +190,8 @@ pub struct OcrArgs {
     pub paths: Vec<PathBuf>,
 
     /// `csv`: `filename,startx,starty,endx,endy,text,kind`, one row per detected box; needs the
-    /// optional balloon router model (`panel-ocr models download --include-optional`) for
-    /// `kind`. `txt`: the recognised text per file; needs no router.
+    /// balloon router model (a required model, `panel-ocr models download`) for `kind`. `txt`:
+    /// the recognised text per file; needs no router.
     #[arg(long, value_enum, default_value_t = ReportFormatArg::Csv)]
     pub format: ReportFormatArg,
 
@@ -342,16 +353,15 @@ pub enum CacheCommand {
 
 #[derive(Debug, Subcommand)]
 pub enum ModelsCommand {
-    /// Download the required detector/OCR/inpainting models into the managed cache, repairing entries with mismatched digests. Requires network access; 763,086,911 bytes in total (~763 MB) across all four required models — detector 95 MB, OCR encoder 343 MB, OCR decoder 117 MB, LaMa inpainter 207 MB. No `onnx` feature or ONNX Runtime is required.
+    /// Download the required detector/OCR/inpainting/router models into the managed cache, repairing entries with mismatched digests. Requires network access; 931,568,442 bytes in total (~932 MB) across all five required models — detector 95 MB, OCR encoder 343 MB, OCR decoder 117 MB, LaMa inpainter 207 MB, balloon router 168 MB. `clean` and `ocr` run the same check at startup and fetch whatever is missing, so this is only needed to provision ahead of time (e.g. before going offline). No `onnx` feature or ONNX Runtime is required.
     Download {
         /// Cache directory override (spec §16.12 item 21).
         #[arg(long, value_name = "DIR", hide = true)]
         cache_dir: Option<PathBuf>,
         /// Also fetch optional models: the two Latin OCR model files (used only with
-        /// `ocr_engine = "latin"`; spec §16.57 items 4 and 10) and the balloon router model
-        /// (168 MB, used only with `balloon_router = "lenient"`; spec §16.59), which a default
-        /// run does not need. Spec §13.1 as superseded by §16.38 item 19. Visible on purpose,
-        /// unlike `--cache-dir`.
+        /// `ocr_engine = "latin"`; spec §16.57 items 4 and 10), which a default run does not
+        /// need. Spec §13.1 as superseded by §16.38 item 19. Visible on purpose, unlike
+        /// `--cache-dir`.
         #[arg(long)]
         include_optional: bool,
     },
@@ -360,10 +370,9 @@ pub enum ModelsCommand {
         /// Cache directory override (spec §16.12 item 21).
         #[arg(long, value_name = "DIR", hide = true)]
         cache_dir: Option<PathBuf>,
-        /// Also report optional models (the two Latin OCR model files and the balloon router
-        /// model, used only with `balloon_router = "lenient"`). An absent optional
-        /// model is reported and is not a failure; a corrupt one still is. Spec §13.1 as
-        /// superseded by §16.38 item 19.
+        /// Also report optional models (the two Latin OCR model files, used only with
+        /// `ocr_engine = "latin"`). An absent optional model is reported and is not a failure;
+        /// a corrupt one still is. Spec §13.1 as superseded by §16.38 item 19.
         #[arg(long)]
         include_optional: bool,
     },

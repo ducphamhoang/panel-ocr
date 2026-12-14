@@ -97,7 +97,8 @@ pub fn resolve_managed_models_dir(cli_override: Option<&Path>) -> Result<PathBuf
 ///
 /// Explicit paths are existence-checked but deliberately not digest-checked. The managed
 /// path is resolved from the cache and verified, but never acquired here: provisioning belongs
-/// only to the explicit `models download` subcommand.
+/// to the explicit `models download` subcommand and, since 2026-12-14, to the startup check
+/// `clean` / `ocr` run first ([`ensure_required_models_at_startup`]), never to this resolver.
 pub fn resolve_detector_model(
     detector: &DetectorSpec,
     cli_override: Option<&Path>,
@@ -181,13 +182,16 @@ fn cache_dir_suffix(resolved_cache_root: Option<&Path>) -> Option<String> {
         .then(|| format!(" --cache-dir {}", Shell::HOST.quote(cache_root)))
 }
 
-#[cfg(feature = "onnx")]
 #[doc(hidden)]
 /// Build the recovery command for the managed model cache.
 ///
 /// The optional path is the resolved cache root used by the failing operation, not
 /// merely a CLI override. `None` preserves the bare command for callers without a
 /// resolved root.
+///
+/// No longer `#[cfg(feature = "onnx")]` (2026-12-14): the balloon router's refusals in
+/// `crate::router`, compiled in every build, name it since the router became
+/// `Requirement::Required`.
 pub fn models_download_command(resolved_cache_root: Option<&Path>) -> String {
     format!(
         "panel-ocr models download{}",
@@ -200,9 +204,10 @@ pub fn models_download_command(resolved_cache_root: Option<&Path>) -> String {
 ///
 /// **Its production callers are the Latin OCR branch, `crate::ocr::build_latin_factory`
 /// (`onnx` builds only), whose missing-file refusal names it as §16.57 item 4 requires; its
-/// sha256-mismatch refusal names it too (LO-6 PLAN D5, a plan choice, not item 4); and the
-/// balloon router's startup seam, `crate::router::build_balloon_router` (every build; §16.59,
-/// pending ratification).** The two
+/// sha256-mismatch refusal names it too (LO-6 PLAN D5, a plan choice, not item 4).** The balloon
+/// router's startup seam (`crate::router`) named it while the router was `Optional` (§16.59,
+/// pending ratification); since the router became `Requirement::Required` (2026-12-14) it names
+/// [`models_download_command`] instead, as the inpainter did on its promotion. The two
 /// Latin files are the registry's `Optional` entries (`pc_models::LATIN_OCR_DETECTOR`,
 /// `pc_models::LATIN_OCR_RECOGNIZER`, §16.57 items 4 and 10), so this command fetches them.
 /// §16.38 item 19(g) landed it for the LaMa weights, and §16.46 item 11(b) promoted those to
@@ -215,14 +220,206 @@ pub fn models_download_command(resolved_cache_root: Option<&Path>) -> String {
 /// models (the two Latin files, about 10.5 MB; once the 207 MB LaMa weights) the user did not
 /// ask for.
 ///
-/// Deliberately **not** `#[cfg(feature = "onnx")]`, unlike its sibling, although its one
-/// caller (the Latin branch) exists only in `onnx` builds: gating it would put its tests in
-/// the tier cookbook rule 6 records as the one that is easy to leave unexecuted.
+/// Deliberately **not** `#[cfg(feature = "onnx")]` (nor, since 2026-12-14, is its sibling),
+/// although its one caller (the Latin branch) exists only in `onnx` builds: gating it would put
+/// its tests in the tier cookbook rule 6 records as the one that is easy to leave unexecuted.
 pub fn models_download_optional_command(resolved_cache_root: Option<&Path>) -> String {
     format!(
         "panel-ocr models download --include-optional{}",
         cache_dir_suffix(resolved_cache_root).unwrap_or_default()
     )
+}
+
+/// The environment variable that turns the startup model check off (brief
+/// `router-required-autodownload_v01`; an addition of the implementation, kept and made public
+/// interface by the Orchestrator in fix round 1). It skips the check only when its value is `1` or
+/// `true`, compared ASCII case-insensitively ([`skip_model_check_requested`]); any other value --
+/// `0`, `false`, empty, anything else -- leaves the check on. When it skips, an ONNX `clean` /
+/// `ocr` does not run [`ensure_required_models_at_startup`] at all -- no verification, no download
+/// -- and every model is resolved as it was before the check existed: lazily, where a run actually
+/// reads it, refusing with `panel-ocr models download` when it is absent. That keeps the runs that
+/// read no model usable without a network (a `--skip-text-detection` resume, a page the detect
+/// store already holds), and it is how the test suites, which must never reach the network,
+/// exercise those runs.
+pub const SKIP_MODEL_CHECK_ENV: &str = "PANEL_OCR_SKIP_MODEL_CHECK";
+
+/// Verify every model in `specs` and fetch only those that are absent or fail verification
+/// (brief `router-required-autodownload_v01` step 2; maintainer: "mỗi lần mở app, app kiểm tra
+/// model, nếu chưa có thì tải").
+///
+/// 1. Each spec is checked with [`pc_models::verify`] (size when `expected_size` pins one, then
+///    sha256); network-free.
+/// 2. Nothing pending: returns `Ok(vec![])` having written nothing to `notice` and called
+///    `fetcher` zero times; a valid file is never opened for writing.
+/// 3. Otherwise one line is written to `notice` (stderr in production) naming the pending models
+///    and their total size, then each is fetched in `specs` order through
+///    [`pc_models::ensure_available`] with `fetcher` and `progress`, without asking.
+/// 4. The first failure stops the check (as `models download` does) and is returned as a
+///    run-fatal [`StageError::Model`] naming the model, the reason and `recovery_command`. Nothing
+///    wrong is published: `pc_models::install` verifies the digest before its atomic rename.
+///
+/// Returns the names fetched, in order.
+pub fn ensure_models<'a>(
+    specs: &[&'a pc_models::ModelSpec],
+    models_dir: &Path,
+    expected_size: &dyn Fn(&pc_models::ModelSpec) -> Option<u64>,
+    fetcher: &dyn pc_models::ModelFetcher,
+    progress: &mut dyn pc_models::ProgressSink,
+    notice: &mut dyn std::io::Write,
+    recovery_command: &str,
+) -> Result<Vec<&'a str>, StageError> {
+    let pending: Vec<&'a pc_models::ModelSpec> = specs
+        .iter()
+        .copied()
+        .filter(|spec| {
+            pc_models::verify(spec, models_dir, expected_size(spec)).status
+                != pc_models::VerifyStatus::Ok
+        })
+        .collect();
+    if pending.is_empty() {
+        return Ok(Vec::new());
+    }
+
+    let total: u64 = pending.iter().filter_map(|spec| expected_size(spec)).sum();
+    let names: Vec<&str> = pending.iter().map(|spec| spec.name).collect();
+    // A notice that cannot be written (closed stderr) is not a reason to refuse the run.
+    let _ = writeln!(
+        notice,
+        "panel-ocr: downloading {} required model(s) that are missing or fail verification, \
+         {total} bytes in total (~{} MB), into `{}`: {}",
+        pending.len(),
+        (total + 500_000) / 1_000_000,
+        models_dir.display(),
+        names.join(", ")
+    );
+
+    let mut fetched = Vec::with_capacity(pending.len());
+    for spec in pending {
+        pc_models::ensure_available(spec, models_dir, None, fetcher, progress).map_err(
+            |error| {
+                StageError::Model(match error {
+                    pc_models::ModelError::Unavailable {
+                        name,
+                        url,
+                        dest,
+                        reason,
+                    } => format!(
+                        "required model `{name}` could not be downloaded from {url} to `{}`: \
+                     {reason}; run `{recovery_command}`",
+                        dest.display()
+                    ),
+                    other => format!(
+                        "required model `{}` could not be installed: {other}; run \
+                     `{recovery_command}`",
+                        spec.name
+                    ),
+                })
+            },
+        )?;
+        fetched.push(spec.name);
+    }
+    Ok(fetched)
+}
+
+/// [`ensure_models`] over the registry's `Required` models (`pc_models::selected(false)`, the set
+/// a plain `models download` fetches), in the managed models directory of `cache_root`, with
+/// [`expected_size`] and [`models_download_command`] as the recovery command. Exactly
+/// [`ensure_startup_models`] with no detector override.
+pub fn ensure_required_models(
+    cache_root: &Path,
+    fetcher: &dyn pc_models::ModelFetcher,
+    progress: &mut dyn pc_models::ProgressSink,
+    notice: &mut dyn std::io::Write,
+) -> Result<Vec<&'static str>, StageError> {
+    ensure_startup_models(cache_root, false, fetcher, progress, notice)
+}
+
+/// [`ensure_required_models`] as the startup check needs it: when `detector_overridden` (the run
+/// reads its detector from `--model-path` or the profile's `[text_detector] model_path`), the
+/// managed `pc_models::COMIC_TEXT_DETECTOR` is left out of the checked set -- the run never reads
+/// it, so it is neither required nor downloaded (fix round 1, review D5). The other `Required`
+/// models are checked as usual.
+pub fn ensure_startup_models(
+    cache_root: &Path,
+    detector_overridden: bool,
+    fetcher: &dyn pc_models::ModelFetcher,
+    progress: &mut dyn pc_models::ProgressSink,
+    notice: &mut dyn std::io::Write,
+) -> Result<Vec<&'static str>, StageError> {
+    let specs: Vec<&'static pc_models::ModelSpec> = pc_models::selected(false)
+        .into_iter()
+        .filter(|spec| !(detector_overridden && spec.name == pc_models::COMIC_TEXT_DETECTOR.name))
+        .collect();
+    ensure_models(
+        &specs,
+        &crate::paths::models_dir(cache_root),
+        &expected_size,
+        fetcher,
+        progress,
+        notice,
+        &models_download_command(Some(cache_root)),
+    )
+}
+
+/// Whether a `clean` / `ocr` run starts with [`ensure_required_models_at_startup`]: only on the
+/// ONNX path, i.e. `--detector onnx` (the default) in a build with the `onnx` feature, and only
+/// when [`SKIP_MODEL_CHECK_ENV`] does not request a skip ([`skip_model_check_requested`]). `mock`
+/// and `replay:` read no model; a build without `onnx` cannot run the ONNX path at all and refuses
+/// with `detector::ONNX_UNAVAILABLE`, so downloading first would only waste ~932 MB.
+pub fn startup_check_applies(detector: &DetectorSpec) -> bool {
+    cfg!(feature = "onnx")
+        && matches!(detector, DetectorSpec::Onnx)
+        && !skip_model_check_requested(std::env::var_os(SKIP_MODEL_CHECK_ENV).as_deref())
+}
+
+/// Whether a value of [`SKIP_MODEL_CHECK_ENV`] asks to skip the startup check: only `1` or `true`,
+/// ASCII case-insensitive. Unset, `0`, `false`, empty, non-UTF-8 or any other value: no.
+pub fn skip_model_check_requested(value: Option<&std::ffi::OsStr>) -> bool {
+    value
+        .and_then(std::ffi::OsStr::to_str)
+        .is_some_and(|value| value == "1" || value.eq_ignore_ascii_case("true"))
+}
+
+/// The startup check as `run_clean` / `run_ocr` call it on an ONNX run.
+///
+/// First the device policy (`[general] device`, `pc_core::device::resolve`), refused exactly as
+/// the detector's session seam refuses it (`StageError::Model(refusal.message())`): §16.36 item 6
+/// orders the device refusal before any model resolution, and a run that cannot use its device
+/// must not download ~932 MB first. Then, when a detector override is in effect
+/// (`cli_override` = `--model-path`, `profile_override` = the profile's `[text_detector]
+/// model_path`), the override is validated by [`resolve_detector_model`] -- the same check and the
+/// same "model path `<p>` supplied by <source> does not exist" refusal the detector's session seam
+/// gives -- so a typo is reported before any download (fix round 1, review D5). Then
+/// [`ensure_startup_models`] (leaving the managed detector out when overridden) with the
+/// production [`pc_models::ReqwestFetcher`] (the transport `models download` uses),
+/// [`progress_sink`] and stderr.
+pub fn ensure_required_models_at_startup(
+    cache_root: &Path,
+    device: pc_core::device::Device,
+    cli_override: Option<&Path>,
+    profile_override: Option<&Path>,
+) -> Result<(), StageError> {
+    pc_core::device::resolve(device, pc_core::device::DeviceSupport::compiled())
+        .map_err(|refusal| StageError::Model(refusal.message()))?;
+    let detector_overridden = cli_override.is_some() || profile_override.is_some();
+    if detector_overridden {
+        resolve_detector_model(
+            &DetectorSpec::Onnx,
+            cli_override,
+            profile_override,
+            cache_root,
+        )?;
+    }
+    let fetcher = pc_models::ReqwestFetcher::new();
+    let mut progress = progress_sink();
+    ensure_startup_models(
+        cache_root,
+        detector_overridden,
+        &fetcher,
+        progress.as_mut(),
+        &mut std::io::stderr(),
+    )
+    .map(|_| ())
 }
 
 pub fn progress_sink() -> Box<dyn pc_models::ProgressSink> {

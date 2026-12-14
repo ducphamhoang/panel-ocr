@@ -8,7 +8,7 @@
 //!     binding consequence 1).
 //!   * C2 (E-R): `--format csv` REQUIRES the router, built after the OCR factory and the detector
 //!     provider and before any page; absent / corrupt / unusable -> exit 1, nothing written,
-//!     naming `panel-ocr models download --include-optional` where the file is the problem.
+//!     naming `panel-ocr models download` where the file is the problem (amended 2026-12-14).
 //!   * C3 (E-R): `--format txt` never builds or reads the router; its output is unchanged.
 //!   * C4 (E-H): a csv run with no row anywhere writes the HEADER ONLY.
 //!   * C5 (brief "Order"): rows are written in INPUT-FILE order, whatever the thread count.
@@ -35,6 +35,14 @@
 //! test keeps only the lines naming its own temporary directory.
 //!
 //! FROZEN once committed.
+//!
+//! **Amended 2026-12-14 (maintainer decision "Router thành required."; brief
+//! `router-required-autodownload_v01` step 3):** the router model is `Requirement::Required`, so
+//! C2's remedy is the plain `panel-ocr models download`, never `--include-optional`.
+//! `OPTIONAL_DOWNLOAD` becomes `REQUIRED_DOWNLOAD` with a negative pin on the flag beside its one
+//! use, `ocr_csv_with_no_router_file_is_refused_before_any_page_naming_the_optional_download` is
+//! renamed `..._naming_the_required_download`, and the help test's needle and name change the same
+//! way. No other test in this file changed.
 
 use image::{GrayImage, Luma, Rgb, RgbImage};
 use pc_core::{BlockKind, PageReport, Rect, ReportRow, StageError};
@@ -46,7 +54,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 const HEADER: &str = "filename,startx,starty,endx,endy,text,kind\n";
 const ROUTER_FILE: &str = "comic-text-and-bubble-detector.onnx";
-const OPTIONAL_DOWNLOAD: &str = "panel-ocr models download --include-optional";
+const REQUIRED_DOWNLOAD: &str = "panel-ocr models download";
 #[cfg(feature = "onnx")]
 const TOY_FILE: pc_cli::router::RouterModelFile = pc_cli::router::RouterModelFile {
     name: "router-ok-toy",
@@ -555,11 +563,11 @@ fn write_corrupt_router_file(cache: &Path) {
 
 #[test]
 // C2. `--format csv` (the default) with no router file: exit 1 (`Err`) naming the router file and
-// the optional download, nothing written -- no report, and no page reached (the detect store,
+// the required download (amended 2026-12-14), nothing written -- no report, and no page reached (the detect store,
 // published by the first detected page, was never created). The profile's key is OFF, so the
 // message must not blame `balloon_router = "lenient"`. Red if csv runs without a router
 // (kind-less or guessed rows), refuses lazily per page, or names the wrong cause.
-fn ocr_csv_with_no_router_file_is_refused_before_any_page_naming_the_optional_download() {
+fn ocr_csv_with_no_router_file_is_refused_before_any_page_naming_the_required_download() {
     let dir = tempfile::tempdir().unwrap();
     let (page, replay) = simple_page(dir.path());
     let profile = write_profile(dir.path(), "p.toml", "");
@@ -578,7 +586,8 @@ fn ocr_csv_with_no_router_file_is_refused_before_any_page_naming_the_optional_do
         .map(|code| format!("unexpected success, exit {code}"))
         .unwrap_or_else(|e| format!("{e:#}"));
 
-    assert!(error.contains(OPTIONAL_DOWNLOAD), "{error}");
+    assert!(error.contains(REQUIRED_DOWNLOAD), "{error}");
+    assert!(!error.contains("--include-optional"), "{error}");
     assert!(error.contains(ROUTER_FILE), "{error}");
     assert!(!error.contains("the profile sets"), "{error}");
     assert!(!report.exists(), "no report may be written");
@@ -1481,9 +1490,11 @@ fn ocr_csv_without_output_writes_the_same_csv_to_stdout() {
 
 #[test]
 // The `ocr` help says what each format needs (task SD-3): csv has a `kind` column and needs the
-// optional router download; txt needs no router. Whitespace-normalised (clap wraps at spaces).
-// Red if the help still promises a plain CSV/TXT report with no router requirement.
-fn the_ocr_help_says_csv_has_kind_and_needs_the_optional_router_and_txt_does_not() {
+// router download; txt needs no router. Whitespace-normalised (clap wraps at spaces). Red if the
+// help still promises a plain CSV/TXT report with no router requirement. Amended 2026-12-14 (the
+// router is Required): the needle is the plain download and the old `--include-optional` remedy
+// is pinned absent; renamed from `..._needs_the_optional_router_and_txt_does_not`.
+fn the_ocr_help_says_csv_has_kind_and_needs_the_router_and_txt_does_not() {
     let dir = tempfile::tempdir().unwrap();
     let output = panel_ocr(dir.path(), &[OsStr::new("ocr"), OsStr::new("--help")]);
     assert!(output.status.success());
@@ -1493,11 +1504,12 @@ fn the_ocr_help_says_csv_has_kind_and_needs_the_optional_router_and_txt_does_not
         .join(" ");
     for needle in [
         "`kind` column",
-        "panel-ocr models download --include-optional",
+        "panel-ocr models download",
         "`--format txt` does not",
         "filename,startx,starty,endx,endy,text,kind",
         "needs no router",
     ] {
         assert!(help.contains(needle), "{needle:?} missing from: {help}");
     }
+    assert!(!help.contains("--include-optional"), "{help}");
 }

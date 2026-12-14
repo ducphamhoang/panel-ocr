@@ -28,6 +28,13 @@
 //! `a_plain_models_download_names_the_two_latin_files_it_skips` is renamed
 //! `a_plain_models_download_names_the_three_optional_files_it_skips` (its old name became false)
 //! and expects three notices. No other test in this file changed.
+//!
+//! **Amended 2026-12-14 (maintainer decision "Router thành required."; brief
+//! `router-required-autodownload_v01`):** the router entry is `Requirement::Required`, so two tests
+//! change value: `a_plain_models_verify_reports_no_latin_row` keeps its name (still true) and its
+//! expected row set gains `ROUTER_NAME`; `a_plain_models_download_names_the_three_optional_files_it_skips`
+//! gets its original name `a_plain_models_download_names_the_two_latin_files_it_skips` back and
+//! expects the two Latin notices only. No other test in this file changed.
 
 use std::collections::BTreeSet;
 use std::ffi::OsStr;
@@ -185,7 +192,8 @@ fn models_path_lists_both_latin_files_at_their_managed_paths() {
 
 /// §16.38 item 19(b) and its RULING: a plain `models verify` scopes its rows like a plain
 /// `download`, so its default output gains no row; the two Optional Latin entries are NOT
-/// reported without the flag. The rows are exactly the four required names. (Exit code 1: the
+/// reported without the flag. The rows are exactly the required names: the four above plus the
+/// router, `Required` since 2026-12-14 (amended that day). (Exit code 1: the
 /// required models are absent in this empty cache, §16.38 item 19(d).)
 #[test]
 fn a_plain_models_verify_reports_no_latin_row() {
@@ -193,7 +201,10 @@ fn a_plain_models_verify_reports_no_latin_row() {
     let output = models(dir.path(), &["verify"]);
     let lines = stdout_lines(&output);
     assert_eq!(output.status.code(), Some(1), "{}", stderr(&output));
-    assert_eq!(row_names(&lines), set(&REQUIRED_NAMES), "{lines:#?}");
+    // amended 2026-12-14 (maintainer: "Router thành required."): + ROUTER_NAME.
+    let mut expected = set(&REQUIRED_NAMES);
+    expected.extend(set(&[ROUTER_NAME]));
+    assert_eq!(row_names(&lines), expected, "{lines:#?}");
 }
 
 /// §16.38 item 19(b)/(d) for the two Optional entries: `models verify --include-optional` reports
@@ -305,9 +316,11 @@ fn assert_failed_installing_a_model_not_on_a_transport_error(err: &str) {
 /// silent.
 // Amended per §16.59 (pending ratification): renamed from
 // `a_plain_models_download_names_the_two_latin_files_it_skips`, whose name became false; the
-// sorted lines gain the router's notice (three Optional entries, three notices).
+// sorted lines gain the router's notice (three Optional entries, three notices). Amended again
+// 2026-12-14 (maintainer: "Router thành required."): the router is Required, so its notice is gone
+// and the original name and two-notice expectation are restored.
 #[test]
-fn a_plain_models_download_names_the_three_optional_files_it_skips() {
+fn a_plain_models_download_names_the_two_latin_files_it_skips() {
     let dir = tempfile::tempdir().unwrap();
     cache_that_cannot_hold_models(dir.path());
     let output = models(dir.path(), &["download"]);
@@ -321,14 +334,7 @@ fn a_plain_models_download_names_the_three_optional_files_it_skips() {
             "{name}\tSKIPPED (optional)\trun `panel-ocr models download --include-optional` to fetch it"
         )
     };
-    assert_eq!(
-        lines,
-        vec![
-            notice(ROUTER_NAME),
-            notice(DETECTOR_NAME),
-            notice(RECOGNIZER_NAME)
-        ]
-    );
+    assert_eq!(lines, vec![notice(DETECTOR_NAME), notice(RECOGNIZER_NAME)]);
 }
 
 /// §16.38 item 19(b): with `--include-optional` the Latin entries are selected, so nothing is

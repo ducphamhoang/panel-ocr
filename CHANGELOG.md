@@ -20,12 +20,26 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
   output is kept in a store under the cache directory, so `ocr` then `clean` (or the reverse)
   does not run detection twice; `panel-ocr cache clear --images` removes it, and
   `clean --no-cache` turns it off for that run (`ocr` always uses it).
+- **`clean` and `ocr` fetch missing models themselves.** Every run with the real (`onnx`)
+  detector first checks the required models on disk (size and sha256; no network when all are
+  present) and downloads the missing or broken ones, printing their names and total size to
+  stderr first. Without a network the run stops before any page (exit 1) and names
+  `panel-ocr models download`. `PANEL_OCR_SKIP_MODEL_CHECK=1` (or `true`, any letter case; any
+  other value, `0` and `false` included, leaves the check on) turns the check off (models are
+  then looked up only when a run reads them, as before). With a detector override
+  (`--model-path` or the profile's `model_path`) the managed detector is not checked or
+  downloaded, and an override path that does not exist is refused before any download.
+  `clean --help` and `ocr --help` describe the check.
 
 ### Changed
-- **`ocr --format csv` now needs the optional balloon router model** (to label each box).
-  Run `panel-ocr models download --include-optional` first (csv is the default format).
-  `ocr --format txt` needs no router. A box whose OCR read fails is kept as a row with empty
-  text and a warning instead of being dropped from the CSV.
+- **The balloon router model is now a required model.** A plain `panel-ocr models download`
+  fetches it (931,568,442 bytes for the five required models, up from 763,086,911),
+  `panel-ocr models verify` reports it (`MISSING` when absent) and `--include-optional` now
+  covers only the two Latin OCR files. Error messages about a missing router name the plain
+  `panel-ocr models download`.
+- **`ocr --format csv` now needs the balloon router model** (to label each box; csv is the
+  default format). `ocr --format txt` needs no router. A box whose OCR read fails is kept as a
+  row with empty text and a warning instead of being dropped from the CSV.
 - **`ocr` (csv and txt) now splits long strips the way `clean` does.** Both commands detect
   each segment and reuse the same detector entries, so a strip is detected once. The boxes
   and texts `ocr` reports for a long strip can differ from 1.8.0 (detection now happens at

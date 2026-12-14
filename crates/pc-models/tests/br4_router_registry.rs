@@ -39,11 +39,14 @@ fn the_router_entry_pins_the_digest_the_name_and_a_distinct_cache_file() {
 }
 
 #[test]
-// §16.38 item 19 applied to the router: `Optional`, so a plain `models download` is unchanged
-// (the same four required names) and the router is among the skipped. Red if the entry is
-// `Required` (it would join every user's 168 MB download) or missing from `ALL`.
-fn the_router_is_optional_and_a_plain_download_set_is_unchanged() {
-    assert_eq!(BALLOON_TEXT_ROUTER.requirement, Requirement::Optional);
+// Amended 2026-12-14 (maintainer decision "Router thành required."; brief
+// `router-required-autodownload_v01`): this was
+// `the_router_is_optional_and_a_plain_download_set_is_unchanged`, which pinned `Optional` and the
+// four-name plain download set. The new requirement makes the router `Required`, so a plain
+// `models download` fetches it too (five names) and nothing names it as skipped. Red if the entry
+// is demoted back to `Optional` or missing from `ALL`.
+fn the_router_is_required_and_joins_the_plain_download_set() {
+    assert_eq!(BALLOON_TEXT_ROUTER.requirement, Requirement::Required);
     let selected: BTreeSet<&str> = pc_models::selected(false).iter().map(|s| s.name).collect();
     assert_eq!(
         selected,
@@ -52,9 +55,10 @@ fn the_router_is_optional_and_a_plain_download_set_is_unchanged() {
             "manga-ocr-encoder",
             "manga-ocr-decoder",
             "lama-manga-inpainter",
+            "balloon-text-router",
         ])
     );
-    assert!(pc_models::skipped(false)
+    assert!(!pc_models::skipped(false)
         .iter()
         .any(|spec| spec.name == "balloon-text-router"));
 }

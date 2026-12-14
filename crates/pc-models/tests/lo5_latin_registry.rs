@@ -72,9 +72,16 @@ fn latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact() {
 
 /// §16.57 item 10: "a test that the default download set is unchanged"; §16.57 item 4: "The
 /// optionality argument of §16.38 item 19 is unaffected, since a default run needs neither file."
-/// A plain `models download` selects the same four registry entries, by name AND by the file each
-/// writes, as before the Latin entries existed. Red if either Latin entry is `Required` (it would
+/// A plain `models download` selects exactly the `Required` registry entries, by name AND by the
+/// file each writes, and neither Latin entry. Red if either Latin entry is `Required` (it would
 /// join the default set) or if adding them disturbed a required entry.
+///
+/// **Amended 2026-12-14** (maintainer decision "Router thành required."; brief
+/// `router-required-autodownload_v01`): renamed from
+/// `a_plain_models_download_still_selects_exactly_the_four_required_models`; the balloon router is
+/// now `Required`, so the literal default set gains `balloon-text-router` /
+/// `comic-text-and-bubble-detector.onnx`. Its Latin subject is unchanged: still red if either Latin
+/// entry joins the default set.
 ///
 /// Scope of the name: this pins the LIBRARY function `pc_models::selected(false)`, not the
 /// `panel-ocr models download` command. Which set the binary's install loop passes to
@@ -82,7 +89,7 @@ fn latin_ocr_recognizer_spec_matches_the_pinned_hugging_face_artifact() {
 /// PLAN D7): a plain `download` that installed `pc_models::ALL` stays green here (probe N9; PLAN
 /// L1).
 #[test]
-fn a_plain_models_download_still_selects_exactly_the_four_required_models() {
+fn a_plain_models_download_selects_exactly_the_five_required_models() {
     let selected = pc_models::selected(false);
     let names: BTreeSet<&str> = selected.iter().map(|spec| spec.name).collect();
     let files: BTreeSet<&str> = selected.iter().map(|spec| spec.file_name).collect();
@@ -93,6 +100,7 @@ fn a_plain_models_download_still_selects_exactly_the_four_required_models() {
             "manga-ocr-encoder",
             "manga-ocr-decoder",
             "lama-manga-inpainter",
+            "balloon-text-router",
         ])
     );
     assert_eq!(
@@ -102,6 +110,7 @@ fn a_plain_models_download_still_selects_exactly_the_four_required_models() {
             "encoder_model.onnx",
             "decoder_model.onnx",
             "lama-manga.onnx",
+            "comic-text-and-bubble-detector.onnx",
         ])
     );
 }

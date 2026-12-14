@@ -62,25 +62,41 @@ Windows, the `onnx` feature's build is not yet verified in CI (§16.33) — the 
   succeeds on a machine with neither); only *running* it does. See
   [GPU acceleration](#gpu-acceleration) for exact steps and what happens if a library is
   missing (a loud, non-zero-exit error — never a silent fallback to CPU).
-- **Either way:** the model files (~763 MB total) are downloaded once into a per-user cache
-  directory the first time you run `panel-ocr models download` — see
-  [Quick start](#quick-start).
+- **Either way:** the model files (~932 MB total) are downloaded once into a per-user cache
+  directory, by the first `clean` or `ocr` run (or ahead of time with
+  `panel-ocr models download`) — see [Quick start](#quick-start).
 
 ## Quick start
 
-Fetch the model weights once (into a per-user cache directory, not the repo):
+The model weights live in a per-user cache directory, not the repo. **You do not have to fetch them
+by hand:** every `panel-ocr clean` and `panel-ocr ocr` run first checks the five required models
+(size and sha256, on disk, no network) and downloads whichever are missing or broken, printing their
+names and total size to stderr before it starts. When all of them are already there, nothing is
+downloaded. To fetch them ahead of time instead (for example before going offline):
 
 ```
-panel-ocr models download            # every required model: detector, OCR encoder and
-                                     # decoder, and the LaMa inpainter (~763 MB in total)
+panel-ocr models download            # every required model: detector, OCR encoder and decoder,
+                                     # LaMa inpainter and balloon router (~932 MB in total)
 ```
 
-All of them are required models, the LaMa inpainter included, because inpainting is on by
-default. `--include-optional` adds the optional model files: two for the Latin OCR engine and one
-for the balloon router (see the "Optional" sections below). Note that `panel-ocr ocr --format csv` (the default format) also needs the balloon
-router, to label each box `balloon` or `free_text`, so run `models download --include-optional` before using it
-(`--format txt` needs no router). `panel-ocr models verify` checks what's already cached
-without downloading anything; `panel-ocr models path` prints where the cache lives.
+All five are required: the LaMa inpainter because inpainting is on by default, the balloon router
+because `panel-ocr ocr --format csv` (the default format) uses it to label each box `balloon` or
+`free_text`, and because `balloon_router = "lenient"` profiles need it. `--include-optional` adds the
+two optional model files of the Latin OCR engine (see the "Optional" sections below).
+`panel-ocr models verify` checks what's already cached without downloading anything;
+`panel-ocr models path` prints where the cache lives.
+
+**Offline:** with every model already in place, a run uses no network. With one missing and no
+network, the run stops before any page (exit code 1) and names `panel-ocr models download`; it
+never falls back to running without the model. Setting `PANEL_OCR_SKIP_MODEL_CHECK=1` (or `true`,
+in any letter case; any other value, `0` and `false` included, leaves the check on) turns the
+startup check off: each model is then looked up only when a run actually reads it, and a missing
+one stops the run with the same command named (useful offline to resume a run with
+`--skip-text-detection`, or to re-run pages the detect store already holds). The check and the
+download apply only to builds with the `onnx` feature and the default `onnx` detector. With your own
+detector file (`--model-path`, or `model_path` in the profile's `[text_detector]`), the check leaves
+the managed detector out and checks the other four, and a path that does not exist is reported
+before anything is downloaded.
 
 Clean a folder of pages, writing output next to each input under `cleaned/`:
 
@@ -111,8 +127,8 @@ The CSV has one row per text box that survives preprocessing, in input order, wi
 `free_text`: `free_text` marks a box that `clean` skips when `balloon_router = "lenient"`, so a
 translation tool can choose which boxes to typeset onto the cleaned page. `ocr` and `clean` share one detector
 pass per page (the detect store; both split long strips the same way), so running one after the other does not run
-the detector twice; `panel-ocr cache clear --images` removes the store. `--format csv` needs the optional balloon router model (see Quick start);
-`--format txt` does not.
+the detector twice; `panel-ocr cache clear --images` removes the store. `--format csv` needs the balloon router model
+(a required model, see Quick start); `--format txt` does not.
 
 Inpaint a brush mask over a single image directly — no detection, masking, or denoising
 re-run, no cache:
@@ -297,9 +313,10 @@ non-gating numerical differences exist (see the linked divergence reports). Deco
 and visual results matched on every real page tested.
 
 **Where are the model files, and how big are they?** A per-user cache directory —
-`panel-ocr models path` prints the exact location. ~763 MB total across all four required
-models (detector, OCR encoder, OCR decoder, LaMa inpainter); `panel-ocr models verify`
-checks what's already there without downloading.
+`panel-ocr models path` prints the exact location. ~932 MB total across all five required
+models (detector, OCR encoder, OCR decoder, LaMa inpainter, balloon router), fetched by the first
+`clean`/`ocr` run or by `panel-ocr models download`; `panel-ocr models verify` checks what's
+already there without downloading.
 
 **Can I import my old PanelCleaner `.ini` config?** Not yet. `pc-config` is TOML-only today;
 legacy `.ini` import is deferred to a future release (see [Roadmap](#roadmap)).
@@ -498,11 +515,11 @@ on 15 pages of two series; treat it as a strong default for your own use, and te
 
 [`profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml`](profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml)
 is the `_v01` recommended profile above with one more key, `[text_detector] balloon_router = "lenient"`
-(see "Optional: balloon router" below). It cleans the text inside speech balloons and leaves free-floating
-text (sound effects, signs, titles) as it is. It needs the optional router model:
+(see "Balloon router (opt-in routing)" below). It cleans the text inside speech balloons and leaves free-floating
+text (sound effects, signs, titles) as it is. It needs the router model, a required model that the first
+`clean` run (or `panel-ocr models download`) fetches with the others:
 
 ```
-panel-ocr models download --include-optional
 panel-ocr clean --profile-path profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml <paths>
 ```
 
@@ -536,16 +553,16 @@ profile for manga.
 |---|---|---|
 | Manga (Japanese or Vietnamese) and anything not listed below | [`profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml`](profiles/20261127_panel-ocr_profile_recommended-tight-fill-and-small-text_v01.toml) | Measured on manga: much less damage around removed text than the built-in defaults, small text and `!`/`...` bubbles cleaned too. Stays on `_v01` because the balloon router was never measured on manga or on anything else not listed |
 | English or Spanish comics printed on aged or yellowed paper, halftone or textured colour | [`profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml`](profiles/20261130_panel-ocr_profile_aged-print-minimal-fill_v01.toml) | Measured on 45 EN/ES pages: much less damage where the mask fit fails. **Worse on manga: do not use it there** |
-| Modern digital Western comics (clean lettering, flat colour) | [`profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml`](profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml) (needs `panel-ocr models download --include-optional`) | Measured on 49 English Pepper&Carrot pages (with an out-of-tree emulation of the router): balloon text cleaned about as before (readable text left in balloons 2 → 4 of 161 regions), sound effects and other free text mostly left alone (major damage there 15 → 3 of 39 regions, so 3 still major). If you do not want the extra model: `_v01` and the aged-print profile gave the same result on the modern test pages |
+| Modern digital Western comics (clean lettering, flat colour) | [`profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml`](profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml) (uses the balloon router model, a required model) | Measured on 49 English Pepper&Carrot pages (with an out-of-tree emulation of the router): balloon text cleaned about as before (readable text left in balloons 2 → 4 of 161 regions), sound effects and other free text mostly left alone (major damage there 15 → 3 of 39 regions, so 3 still major). If you do not want the extra model: `_v01` and the aged-print profile gave the same result on the modern test pages |
 
 The older small-text profile (`profiles/20261126_...small-text-and-punct-bubbles_v01.toml`) is deprecated: the
 recommended profile already contains it. The built-in defaults are unchanged. Detailed evidence for all of this is in
 `docs/20261129_panel-ocr_latin-ocr_experiment-log_v01.md` (sections 24 and 26); you do not need it to choose a profile.
 
-## Optional: balloon router (`balloon_router = "lenient"`)
+## Balloon router (opt-in routing: `balloon_router = "lenient"`)
 
 The text detector finds all text, including sound effects, signs and titles drawn into the art. Cleaning those
-often damages the art more than it helps. With the balloon router on, a second, optional model
+often damages the art more than it helps. With the balloon router on, a second model
 ([`ogkalu/comic-text-and-bubble-detector`](https://huggingface.co/ogkalu/comic-text-and-bubble-detector), Apache-2.0
 according to its model page) looks at each page, and a detected text block is **left untouched** (not masked,
 denoised or inpainted) when that model sees it as free-standing text rather than text in a balloon. A block is
@@ -557,13 +574,15 @@ of it; when the model sees nothing there, the block is cleaned as before.
 balloon_router = "lenient"   # default: "off"
 ```
 
-**Fetch the model with `panel-ocr models download --include-optional`.** It is one 168,481,531-byte file
+**The model is a required model** (since 2026-12-14): the first `clean`/`ocr` run fetches it with the
+others, or `panel-ocr models download` does ahead of time. It is one 168,481,531-byte file
 (`comic-text-and-bubble-detector.onnx` in the models directory, sha256
 `065744e91c0594ad8663aa8b870ce3fb27222942eded5a3cc388ce23421bd195`), downloaded from the upstream Hugging Face
 repository pinned at commit `16e8a622f91fabc6b5b65c96d32d1183f8843546` (it is not mirrored by this project, so if the
-upstream author removes it the download fails). With the key on, `panel-ocr clean` checks the file when it starts:
-a missing file or a wrong sha256 stops the run before any page, naming the file and the download command. With the
-key off the file is never read.
+upstream author removes it the download fails). Like every required model, it is verified (and fetched if missing)
+when an ONNX `clean`/`ocr` run starts. With the key on, `panel-ocr clean` also checks it again when it builds the
+router: a missing file or a wrong sha256 stops the run before any page, naming the file and `panel-ocr models download`.
+With the key off, `clean` never loads it.
 
 What to expect, measured on 49 English Pepper&Carrot pages (one artist; 200 changed regions graded blind; see
 `docs/WORKSTATE.md`, entries (12) and (13)). These pages were run with an out-of-tree emulation of the router (the
@@ -595,8 +614,8 @@ Details worth knowing:
   you pass the run's mask: `--mask <page>_mask.png` (observed on one page, pc_e35_p06; reported by the T5
   implementer, recorded in `docs/WORKSTATE.md` (16): 4 residual blocks without `--mask`, all four of them left on
   purpose; 0 with it).
-- `--include-optional` now also downloads this 168 MB file, even if you only want the Latin OCR files, and a plain
-  `panel-ocr models download` prints one more "SKIPPED (optional)" line for it.
+- The 168 MB file is downloaded for every user, router on or off, because `ocr --format csv` uses it too (it used to
+  be an optional model behind `--include-optional`).
 
 ## Optional: Latin OCR engine for English and Spanish text (`ocr_engine = "latin"`)
 
@@ -614,7 +633,7 @@ ocr_engine = "latin"    # default: "manga_ocr"
 ```
 
 **Fetch the two model files with `panel-ocr models download --include-optional`** (it also fetches the
-required models, ~763 MB, if they are not cached yet). A plain `panel-ocr models download` skips them and
+required models, ~932 MB, if they are not cached yet). A plain `panel-ocr models download` skips them and
 says so. `panel-ocr models verify --include-optional` checks them and `panel-ocr models path` lists them.
 They land in the models directory (the first line printed by `panel-ocr models path`) with these sha256
 values:

@@ -22,6 +22,15 @@
 //! The opt-in real-model test needs `$ROUTER_MODEL` and is `#[ignore]` (§7.2).
 //!
 //! FROZEN once committed.
+//!
+//! **Amended 2026-12-14 (maintainer decision "Router thành required."; brief
+//! `router-required-autodownload_v01` step 3):** the router model is `Requirement::Required`, so
+//! the refusals' remedy is the plain `panel-ocr models download`, never `--include-optional` (the
+//! §16.46 item 11(b) LaMa precedent in `inpainter.rs`). `OPTIONAL_DOWNLOAD` is replaced by
+//! `REQUIRED_DOWNLOAD` at its four uses, each now paired with a negative pin on
+//! `--include-optional` (`contains` of the plain command alone would also accept the old text);
+//! the two tests whose names said "optional download" are renamed
+//! (`..._naming_the_required_download`). No other test in this file changed.
 
 use pc_cli::router::{build_balloon_router, RouterModelFile};
 use pc_config::BalloonRouterMode;
@@ -34,7 +43,9 @@ use std::process::{Command, Output};
 const ROUTER_NAME: &str = "balloon-text-router";
 const ROUTER_FILE: &str = "comic-text-and-bubble-detector.onnx";
 const ROUTER_SHA256: &str = "065744e91c0594ad8663aa8b870ce3fb27222942eded5a3cc388ce23421bd195";
-const OPTIONAL_DOWNLOAD: &str = "panel-ocr models download --include-optional";
+/// Amended 2026-12-14: the router is Required, so its remedy is the plain download.
+const REQUIRED_DOWNLOAD: &str = "panel-ocr models download";
+const OPTIONAL_FLAG: &str = "--include-optional";
 /// The toy graph and the sha256 its producer (`pc-detect/tests/oracle/br6_router_toy_models.py`)
 /// printed; the same literal `pc-detect/tests/br6_router_onnx.rs` pins.
 const TOY_GRAPH: &str = "router_ok.onnx";
@@ -160,10 +171,10 @@ fn write_corrupt_router_file(dir: &Path) {
 // R17 (proposal "model missing while the key is on = a clear error ... no silent fallback"; Fable
 // ruling 4 "run-fatal exit 1 before any page"): key on + router file absent = exit 1, nothing
 // exported, and the message names the key, the registry entry, the managed file and the exact
-// command that fetches an optional model. Red on a silent fallback (exit 0, page cleaned without
+// command that fetches a required model (amended 2026-12-14: not the optional one). Red on a silent fallback (exit 0, page cleaned without
 // routing), on a lazy refusal that first exports (or exits 2 per image), or on a message that
 // omits the remedy or the file.
-fn clean_with_the_router_on_and_no_router_file_refuses_before_any_page_naming_the_optional_download(
+fn clean_with_the_router_on_and_no_router_file_refuses_before_any_page_naming_the_required_download(
 ) {
     let dir = tempfile::tempdir().unwrap();
     let (output, out) = clean(dir.path(), "lenient", "out", &[]);
@@ -173,10 +184,11 @@ fn clean_with_the_router_on_and_no_router_file_refuses_before_any_page_naming_th
         "text_detector.balloon_router",
         ROUTER_NAME,
         ROUTER_FILE,
-        OPTIONAL_DOWNLOAD,
+        REQUIRED_DOWNLOAD,
     ] {
         assert!(err.contains(needle), "{needle:?} missing from: {err}");
     }
+    assert!(!err.contains(OPTIONAL_FLAG), "{err}");
     assert_eq!(
         files_under(&out),
         0,
@@ -196,7 +208,8 @@ fn clean_with_the_router_on_and_a_wrong_router_file_refuses_naming_the_pinned_di
     let err = stderr(&output);
     assert_eq!(output.status.code(), Some(1), "{err}");
     assert!(err.contains(ROUTER_SHA256), "{err}");
-    assert!(err.contains(OPTIONAL_DOWNLOAD), "{err}");
+    assert!(err.contains(REQUIRED_DOWNLOAD), "{err}");
+    assert!(!err.contains(OPTIONAL_FLAG), "{err}");
     assert_eq!(files_under(&out), 0);
 }
 
@@ -228,7 +241,8 @@ fn clean_with_the_router_on_and_skip_text_detection_still_requires_the_router_fi
     let (output, out) = clean(dir.path(), "lenient", "out", &["--skip-text-detection"]);
     let err = stderr(&output);
     assert_eq!(output.status.code(), Some(1), "{err}");
-    assert!(err.contains(OPTIONAL_DOWNLOAD), "{err}");
+    assert!(err.contains(REQUIRED_DOWNLOAD), "{err}");
+    assert!(!err.contains(OPTIONAL_FLAG), "{err}");
     assert!(err.contains(ROUTER_FILE), "{err}");
     assert_eq!(files_under(&out), 0);
 }
@@ -440,9 +454,9 @@ fn with_preprocessing_skipped_nothing_is_built() {
 
 #[test]
 // R17 at the library seam: an absent file is a run-fatal `StageError::Model` naming the file path
-// and the optional download. Red if the absence is reported as another error class or without the
-// remedy.
-fn an_absent_router_file_is_a_model_error_naming_the_path_and_the_optional_download() {
+// and the required download (amended 2026-12-14: was the optional one). Red if the absence is
+// reported as another error class or without the remedy.
+fn an_absent_router_file_is_a_model_error_naming_the_path_and_the_required_download() {
     let dir = tempfile::tempdir().unwrap();
     let cache = cache_root(dir.path());
     let error = match build_balloon_router(
@@ -460,7 +474,8 @@ fn an_absent_router_file_is_a_model_error_naming_the_path_and_the_optional_downl
     };
     let path = models_dir(dir.path()).join(ROUTER_FILE);
     assert!(message.contains(&path.display().to_string()), "{message}");
-    assert!(message.contains(OPTIONAL_DOWNLOAD), "{message}");
+    assert!(message.contains(REQUIRED_DOWNLOAD), "{message}");
+    assert!(!message.contains(OPTIONAL_FLAG), "{message}");
 }
 
 #[test]

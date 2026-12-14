@@ -6,6 +6,18 @@
 //! not-yet-implemented ONNX backend.
 //!
 //! FROZEN (CLAUDE.md).
+//!
+//! **Amended 2026-12-14 (maintainer decision "mỗi lần mở app, app kiểm tra model, nếu chưa có thì
+//! tải"; brief `router-required-autodownload_v01`):** an ONNX `clean` now starts by verifying the
+//! required models and DOWNLOADING the missing ones, so without a change the three onnx-tier tests
+//! below that run the ONNX detector over an empty model cache would reach the real network
+//! (~932 MB) instead of the lazy refusal / lazy no-model resume they pin. `run` therefore sets
+//! `PANEL_OCR_SKIP_MODEL_CHECK=1` (the switch that turns the startup check off; it changes nothing
+//! for the mock / replay tests), and the two tests whose names claimed a property of every
+//! `clean` -- `clean_never_provisions_and_names_the_command_that_does` and
+//! `a_resumed_run_needs_no_model_when_detection_is_skipped` -- are renamed with the
+//! `with_the_model_check_skipped_` prefix, because a default `clean` now does provision. No
+//! assertion changed. The startup check itself is pinned by `rq1_startup_models_cli.rs`.
 
 use image::{GrayImage, Luma, Rgb, RgbImage};
 use std::path::{Path, PathBuf};
@@ -17,6 +29,8 @@ fn binary() -> PathBuf {
 
 fn run(args: &[&str]) -> Output {
     Command::new(binary())
+        // Amended 2026-12-14 (module comment): never the startup download.
+        .env("PANEL_OCR_SKIP_MODEL_CHECK", "1")
         .args(args)
         .output()
         .expect("run panel-ocr")
@@ -120,7 +134,7 @@ fn the_onnx_detector_fails_cleanly_with_an_explanation() {
 /// discriminator; see `a_batch_refuses_once_when_the_model_is_missing` for the plural case.
 #[cfg(feature = "onnx")]
 #[test]
-fn clean_never_provisions_and_names_the_command_that_does() {
+fn with_the_model_check_skipped_clean_never_provisions_and_names_the_command_that_does() {
     let dir = tempfile::tempdir().unwrap();
     let page = write_page(dir.path(), "page01.png");
     let cache_root = dir.path().join("cache");
@@ -174,7 +188,7 @@ fn clean_never_provisions_and_names_the_command_that_does() {
 /// §5.1 / §5.5 + the lazy-in-provider ruling: a missing model is **one** refusal for the
 /// whole run, not one failure per image.
 ///
-/// This is the plural case `clean_never_provisions_and_names_the_command_that_does` cannot
+/// This is the plural case `with_the_model_check_skipped_clean_never_provisions_and_names_the_command_that_does` cannot
 /// express. With resolution deferred into `detector_for`, the natural implementation makes
 /// every image fail identically — `single.rs` maps the provider's `Err` to
 /// `(Step::Detect, error)` — which produces `EXIT_PARTIAL` (2) and an N-line summary of the
@@ -296,7 +310,7 @@ fn a_missing_replay_fixture_does_not_abort_the_batch() {
 /// same isolated cache dir and profile, per the standing rule.
 #[cfg(feature = "onnx")]
 #[test]
-fn a_resumed_run_needs_no_model_when_detection_is_skipped() {
+fn with_the_model_check_skipped_a_resumed_run_needs_no_model_when_detection_is_skipped() {
     let dir = tempfile::tempdir().unwrap();
     let page = write_page(dir.path(), "page01.png");
     let cache_root = dir.path().join("cache");

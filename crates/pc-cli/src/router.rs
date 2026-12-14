@@ -33,7 +33,7 @@ pub struct RouterModelFile {
 }
 
 /// The production router model: [`pc_models::BALLOON_TEXT_ROUTER`]'s name, file name and digest
-/// (no second copy that could drift from what `models download --include-optional` fetches).
+/// (no second copy that could drift from what `models download` fetches).
 pub const BALLOON_ROUTER_MODEL: RouterModelFile = RouterModelFile {
     name: pc_models::BALLOON_TEXT_ROUTER.name,
     file_name: pc_models::BALLOON_TEXT_ROUTER.file_name,
@@ -98,7 +98,7 @@ preprocess; blocks in the cache are used as they are (routing is not applied)";
 ///      alone is NOT a skip here: the router runs on the cached `#raw.json` blocks (ruling 1).
 ///   3. the device policy (`[general] device`, `pc_core::device::resolve`);
 ///   4. file presence in the managed models directory, naming the file and
-///      `panel-ocr models download --include-optional`;
+///      `panel-ocr models download` (the router is `Requirement::Required` since 2026-12-14);
 ///   5. sha256 against `file.sha256` (`expected` / `actual`, the existing runtime convention; the
 ///      size check stays `models verify`'s, as for every other model at run time);
 ///   6. a build without `onnx` -> [`ROUTER_ONNX_UNAVAILABLE`];
@@ -119,8 +119,8 @@ pub fn build_balloon_router(
 
 /// Build the router `ocr --format csv` needs for its `kind` column (task SD-3; E-R: required,
 /// whatever the profile's `balloon_router` key says). The checks and their order are
-/// [`build_balloon_router`]'s steps 3-7 (device, file presence naming `panel-ocr models download
-/// --include-optional`, sha256, no-`onnx` refusal, session); every refusal is run-fatal. Only two
+/// [`build_balloon_router`]'s steps 3-7 (device, file presence naming `panel-ocr models download`,
+/// sha256, no-`onnx` refusal, session); every refusal is run-fatal. Only two
 /// refusals name `ocr --format txt` as the way to run without a router: the missing-file message
 /// (beside the download command) and `OCR_ROUTER_ONNX_UNAVAILABLE`. The others do not: a device
 /// refusal carries the device policy's own message, a sha256 mismatch (e.g. a truncated file)
@@ -144,7 +144,13 @@ fn build_router(
         .map_err(|refusal| StageError::Model(format!("balloon router: {}", refusal.message())))?;
 
     let path = crate::paths::models_dir(cache_root).join(file.file_name);
-    let command = crate::models::models_download_optional_command(Some(cache_root));
+    // The router model is `Requirement::Required` (maintainer decision 2026-12-14, "Router thành
+    // required."), so a plain `models download` fetches it, and `clean` / `ocr` fetch it at
+    // startup on an ONNX run (`crate::models::ensure_required_models_at_startup`). These refusals
+    // stay as defence in depth (a replay-detector run, a startup check that was skipped) and name
+    // the plain command: pointing at `--include-optional` for a required model would send the user
+    // to a flag they do not need -- the §16.46 item 11(b) precedent in `crate::inpainter`.
+    let command = crate::models::models_download_command(Some(cache_root));
     if !path.is_file() {
         return Err(StageError::Model(match need {
             RouterNeed::LenientKey => format!(

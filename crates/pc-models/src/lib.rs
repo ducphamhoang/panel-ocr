@@ -135,26 +135,38 @@ pub const LATIN_OCR_RECOGNIZER: ModelSpec = ModelSpec {
     requirement: Requirement::Optional,
 };
 
-/// The opt-in balloon router's detector (spec §16.59, pending ratification):
+/// The balloon router's detector (spec §16.59, pending ratification):
 /// `ogkalu/comic-text-and-bubble-detector`'s `detector.onnx`, 168,481,531 bytes, pinned by
-/// upstream commit and NOT mirrored (maintainer decision 1). Read only when
-/// `[text_detector] balloon_router = "lenient"`.
+/// upstream commit and NOT mirrored (maintainer decision 1). Read by `clean` when
+/// `[text_detector] balloon_router = "lenient"` and by `ocr --format csv` (its `kind` column,
+/// task SD-3).
 ///
-/// **`Requirement::Optional`**: the key defaults to `"off"`, so a default run never reads it and
-/// a plain `models download` names it as skipped instead of fetching it (§16.38 item 19(c)).
+/// **`Requirement::Required` as of 2026-12-14** (maintainer decision, verbatim: *"Router thành
+/// required."*; not yet transcribed into the spec, which happens on the integration line). It was
+/// `Optional`, on the ground that *"the key defaults to `"off"`, so a default run never reads
+/// it"* — and that ground had already stopped being true when task SD-3 made the default
+/// `ocr --format csv` build the router whatever the key says. Left `Optional`, a plain
+/// `models download` reported success and `models verify` reported OK on a machine where the
+/// default `ocr` invocation then refused at startup. The LaMa promotion (§16.46 item 11(b), see
+/// [`LAMA_MANGA_INPAINTER`]) is the precedent: a model a default run needs is `Required`.
+///
+/// **The cost, not minimised:** every user's `models download` (and the startup check `clean` /
+/// `ocr` now run, which fetches whatever `Required` model is absent) grows by 168,481,531 bytes,
+/// to 931,568,442 bytes for the five `Required` entries.
 ///
 /// `file_name` is a project-chosen LOCAL name, not upstream's generic `detector.onnx`: the managed
 /// cache is one flat directory keyed by `file_name`. The URL keeps upstream's file.
 ///
-/// **Last in [`ALL`], on purpose:** `models download --include-optional` stops at the first
-/// failed install in `ALL` order, and this file lives in a third-party repository that may delete
-/// it; placed last, an upstream 404 cannot stop the Latin files from being fetched first.
+/// **Last in [`ALL`], on purpose:** `models download` stops at the first failed install in `ALL`
+/// order, and this file lives in a third-party repository that may delete it; placed last, an
+/// upstream 404 cannot stop the other files (the Latin ones under `--include-optional`) from
+/// being fetched first.
 pub const BALLOON_TEXT_ROUTER: ModelSpec = ModelSpec {
     name: "balloon-text-router",
     file_name: "comic-text-and-bubble-detector.onnx",
     url: "https://huggingface.co/ogkalu/comic-text-and-bubble-detector/resolve/16e8a622f91fabc6b5b65c96d32d1183f8843546/detector.onnx",
     sha256: "065744e91c0594ad8663aa8b870ce3fb27222942eded5a3cc388ce23421bd195",
-    requirement: Requirement::Optional,
+    requirement: Requirement::Required,
 };
 
 /// The registry exposed to model-management callers.
@@ -274,12 +286,12 @@ impl ReqwestFetcher {
     /// Construct a client with a connection timeout and a generous whole-request timeout.
     ///
     /// The finite 1800-second request timeout accommodates a ~170 MB download (the
-    /// optional balloon router) while guaranteeing termination if the connection stalls.
+    /// balloon router) while guaranteeing termination if the connection stalls.
     pub fn new() -> Self {
         // reqwest blocking's own default is `Timeout(Some(Duration::from_secs(30)))`
         // (see reqwest-0.12.28/src/blocking/client.rs:1498-1503), which covers
         // "connect, read and write" per its doc comment. 30s is far too short for
-        // this use case: the optional balloon router file is 168,481,531 bytes, so a
+        // this use case: the balloon router file is 168,481,531 bytes, so a
         // 30s budget would demand >5.6 MB/s sustained throughput.
         //
         // The timeout applies per request (one file). 1800s over 168,481,531 bytes

@@ -18,6 +18,17 @@
 //! variable points into the test's own directory and the cache root is passed explicitly.
 //!
 //! FROZEN once committed.
+//!
+//! **Amended 2026-12-14 (maintainer decision "mỗi lần mở app, app kiểm tra model, nếu chưa có thì
+//! tải"; brief `router-required-autodownload_v01`):** an ONNX `clean` now starts by verifying the
+//! required models and downloading the missing ones, so the two onnx-tier tests that run
+//! `--detector onnx` with no model on disk would reach the real network instead of the store hit
+//! they pin. `panel_ocr` therefore sets `PANEL_OCR_SKIP_MODEL_CHECK=1` (the switch that turns the
+//! startup check off; no effect on the mock / replay runs), and
+//! `a_managed_onnx_clean_hits_the_store_with_no_detector_model_on_disk` is renamed with the
+//! `with_the_model_check_skipped_` prefix, because a default managed-onnx `clean` now downloads
+//! the model first. Its doc's pointer `x1_cli.rs:299` (a line number that moved) now names the
+//! test. No assertion changed.
 
 use image::{GrayImage, Luma, Rgb, RgbImage};
 use pc_cli::args::DetectorSpec;
@@ -67,6 +78,8 @@ fn panel_ocr(dir: &Path, args: &[&OsStr]) -> Output {
         command.env(key, &home);
     }
     command
+        // Amended 2026-12-14 (module comment): never the startup download.
+        .env("PANEL_OCR_SKIP_MODEL_CHECK", "1")
         .env_remove("RUST_LOG")
         .args(args)
         .output()
@@ -794,7 +807,7 @@ fn the_profile_device_is_part_of_the_detector_key() {
 
 // ------------------------------------------------------------- R3 managed onnx, no file read
 
-/// G2 + `x1_cli.rs:299`'s property: a managed-onnx `clean` whose page is in the store runs with NO
+/// G2 + `x1_cli.rs`'s `with_the_model_check_skipped_a_resumed_run_needs_no_model_when_detection_is_skipped` property: a managed-onnx `clean` whose page is in the store runs with NO
 /// detector model anywhere. The entry is seeded through SD-1's own wrapper under the identity G2
 /// pins (the typed-out digest, device `cpu`) and the key config of the profile the binary loads.
 /// The run then exits 0 and logs one hit and no miss. Red if the managed identity is not the
@@ -802,7 +815,8 @@ fn the_profile_device_is_part_of_the_detector_key() {
 /// model file (it does not exist).
 #[cfg(feature = "onnx")]
 #[test]
-fn a_managed_onnx_clean_hits_the_store_with_no_detector_model_on_disk() {
+fn with_the_model_check_skipped_a_managed_onnx_clean_hits_the_store_with_no_detector_model_on_disk()
+{
     use pc_pipeline::detect_store::{
         DetectKeyConfig, DetectStore, ModelIdentity, StoreBackedProvider,
     };
