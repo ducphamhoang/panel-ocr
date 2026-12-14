@@ -27,6 +27,8 @@ image      = { workspace = true }
 rayon      = { workspace = true }
 serde      = { workspace = true }
 serde_json = { workspace = true }
+# SD-1 (shared detect, ratification pending): the cross-invocation detect store's content keys.
+sha2       = { workspace = true }
 tracing    = { workspace = true }
 # §4.2: CachePaths' clobber-protection uuid.
 uuid       = { workspace = true }

@@ -13,6 +13,8 @@
 //!   * `report`     — the report CSV's row function (detect-kind, ratification pending)
 //!   * `discovery`  — `<PATHS>...` → a deterministic image list
 //!   * `ctx`        — `DetectorProvider` (§16.12 item 3) and the injected OCR factory
+//!   * `detect_store` — the cross-invocation store of model outputs and its two wrappers
+//!     (shared detect SD-1, ratification pending)
 //!   * `single`     — the five-stage chain for one image, plus §4.3's `[split?]` branch
 //!     above it (G1-chain + §16.14 item 1)
 //!   * `batch`      — rayon + `catch_unwind` + `--fail-fast` (G2)
@@ -29,6 +31,7 @@ pub mod batch;
 pub mod cache;
 pub mod checkpoint;
 pub mod ctx;
+pub mod detect_store;
 pub mod discovery;
 pub mod options;
 pub mod outcome;
