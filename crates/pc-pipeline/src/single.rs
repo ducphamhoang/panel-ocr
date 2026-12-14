@@ -7,7 +7,8 @@
 //!   * [`process_image`] — `run_stages` + one export, for one image (task G1-chain);
 //!   * [`process_image_with_splitting`] — §4.3's `[split?]` box above both: the entry
 //!     point [`crate::batch`] calls, which turns a qualifying long strip into segments,
-//!     runs the chain per segment and exports the stitched result **once**.
+//!     runs the chain per segment and exports the stitched result **once** (an `ocr` run,
+//!     task SD-5, takes the same split and records the strip's rows instead of exporting).
 
 use crate::cache::CachePaths;
 use crate::checkpoint;
@@ -892,7 +893,16 @@ fn record_report(ctx: &PipelineCtx<'_>, original: &Path, rows: Option<Vec<Report
 /// entry, and [`crate::strip::merged_strip_export`] stitches and exports **once** — so the
 /// batch summary still shows exactly one row per ORIGINAL input file.
 ///
-/// Splitting is not attempted (and the call is a plain [`process_image`]) when:
+/// Task SD-5 (shared detect, E-S1; ratification pending): an `ocr` run (`options.performing_ocr`)
+/// takes the SAME split — same gate, same plan, same segment files, so the same detect-store
+/// entries as `clean` — minus the export: each segment's report rows are shifted into the
+/// ORIGINAL strip's coordinates and recorded once for the strip, the segment analytics are
+/// merged by [`merge_analytics`] (the `--format txt` path reads them), and nothing is stitched
+/// or exported. Rows are in strip coordinates whatever `general.merge_after_split` says, because
+/// that key only decides how `clean` exports.
+///
+/// Splitting is not attempted (and the call is a plain [`process_image`]) — for `clean` and
+/// `ocr` alike — when:
 ///   * `general.split_long_strips` is false, or the image fails §16.6 item 8's aspect
 ///     gate / plans to a single segment;
 ///   * `options.checkpointing == Checkpointing::Memory` — segments must be materialised
@@ -901,10 +911,6 @@ fn record_report(ctx: &PipelineCtx<'_>, original: &Path, rows: Option<Vec<Report
 ///     `WARN` rather than silently no-oping;
 ///   * `options.start_step() != Step::Detect` — a resumed run's cache entries belong to
 ///     the segments of the earlier run, and re-planning would orphan them. Also a `WARN`.
-///   * `options.performing_ocr` — the whole point of the split path is
-///     [`crate::strip::merged_strip_export`]'s single stitched *export*, and an `ocr` run
-///     exports nothing (§13.1). Silent, because this is not a user-visible degradation:
-///     `ocr` reports boxes in original-image space either way.
 pub fn process_image_with_splitting(
     original: &Path,
     options: &PipelineOptions,
@@ -913,9 +919,6 @@ pub fn process_image_with_splitting(
     let original_buf = original.to_path_buf();
     let general = &options.profile.general;
 
-    if options.performing_ocr {
-        return process_image(original, options, ctx);
-    }
     if !general.split_long_strips {
         return process_image(original, options, ctx);
     }
@@ -963,7 +966,8 @@ pub fn process_image_with_splitting(
     let mut no_text = true;
     let mut any_eligible = false;
     // detect-kind (DK-4): the strip's report rows, in STRIP coordinates (each segment's rows
-    // shifted down by the row the segment starts at), recorded once after the merged export.
+    // shifted down by the row the segment starts at), recorded once after the merged export
+    // (or, on an `ocr` run, once after the last segment: task SD-5).
     let mut strip_rows: Option<Vec<ReportRow>> = None;
     for (index, segment) in manifest.segments.iter().enumerate() {
         let segment_top = match index {
@@ -982,6 +986,11 @@ pub fn process_image_with_splitting(
                     strip_rows
                         .get_or_insert_with(Vec::new)
                         .extend(rows.into_iter().map(|row| shift_row_down(row, segment_top)));
+                }
+                if options.performing_ocr {
+                    // Task SD-5: `run_stages` stopped after preprocessing; there is nothing to
+                    // stitch, so no export source (nor an inpaint placeholder) is built.
+                    continue;
                 }
                 let mut sources = chain.sources;
                 if sources.inpainted.is_some() {
@@ -1020,6 +1029,14 @@ pub fn process_image_with_splitting(
                 return run_fatal(original_buf, step, error)
             }
         }
+    }
+
+    if options.performing_ocr {
+        // Task SD-5: an `ocr` strip exports nothing (§13.1); its rows, already in the original
+        // strip's coordinates, are recorded once for the strip, as `process_image` records an
+        // `ocr` page's, whatever `outcome_for` makes of it.
+        record_report(ctx, &original_buf, strip_rows);
+        return outcome_for(original_buf, no_text, Vec::new(), analytics);
     }
 
     let export_options = if any_eligible {

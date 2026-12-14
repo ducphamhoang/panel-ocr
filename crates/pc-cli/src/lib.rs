@@ -216,10 +216,11 @@ pub fn run_clean_with_router_file(
 ///     a row with empty text (E-F).
 ///   * `--format txt`: unchanged — no router, no sink; rendered from `OcrAnalytic.removed`.
 ///
-/// Long strips are NOT shared yet (E-S1, task SD-5): `ocr` detects a long strip as one whole
-/// page, while `clean` splits it and detects each segment, so the store holds two different
-/// detector entries for one strip (whole page for `ocr`, per segment for `clean`) and neither
-/// command reuses the other's detection there.
+/// Long strips (E-S1, task SD-5; ratification pending): `ocr`, in both formats, splits a long
+/// strip exactly as `clean` does and detects each segment, so the two commands share one
+/// detector entry per segment. Csv rows are shifted back into the original strip's coordinates;
+/// nothing is stitched or exported. Where `clean` would not split (the key off, the aspect gate,
+/// a one-segment plan), `ocr` detects the strip as one page too.
 pub fn run_ocr(args: OcrArgs) -> Result<i32> {
     run_ocr_with_factory(args, &ocr::build_factory_for_engine)
 }
