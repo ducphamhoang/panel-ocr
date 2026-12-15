@@ -63,16 +63,19 @@ Windows, the `onnx` feature's build is not yet verified in CI (§16.33) — the 
   [GPU acceleration](#gpu-acceleration) for exact steps and what happens if a library is
   missing (a loud, non-zero-exit error — never a silent fallback to CPU).
 - **Either way:** the model files (~932 MB total) are downloaded once into a per-user cache
-  directory, by the first `clean` or `ocr` run (or ahead of time with
-  `panel-ocr models download`) — see [Quick start](#quick-start).
+  directory, by the first `clean` or `ocr` run once you answer `y` to its prompt (or ahead of
+  time with `panel-ocr models download`) — see [Quick start](#quick-start).
 
 ## Quick start
 
-The model weights live in a per-user cache directory, not the repo. **You do not have to fetch them
-by hand:** every `panel-ocr clean` and `panel-ocr ocr` run first checks the five required models
-(size and sha256, on disk, no network) and downloads whichever are missing or broken, printing their
-names and total size to stderr before it starts. When all of them are already there, nothing is
-downloaded. To fetch them ahead of time instead (for example before going offline):
+The model weights live in a per-user cache directory, not the repo. Every `panel-ocr clean` and
+`panel-ocr ocr` run first checks the five required models (size and sha256, on disk, no network).
+If any is missing or broken, it prints their names and total size to stderr and asks
+`Download now? [y/N]`; only `y` or `yes` downloads them, anything else (or just Enter) stops the
+run. It asks only on an interactive terminal: from a script, CI job or pipe (or whenever the `CI`
+environment variable is set to anything but `0` or `false`) it downloads nothing and stops (exit
+code 1), naming `panel-ocr models download`. When all of them are already there, nothing is asked
+or downloaded. To fetch them ahead of time instead (for example before going offline):
 
 ```
 panel-ocr models download            # every required model: detector, OCR encoder and decoder,
@@ -86,17 +89,17 @@ two optional model files of the Latin OCR engine (see the "Optional" sections be
 `panel-ocr models verify` checks what's already cached without downloading anything;
 `panel-ocr models path` prints where the cache lives.
 
-**Offline:** with every model already in place, a run uses no network. With one missing and no
-network, the run stops before any page (exit code 1) and names `panel-ocr models download`; it
-never falls back to running without the model. Setting `PANEL_OCR_SKIP_MODEL_CHECK=1` (or `true`,
-in any letter case; any other value, `0` and `false` included, leaves the check on) turns the
-startup check off: each model is then looked up only when a run actually reads it, and a missing
-one stops the run with the same command named (useful offline to resume a run with
-`--skip-text-detection`, or to re-run pages the detect store already holds). The check and the
-download apply only to builds with the `onnx` feature and the default `onnx` detector. With your own
-detector file (`--model-path`, or `model_path` in the profile's `[text_detector]`), the check leaves
-the managed detector out and checks the other four, and a path that does not exist is reported
-before anything is downloaded.
+**Offline:** with every model already in place, a run uses no network. With one missing, answering
+`n` (or `y` with no network) stops the run before any page (exit code 1) and names
+`panel-ocr models download`; it never falls back to running without the model. Setting
+`PANEL_OCR_SKIP_MODEL_CHECK=1` (or `true`, in any letter case; any other value, `0` and `false`
+included, leaves the check on) turns the startup check off: each model is then looked up only when
+a run actually reads it, and a missing one stops the run with the same command named (useful
+offline to resume a run with `--skip-text-detection`, or to re-run pages the detect store already
+holds). The check and the download apply only to builds with the `onnx` feature and the default
+`onnx` detector. With your own detector file (`--model-path`, or `model_path` in the profile's
+`[text_detector]`), the check leaves the managed detector out and checks the other four, and a path
+that does not exist is reported before anything is downloaded.
 
 Clean a folder of pages, writing output next to each input under `cleaned/`:
 
@@ -315,8 +318,19 @@ and visual results matched on every real page tested.
 **Where are the model files, and how big are they?** A per-user cache directory —
 `panel-ocr models path` prints the exact location. ~932 MB total across all five required
 models (detector, OCR encoder, OCR decoder, LaMa inpainter, balloon router), fetched by the first
-`clean`/`ocr` run or by `panel-ocr models download`; `panel-ocr models verify` checks what's
-already there without downloading.
+`clean`/`ocr` run (after you answer `y` to its prompt) or by `panel-ocr models download`;
+`panel-ocr models verify` checks what's already there without downloading.
+
+**CI / unattended use.** Off a terminal, or with the `CI` environment variable set (GitHub
+Actions, GitLab CI and most others set `CI=true`; `0` and `false` do not count), `clean` and `ocr`
+never ask and never download: a missing model stops the run (exit code 1) naming the models, their
+size and `panel-ocr models download`. The `CI` rule matters for jobs that get a terminal with
+nobody typing (`docker run -t`, `ssh -t`): without it they would wait for an answer. Run
+`panel-ocr models download` once as its own step instead (it never asks); to avoid re-downloading
+~932 MB per job, cache the models directory between jobs (`panel-ocr models path` prints it;
+`~/.cache/panel-ocr/models` by default on Linux). `PANEL_OCR_SKIP_MODEL_CHECK=1` skips the check
+for a job that never reads the missing models, such as an offline `--skip-text-detection` resume,
+which never reads the detector (`--detector mock` never runs the check, so it needs no switch).
 
 **Can I import my old PanelCleaner `.ini` config?** Not yet. `pc-config` is TOML-only today;
 legacy `.ini` import is deferred to a future release (see [Roadmap](#roadmap)).
@@ -517,7 +531,7 @@ on 15 pages of two series; treat it as a strong default for your own use, and te
 is the `_v01` recommended profile above with one more key, `[text_detector] balloon_router = "lenient"`
 (see "Balloon router (opt-in routing)" below). It cleans the text inside speech balloons and leaves free-floating
 text (sound effects, signs, titles) as it is. It needs the router model, a required model that the first
-`clean` run (or `panel-ocr models download`) fetches with the others:
+`clean` run (after a `y` at its prompt) or `panel-ocr models download` fetches with the others:
 
 ```
 panel-ocr clean --profile-path profiles/20261205_panel-ocr_profile_recommended-tight-fill-and-small-text_v02.toml <paths>
@@ -575,12 +589,12 @@ balloon_router = "lenient"   # default: "off"
 ```
 
 **The model is a required model** (since 2026-12-14): the first `clean`/`ocr` run fetches it with the
-others, or `panel-ocr models download` does ahead of time. It is one 168,481,531-byte file
+others once you answer `y`, or `panel-ocr models download` does ahead of time. It is one 168,481,531-byte file
 (`comic-text-and-bubble-detector.onnx` in the models directory, sha256
 `065744e91c0594ad8663aa8b870ce3fb27222942eded5a3cc388ce23421bd195`), downloaded from the upstream Hugging Face
 repository pinned at commit `16e8a622f91fabc6b5b65c96d32d1183f8843546` (it is not mirrored by this project, so if the
-upstream author removes it the download fails). Like every required model, it is verified (and fetched if missing)
-when an ONNX `clean`/`ocr` run starts. With the key on, `panel-ocr clean` also checks it again when it builds the
+upstream author removes it the download fails). Like every required model, it is verified (and, after a `y`, fetched
+if missing) when an ONNX `clean`/`ocr` run starts. With the key on, `panel-ocr clean` also checks it again when it builds the
 router: a missing file or a wrong sha256 stops the run before any page, naming the file and `panel-ocr models download`.
 With the key off, `clean` never loads it.
 

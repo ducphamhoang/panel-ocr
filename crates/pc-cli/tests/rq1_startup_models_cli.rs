@@ -6,8 +6,12 @@
 //!
 //! Requirements, each test names its own:
 //!   * W1 (brief step 2): an ONNX `clean` / `ocr` (the default `--detector onnx`, in an `onnx`
-//!     build) runs the check before anything else; with an empty cache and no network it announces
-//!     the five required models, then exits 1 naming `panel-ocr models download`, exporting nothing.
+//!     build) runs the check before anything else; with an empty cache it names the five required
+//!     models, then exits 1 naming `panel-ocr models download`, exporting nothing. (Amended
+//!     2026-12-15, brief `models_startup-prompt_impl_v01`: these spawns are not on a terminal, so
+//!     the check now refuses without downloading -- "not an interactive terminal" -- instead of
+//!     announcing a download that the dead proxy then fails. `rq2_startup_prompt_cli.rs` pins that
+//!     no connection is made at all.)
 //!   * W2 (brief step 2): `--detector mock` never triggers it (nor `--detector replay:`, the other
 //!     non-ONNX detector).
 //!   * W3 (brief step 2): `models *`, `cache *`, `profile *`, `--help`, `--version` never trigger it.
@@ -17,12 +21,15 @@
 //!     the check off; an ONNX run then resolves models lazily as before the check existed.
 //!
 //! No network: every spawn points the proxy variables (`HTTPS_PROXY` & co., `NO_PROXY` removed) at
-//! a closed local port, so the production transport's first request fails at once with a
-//! connection error -- which is exactly the "offline" failure W1 asserts. (Measured 2026-12-14:
+//! a closed local port, so a request the production transport did make would fail at once with a
+//! connection error. (Until 2026-12-15 that was the "offline" failure W1 asserted; since the
+//! startup prompt, a run off a terminal never reaches the transport. Measured 2026-12-14:
 //! with `HTTPS_PROXY` pointed at a listening local socket, the binary's first request arrived there
 //! as `CONNECT github.com:443`, i.e. reqwest honours the variable in this build.) The skip switch
 //! is deliberately NOT set by default here: W2 / W3 would pass vacuously with it. Every
-//! config/cache discovery variable points into the test's own directory.
+//! config/cache discovery variable points into the test's own directory. Every spawn also removes
+//! `CI` (added 2026-12-15, fix round 1 of the startup prompt: a set `CI` now also disables the
+//! prompt, so the environment the suite runs in must not be an input).
 //!
 //! The announcement marker `required model(s)` is a literal fixed by this test, not read back from
 //! the crate.
@@ -78,6 +85,7 @@ fn panel_ocr_env(dir: &Path, args: &[&OsStr], extra_env: &[(&str, &str)]) -> Out
         .env_remove("no_proxy")
         .env_remove("PANEL_OCR_SKIP_MODEL_CHECK")
         .env_remove("RUST_LOG")
+        .env_remove("CI")
         .envs(extra_env.iter().copied())
         .args(args)
         .output()
@@ -141,12 +149,14 @@ fn run_on_page(dir: &Path, sub: &str, extra: &[&str]) -> Output {
     panel_ocr(dir, &args)
 }
 
-/// W1's shared assertions for an ONNX run with an empty cache and no network.
+/// W1's shared assertions for an ONNX run with an empty cache, off a terminal (amended
+/// 2026-12-15: the refusal now says why nothing was downloaded).
 #[cfg(feature = "onnx")]
 fn assert_checked_announced_and_refused(dir: &Path, output: &Output) {
     let err = stderr(output);
     assert_eq!(output.status.code(), Some(1), "{err}");
     assert!(err.contains(ANNOUNCEMENT), "{err}");
+    assert!(err.contains("not an interactive terminal"), "{err}");
     for name in REQUIRED_NAMES {
         assert!(err.contains(name), "{name} missing from: {err}");
     }
@@ -159,9 +169,11 @@ fn assert_checked_announced_and_refused(dir: &Path, output: &Output) {
 #[cfg(feature = "onnx")]
 #[test]
 // W1 for `clean`: red if the check is not wired into `clean` (the run would go on to the lazy
-// per-provider refusal, with no announcement), if it announces another set, or if its failure is
-// not run-fatal (exit 2 / 0) or names the optional flag. Also: no page is exported.
-fn an_onnx_clean_checks_the_required_models_first_and_exits_1_naming_models_download_offline() {
+// per-provider refusal, which names no `required model(s)`), if it names another set, if its
+// failure is not run-fatal (exit 2 / 0) or names the optional flag, or (since 2026-12-15) if the
+// refusal does not say the run is not on an interactive terminal. Also: no page is exported.
+fn an_onnx_clean_checks_the_required_models_first_and_exits_1_naming_models_download_off_a_terminal(
+) {
     let dir = tempfile::tempdir().unwrap();
     let out = dir.path().join("out");
     let output = run_on_page(
@@ -176,8 +188,9 @@ fn an_onnx_clean_checks_the_required_models_first_and_exits_1_naming_models_down
 #[cfg(feature = "onnx")]
 #[test]
 // W1 for `ocr` (default csv): red if the check is not wired into `ocr`. A refusal reached without
-// it (the OCR factory's missing-file message) carries no announcement. No report is written.
-fn an_onnx_ocr_checks_the_required_models_first_and_exits_1_naming_models_download_offline() {
+// it (the OCR factory's missing-file message) names no `required model(s)`. No report is written.
+fn an_onnx_ocr_checks_the_required_models_first_and_exits_1_naming_models_download_off_a_terminal()
+{
     let dir = tempfile::tempdir().unwrap();
     let report = dir.path().join("report.csv");
     let output = run_on_page(dir.path(), "ocr", &["--output", report.to_str().unwrap()]);
@@ -188,7 +201,7 @@ fn an_onnx_ocr_checks_the_required_models_first_and_exits_1_naming_models_downlo
 #[test]
 // W2: `--detector mock` with an empty cache runs to completion (exit 0) without announcing,
 // fetching or creating anything in the models directory. Red if the check runs for every
-// detector (the dead proxy would then make this run exit 1).
+// detector (its refusal off a terminal would then make this run exit 1).
 fn a_mock_clean_never_runs_the_startup_check() {
     let dir = tempfile::tempdir().unwrap();
     let out = dir.path().join("out");
@@ -321,6 +334,7 @@ fn the_skip_switch_turns_the_startup_check_off_and_leaves_the_lazy_refusal() {
         .env_remove("NO_PROXY")
         .env_remove("no_proxy")
         .env_remove("RUST_LOG")
+        .env_remove("CI")
         .env("PANEL_OCR_SKIP_MODEL_CHECK", "1")
         .args([OsStr::new("clean"), page.as_os_str()])
         .args([OsStr::new("--profile-path"), profile.as_os_str()])
@@ -372,15 +386,17 @@ fn run_with_profile(dir: &Path, sub: &str, profile: &Path, extra: &[&OsStr]) -> 
     panel_ocr(dir, &args)
 }
 
-/// D5's shared assertions for an overridden run over an empty cache with no network: the check
-/// still runs (exit 1, the plain `models download` named) but announces exactly the four
+/// D5's shared assertions for an overridden run over an empty cache, off a terminal: the check
+/// still runs (exit 1, the plain `models download` named) but names exactly the four
 /// non-detector `Required` models and their 836,898,686-byte total (931,568,442 - 94,669,756, by
-/// hand), never `comic-text-detector`; nothing is installed.
+/// hand), never `comic-text-detector`; nothing is installed. (Amended 2026-12-15: the run off a
+/// terminal refuses instead of "downloading", so the count is matched without that word.)
 #[cfg(feature = "onnx")]
 fn assert_checked_without_the_detector(dir: &Path, output: &Output) {
     let err = stderr(output);
     assert_eq!(output.status.code(), Some(1), "{err}");
-    assert!(err.contains("downloading 4 required model(s)"), "{err}");
+    assert!(err.contains("4 required model(s)"), "{err}");
+    assert!(err.contains("not an interactive terminal"), "{err}");
     for name in [
         "manga-ocr-encoder",
         "manga-ocr-decoder",
@@ -399,7 +415,7 @@ fn assert_checked_without_the_detector(dir: &Path, output: &Output) {
 #[test]
 // D5 (MAJOR), `clean --model-path <existing file>`: the detector the run will read is the override,
 // so the startup check neither requires nor announces the managed `comic-text-detector`; the other
-// four `Required` models are still checked (announced, then the dead proxy fails the first fetch).
+// four `Required` models are still checked (named in the off-terminal refusal since 2026-12-15).
 // Red if the detector stays in the checked set while an override is in effect.
 fn a_clean_with_a_model_path_override_checks_the_other_four_models_but_not_the_detector() {
     let dir = tempfile::tempdir().unwrap();
@@ -521,7 +537,8 @@ const REAL_MODELS_DIR_ENV: &str = "PANEL_OCR_REAL_MODELS_DIR";
 // cache, `comic-text-detector` ABSENT from it, `--model-path` pointing at the real detector file
 // outside the cache, dead proxy. The run gets past the startup check -- no announcement -- and
 // completes (exit 0, the page exported); the cache still has no detector file. Red if the check
-// still requires the managed detector (announcement, then exit 1 on the dead proxy).
+// still requires the managed detector (`required model(s)` named, then exit 1: off a terminal
+// the check refuses since 2026-12-15, before that the dead proxy failed the fetch).
 fn opt_in_real_models_an_overridden_detector_absent_from_the_cache_needs_no_download() {
     let source = PathBuf::from(std::env::var_os(REAL_MODELS_DIR_ENV).unwrap_or_else(|| {
         panic!("{REAL_MODELS_DIR_ENV} is not set: this opt-in test needs the real model files")
@@ -566,10 +583,10 @@ fn opt_in_real_models_an_overridden_detector_absent_from_the_cache_needs_no_down
 #[cfg(feature = "onnx")]
 #[test]
 // F1: `PANEL_OCR_SKIP_MODEL_CHECK` skips the check only for `1` or `true`, ASCII case-insensitive.
-// Every other value -- `0`, `false`, the empty string, `yes`, `2` -- still runs it: the
-// announcement appears on the empty cache and the dead proxy fails the run (exit 1). The skipping
-// values produce no announcement and the lazy refusal instead ("managed model is missing", exit
-// 1, no models directory). Red if `0` / `false` (or any non-listed value) skip, or if `true` /
+// Every other value -- `0`, `false`, the empty string, `yes`, `2` -- still runs it: on the empty
+// cache it names the required models and (off a terminal, since 2026-12-15) refuses (exit 1).
+// The skipping values produce no announcement and the lazy refusal instead ("managed model is
+// missing", exit 1, no models directory). Red if `0` / `false` (or any non-listed value) skip, or if `true` /
 // `TRUE` do not.
 fn only_1_or_true_in_any_ascii_case_skips_the_startup_check() {
     for (value, skips) in [
@@ -640,8 +657,9 @@ fn clean_and_ocr_help_name_the_skip_switch_and_the_932_mb_download() {
 // download announcement: §16.36 item 6 orders the device refusal before model resolution, and a
 // run that cannot use its device must not fetch ~932 MB first. The expected message comes from
 // `pc_core::device::resolve` with the explicit CPU-only capability (the oracle `g1_c` uses), not
-// from the CLI. Red if the device is resolved after the download (announcement, then the dead
-// proxy's error instead of the refusal).
+// from the CLI. Red if the device is resolved after the model check (`required model(s)` named --
+// since 2026-12-15 in the off-terminal refusal, before that in the announcement -- instead of the
+// device refusal).
 fn an_onnx_ocr_with_a_cuda_profile_is_refused_before_any_download() {
     use pc_core::device::{resolve, Device, DeviceSupport};
     let refusal = resolve(Device::Cuda, DeviceSupport::CPU_ONLY)

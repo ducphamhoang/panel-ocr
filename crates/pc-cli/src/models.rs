@@ -251,9 +251,11 @@ pub const SKIP_MODEL_CHECK_ENV: &str = "PANEL_OCR_SKIP_MODEL_CHECK";
 ///    sha256); network-free.
 /// 2. Nothing pending: returns `Ok(vec![])` having written nothing to `notice` and called
 ///    `fetcher` zero times; a valid file is never opened for writing.
-/// 3. Otherwise one line is written to `notice` (stderr in production) naming the pending models
-///    and their total size, then each is fetched in `specs` order through
-///    [`pc_models::ensure_available`] with `fetcher` and `progress`, without asking.
+/// 3. Otherwise one line is written to `notice` naming the pending models and their total size,
+///    then each is fetched in `specs` order through [`pc_models::ensure_available`] with `fetcher`
+///    and `progress`, without asking. (Since 2026-12-15 the startup check of `clean` / `ocr` asks
+///    first, through [`ensure_models_with_consent`]; this unattended form is no longer on that
+///    path.)
 /// 4. The first failure stops the check (as `models download` does) and is returned as a
 ///    run-fatal [`StageError::Model`] naming the model, the reason and `recovery_command`. Nothing
 ///    wrong is published: `pc_models::install` verifies the digest before its atomic rename.
@@ -268,14 +270,7 @@ pub fn ensure_models<'a>(
     notice: &mut dyn std::io::Write,
     recovery_command: &str,
 ) -> Result<Vec<&'a str>, StageError> {
-    let pending: Vec<&'a pc_models::ModelSpec> = specs
-        .iter()
-        .copied()
-        .filter(|spec| {
-            pc_models::verify(spec, models_dir, expected_size(spec)).status
-                != pc_models::VerifyStatus::Ok
-        })
-        .collect();
+    let pending = pending_specs(specs, models_dir, expected_size);
     if pending.is_empty() {
         return Ok(Vec::new());
     }
@@ -293,6 +288,148 @@ pub fn ensure_models<'a>(
         names.join(", ")
     );
 
+    fetch_pending(pending, models_dir, fetcher, progress, recovery_command)
+}
+
+/// The models a startup check would download, as offered to the `confirm` callback of
+/// [`ensure_models_with_consent`]: their names in check order, the sum of their pinned sizes, and
+/// the directory they would go into.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PendingDownload {
+    pub names: Vec<String>,
+    pub total_bytes: u64,
+    pub models_dir: PathBuf,
+}
+
+impl PendingDownload {
+    /// `"<n> required model(s) are missing or fail verification (<names>), <total> bytes in total
+    /// (~<mb> MB)"`, shared by the announcement and both refusals so they cannot drift.
+    fn summary(&self) -> String {
+        format!(
+            "{} required model(s) are missing or fail verification ({}), {} bytes in total \
+             (~{} MB)",
+            self.names.len(),
+            self.names.join(", "),
+            self.total_bytes,
+            (self.total_bytes + 500_000) / 1_000_000
+        )
+    }
+}
+
+/// The question the startup check asks on an interactive terminal (maintainer 2026-12-15: "lời
+/// nhắc [y/N] trên terminal cho đúng trường hợp cần tải model required nhé"). The wording is this
+/// port's; §16.18 item 2 asked for a TTY-gated `[y/N]` prompt of another form, and items 2 and 3
+/// are QUALIFIED by §16.61 items 2 and 3(d). Written after the announcement, without a line
+/// ending.
+pub const DOWNLOAD_PROMPT: &str = "Download now? [y/N] ";
+
+/// Whether one answer line to [`DOWNLOAD_PROMPT`] is a yes: `y` or `yes`, ASCII case-insensitive,
+/// after trimming whitespace (including the line ending). `None` is end of input. Everything else
+/// -- EOF, the empty line, `n`, `no`, `yeah` -- is a no, so the default is never a download.
+pub fn confirmation_accepts(line: Option<&str>) -> bool {
+    line.map(str::trim).is_some_and(|answer| {
+        answer.eq_ignore_ascii_case("y") || answer.eq_ignore_ascii_case("yes")
+    })
+}
+
+/// The startup check's consent-gated variant of [`ensure_models`] (brief
+/// `models_startup-prompt_impl_v01`, 2026-12-15; in the spirit of §16.18 items 2 and 3 --
+/// provisioning from a processing command only through an interactive, TTY-gated prompt -- which
+/// are QUALIFIED by §16.61 items 2 and 3(d)).
+///
+/// 1. Each spec is verified as in [`ensure_models`] (network-free).
+/// 2. Nothing pending: `Ok(vec![])`; nothing written to `notice`, `confirm` and `fetcher` never
+///    called.
+/// 3. Pending and `interactive`: the announcement (count, names, total bytes, ~MB, directory) and
+///    then [`DOWNLOAD_PROMPT`] go to `notice`; `confirm` is called once with the
+///    [`PendingDownload`]. A yes fetches every pending model through
+///    [`pc_models::ensure_available`] exactly as [`ensure_models`] does (same errors). A no is a
+///    run-fatal [`StageError::Model`] saying the download was declined.
+/// 4. Pending and not `interactive`: no prompt, `confirm` and `fetcher` never called; a run-fatal
+///    [`StageError::Model`] saying nothing was downloaded because this is not an interactive
+///    terminal.
+///
+/// Both refusals name the pending models, the total bytes and `recovery_command`. Nothing is
+/// written to `models_dir` unless the answer was yes.
+#[allow(clippy::too_many_arguments)]
+pub fn ensure_models_with_consent<'a>(
+    specs: &[&'a pc_models::ModelSpec],
+    models_dir: &Path,
+    expected_size: &dyn Fn(&pc_models::ModelSpec) -> Option<u64>,
+    interactive: bool,
+    confirm: &mut dyn FnMut(&PendingDownload) -> bool,
+    fetcher: &dyn pc_models::ModelFetcher,
+    progress: &mut dyn pc_models::ProgressSink,
+    notice: &mut dyn std::io::Write,
+    recovery_command: &str,
+) -> Result<Vec<&'a str>, StageError> {
+    let pending = pending_specs(specs, models_dir, expected_size);
+    if pending.is_empty() {
+        return Ok(Vec::new());
+    }
+    let download = PendingDownload {
+        names: pending.iter().map(|spec| spec.name.to_string()).collect(),
+        // A spec with no pinned size adds 0 here, so the announced total is then a lower bound
+        // (every `Required` model has a pinned size in `expected_size`).
+        total_bytes: pending.iter().filter_map(|spec| expected_size(spec)).sum(),
+        models_dir: models_dir.to_path_buf(),
+    };
+
+    if !interactive {
+        return Err(StageError::Model(format!(
+            "{}; nothing was downloaded because this is not an interactive terminal (run from a \
+             terminal, panel-ocr asks before downloading them); run `{recovery_command}` to \
+             download them",
+            download.summary()
+        )));
+    }
+
+    // A notice that cannot be written (closed stderr) is not a reason to refuse the run; the
+    // answer still decides.
+    let _ = write!(
+        notice,
+        "panel-ocr: {}, to be downloaded into `{}`.\n{DOWNLOAD_PROMPT}",
+        download.summary(),
+        models_dir.display()
+    );
+    let _ = notice.flush();
+    if !confirm(&download) {
+        return Err(StageError::Model(format!(
+            "{}; the download was declined and nothing was downloaded; run `{recovery_command}` \
+             to download them",
+            download.summary()
+        )));
+    }
+
+    fetch_pending(pending, models_dir, fetcher, progress, recovery_command)
+}
+
+/// The specs among `specs` that are absent or fail [`pc_models::verify`], in order.
+fn pending_specs<'a>(
+    specs: &[&'a pc_models::ModelSpec],
+    models_dir: &Path,
+    expected_size: &dyn Fn(&pc_models::ModelSpec) -> Option<u64>,
+) -> Vec<&'a pc_models::ModelSpec> {
+    specs
+        .iter()
+        .copied()
+        .filter(|spec| {
+            pc_models::verify(spec, models_dir, expected_size(spec)).status
+                != pc_models::VerifyStatus::Ok
+        })
+        .collect()
+}
+
+/// Fetch `pending` in order through [`pc_models::ensure_available`]; the first failure stops and
+/// is a run-fatal [`StageError::Model`] naming `recovery_command`. Shared by [`ensure_models`] and
+/// [`ensure_models_with_consent`] so the two fetch paths cannot drift.
+fn fetch_pending<'a>(
+    pending: Vec<&'a pc_models::ModelSpec>,
+    models_dir: &Path,
+    fetcher: &dyn pc_models::ModelFetcher,
+    progress: &mut dyn pc_models::ProgressSink,
+    recovery_command: &str,
+) -> Result<Vec<&'a str>, StageError> {
     let mut fetched = Vec::with_capacity(pending.len());
     for spec in pending {
         pc_models::ensure_available(spec, models_dir, None, fetcher, progress).map_err(
@@ -321,10 +458,93 @@ pub fn ensure_models<'a>(
     Ok(fetched)
 }
 
+/// The registry's `Required` models a startup check covers: `pc_models::selected(false)`, minus the
+/// managed detector when `detector_overridden` (fix round 1, review D5).
+fn startup_specs(detector_overridden: bool) -> Vec<&'static pc_models::ModelSpec> {
+    pc_models::selected(false)
+        .into_iter()
+        .filter(|spec| !(detector_overridden && spec.name == pc_models::COMIC_TEXT_DETECTOR.name))
+        .collect()
+}
+
+/// [`ensure_models_with_consent`] over the startup set ([`ensure_startup_models`]'s selection: the
+/// `Required` models, the managed detector left out when `detector_overridden`), in the managed
+/// models directory of `cache_root`, with [`expected_size`] and [`models_download_command`].
+/// This is what [`ensure_required_models_at_startup`] runs.
+#[allow(clippy::too_many_arguments)]
+pub fn ensure_startup_models_with_consent(
+    cache_root: &Path,
+    detector_overridden: bool,
+    interactive: bool,
+    confirm: &mut dyn FnMut(&PendingDownload) -> bool,
+    fetcher: &dyn pc_models::ModelFetcher,
+    progress: &mut dyn pc_models::ProgressSink,
+    notice: &mut dyn std::io::Write,
+) -> Result<Vec<&'static str>, StageError> {
+    ensure_models_with_consent(
+        &startup_specs(detector_overridden),
+        &crate::paths::models_dir(cache_root),
+        &expected_size,
+        interactive,
+        confirm,
+        fetcher,
+        progress,
+        notice,
+        &models_download_command(Some(cache_root)),
+    )
+}
+
+/// The environment variable that marks a CI job (`CI=true` on GitHub Actions, GitLab CI and
+/// others); see [`prompt_is_interactive`].
+pub const CI_ENV: &str = "CI";
+
+/// Whether the startup check may ask: stdin AND stderr are both terminals (the prompt goes to
+/// stderr, the answer comes from stdin) AND `ci` -- the value of [`CI_ENV`] -- does not mark a CI
+/// job. `ci` marks one when it is set, non-empty after trimming, and not `0` / `false` (ASCII
+/// case-insensitive). The `CI` half exists because a pseudo-terminal with nobody typing
+/// (`docker run -t` without `-i`, `ssh -t`, `script`) passes both terminal checks and would
+/// otherwise block on the answer until the job times out (fix round 1, review F1).
+pub fn prompt_is_interactive(stdin_tty: bool, stderr_tty: bool, ci: Option<&str>) -> bool {
+    let in_ci = ci.map(str::trim).is_some_and(|value| {
+        !value.is_empty() && value != "0" && !value.eq_ignore_ascii_case("false")
+    });
+    stdin_tty && stderr_tty && !in_ci
+}
+
+/// [`prompt_is_interactive`] over this process's real stdin, stderr and [`CI_ENV`].
+pub fn startup_prompt_is_interactive() -> bool {
+    use std::io::IsTerminal;
+    // A non-UTF-8 value is still a set, non-empty `CI`: lossy conversion keeps it marking CI.
+    let ci = std::env::var_os(CI_ENV).map(|value| value.to_string_lossy().into_owned());
+    prompt_is_interactive(
+        std::io::stdin().is_terminal(),
+        std::io::stderr().is_terminal(),
+        ci.as_deref(),
+    )
+}
+
+/// The production `confirm` of [`ensure_required_models_at_startup`]: reads one line from stdin
+/// and judges it with [`confirmation_accepts`]. End of input or a read error is a no.
+fn read_confirmation_from_stdin(_: &PendingDownload) -> bool {
+    use std::io::BufRead;
+    let mut line = String::new();
+    match std::io::stdin().lock().read_line(&mut line) {
+        Ok(0) | Err(_) => {
+            // Ctrl-D leaves the cursor after the prompt; end the line before the refusal.
+            eprintln!();
+            false
+        }
+        Ok(_) => confirmation_accepts(Some(&line)),
+    }
+}
+
 /// [`ensure_models`] over the registry's `Required` models (`pc_models::selected(false)`, the set
 /// a plain `models download` fetches), in the managed models directory of `cache_root`, with
 /// [`expected_size`] and [`models_download_command`] as the recovery command. Exactly
 /// [`ensure_startup_models`] with no detector override.
+///
+/// Since 2026-12-15 no processing command calls this or [`ensure_startup_models`]: both fetch
+/// without asking, and the startup check runs [`ensure_startup_models_with_consent`] instead.
 pub fn ensure_required_models(
     cache_root: &Path,
     fetcher: &dyn pc_models::ModelFetcher,
@@ -334,8 +554,10 @@ pub fn ensure_required_models(
     ensure_startup_models(cache_root, false, fetcher, progress, notice)
 }
 
-/// [`ensure_required_models`] as the startup check needs it: when `detector_overridden` (the run
-/// reads its detector from `--model-path` or the profile's `[text_detector] model_path`), the
+/// [`ensure_required_models`] with the startup selection (the unattended form; the startup check
+/// itself runs [`ensure_startup_models_with_consent`] since 2026-12-15): when
+/// `detector_overridden` (the run reads its detector from `--model-path` or the profile's
+/// `[text_detector] model_path`), the
 /// managed `pc_models::COMIC_TEXT_DETECTOR` is left out of the checked set -- the run never reads
 /// it, so it is neither required nor downloaded (fix round 1, review D5). The other `Required`
 /// models are checked as usual.
@@ -346,12 +568,8 @@ pub fn ensure_startup_models(
     progress: &mut dyn pc_models::ProgressSink,
     notice: &mut dyn std::io::Write,
 ) -> Result<Vec<&'static str>, StageError> {
-    let specs: Vec<&'static pc_models::ModelSpec> = pc_models::selected(false)
-        .into_iter()
-        .filter(|spec| !(detector_overridden && spec.name == pc_models::COMIC_TEXT_DETECTOR.name))
-        .collect();
     ensure_models(
-        &specs,
+        &startup_specs(detector_overridden),
         &crate::paths::models_dir(cache_root),
         &expected_size,
         fetcher,
@@ -390,9 +608,11 @@ pub fn skip_model_check_requested(value: Option<&std::ffi::OsStr>) -> bool {
 /// model_path`), the override is validated by [`resolve_detector_model`] -- the same check and the
 /// same "model path `<p>` supplied by <source> does not exist" refusal the detector's session seam
 /// gives -- so a typo is reported before any download (fix round 1, review D5). Then
-/// [`ensure_startup_models`] (leaving the managed detector out when overridden) with the
-/// production [`pc_models::ReqwestFetcher`] (the transport `models download` uses),
-/// [`progress_sink`] and stderr.
+/// [`ensure_startup_models_with_consent`] (leaving the managed detector out when overridden) with
+/// [`startup_prompt_is_interactive`], the stdin answer reader, the production
+/// [`pc_models::ReqwestFetcher`] (the transport `models download` uses), [`progress_sink`] and
+/// stderr: since 2026-12-15 a missing model is downloaded only after a yes on an interactive
+/// terminal; off a terminal, or on a no, the run is refused naming `models download`.
 pub fn ensure_required_models_at_startup(
     cache_root: &Path,
     device: pc_core::device::Device,
@@ -412,9 +632,11 @@ pub fn ensure_required_models_at_startup(
     }
     let fetcher = pc_models::ReqwestFetcher::new();
     let mut progress = progress_sink();
-    ensure_startup_models(
+    ensure_startup_models_with_consent(
         cache_root,
         detector_overridden,
+        startup_prompt_is_interactive(),
+        &mut read_confirmation_from_stdin,
         &fetcher,
         progress.as_mut(),
         &mut std::io::stderr(),

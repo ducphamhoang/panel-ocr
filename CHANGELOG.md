@@ -20,10 +20,16 @@ see `docs/WORKSTATE.md` and `docs/PIPELINE_SPEC_V1.md` for that record.
   output is kept in a store under the cache directory, so `ocr` then `clean` (or the reverse)
   does not run detection twice; `panel-ocr cache clear --images` removes it, and
   `clean --no-cache` turns it off for that run (`ocr` always uses it).
-- **`clean` and `ocr` fetch missing models themselves.** Every run with the real (`onnx`)
-  detector first checks the required models on disk (size and sha256; no network when all are
-  present) and downloads the missing or broken ones, printing their names and total size to
-  stderr first. Without a network the run stops before any page (exit 1) and names
+- **`clean` and `ocr` offer to fetch missing models themselves.** Every run with the real
+  (`onnx`) detector first checks the required models on disk (size and sha256; no network when
+  all are present). If any is missing or broken, it prints their names and total size to stderr
+  and asks `Download now? [y/N]`; it fetches them only on `y` / `yes`. It asks only when stdin
+  and stderr are both a terminal and the `CI` environment variable is unset, empty, `0` or
+  `false`: without a terminal (a script, a pipe), or in a CI job (`CI=true`, even with a
+  pseudo-terminal such as `docker run -t`), it downloads nothing and refuses (exit 1), naming the
+  models, their size and `panel-ocr models download`, which is the unattended way to fetch them
+  (it never asks). A `n`, an empty answer, or a failed download
+  without a network also stops the run before any page (exit 1) and names
   `panel-ocr models download`. `PANEL_OCR_SKIP_MODEL_CHECK=1` (or `true`, any letter case; any
   other value, `0` and `false` included, leaves the check on) turns the check off (models are
   then looked up only when a run reads them, as before). With a detector override

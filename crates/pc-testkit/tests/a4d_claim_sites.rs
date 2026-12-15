@@ -805,8 +805,16 @@ const PRESENT: &[Site] = &[
         //   → 412 (2026-12-14, fix round 1: the offline note's skip-value rule (+1) and the
         //     detector-override sentence (+3), +4 net lines above this point. Re-derived by
         //     content: exactly one hit.)
+        //   → 421 (2026-12-15, startup `[y/N]` prompt documented: Prerequisites (+0), Quick start
+        //     (+2), the offline note (+0), the FAQ's model-size answer (+0) and a new FAQ
+        //     "CI / unattended use" answer (+7 with its blank line), +9 net lines above this
+        //     point; the v2 heading is unchanged content. Re-derived by content: exactly one
+        //     hit.)
+        //   → 426 (2026-12-15, prompt fix round 1: Quick start names the `CI` variable (+1) and
+        //     the FAQ "CI / unattended use" answer explains it (+4), +5 net lines above this
+        //     point. Re-derived by content: exactly one hit.)
         path: "README.md",
-        line: 412,
+        line: 426,
         text: "### v2",
     },
     Site {
@@ -831,8 +839,13 @@ const PRESENT: &[Site] = &[
         //   → 150 (2026-12-14, fix round 1: the offline note's skip-value rule (+1) and the
         //     detector-override sentence (+3), +4 net lines above this point. Re-derived by
         //     content: exactly one hit.)
+        //   → 152 (2026-12-15, startup `[y/N]` prompt documented: Quick start's opening
+        //     paragraph grew by +2 net lines above this point. Re-derived by content: exactly one
+        //     hit.)
+        //   → 153 (2026-12-15, prompt fix round 1: Quick start names the `CI` variable, +1 net
+        //     line above this point. Re-derived by content: exactly one hit.)
         path: "README.md",
-        line: 150,
+        line: 153,
         text: "### Opting out of the default refinement and inpainting",
     },
     Site {

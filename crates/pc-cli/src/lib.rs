@@ -88,8 +88,11 @@ pub fn run(cli: Cli) -> i32 {
 /// Startup model check (maintainer decision 2026-12-14: "mỗi lần mở app, app kiểm tra model, nếu
 /// chưa có thì tải"): before step 3, an ONNX run ([`models::startup_check_applies`]) checks the
 /// device policy, then a detector override's path (if any), then verifies every `Required` model
-/// -- the managed detector excepted when overridden -- and fetches the missing ones
-/// ([`models::ensure_required_models_at_startup`]); a failure is fatal (exit 1).
+/// -- the managed detector excepted when overridden -- and, when some are missing, fetches them
+/// only after a yes to a `[y/N]` prompt on an interactive terminal (2026-12-15: "lời nhắc [y/N]
+/// trên terminal cho đúng trường hợp cần tải model required nhé")
+/// ([`models::ensure_required_models_at_startup`]); a refusal, a no, or a failure is fatal
+/// (exit 1).
 ///
 /// §16.59 (pending ratification): with `[text_detector] balloon_router = "lenient"` the balloon
 /// router is built once at startup ([`router::build_balloon_router`]; every refusal exit 1
@@ -145,8 +148,10 @@ fn run_clean_inner(
     let device = profile.general.device;
     let cache_root = paths::resolve_cache_root(args.cache_dir.as_deref(), &config);
     // Startup model check (maintainer 2026-12-14: "mỗi lần mở app, app kiểm tra model, nếu chưa
-    // có thì tải"): on the ONNX path, verify every `Required` model and fetch the missing ones
-    // before anything is built; a failure is run-fatal (exit 1) naming `models download`.
+    // có thì tải"; 2026-12-15: ask `[y/N]` on a terminal first): on the ONNX path, verify every
+    // `Required` model and, after a yes on an interactive terminal, fetch the missing ones before
+    // anything is built; off a terminal, a no, or a failure is run-fatal (exit 1) naming
+    // `models download`.
     if startup_check == StartupCheck::Production && models::startup_check_applies(&args.detector) {
         models::ensure_required_models_at_startup(
             &cache_root,

@@ -30,13 +30,16 @@ pub struct Cli {
 }
 
 /// The `after_help` of `clean` and `ocr` (fix round 1, review F2): the startup model check
-/// (`crate::models::ensure_required_models_at_startup`) and its skip switch
-/// (`crate::models::SKIP_MODEL_CHECK_ENV`).
+/// (`crate::models::ensure_required_models_at_startup`), its `[y/N]` prompt (2026-12-15) and its
+/// skip switch (`crate::models::SKIP_MODEL_CHECK_ENV`).
 const STARTUP_MODEL_CHECK_HELP: &str = "Models: a run with the default `--detector onnx` first \
 checks the five required models (detector, OCR encoder and decoder, LaMa inpainter, balloon \
-router) and downloads any that are missing or broken, about 932 MB in total on the first run; \
-`panel-ocr models download` does the same ahead of time. Set PANEL_OCR_SKIP_MODEL_CHECK=1 to skip \
-the check (a missing model then stops the run only when it is read).";
+router). If any is missing or broken (about 932 MB in total on the first run), it asks \
+`Download now? [y/N]` on an interactive terminal and downloads them only on `y`; without a \
+terminal (a script, a pipe), or with the CI environment variable set (other than 0 or false), it \
+does not ask, downloads nothing and stops. `panel-ocr models download` fetches them ahead of \
+time. Set PANEL_OCR_SKIP_MODEL_CHECK=1 to skip the check (a missing model then stops the run only \
+when it is read).";
 
 #[derive(Debug, Subcommand)]
 pub enum Command {
@@ -45,8 +48,8 @@ pub enum Command {
     Clean(CleanArgs),
     /// Run OCR over the detected boxes and write a CSV/TXT report. The CSV (the default) lists
     /// every detected box with a `kind` column (`balloon` / `free_text`) and needs the balloon
-    /// router model (a required model, fetched by `panel-ocr models download` or by the startup
-    /// check); `--format txt` does not.
+    /// router model (a required model, fetched by `panel-ocr models download` or, after a yes, by
+    /// the startup check); `--format txt` does not.
     #[command(after_help = STARTUP_MODEL_CHECK_HELP)]
     Ocr(OcrArgs),
     /// Inpaint a user-supplied mask over an image directly — no cache/uuid state (spec-adjacent,

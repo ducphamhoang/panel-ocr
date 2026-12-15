@@ -80,7 +80,7 @@ echo Wrote %CONFIG_FILE%
 echo   cache_dir = %CACHE_DIR%
 echo.
 
-set /p DOWNLOAD="Download the ONNX model weights now (~90 MB)? [Y/n]: "
+set /p DOWNLOAD="Download the ONNX model weights now (~932 MB)? [Y/n]: "
 rem First character only, so typing "no" or "N" works the same as "n" - matches the
 rem OVERWRITE check above. (The CI smoke test's own earlier failures to exercise this
 rem branch, runs 30913311788/30914139361/30914731704, turned out to be about how the test
