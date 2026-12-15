@@ -204,6 +204,11 @@ struct Site {
 // through `git diff -U0 HEAD`, checked by this gate). Moves: 515->516, 721->722, 1528->1533, 1580->1585, 2868->2873, 3888->3896, 3970->3978, 1490->1495, 3879->3887, 3891->3899, 3913->3921, 3932->3940, 3977->3985, 10298->10335. The toml rows did not move: §16.61 edits one toml comment in place.
 // Re-derived by mapping each old line through `git diff -U0 HEAD` and checked by this gate; the
 // quoted claim texts and the row counts are unchanged.
+// Re-pinned 2026-12-15 (§16.62 transcription): the spec rows moved once more, by the pointers at §14
+// item 37, §16.18 items 2 and 3 and §16.61 items 2, 3 and 6, plus the section itself before the `## 16.`
+// summary; same method (old line mapped through `git diff -U0`, checked by this gate). Moves: 1533->1534, 1585->1586, 2873->2874, 3896->3899, 3978->3981, 1533->1534, 1585->1586, 1495->1496, 3887->3890, 3899->3902, 3921->3924, 3940->3943, 3985->3988, 10335->10356, 2873->2874.
+// After the step-1a read of §16.62 one more pointer line (at §16.61 item 7) moved the rows below it: 10356->10357.
+// The quoted claim texts and the row counts are unchanged.
 const EXPECTED_ABSENT: usize = 35;
 const EXPECTED_PRESENT: usize = 34;
 
@@ -229,12 +234,12 @@ const ABSENT: &[Site] = &[
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1533,
+        line: 1534,
         text: "rejected by `pc-detect`",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1585,
+        line: 1586,
         text: "can reject `MaskRefineMode::Annotation`",
     },
     Site {
@@ -424,7 +429,7 @@ const ABSENT: &[Site] = &[
         //     shipped-defaults ratification plus its ten supersession back-pointers,
         //     inserted above this point). Re-derived by content, not by adding a delta.
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 2873,
+        line: 2874,
         text: "pc-detect's `refine_simple`",
     },
     Site {
@@ -445,7 +450,7 @@ const ABSENT: &[Site] = &[
         // → 3841 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by grep, still vacuously absent).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3896,
+        line: 3899,
         text: "`MaskRefineMode::Annotation`; and",
     },
     Site {
@@ -468,7 +473,7 @@ const ABSENT: &[Site] = &[
         // → 3921 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by grep, still vacuously absent).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3978,
+        line: 3981,
         text: "**Annotation** last",
     },
 ];
@@ -535,12 +540,12 @@ const PRESENT: &[Site] = &[
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1533,
+        line: 1534,
         text: "accepted by config and selects the upstream refinement path",
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1585,
+        line: 1586,
         text: "stage selects the `MaskRefineMode::Annotation` refinement path",
     },
     Site {
@@ -594,7 +599,7 @@ const PRESENT: &[Site] = &[
     },
     Site {
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 1495,
+        line: 1496,
         text: "The door is open: A4 ships `Annotation`",
     },
     Site {
@@ -607,7 +612,7 @@ const PRESENT: &[Site] = &[
         // → 3832 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3887,
+        line: 3890,
         text: "§16.39 later ratified and landed that opt-in path",
     },
     Site {
@@ -620,7 +625,7 @@ const PRESENT: &[Site] = &[
         //   → 3844 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //     above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3899,
+        line: 3902,
         text: "The 2026-07-29 plan recorded these as v1.5 scope",
     },
     Site {
@@ -635,7 +640,7 @@ const PRESENT: &[Site] = &[
         // → 3864 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3921,
+        line: 3924,
         text: "Historical sequencing (2026-07-29)",
     },
     Site {
@@ -650,7 +655,7 @@ const PRESENT: &[Site] = &[
         // → 3883 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3940,
+        line: 3943,
         text: "§16.39 subsequently landed the path",
     },
     Site {
@@ -665,7 +670,7 @@ const PRESENT: &[Site] = &[
         // → 3928 (2026-08-16, §16.52's QUALIFIED back-pointer at §16.21 item 6 inserted
         //   above this point, 8 net lines; re-derived by content, single occurrence).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 3985,
+        line: 3988,
         text: "historical final step; §16.39 subsequently landed it",
     },
     Site {
@@ -763,7 +768,7 @@ const PRESENT: &[Site] = &[
         //     added 16 net lines before this site; re-derived by grep for the exact
         //     claim text, single occurrence confirmed, not incremented blindly).
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 10335,
+        line: 10357,
         text: "Upstream `refine_mask`/`refine_undetected_mask`",
     },
     Site {
@@ -867,7 +872,7 @@ const PRESENT: &[Site] = &[
         //     shipped-defaults ratification plus its ten supersession back-pointers,
         //     inserted above this point). Re-derived by content, not by adding a delta.
         path: "docs/PIPELINE_SPEC_V1.md",
-        line: 2873,
+        line: 2874,
         text: "DEVIATION(12)` on the default `Simple` variant of `MaskRefineMode`",
     },
     Site {

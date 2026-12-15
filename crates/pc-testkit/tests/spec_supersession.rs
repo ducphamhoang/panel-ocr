@@ -68,7 +68,8 @@ const MARKER: &str = "**SUPERSEDES:";
 // The step-1a fresh reader's findings raise it from 106 to 111 (five more targets, listed at the end of
 // RATIFIED_SUPERSESSIONS).
 // §16.61 raises it from 111 to 128 (2026-12-15): one marker naming seventeen targets.
-const EXPECTED_PARSED_CLAIMS: usize = 128;
+// §16.62 raises it from 128 to 135 (2026-12-15): one marker naming seven targets.
+const EXPECTED_PARSED_CLAIMS: usize = 135;
 
 /// Claims whose declared sub-item identity must scope the target-side back-pointer independently.
 /// Most historical lettered claims retain §16.26 item 3(a)'s parent-item span. These two are pinned
@@ -579,6 +580,15 @@ const RATIFIED_SUPERSESSIONS: &[(&str, &str)] = &[
     ("16.61", "16.59 item 6"),
     ("16.61", "16.60 item 1"),
     ("16.61", "16.60 item 10"),
+    // §16.62 (2026-12-15): one marker naming seven targets, the spec sites the `[y/N]` prompt and the
+    // refusal off a terminal make out of date.
+    ("16.62", "14 item 37"),
+    ("16.62", "16.18 item 2"),
+    ("16.62", "16.18 item 3"),
+    ("16.62", "16.61 item 2"),
+    ("16.62", "16.61 item 3"),
+    ("16.62", "16.61 item 6"),
+    ("16.62", "16.61 item 7"),
 ];
 
 /// Every PROSE-form claim in the file today, measured at `87c74c6`. Layer B's pinned set.
