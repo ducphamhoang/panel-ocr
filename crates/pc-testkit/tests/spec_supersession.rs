@@ -67,7 +67,8 @@ const MARKER: &str = "**SUPERSEDES:";
 // 7-column `ocr --format csv`, the detect result's `kind` and the shared detect store make out of date.
 // The step-1a fresh reader's findings raise it from 106 to 111 (five more targets, listed at the end of
 // RATIFIED_SUPERSESSIONS).
-const EXPECTED_PARSED_CLAIMS: usize = 111;
+// §16.61 raises it from 111 to 128 (2026-12-15): one marker naming seventeen targets.
+const EXPECTED_PARSED_CLAIMS: usize = 128;
 
 /// Claims whose declared sub-item identity must scope the target-side back-pointer independently.
 /// Most historical lettered claims retain §16.26 item 3(a)'s parent-item span. These two are pinned
@@ -559,6 +560,25 @@ const RATIFIED_SUPERSESSIONS: &[(&str, &str)] = &[
     ("16.60", "16.59 item 1"),
     ("16.60", "16.59 item 5"),
     ("16.60", "16.59 item 6"),
+    // §16.61 (2026-12-15): one marker naming seventeen targets, the spec sites the Required balloon router
+    // and the startup model check make out of date (the step-1a fresh reader added §16.18 and the rest).
+    ("16.61", "6"),
+    ("16.61", "14 item 34"),
+    ("16.61", "14 item 36"),
+    ("16.61", "16.38 item 19"),
+    ("16.61", "16.59 item 1"),
+    ("16.61", "16.59 item 3"),
+    ("16.61", "16.59 item 8"),
+    ("16.61", "16.60 item 4"),
+    ("16.61", "16.60 item 9"),
+    ("16.61", "16.18 item 1"),
+    ("16.61", "16.18 item 2"),
+    ("16.61", "16.18 item 3"),
+    ("16.61", "16.57 item 4"),
+    ("16.61", "16.57 item 10"),
+    ("16.61", "16.59 item 6"),
+    ("16.61", "16.60 item 1"),
+    ("16.61", "16.60 item 10"),
 ];
 
 /// Every PROSE-form claim in the file today, measured at `87c74c6`. Layer B's pinned set.

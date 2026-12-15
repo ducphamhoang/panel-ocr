@@ -502,7 +502,7 @@ impl Default for InpainterConfig {
 /// §16.59 (pending ratification): the opt-in balloon router of `[text_detector]`.
 ///
 /// `Off` (the shipped default) keeps every detected block, exactly as before the key existed.
-/// `Lenient` runs a second detector (`balloon-text-router`, an optional model) and drops a block
+/// `Lenient` runs a second detector (`balloon-text-router`, a Required model, §16.61) and drops a block
 /// iff its `text_free` coverage is `>= 0.5` and strictly greater than its `text_bubble` coverage;
 /// a block no detection covers is kept. Exactly two values, `"off"` and `"lenient"`; every other
 /// value (including `"strict"`, which is deliberately not offered) fails the load naming
